@@ -1,0 +1,32 @@
+{
+  "addedAnimations": [
+    {
+      "index": 6,
+      "name": "jinx_rlauncher_attack1",
+      "duration": 1.6000001430511475
+    },
+    {
+      "index": 7,
+      "name": "jinx_rlauncher_idle1",
+      "duration": 1.0666667222976685
+    },
+    {
+      "index": 8,
+      "name": "jinx_rlauncher_run",
+      "duration": 0.9000000357627869
+    }
+  ],
+  "preservedAnimationIndices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "preservedRigMeshMaterialsAndTextures": true,
+  "preservedOriginalBinaryBytes": 2250596,
+  "oldBinarySha256": "a7f458b445027fa0247a9cdd32b289113b539f14b20af83a27d708c5801d621e",
+  "newBytes": 4048172,
+  "sourceWad": "Game/DATA/FINAL/Champions/Jinx.wad.client"
+}

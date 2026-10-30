@@ -65,6 +65,16 @@ const ZONES = [
     boss: "Noxian Commander",
     intro: "Survive a siege among Piltover’s luminous hextech pylons.",
   },
+  {
+    name: "Summoner’s Rift",
+    sub: "THE RIFT • OPEN WORLD",
+    symbol: "♜",
+    color: "#2c6545",
+    enemies: "Melee minions · caster minions · roaming monsters",
+    boss: "Rift Hunt",
+    intro:
+      "Explore the original Rift: winding jungle paths, the river, lanes and ancient bases.",
+  },
 ];
 // Explicit survivor-mode values. These are the numbers used by the Rust engine.
 const ITEMS = {
@@ -82,7 +92,7 @@ const ITEMS = {
   3031: ["AD", 300, "65 AD, 25% crit. Critical hits deal 210% damage."],
   3072: ["AD", 250, "65 AD and 15% lifesteal on physical damage."],
   3036: ["AD", 220, "35 AD, 25% crit. Ignore 35% enemy armor."],
-  3142: ["LETHALITY", 220, "45 AD, 22 lethality and +0.5 movement speed."],
+  3142: ["LETHALITY", 220, "45 AD, 22 lethality and +0.25 movement speed."],
   6692: [
     "LETHALITY",
     220,
@@ -108,10 +118,10 @@ const ITEMS = {
     220,
     "400 health, 45 armor. Burn nearby enemies every half second.",
   ],
-  3047: ["BOOTS", 100, "30 armor and +1 movement speed."],
-  3006: ["BOOTS", 100, "35% attack speed and +1 movement speed."],
-  3020: ["BOOTS", 100, "15 magic penetration and +1 movement speed."],
-  3111: ["BOOTS", 100, "30 magic resistance and +1 movement speed."],
+  3047: ["BOOTS", 100, "30 armor and +0.45 movement speed."],
+  3006: ["BOOTS", 100, "35% attack speed and +0.45 movement speed."],
+  3020: ["BOOTS", 100, "15 magic penetration and +0.45 movement speed."],
+  3111: ["BOOTS", 100, "30 magic resistance and +0.45 movement speed."],
 };
 const BONUS = [
   ["Hextech Focus", "+22 ability power", "item-3089.png"],
@@ -179,7 +189,8 @@ let saved = {
   version: 1,
   settings: { ...DEFAULTS },
   records: [],
-  selection: { champ: 0, zone: 1, build: 1 },
+  characters: {},
+  selection: { champ: 0, zone: 5, build: 1 },
 };
 let storageOK = true;
 try {
@@ -189,9 +200,11 @@ try {
   storageOK = false;
 }
 try {
-  if (!localStorage.getItem("arcane-controls-v2")) {
+  if (!localStorage.getItem(STORAGE_KEY + "-rift-v3")) {
+    saved.settings.movement = "league";
+    saved.selection.zone = 5;
     saved.settings.auto = false;
-    localStorage.setItem("arcane-controls-v2", "1");
+    localStorage.setItem(STORAGE_KEY + "-rift-v3", "1");
   }
 } catch {}
 let settings = saved.settings,
@@ -213,6 +226,7 @@ let commands = [],
   aim = null,
   stick = { x: 0, z: 0 },
   target = null,
+  mapTarget = null,
   drag = null;
 const esc = (s) =>
   String(s).replace(
@@ -234,7 +248,7 @@ function save() {
     storageOK = false;
   }
   $("#saveStatus").textContent = storageOK
-    ? "Records saved on this browser"
+    ? "Champions & records saved on this browser"
     : "Storage unavailable · export your records";
 }
 function send(cmd, arg = 0) {
@@ -257,6 +271,7 @@ window.arcaneInput = () => {
   }
   const value = {
     ...selection,
+    progress: saved.characters?.[selection.champ] || null,
     duration: Number($("#duration").value),
     mx,
     mz,
@@ -268,9 +283,11 @@ window.arcaneInput = () => {
     aspect: innerWidth / innerHeight,
     quality: settings.quality,
     target,
+    world_target: mapTarget,
     ...command,
   };
   target = null;
+  mapTarget = null;
   return JSON.stringify(value);
 };
 function applySettings() {
@@ -371,6 +388,9 @@ function renderMenu() {
     `<div class="intel"><b>ENEMIES</b><p>${z.enemies}</p><b>DISTRICT BOSS</b><p>${z.boss}</p></div>`;
   $("#startBtn").innerHTML = `ENTER ${z.name.toUpperCase()} <span>→</span>`;
   $("#startBtn").disabled = !ready;
+  $('#duration option[value="0"]').disabled = selection.zone !== 5;
+  if (selection.zone !== 5 && $("#duration").value === "0")
+    $("#duration").value = "180";
   save();
 }
 function selectPart(key, value) {
@@ -430,7 +450,11 @@ window.arcaneState = (raw) => {
         if (["menu", "dead", "win"].includes(lastMode) || !lastMode) {
           recorded = false;
           prepareHUD();
-          notify("Survive the district. Collect blue crystals to level up.");
+          notify(
+            state.expedition
+              ? "Explore the Rift. Click the minimap to travel; your champion progress is saved."
+              : "Survive the district. Collect blue crystals to level up.",
+          );
         }
         if (modalType === "pause" || modalType === "upgrade") closeModal();
       }
@@ -464,12 +488,14 @@ window.arcaneState = (raw) => {
     for (const e of state.events) {
       tone(e);
       if (e === "boss") notify("DISTRICT BOSS: " + ZONES[state.zone].boss);
+      if (["discovery", "hunt"].includes(e)) notify(state.message);
       if (e === "level" && state.level === 6) notify("ULTIMATE UNLOCKED");
     }
   } catch (e) {
     console.error("HUD update failed", e);
   }
 };
+let lastProgressSave = "";
 function updateHUD() {
   for (const [id, text] of Object.entries({
     kills: state.kills,
@@ -483,9 +509,35 @@ function updateHUD() {
   $("#hpFill").style.width = `${(state.hp / state.maxhp) * 100}%`;
   $("#manaFill").style.width = state.mana / 4 + "%";
   $("#xpFill").style.width = (state.xp / state.need) * 100 + "%";
-  $("#bossCountdown").textContent = state.boss
-    ? "Defeat the boss to escape"
-    : `District boss in ${timeText(Math.max(0, state.duration - state.time))}`;
+  $("#questTracker").hidden = !state.expedition;
+  if (state.expedition) {
+    $("#questTracker").innerHTML =
+      `<p>QUEST JOURNAL</p><b>Explore the Rift</b><span>${["Blue Sanctuary", "Mid Lane", "River Crossing", "Red Citadel"].map((x, i) => `<small class="${state.explored & (1 << i) ? "done" : ""}">${state.explored & (1 << i) ? "✓" : "◇"} ${x}</small>`).join("")}</span><em>75 gold per discovery</em><button data-action="recall">RETURN TO SANCTUARY</button>`;
+    const progress = {
+      level: state.level,
+      xp: state.xp,
+      gold: state.gold,
+      kills: state.kills,
+      items: state.items,
+      ranks: state.ranks,
+      bonuses: state.bonuses,
+      explored: state.explored,
+    };
+    const progressKey = state.champ + JSON.stringify(progress);
+    if (progressKey !== lastProgressSave) {
+      lastProgressSave = progressKey;
+      saved.characters ||= {};
+      saved.characters[state.champ] = progress;
+      save();
+    }
+  }
+  $("#bossCountdown").textContent = state.expedition
+    ? state.boss
+      ? "Rift hunt • defeat the roaming boss"
+      : "Open-world expedition • champion saved locally"
+    : state.boss
+      ? "Defeat the boss to escape"
+      : `District boss in ${timeText(Math.max(0, state.duration - state.time))}`;
   $("#bossBar").hidden = !state.boss;
   if (state.boss)
     $("#bossBar i").style.width = (state.boss.hp / state.boss.max) * 100 + "%";
@@ -532,11 +584,34 @@ function updateHUD() {
       : "");
   drawMap();
 }
+const riftMinimap = new Image();
+riftMinimap.src = "assets/rift/minimap.png";
 function drawMap() {
   const c = $("#map").getContext("2d"),
     n = 180;
   c.fillStyle = "#081b23";
   c.fillRect(0, 0, n, n);
+  if (state.zone === 5) {
+    if (riftMinimap.complete && riftMinimap.naturalWidth)
+      c.drawImage(riftMinimap, 0, 0, n, n);
+    const point = (x, z) => [((x + 75) / 148) * n, n - ((z + 75) / 148) * n];
+    for (const e of state.enemies) {
+      const p = point(e[0], e[1]);
+      c.fillStyle = e[4] ? "#ffcc66" : "#df4650";
+      c.beginPath();
+      c.arc(...p, e[4] ? 3 : 1.5, 0, Math.PI * 2);
+      c.fill();
+    }
+    const p = point(...state.pos);
+    c.strokeStyle = "#fff1b1";
+    c.lineWidth = 1.5;
+    c.fillStyle = "#00dddb";
+    c.beginPath();
+    c.arc(...p, 3.8, 0, Math.PI * 2);
+    c.fill();
+    c.stroke();
+    return;
+  }
   c.strokeStyle = "#243b43";
   c.lineWidth = 12;
   c.beginPath();
@@ -626,27 +701,34 @@ function showResult() {
   modal(
     "result",
     state.mode === "win" ? "DISTRICT SURVIVED" : "YOUR LEGEND CONTINUES",
-    `<p class="dialog-intro">${NAMES[state.champ]} · ${ZONES[state.zone].name} · ${BUILDS[state.build]} start</p><div class="score-grid"><div><b>${timeText(state.time)}</b><span>SURVIVED</span></div><div><b>${state.kills}</b><span>ENEMIES DEFEATED</span></div><div><b>${state.level}</b><span>LEVEL REACHED</span></div></div><div class="dialog-actions"><button class="primary" data-action="retry">PLAY AGAIN</button><button data-action="menu">CHOOSE CHAMPION</button></div>`,
+    `<p class="dialog-intro">${NAMES[state.champ]} · ${ZONES[state.zone].name} · ${BUILDS[state.build]} start</p><div class="score-grid"><div><b>${timeText(state.time)}</b><span>SURVIVED</span></div><div><b>${state.kills}</b><span>ENEMIES DEFEATED</span></div><div><b>${state.level}</b><span>LEVEL REACHED</span></div></div><div class="dialog-actions"><button class="primary" data-action="retry">${state.expedition ? "RETURN TO SANCTUARY" : "PLAY AGAIN"}</button><button data-action="menu">CHOOSE CHAMPION</button></div>`,
   );
 }
+let selectedShopItem = 3031,
+  shopTab = "ALL ITEMS";
 function showShop() {
   if (state?.mode === "play") send("pause");
+  const item =
+    items.find((x) => x.id == selectedShopItem) ||
+    items.find((x) => ITEMS[x.id]);
+  if (item) selectedShopItem = +item.id;
+  const filtered = items.filter(
+    (it) =>
+      ITEMS[it.id] &&
+      (shopFilter === "ALL" || ITEMS[it.id][0] === shopFilter) &&
+      (shopTab !== "RECOMMENDED" ||
+        ITEMS[it.id][0] === BUILDS[selection.build] ||
+        ITEMS[it.id][0] === "BOOTS"),
+  );
+  const detail = item ? ITEMS[item.id] : null;
   modal(
     "shop",
-    "THE BLACK MARKET",
-    `<p class="dialog-intro">Six slots. One pair of boots. Survivor-mode prices and stats.<br>Gold: <b id="shopGold">${state?.gold || 0}</b> · Purchases apply immediately.</p><div class="filters">${["ALL", ...BUILDS, "BOOTS"].map((x) => `<button class="${x === shopFilter ? "selected" : ""}" data-filter="${x}">${x}</button>`).join("")}</div><div class="shop-grid">${items
-      .filter(
-        (it) =>
-          ITEMS[it.id] &&
-          (shopFilter === "ALL" || ITEMS[it.id][0] === shopFilter),
-      )
-      .map(
-        (it) =>
-          `<button class="shop-item" data-buy="${it.id}">${img(it.icon)}<b>${esc(it.name)}</b><span>${ITEMS[it.id][2]}</span><small>◉ ${ITEMS[it.id][1]}</small></button>`,
-      )
-      .join(
-        "",
-      )}</div><p class="eyebrow" style="margin-top:20px">YOUR ITEMS · CLICK TO SELL FOR 60%</p><div class="inventory-list" id="shopInventory"></div><div class="dialog-actions"><button class="primary" data-action="resume">BACK TO THE FIGHT</button></div>`,
+    "ITEM SHOP",
+    `<div class="league-shop-tabs">${["RECOMMENDED", "ALL ITEMS"].map((x) => `<button data-shoptab="${x}" class="${shopTab === x ? "selected" : ""}">${x}</button>`).join("")}</div>
+    <div class="league-shop-body"><aside class="league-shop-bag"><p>INVENTORY</p><div class="inventory-list" id="shopInventory"></div><small>Select an owned item to sell.</small><b class="shop-wallet">◉ <span id="shopGold">${state?.gold || 0}</span></b></aside>
+    <section class="league-shop-catalog"><input id="itemSearch" placeholder="Click Here to Search" aria-label="Search items"><div class="filters">${["ALL", ...BUILDS, "BOOTS"].map((x) => `<button class="${x === shopFilter ? "selected" : ""}" data-filter="${x}">${x}</button>`).join("")}</div><p class="shop-tier">LEGENDARY & BOOTS</p><div class="shop-grid">${filtered.map((it) => `<button class="shop-icon ${+it.id === selectedShopItem ? "selected" : ""}" data-itemselect="${it.id}" data-search="${esc(it.name.toLowerCase())}" data-tip="item-${it.id}" aria-label="Select ${esc(it.name)}">${img(it.icon)}<small>${ITEMS[it.id][1]}</small></button>`).join("")}</div><p class="shop-mode-note">Survivor equipment • 6 inventory slots • 1 pair of boots</p></section>
+    <aside class="league-shop-detail">${item ? `<div class="shop-item-title">${img(item.icon)}<div><b>${esc(item.name)}</b><span>${ITEMS[item.id][0]}</span></div></div><p>${detail[2]}</p><div class="shop-price">◉ ${detail[1]}</div><button class="primary" data-buy="${item.id}">PURCHASE</button>` : ""}<button data-action="resume" class="shop-return">RETURN TO WORLD</button></aside></div>`,
+    "league-shop",
   );
   updateShopAffordability();
 }
@@ -776,7 +858,13 @@ document.addEventListener("click", (e) => {
   else if (b.dataset.cast !== undefined && state?.mode === "play")
     send("cast", +b.dataset.cast);
   else if (b.dataset.pick !== undefined) send("pick", +b.dataset.pick);
-  else if (b.dataset.buy) send("buy", +b.dataset.buy);
+  else if (b.dataset.itemselect) {
+    selectedShopItem = +b.dataset.itemselect;
+    showShop();
+  } else if (b.dataset.shoptab) {
+    shopTab = b.dataset.shoptab;
+    showShop();
+  } else if (b.dataset.buy) send("buy", +b.dataset.buy);
   else if (b.dataset.sell !== undefined) send("sell", +b.dataset.sell);
   else if (b.dataset.filter) {
     shopFilter = b.dataset.filter;
@@ -805,7 +893,7 @@ function action(a) {
       modal(
         "confirm",
         "LEAVE THIS RUN?",
-        `<p class="dialog-intro">This active run will end. Your completed records and settings stay saved.</p><div class="dialog-actions"><button data-action="menu">END RUN</button><button class="primary" data-action="backpause">KEEP PLAYING</button></div>`,
+        `<p class="dialog-intro">Your expedition progress is saved on this browser. Survivor runs end when you leave.</p><div class="dialog-actions"><button data-action="menu">END RUN</button><button class="primary" data-action="backpause">KEEP PLAYING</button></div>`,
       );
       break;
     case "backpause":
@@ -815,9 +903,13 @@ function action(a) {
       closeModal();
       send("menu");
       break;
+    case "recall":
+      closeModal();
+      send("recall");
+      break;
     case "retry":
       closeModal();
-      send("start");
+      send(state?.expedition ? "respawn" : "start");
       break;
     case "export": {
       const blob = new Blob([JSON.stringify(saved, null, 2)], {
@@ -1138,3 +1230,24 @@ async function boot() {
   }
 }
 boot();
+
+document.addEventListener("input", (e) => {
+  if (e.target.id === "itemSearch") {
+    const query = e.target.value.trim().toLowerCase();
+    $$("[data-search]").forEach(
+      (b) => (b.hidden = !b.dataset.search.includes(query)),
+    );
+  }
+});
+
+$("#map").addEventListener("pointerdown", (e) => {
+  e.stopPropagation();
+  if (state?.zone !== 5 || state.mode !== "play") return;
+  e.preventDefault();
+  const box = e.currentTarget.getBoundingClientRect();
+  mapTarget = [
+    ((e.clientX - box.left) / box.width) * 148 - 75,
+    (1 - (e.clientY - box.top) / box.height) * 148 - 75,
+  ];
+});
+$("#map").addEventListener("contextmenu", (e) => e.preventDefault());

@@ -1,0 +1,30 @@
+SUMMONER'S RIFT - ORIGINAL INSTALLED ASSET EXPORT
+
+Source: C:/Riot Games/League of Legends/Game/DATA/FINAL/Maps/Shipping/Map11.wad.client
+Geometry: data/maps/mapgeometry/map11/base_srx.mapgeo
+Materials: data/maps/mapgeometry/map11/base_srx.materials.bin
+Navigation: assets/maps/navgrid/map11/aipath_srx_3.aimesh_ngrid
+Minimap: top-down software projection of the exported original terrain, UVs, vertex colors and diffuse textures; see projection bounds in rift-index.json.
+Current MapContainer explicitly identifies AIPath_SRX_3 as its navigation grid.
+
+The full normal map geometry is exported in16 spatial GLB chunks. Original positions, triangle topology, normals, UVs, vertex colors, diffuse images and alpha are retained. Visibility layer1 selects normal Rift; mutually exclusive elemental and seasonal variant layers are excluded. Legacy base.mapgeo is not stacked over current base_srx geometry. The structures/ directory additionally contains8 original building models with32 placements from Maps/MapGeometry/Map11/Chunks/SRS_Structures. These include blue/red nexus, inhibitor, turret and fountain structures, original diffuse textures, and one idle animation each where available. Initial destroyed/rubble submeshes are omitted according to each source skin record. structures.json retains source skin/mesh/texture and exact transforms including skinScale. Runtime combat, destruction, shopkeeper actors, fog of war, and original particle/shader simulations are not part of the static asset export.
+
+Texture images have a maximum dimension of1024 and are shared by relative PNG URI under textures/. Keep this directory beside the GLBs. KHR_materials_unlit preserves original baked color/lighting. Applying additional PBR lighting to these materials would alter the intended painted look. The original League shaders are represented using glTF texture/alpha behavior; no claim is made that every original shader effect is reproduced.
+
+Coordinates: original X/Y/Z with Y up. Apply translation(-75,0,-75) and uniform scale0.01. Equivalently world=(original-[7500,0,7500])*0.01. Map decorative/background geometry extends beyond the playable rectangle; navigation.json defines the playable bounds.
+Navigation cells: row-major index=z*width+x; gridX=floor((originalX-origin[0])/cellSize), gridZ=floor((originalZ-origin[2])/cellSize). Reject out-of-range cells. Mask0x0002 indicates impassable terrain; walkable=(flags[index]&2)==0. Collision flags are copied unchanged. Cell heights use original mesh triangle intersections at cell centers, choosing the floor nearest the original navigation height;54,402 of54,825 walkable cells have a visible floor hit and423 retain the source navigation height. worldY=height*0.01. Bilinear interpolation should use fractional grid coordinates offset by-0.5 because height samples are at cell centers. Navigation v7 current flags are in a separate uint16 array after48-byte cell records, not the legacy field at cell offset42. Safe spawn locations are in navigation.json. Movement should test a radius around the player and restrict to reachable cells. Dynamic units and gameplay blockers require runtime collision.
+Minimap:512x512 rendered from original map geometry and textures. X increases left-to-right; Z increases bottom-to-top. Map position should use original X/14820.525390625 and1-Z/14881.4970703125. This is a derived painted preview, not a claim that Riot's runtime minimap renderer was reproduced.
+
+Static shader compatibility: restored original DiffuseTexture bindings for VertexDeform_inst brush, Ocean_Puddle_A_MAT, and four Earth Gromp/decal materials. Decal/puddle alpha is blended; the brush's source diffuse is fully opaque and its authored geometry defines the shape. No procedural replacement texture is used.12 FaeLights_Prototype_Mat runtime indicator primitives are omitted: their original shader has no diffuse image and a cyan0.10000763 alpha tint, so an opaque static fallback was incorrect. Exact source texture paths and compatibility choices are retained in material-compatibility.json. Grass wind and advanced water/decal shader animation remain unsupported.
+
+Conversion tooling:
+https://github.com/CommunityDragon/CDTB (v1.3.0, extraction)
+https://github.com/Crauzer/lol2gltf (current source, task-local build)
+https://github.com/LeagueToolkit/LeagueToolkit (4.1.0-beta.53 source)
+https://github.com/LeagueToolkit/league-toolkit (mixed-width hash format reference)
+https://github.com/Morilli/Ritoddstex (v1.5, TEX decoding)
+https://gist.github.com/Pupix/c6fd98c718152b9bbb33002b040b345f (v7 navigation layout reference, corrected against installed data)
+
+Compatibility fix: current StaticMaterialDef informational names are64-bit Hash values and texture paths are WAD hash references. The task-local importer normalizes the unused informational material name and resolves hashed texture paths against the CommunityDragon name table. Material object path hashes and geometry/material bindings are unchanged. No game code or installation files were modified. Tool sources and conversion scripts remain under work/model-conversion.
+
+Copyright Riot Games, Inc. League of Legends, maps, artwork and related names belong to Riot Games. Copied at the user's explicit authorization for this private noncommercial fan prototype. Not endorsed by Riot Games. Tool source licenses do not grant rights in Riot artwork. Tool license copies are retained under assets/models.

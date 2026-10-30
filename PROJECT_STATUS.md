@@ -1,36 +1,27 @@
-# Arcane Survivors — current checkpoint, 2026-10-30
+# Arcane Survivors checkpoint — 2026-10-30
 
-## Authorized scope
-Build a playable 3D League/Arcane survivor browser game inspired by wow.aethus.pl, using its underlying engine. Original champion identities, matching spells, League-style menu/HUD, AP/AD/lethality/tank builds. User authorized copying required assets from their installed League client. Do not modify League installation or unrelated Jawabli/Viva projects.
+## Current requested direction
+Original League champions, attacks and spell visuals with a WoW-style open-world/MMORPG feel; original League font/shop/HUD matching the user-supplied screenshot. User explicitly requested Summoner’s Rift and authorized installed League assets. WoW folder D:\World of Warcraft3.3.5a (no install) exists and is authorized as reference; no WoW assets were copied or installation modified. Jawabli/Viva remain untouched.
 
-## Current implementation
-Playable Rust Bevy 0.18.1 / WebGPU WASM game. Six champions, five custom arenas, 16 items, upgrades, XP/gold, bosses, victory/death/retry, local settings and run records, validated backup import/export. Original animated champion/enemy GLBs and VFX textures; actual Bridge of Progress environment surface textures. Engine download about 7.4 MB compressed; models about 37 MB total. Static deployment uses dist/.
+## Implemented in this revision
+- Original complete Map11/SRX terrain:16 GLBs,137 shared original texture files, navigation grid295x296, floor heights matched to original triangles, painted minimap. Restored missing brush/puddle/decal texture bindings and omitted runtime-only helper geometry that appeared white.
+- Eight original animated structure models in32 authoritative map placements: nexus, inhibitors, turrets and fountains. Sources and shader compatibility notes are in assets/rift.
+- Six champions with419 selected original BA/QWER emitter recipes; original textures, mesh objects, animation, curves and atlas data. True path-history ribbons replace stacked rectangles. Removed opaque primitive friendly projectiles. Basic attacks use windup/homing; spell projectiles have release timing. AnimationTransitions crossfades at natural clip rates, smooth turning/acceleration, shorter movement speeds and interpolated melee dashes.
+- Jinx rocket attack/idle/run added as clips6/7/8; original animated JinxMine objects for three Chompers. Vi passive hit effects; Jayce hammer lightning field; Ekko returning animated device. Full effect shader fidelity remains incomplete (see README).
+- Original Beaufort/Spiegel fonts, compact gold/teal League shop with selection/details/search/build filters and actual purchase state, original HUD icons, painted minimap.
+- Rift open-world expedition with sanctuary, exploration rewards, return/respawn, repeatable hunts, browser-local champion progression. Right-click+QWER default, optional WASD. Grid pathfinding and terrain height support; map clicks request routes.
 
-## Latest feedback handled
-User reported inverted/limited mouse, poor particles/environment, missing melee/cast animation, and unwanted automatic spells.
-- Camera now supports both yaw and pitch on mouse drag, reverses the previous horizontal direction, zooms with wheel, resets with Home, and offers independent inversion settings. Foreground buildings are hidden when they obscure the player.
-- Champion abilities now default to manual; automatic basic attacks remain. Optional automatic spells have range checks. Skillshots aim toward the cursor. Existing browser records are preserved by a one-time control-default migration.
-- Cast and melee clips now interrupt locomotion, replay on each attack, use clip-duration timing, and face attacks. Ekko uses melee range. Jayce starts in hammer form with R available at level 1.
-- Replaced plain effect rings/dots with original textured additive glows, impacts, lightning, smoke flipbooks, missile trails and ground spell decals. Bounded particle count and shared material cache.
-- Rebuilt custom district geometry with painted stone/wood materials, facades, balconies, gutters, elevated walkways, lamps, cables, pipes, machinery, vats, hextech pylons, and a tree sanctuary.
+## Verification actually performed
+- Final release WASM compiled without warnings before packaging; compressed engine~7.8MiB.
+- Five Rust damage/item/build tests passed. JS syntax/save tests passed, including new expedition bounds/round-trip/Rift records/invalid-item filtering.
+- Static asset audit:1028 files/~264MiB before final documentation; largest7.8MiB (<25MiB hosting limit), all runtime effect/map references exist.
+- Browser loaded original map/champions and final structures without ERROR logs. Jinx normal attacks killed enemies and triggered levels2–4; Q changed weapon state, W displayed original textured electricity, E displayed three animated original Chompers. Final sanctuary and painted minimap visible. New shop layout visually checked. Saved expedition kills/gold restored on entering.
+- Do not claim exhaustive testing of all six champions, multiplayer, mobile, FPS targets, every path or final full-length boss completion. Previous prototype had a verified full quick-run victory, not a verification of this revision’s entire run.
 
-## Verification completed
-- Release WASM compilation succeeded repeatedly, including new controls, VFX and environment.
-- Five Rust combat/item-rule tests passed: damage penetration, magic vs lethality, Deathcap order, purchase restrictions, build differentiation.
-- JavaScript syntax and save schema bounds/round-trip checked (update expectation for manual default when rerunning the scratch save test).
-- Original site was entered and played to level 3; inspected its ten settings categories. Underlying Bevy/WebGPU verified from its loader/upstream.
-- A full original local Jinx quick run reached victory at 1:19, 91 kills, level 6. Verified upgrade pause/choice, armor and gold changes, one-boot limit, lifesteal healing, ultimate unlock, boss spawn/end. This was before the latest cosmetic/control pass; ending logic remains the same.
-- All six champion models visually loaded. Latest build visibly showed mouse orbit plus tilt, AUTO OFF, Jayce melee swing/Lightning Field and available form switch, Viktor manual gravity field/ray, and rebuilt Zaun/Hexgates materials. No console errors in the revised QA tab at that point.
-- Do not claim every ability, browser, mobile device or full-length boss run was exhaustively tested.
+## Publication
+Reuse project_id appgprj_6ae4483b5064819193effd6e4d616a60, URL https://arcane-survivors-em.magicboxdz.chatgpt.site/. Owner-private access reverified (sole owner, no groups). Previous live commit984b91968386f496a204a0eacc9729fabbd9f444. This revision is being packaged/deployed; final deployment IDs are in ../Arcane-Delivery.txt after success.
 
-## Limits
-This is a first playable fan prototype, not a finished commercial game or every League champion/location. Districts are authored procedural arenas; original environment map GLB conversion failed due to the installed converter's material parser (Invalid property type224). Do not imply exact Arcane show environments or original League spell systems were ported. Models and textures were copied; effects and combat are custom survivor adaptations. Original concepts in ../Arcane-References are AI mockups; real screenshots are in ../Arcane-Screenshots.
+## Tools / continuation
+Task-local Rust: ../../work/rust-tools/{cargo,rustup}; target ../../work/rust-target; setup ../../work/build-arcane.ps1. wasm-bindgen0.2.108 under ../../work/rust-tools. Source helper from Sites plugin owns commit/push/archive. Preserve AssetMetaCheck::Never.
 
-## Hosting / tools
-Reuse .openai/hosting.json project_id appgprj_6ae4483b5064819193effd6e4d616a60. Site is owner-private, registered once. Target URL https://arcane-survivors-em.magicboxdz.chatgpt.site. At this checkpoint publication is still pending. Use Sites source helper to push/package exact source and save_version_and_deploy_private. Never recreate site.
-
-Task-local Rust toolchain: ../../work/rust-tools/{cargo,rustup}; CARGO_TARGET_DIR ../../work/rust-target. wasm-bindgen binary under ../../work/rust-tools/wasm-bindgen-0.2.108-x86_64-pc-windows-msvc. ../../work/build-arcane.ps1 configures local environment. Public build.ps1 uses conventional toolchain installation.
-
-Preview server port4173 is running from serve.mjs. The user is actively trying preview tabs; do not reload or end their current run. Use a separately identified QA tab. A browser tab's current state may have changed because the user is playing it; inspect before mutating it.
-
-Live publication correction: the first production check exposed SPA fallback responses for optional Bevy .meta requests. AssetPlugin now disables optional metadata checks because this build ships only final assets. Rebuild/republication and live verification follow.
+Preview server localhost4173. User actively switches/plays/closes preview tabs; inspect before any reload. CUA browser2. At checkpoint tab7 points at localhost?qa=1 and user is playing; do not interrupt their run. Screenshots04-Rift-Menu.jpg and05-Rift-Gameplay.jpg were saved under ../Arcane-Screenshots. Source agents finished their bounded asset work.

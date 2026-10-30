@@ -1,41 +1,30 @@
 # Arcane Survivors
 
-A playable, noncommercial League / Arcane survivor fan game for desktop browsers.
+A single-player League browser fan game using Rust, Bevy0.18.1, WebAssembly and WebGPU—the underlying engine used by the inspected Azeroth Survivor reference.
 
 ## Play
 
-Use a recent Chrome or Edge with WebGPU enabled. The published site is owner-private. For a local copy, run `node serve.mjs`, then open http://127.0.0.1:4173. Opening index.html directly is not supported.
+Published owner-private site: https://arcane-survivors-em.magicboxdz.chatgpt.site/
+Local preview: `node serve.mjs`, then http://127.0.0.1:4173/.
 
-- WASD / arrows: move. Basic attacks are automatic.
-- 1–4: manually cast the champion's Q/W/E/R. Aim skillshots with the cursor.
-- C: Heal. F or Space: Flash. B: shop. Esc: pause.
-- Drag the mouse: rotate and tilt the camera. Wheel: zoom. Home: reset camera.
-- Settings also offers League controls: right-click to move, QWER abilities, D/F summoners. Dragging still rotates the camera.
-- Automatic champion spells are optional and off by default. Vi's W is passive. Jayce can switch hammer/cannon at level 1; other ultimates unlock at level 6.
+Default controls: right-click or arrows to move, QWER to cast, D to heal, F to flash, B for shop, Esc to pause. Drag to orbit/tilt; wheel to zoom; Home resets the camera. Clicking the Rift minimap finds a walking route. Optional WASD mode uses1–4 for champion spells. Basic attacks happen automatically; automatic champion spells remain off by default.
 
-Choose Jinx, Vi, Ekko, Caitlyn, Jayce, or Viktor; choose Piltover, The Lanes, Shimmer Refinery, Firelight Sanctuary, or Hexgates. Choose an AP, AD, lethality, or tank start. Collect XP crystals, choose upgrades, purchase items, and defeat the district boss. Bosses arrive at 1:00 in quick runs or 3:00 in standard runs.
+Choose Jinx, Vi, Ekko, Caitlyn, Jayce or Viktor and an AP/AD/lethality/tank build. Jinx Q changes weapons, Vi W is passive, and Jayce R switches forms from level1. Other ultimates unlock at level6.
 
-## Implementation
+Summoner’s Rift offers an open-world expedition: blue sanctuary, exploration rewards, repeatable hunts, return/respawn, and saved champion level/XP/gold/items/upgrades. Resuming an expedition starts at the sanctuary; it does not restore an interrupted combat frame. Settings, records and champion progress are browser-local and included in Settings backup/export. Timed1-minute and3-minute survivor runs remain available, alongside five custom Arcane-inspired arenas.
 
-Rust / Bevy 0.18.1, WebAssembly and WebGPU. This is the same underlying engine as the inspected reference, not a copy of its game client. The game simulation runs in Rust; the menu, shop, settings and League-style HUD use HTML/CSS/JavaScript.
+## Original assets
 
-Original champion rigs and animations, enemy models, spell-effect textures and Bridge of Progress surface art were converted from the user's authorized installed League client. Riot Data Dragon supplies portraits and spell/item icons. Arena geometry, controls, survival rules, and balance are custom. Asset provenance and conversion-tool licenses are beside the assets.
+The installed League client supplied the original Map11 terrain, navigation, structures, champion/enemy rigs and animations, textures, spell emitter definitions/meshes, Beaufort and Spiegel fonts. Summoner’s Rift is split into16 chunks;32 exact structure placements use eight original animated building models. The painted minimap is a top-down projection of the original map geometry/textures.
 
-This first playable edition is not the full League roster or a recreation of the whole Arcane world. Enemy models serve as thematic proxies; the locations are custom arenas, not extracted Arcane maps. Item stats and effects are explicitly adapted in their tooltips. Zhonya's currently supplies stats, without an active stasis. No multiplayer or mid-run save/resume is implemented. Settings and completed records persist in browser storage; export backups from Settings.
+The effect renderer reads original colors, lifetime/scale curves, blend modes, atlas frames and geometry; it includes travel-facing sprites, particle trails/ribbons, original animated spell objects, homing basic attacks and attack windups. Jinx has separate original minigun/rocket attack/idle/run clips and animated Chomper objects. Data Dragon supplies original icons and portraits. Provenance accompanies the assets.
+
+## Scope and limits
+
+This is a fan prototype with a WoW-style exploration feel, not a multiplayer MMORPG or the full League roster. The five Arcane arenas remain custom approximations. Combat/items are adapted to survivor balance; Zhonya supplies stats without an active stasis. Some original material features (palette lookup, erosion, distortion, advanced attachment behavior) still differ from the League renderer, so the effects are not pixel-identical. Map textures are static; original water/vegetation vertex-deformation shaders are not fully reproduced. First loading includes substantial original map assets. Desktop WebGPU was tested; mobile performance and every champion spell were not exhaustively verified.
 
 ## Build
 
-Requires Rust with `wasm32-unknown-unknown`, Node.js, and wasm-bindgen-cli exactly 0.2.108.
+Requires Rust with wasm32-unknown-unknown, Node.js and wasm-bindgen-cli0.2.108. Run `build.ps1`. The source helper publishes the tracked `dist/` directory declared in `.openai/hosting.json`. Preserve AssetMetaCheck::Never: the host serves an HTML fallback for absent optional .meta files.
 
-```
-rustup target add wasm32-unknown-unknown
-cargo install wasm-bindgen-cli --version 0.2.108 --locked
-./build.ps1
-node serve.mjs
-```
-
-The build compresses the engine to `dist/pkg/arcane_survivors_bg.wasm.gz`. The browser decompresses it before WASM initialization. The uncompressed WASM is excluded from deployment.
-
-Source: `src/main.rs` (simulation/bridge), `combat.rs`, `rules.rs`, `models.rs`, `vfx.rs`, `environment.rs`, `art.rs`. UI: `dist/app.js`, `style.css`, `save.mjs`.
-
-League of Legends, Arcane, and original Riot assets belong to Riot Games. This fan prototype is not affiliated with or endorsed by Riot Games.
+Checks: `node tests/save.test.mjs`; five pure Rust rules tests in src/rules.rs; release WASM compilation; static asset size/reference audit; browser visual checks. Real screenshots are in ../Arcane-Screenshots; ../Arcane-References contains earlier concept images, not gameplay.

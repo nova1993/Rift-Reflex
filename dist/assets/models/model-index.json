@@ -1,7 +1,7 @@
 {
   "Jinx": {
     "file": "Jinx.glb",
-    "bytes": 3130536,
+    "bytes": 4048172,
     "scene": 0,
     "sceneCount": 1,
     "meshCount": 1,
@@ -58,6 +58,21 @@
         "index": 5,
         "name": "jinx_minigun_spell4",
         "duration": 1.7666667699813843
+      },
+      {
+        "index": 6,
+        "name": "jinx_rlauncher_attack1",
+        "duration": 1.6000001430511475
+      },
+      {
+        "index": 7,
+        "name": "jinx_rlauncher_idle1",
+        "duration": 1.0666667222976685
+      },
+      {
+        "index": 8,
+        "name": "jinx_rlauncher_run",
+        "duration": 0.9000000357627869
       }
     ],
     "sourceWad": "Game/DATA/FINAL/Champions/Jinx.wad.client",
@@ -65,7 +80,10 @@
     "animationRoles": {
       "attack": 0,
       "idle": 1,
-      "run": 2
+      "run": 2,
+      "rocketAttack": 6,
+      "rocketIdle": 7,
+      "rocketRun": 8
     },
     "recommendedScale": 0.01,
     "removedInactiveSubmeshes": []

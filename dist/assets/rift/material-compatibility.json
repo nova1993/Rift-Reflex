@@ -1,0 +1,103 @@
+{
+  "patchedMaterials": {
+    "Maps/KitPieces/SRS/Base/Materials/Default/Earth_Order_Gromp_A_MAT": {
+      "sourceTexture": "assets/maps/kitpieces/srs/base/textures/earth_order_gromp_a.tex",
+      "uri": "textures/earth_order_gromp_a.png",
+      "size": [
+        512,
+        512
+      ],
+      "alphaRange": [
+        255,
+        255
+      ],
+      "transparentRatio": 0.0,
+      "partialAlphaRatio": 0.0,
+      "bytes": 134204,
+      "alphaMode": "OPAQUE"
+    },
+    "Maps/KitPieces/SRX/Base/Models/LevelProp/Materials/VertexDeform_inst": {
+      "sourceTexture": "assets/maps/kitpieces/srx/textures/sru_brush.tex",
+      "uri": "textures/sru_brush.png",
+      "size": [
+        256,
+        256
+      ],
+      "alphaRange": [
+        255,
+        255
+      ],
+      "transparentRatio": 0.0,
+      "partialAlphaRatio": 0.0,
+      "bytes": 59068,
+      "alphaMode": "MASK"
+    },
+    "Maps/KitPieces/SRS/Base/Materials/Default/Earth_Order_GrompDecal_A_MAT": {
+      "sourceTexture": "assets/maps/kitpieces/srs/base/textures/earth_order_grompdecal_a.tex",
+      "uri": "textures/earth_order_grompdecal_a.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentRatio": 0.7003,
+      "partialAlphaRatio": 0.1564,
+      "bytes": 315378,
+      "alphaMode": "BLEND"
+    },
+    "Maps/KitPieces/SRS/Base/Materials/Default/Ocean_Puddle_A_MAT": {
+      "sourceTexture": "assets/maps/kitpieces/srs/base/textures/ocean_puddle_a.tex",
+      "uri": "textures/ocean_puddle_a.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "transparentRatio": 0.638,
+      "partialAlphaRatio": 0.3618,
+      "bytes": 801605,
+      "alphaMode": "BLEND"
+    },
+    "Maps/KitPieces/SRS/Base/Materials/Default/Earth_Chaos_Gromp_A_MAT": {
+      "sourceTexture": "assets/maps/kitpieces/srs/base/textures/earth_chaos_gromp_a.tex",
+      "uri": "textures/earth_chaos_gromp_a.png",
+      "size": [
+        512,
+        512
+      ],
+      "alphaRange": [
+        255,
+        255
+      ],
+      "transparentRatio": 0.0,
+      "partialAlphaRatio": 0.0,
+      "bytes": 104343,
+      "alphaMode": "OPAQUE"
+    },
+    "Maps/KitPieces/SRS/Base/Materials/Default/Earth_Chaos_GrompDecal_A_MAT": {
+      "sourceTexture": "assets/maps/kitpieces/srs/base/textures/earth_chaos_grompdecal_a.tex",
+      "uri": "textures/earth_chaos_grompdecal_a.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentRatio": 0.7679,
+      "partialAlphaRatio": 0.0778,
+      "bytes": 232392,
+      "alphaMode": "BLEND"
+    }
+  },
+  "excludedHelperMaterial": "Maps/MapGeometry/Map11/Materials/FaeLights_Prototype_Mat",
+  "excludedHelperPrimitiveCount": 12,
+  "reason": "Original shader Indicator_Faelights is a runtime indicator with no texture; original TintColor is cyan with 0.10000763 alpha, not opaque white."
+}
