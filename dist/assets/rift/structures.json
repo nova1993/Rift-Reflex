@@ -1,0 +1,2091 @@
+{
+  "version": 1,
+  "models": {
+    "nexus-blue": {
+      "file": "structures/nexus-blue.glb",
+      "scene": 0,
+      "skinScale": 1,
+      "sourceSkin": "Characters/nexus/Skins/Skin0",
+      "sourceMesh": "assets/characters/nexus/skins/base/nexus.skn",
+      "sourceTexture": "assets/characters/nexus/skins/base/nexus_tx_cm.tex",
+      "bytes": 2071100,
+      "bounds": {
+        "min": [
+          -374.4964904785156,
+          -816.9623413085938,
+          -374.49658203125
+        ],
+        "max": [
+          374.4964904785156,
+          352.847900390625,
+          374.49639892578125
+        ]
+      },
+      "idleAnimation": 0,
+      "animations": [
+        {
+          "index": 0,
+          "name": "nexus_idle"
+        }
+      ],
+      "hiddenSubmeshesRemoved": [
+        "Destroyed"
+      ]
+    },
+    "nexus-red": {
+      "file": "structures/nexus-red.glb",
+      "scene": 0,
+      "skinScale": 1,
+      "sourceSkin": "Characters/nexus/Skins/Skin3",
+      "sourceMesh": "assets/characters/nexus/skins/skin03/sruap_chaosnexus.skn",
+      "sourceTexture": "assets/characters/nexus/skins/skin03/sruap_chaosnexus_tx_cm.tex",
+      "bytes": 2760828,
+      "bounds": {
+        "min": [
+          -319.6658020019531,
+          -1342.1800537109375,
+          -319.6658020019531
+        ],
+        "max": [
+          319.6658020019531,
+          452.09649658203125,
+          319.6663818359375
+        ]
+      },
+      "idleAnimation": 0,
+      "animations": [
+        {
+          "index": 0,
+          "name": "sruap_chaosnexus_idle"
+        }
+      ],
+      "hiddenSubmeshesRemoved": [
+        "Destroyed"
+      ]
+    },
+    "inhibitor-blue": {
+      "file": "structures/inhibitor-blue.glb",
+      "scene": 0,
+      "skinScale": 1,
+      "sourceSkin": "Characters/inhibitor/Skins/Skin0",
+      "sourceMesh": "assets/characters/inhibitor/skins/base/inhibitor.skn",
+      "sourceTexture": "assets/characters/inhibitor/skins/base/inhibitor_tx_cm.tex",
+      "bytes": 854048,
+      "bounds": {
+        "min": [
+          -203.46109008789062,
+          -486.0448913574219,
+          -204.20469665527344
+        ],
+        "max": [
+          243.39459228515625,
+          279.9198913574219,
+          205.02658081054688
+        ]
+      },
+      "idleAnimation": 0,
+      "animations": [
+        {
+          "index": 0,
+          "name": "inhibitor_idle1"
+        }
+      ],
+      "hiddenSubmeshesRemoved": [
+        "Destroyed"
+      ]
+    },
+    "inhibitor-red": {
+      "file": "structures/inhibitor-red.glb",
+      "scene": 0,
+      "skinScale": 1,
+      "sourceSkin": "Characters/inhibitor/Skins/Skin3",
+      "sourceMesh": "assets/characters/inhibitor/skins/skin02/sruap_chaosinhibitor.skn",
+      "sourceTexture": "assets/characters/inhibitor/skins/skin02/sruap_chaosinhibitor_tx_cm.tex",
+      "bytes": 630432,
+      "bounds": {
+        "min": [
+          -202.69009399414062,
+          -789.0081176757812,
+          -228.34918212890625
+        ],
+        "max": [
+          204.0229034423828,
+          402.02239990234375,
+          228.34918212890625
+        ]
+      },
+      "idleAnimation": 0,
+      "animations": [
+        {
+          "index": 0,
+          "name": "sruap_chaosinhibitor_idle_normal"
+        }
+      ],
+      "hiddenSubmeshesRemoved": [
+        "Destroyed"
+      ]
+    },
+    "turret-blue": {
+      "file": "structures/turret-blue.glb",
+      "scene": 0,
+      "skinScale": 0.8999999761581421,
+      "sourceSkin": "Characters/turret/Skins/Skin0",
+      "sourceMesh": "assets/characters/turret/skins/base/turret_base.skn",
+      "sourceTexture": "assets/characters/turret/skins/base/turret_base_tx_cm.tex",
+      "bytes": 1920612,
+      "bounds": {
+        "min": [
+          -136.9777069091797,
+          -307.390380859375,
+          -161.66949462890625
+        ],
+        "max": [
+          136.9777069091797,
+          610.8529663085938,
+          161.66909790039062
+        ]
+      },
+      "idleAnimation": 0,
+      "animations": [
+        {
+          "index": 0,
+          "name": "idle1"
+        }
+      ],
+      "hiddenSubmeshesRemoved": [
+        "Stage1",
+        "Stage2",
+        "Stage3",
+        "Rubble",
+        "Broken1",
+        "Broken2",
+        "Broken3"
+      ]
+    },
+    "turret-red": {
+      "file": "structures/turret-red.glb",
+      "scene": 0,
+      "skinScale": 1,
+      "sourceSkin": "Characters/turret/Skins/Skin3",
+      "sourceMesh": "assets/characters/turret/skins/skin02/turret_skin02.skn",
+      "sourceTexture": "assets/characters/turret/skins/skin03/turret_skin03_tx_cm.tex",
+      "bytes": 2870280,
+      "bounds": {
+        "min": [
+          -143.56719970703125,
+          -486.880859375,
+          -154.3929901123047
+        ],
+        "max": [
+          143.56719970703125,
+          634.089599609375,
+          154.3929901123047
+        ]
+      },
+      "idleAnimation": 0,
+      "animations": [
+        {
+          "index": 0,
+          "name": "idle1"
+        }
+      ],
+      "hiddenSubmeshesRemoved": [
+        "Stage1",
+        "Stage2",
+        "Stage3",
+        "RubbleBase",
+        "Rubble",
+        "Broken1",
+        "Broken2",
+        "Broken3"
+      ]
+    },
+    "fountain-blue": {
+      "file": "structures/fountain-blue.glb",
+      "scene": 0,
+      "skinScale": 1.100000023841858,
+      "sourceSkin": "Characters/sruap_turret_order5/Skins/Skin0",
+      "sourceMesh": "assets/characters/sruap_turret_order5/skins/base/sruap_turret_order5.skn",
+      "sourceTexture": "assets/characters/sruap_turret_order5/skins/base/sruap_turret_pali5.tex",
+      "bytes": 824296,
+      "bounds": {
+        "min": [
+          -432.5729064941406,
+          -1021.7119750976562,
+          -506.6219787597656
+        ],
+        "max": [
+          46.52259063720703,
+          950.3524780273438,
+          -12.2947998046875
+        ]
+      },
+      "idleAnimation": 0,
+      "animations": [
+        {
+          "index": 0,
+          "name": "sruap_orderturret5_idle1"
+        }
+      ],
+      "hiddenSubmeshesRemoved": []
+    },
+    "fountain-red": {
+      "file": "structures/fountain-red.glb",
+      "scene": 0,
+      "skinScale": 1,
+      "sourceSkin": "Characters/sruap_magecrystal/Skins/Skin0",
+      "sourceMesh": "assets/characters/sruap_magecrystal/skins/base/sruap_magecrystal.skn",
+      "sourceTexture": "assets/characters/sruap_magecrystal/skins/base/sruap_magecrystal_tx_cm.tex",
+      "bytes": 478076,
+      "bounds": {
+        "min": [
+          -61.2484130859375,
+          -415.9631042480469,
+          -77.4870376586914
+        ],
+        "max": [
+          62.224586486816406,
+          223.9514923095703,
+          71.89421081542969
+        ]
+      },
+      "idleAnimation": 0,
+      "animations": [
+        {
+          "index": 0,
+          "name": "sruap_magecrystal_idle1"
+        }
+      ],
+      "hiddenSubmeshesRemoved": []
+    }
+  },
+  "instances": [
+    {
+      "id": "{daec472e}",
+      "model": "fountain-red",
+      "file": "structures/fountain-red.glb",
+      "scene": 0,
+      "team": 200,
+      "sourceSkin": "Characters/SRUAP_MageCrystal/Skins/Skin0",
+      "sourceCharacterRecord": "Characters/SRUAP_MageCrystal/CharacterRecords/Root",
+      "originalMatrixColumnMajor": [
+        0.5,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.5,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.5,
+        0.0,
+        14576.0,
+        466.0,
+        14693.0,
+        1.0
+      ],
+      "worldMatrixColumnMajor": [
+        0.005,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.005,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.005,
+        0.0,
+        70.76,
+        4.66,
+        71.93,
+        1.0
+      ],
+      "position": [
+        70.76,
+        4.66,
+        71.93
+      ],
+      "rotationYRadians": 0.0,
+      "scale": [
+        0.005,
+        0.005,
+        0.005
+      ],
+      "idleAnimation": 0
+    },
+    {
+      "id": "{7cfd4666}",
+      "model": "fountain-blue",
+      "file": "structures/fountain-blue.glb",
+      "scene": 0,
+      "team": 100,
+      "sourceSkin": "Characters/SRUAP_Turret_Order5/Skins/Skin0",
+      "sourceCharacterRecord": "Characters/SRUAP_Turret_Order5/CharacterRecords/Root",
+      "originalMatrixColumnMajor": [
+        0.9755664917678502,
+        0.0,
+        0.0819206061833686,
+        0.0,
+        0.0,
+        0.9789999399185163,
+        0.0,
+        0.0,
+        -0.08192059798772977,
+        0.0,
+        0.9755664917678502,
+        0.0,
+        105.0,
+        36.0,
+        134.0,
+        1.0
+      ],
+      "worldMatrixColumnMajor": [
+        0.009755664917678502,
+        0.0,
+        0.000819206061833686,
+        0.0,
+        0.0,
+        0.009789999399185163,
+        0.0,
+        0.0,
+        -0.0008192059798772977,
+        0.0,
+        0.009755664917678502,
+        0.0,
+        -73.95,
+        0.36,
+        -73.66,
+        1.0
+      ],
+      "position": [
+        -73.95,
+        0.36,
+        -73.66
+      ],
+      "rotationYRadians": -0.0837757947615246,
+      "scale": [
+        0.009789999824196533,
+        0.009789999399185163,
+        0.0097899998173386
+      ],
+      "idleAnimation": 0
+    },
+    {
+      "id": "{d628bfb5}",
+      "model": "nexus-red",
+      "file": "structures/nexus-red.glb",
+      "scene": 0,
+      "team": 200,
+      "sourceSkin": "Characters/Nexus/Skins/Skin3",
+      "sourceCharacterRecord": "Characters/Nexus/CharacterRecords/Root",
+      "originalMatrixColumnMajor": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        13243.0,
+        91.0,
+        13235.0,
+        1.0
+      ],
+      "worldMatrixColumnMajor": [
+        0.01,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.01,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.01,
+        0.0,
+        57.43,
+        0.91,
+        57.35,
+        1.0
+      ],
+      "position": [
+        57.43,
+        0.91,
+        57.35
+      ],
+      "rotationYRadians": 0.0,
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "idleAnimation": 0
+    },
+    {
+      "id": "{e510624b}",
+      "model": "nexus-blue",
+      "file": "structures/nexus-blue.glb",
+      "scene": 0,
+      "team": 100,
+      "sourceSkin": "Characters/Nexus/Skins/Skin0",
+      "sourceCharacterRecord": "Characters/Nexus/CharacterRecords/Root",
+      "originalMatrixColumnMajor": [
+        0.7071068286895752,
+        0.0,
+        -0.7071067690849304,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.7071067690849304,
+        0.0,
+        0.7071068286895752,
+        0.0,
+        1550.6689453125,
+        90.99974060058594,
+        1660.3189697265625,
+        1.0
+      ],
+      "worldMatrixColumnMajor": [
+        0.007071068286895752,
+        0.0,
+        -0.007071067690849304,
+        0.0,
+        0.0,
+        0.01,
+        0.0,
+        0.0,
+        0.007071067690849304,
+        0.0,
+        0.007071068286895752,
+        0.0,
+        -59.493310546875,
+        0.9099974060058594,
+        -58.39681030273437,
+        1.0
+      ],
+      "position": [
+        -59.493310546875,
+        0.9099974060058594,
+        -58.39681030273437
+      ],
+      "rotationYRadians": 0.7853981212506008,
+      "scale": [
+        0.010000000250325785,
+        0.01,
+        0.010000000250325785
+      ],
+      "idleAnimation": 0
+    },
+    {
+      "id": "{64394ff1}",
+      "model": "turret-blue",
+      "file": "structures/turret-blue.glb",
+      "scene": 0,
+      "team": 100,
+      "sourceSkin": "Characters/Turret/Skins/Skin0",
+      "sourceCharacterRecord": "Characters/Turret/CharacterRecords/SR_Nexus",
+      "originalMatrixColumnMajor": [
+        0.7794227751248997,
+        0.0,
+        -0.44999998807907104,
+        0.0,
+        0.0,
+        0.8999999225139632,
+        0.0,
+        0.0,
+        0.4499999612569816,
+        0.0,
+        0.7794227214807208,
+        0.0,
+        1748.0,
+        88.0,
+        2270.0,
+        1.0
+      ],
+      "worldMatrixColumnMajor": [
+        0.007794227751248997,
+        0.0,
+        -0.0044999998807907105,
+        0.0,
+        0.0,
+        0.008999999225139632,
+        0.0,
+        0.0,
+        0.004499999612569816,
+        0.0,
+        0.007794227214807208,
+        0.0,
+        -57.52,
+        0.88,
+        -52.300000000000004,
+        1.0
+      ],
+      "position": [
+        -57.52,
+        0.88,
+        -52.300000000000004
+      ],
+      "rotationYRadians": 0.5235987873628661,
+      "scale": [
+        0.008999999175858652,
+        0.008999999225139632,
+        0.00899999857717599
+      ],
+      "idleAnimation": 0
+    },
+    {
+      "id": "{4b2618b0}",
+      "model": "turret-blue",
+      "file": "structures/turret-blue.glb",
+      "scene": 0,
+      "team": 100,
+      "sourceSkin": "Characters/Turret/Skins/Skin0",
+      "sourceCharacterRecord": "Characters/Turret/CharacterRecords/SR_Nexus",
+      "originalMatrixColumnMajor": [
+        0.4500000417232499,
+        0.0,
+        -0.7794228824132574,
+        0.0,
+        0.0,
+        0.8999999225139632,
+        0.0,
+        0.0,
+        0.7794228287690785,
+        0.0,
+        0.44999998807907104,
+        0.0,
+        2177.0,
+        89.0,
+        1807.0,
+        1.0
+      ],
+      "worldMatrixColumnMajor": [
+        0.004500000417232499,
+        0.0,
+        -0.007794228824132574,
+        0.0,
+        0.0,
+        0.008999999225139632,
+        0.0,
+        0.0,
+        0.0077942282876907855,
+        0.0,
+        0.0044999998807907105,
+        0.0,
+        -53.230000000000004,
+        0.89,
+        -56.93,
+        1.0
+      ],
+      "position": [
+        -53.230000000000004,
+        0.89,
+        -56.93
+      ],
+      "rotationYRadians": 1.04719749180565,
+      "scale": [
+        0.009000000373223977,
+        0.008999999225139632,
+        0.008999999640430861
+      ],
+      "idleAnimation": 0
+    },
+    {
+      "id": "{4240b51e}",
+      "model": "turret-red",
+      "file": "structures/turret-red.glb",
+      "scene": 0,
+      "team": 200,
+      "sourceSkin": "Characters/Turret/Skins/Skin3",
+      "sourceCharacterRecord": "Characters/Turret/CharacterRecords/SR_Nexus",
+      "originalMatrixColumnMajor": [
+        -0.8571674227714539,
+        0.0,
+        0.5150379538536072,
+        0.0,
+        0.0,
+        0.9999999403953552,
+        0.0,
+        0.0,
+        -0.5150378942489624,
+        0.0,
+        -0.8571673631668091,
+        0.0,
+        13052.0,
+        88.0,
+        12612.0,
+        1.0
+      ],
+      "worldMatrixColumnMajor": [
+        -0.00857167422771454,
+        0.0,
+        0.005150379538536072,
+        0.0,
+        0.0,
+        0.009999999403953552,
+        0.0,
+        0.0,
+        -0.005150378942489624,
+        0.0,
+        -0.008571673631668091,
+        0.0,
+        55.52,
+        0.88,
+        51.120000000000005,
+        1.0
+      ],
+      "position": [
+        55.52,
+        0.88,
+        51.120000000000005
+      ],
+      "rotationYRadians": -2.6005408031986876,
+      "scale": [
+        0.010000000422851825,
+        0.009999999403953552,
+        0.009999999604953722
+      ],
+      "idleAnimation": 0
+    },
+    {
+      "id": "{d4ac214d}",
+      "model": "turret-red",
+      "file": "structures/turret-red.glb",
+      "scene": 0,
+      "team": 200,
+      "sourceSkin": "Characters/Turret/Skins/Skin3",
+      "sourceCharacterRecord": "Characters/Turret/CharacterRecords/SR_Nexus",
+      "originalMatrixColumnMajor": [
+        -0.4848094582557678,
+        0.0,
+        0.874619722366333,
+        0.0,
+        0.0,
+        0.9999999403953552,
+        0.0,
+        0.0,
+        -0.8746196627616882,
+        0.0,
+        -0.48480942845344543,
+        0.0,
+        12611.0,
+        88.0,
+        13084.0,
+        1.0
+      ],
+      "worldMatrixColumnMajor": [
+        -0.004848094582557678,
+        0.0,
+        0.00874619722366333,
+        0.0,
+        0.0,
+        0.009999999403953552,
+        0.0,
+        0.0,
+        -0.008746196627616883,
+        0.0,
+        -0.004848094284534455,
+        0.0,
+        51.11,
+        0.88,
+        55.84,
+        1.0
+      ],
+      "position": [
+        51.11,
+        0.88,
+        55.84
+      ],
+      "rotationYRadians": -2.0769416897078337,
+      "scale": [
+        0.009999999347832042,
+        0.009999999403953552,
+        0.009999998682033542
+      ],
+      "idleAnimation": 0
+    },
+    {
+      "id": "{1b7e6510}",
+      "model": "turret-blue",
+      "file": "structures/turret-blue.glb",
+      "scene": 0,
+      "team": 100,
+      "sourceSkin": "Characters/Turret/Skins/Skin0",
+      "sourceCharacterRecord": "Characters/Turret/CharacterRecords/SR_Inhibitor",
+      "originalMatrixColumnMajor": [
+        -0.07844022826180908,
+        0.0,
+        -0.8965752244902916,
+        0.0,
+        0.0,
+        0.8999999225139632,
+        0.0,
+        0.0,
+        0.8965751708461127,
+        0.0,
+        -0.07844022155628672,
+        0.0,
+        4281.0,
+        86.0,
+        1253.0,
+        1.0
+      ],
+      "worldMatrixColumnMajor": [
+        -0.0007844022826180907,
+        0.0,
+        -0.008965752244902916,
+        0.0,
+        0.0,
+        0.008999999225139632,
+        0.0,
+        0.0,
+        0.008965751708461128,
+        0.0,
+        -0.0007844022155628672,
+        0.0,
+        -32.19,
+        0.86,
+        -62.47,
+        1.0
+      ],
+      "position": [
+        -32.19,
+        0.86,
+        -62.47
+      ],
+      "rotationYRadians": 1.6580628611360828,
+      "scale": [
+        0.009000000014331008,
+        0.008999999225139632,
+        0.008999999474086293
+      ],
+      "idleAnimation": 0
+    },
+    {
+      "id": "{29a3cb57}",
+      "model": "turret-blue",
+      "file": "structures/turret-blue.glb",
+      "scene": 0,
+      "team": 100,
+      "sourceSkin": "Characters/Turret/Skins/Skin0",
+      "sourceCharacterRecord": "Characters/Turret/CharacterRecords/SR_Inhibitor",
+      "originalMatrixColumnMajor": [
+        0.6363960753176983,
+        0.0,
+        -0.6363960753176983,
+        0.0,
+        0.0,
+        0.8999999225139632,
+        0.0,
+        0.0,
+        0.6363960216735194,
+        0.0,
+        0.6363960216735194,
+        0.0,
+        3651.0,
+        91.0,
+        3696.0,
+        1.0
+      ],
+      "worldMatrixColumnMajor": [
+        0.006363960753176983,
+        0.0,
+        -0.006363960753176983,
+        0.0,
+        0.0,
+        0.008999999225139632,
+        0.0,
+        0.0,
+        0.006363960216735194,
+        0.0,
+        0.006363960216735194,
+        0.0,
+        -38.49,
+        0.91,
+        -38.04,
+        1.0
+      ],
+      "position": [
+        -38.49,
+        0.91,
+        -38.04
+      ],
+      "rotationYRadians": 0.7853981212505973,
+      "scale": [
+        0.008999999607552985,
+        0.008999999225139632,
+        0.008999998848909733
+      ],
+      "idleAnimation": 0
+    },
+    {
+      "id": "{a76eacd1}",
+      "model": "turret-blue",
+      "file": "structures/turret-blue.glb",
+      "scene": 0,
+      "team": 100,
+      "sourceSkin": "Characters/Turret/Skins/Skin0",
+      "sourceCharacterRecord": "Characters/Turret/CharacterRecords/SR_Inhibitor",
+      "originalMatrixColumnMajor": [
+        0.8987665355532286,
+        0.0,
+        0.04710236178729632,
+        0.0,
+        0.0,
+        0.8999999225139632,
+        0.0,
+        0.0,
+        -0.04710235843453514,
+        0.0,
+        0.8987664819090497,
+        0.0,
+        1169.0,
+        90.7349853515625,
+        4287.0,
+        1.0
+      ],
+      "worldMatrixColumnMajor": [
+        0.008987665355532286,
+        0.0,
+        0.00047102361787296324,
+        0.0,
+        0.0,
+        0.008999999225139632,
+        0.0,
+        0.0,
+        -0.0004710235843453514,
+        0.0,
+        0.008987664819090498,
+        0.0,
+        -63.31,
+        0.907349853515625,
+        -32.13,
+        1.0
+      ],
+      "position": [
+        -63.31,
+        0.907349853515625,
+        -32.13
+      ],
+      "rotationYRadians": -0.052359877795371025,
+      "scale": [
+        0.008999999543979401,
+        0.008999999225139632,
+        0.008999999006518088
+      ],
+      "idleAnimation": 0
+    },
+    {
+      "id": "{418bd13c}",
+      "model": "inhibitor-blue",
+      "file": "structures/inhibitor-blue.glb",
+      "scene": 0,
+      "team": 100,
+      "sourceSkin": "Characters/Inhibitor/Skins/Skin0",
+      "sourceCharacterRecord": "Characters/Inhibitor/CharacterRecords/SR_Order",
+      "originalMatrixColumnMajor": [
+        0.7108033895492554,
+        0.0,
+        0.703391969203949,
+        0.0,
+        0.0,
+        0.9999999403953552,
+        0.0,
+        0.0,
+        -0.7033919095993042,
+        0.0,
+        0.7108032703399658,
+        0.0,
+        3210.615966796875,
+        88.00264739990234,
+        3217.52734375,
+        1.0
+      ],
+      "worldMatrixColumnMajor": [
+        0.007108033895492554,
+        0.0,
+        0.0070339196920394895,
+        0.0,
+        0.0,
+        0.009999999403953552,
+        0.0,
+        0.0,
+        -0.007033919095993042,
+        0.0,
+        0.007108032703399658,
+        0.0,
+        -42.89384033203125,
+        0.8800264739990235,
+        -42.824726562500004,
+        1.0
+      ],
+      "position": [
+        -42.89384033203125,
+        0.8800264739990235,
+        -42.824726562500004
+      ],
+      "rotationYRadians": -0.7801574359663526,
+      "scale": [
+        0.010000008604672896,
+        0.009999999403953552,
+        0.010000007338076038
+      ],
+      "idleAnimation": 0
+    },
+    {
+      "id": "{7d88dde9}",
+      "model": "inhibitor-blue",
+      "file": "structures/inhibitor-blue.glb",
+      "scene": 0,
+      "team": 100,
+      "sourceSkin": "Characters/Inhibitor/Skins/Skin0",
+      "sourceCharacterRecord": "Characters/Inhibitor/CharacterRecords/SR_Order",
+      "originalMatrixColumnMajor": [
+        0.9999999403953552,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.9999999403953552,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.9999998807907104,
+        0.0,
+        3468.068115234375,
+        88.00299835205078,
+        1230.9549560546875,
+        1.0
+      ],
+      "worldMatrixColumnMajor": [
+        0.009999999403953552,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.009999999403953552,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.009999998807907105,
+        0.0,
+        -40.31931884765625,
+        0.8800299835205079,
+        -62.69045043945312,
+        1.0
+      ],
+      "position": [
+        -40.31931884765625,
+        0.8800299835205079,
+        -62.69045043945312
+      ],
+      "rotationYRadians": 0.0,
+      "scale": [
+        0.009999999403953552,
+        0.009999999403953552,
+        0.009999998807907105
+      ],
+      "idleAnimation": 0
+    },
+    {
+      "id": "{1771d10c}",
+      "model": "inhibitor-blue",
+      "file": "structures/inhibitor-blue.glb",
+      "scene": 0,
+      "team": 100,
+      "sourceSkin": "Characters/Inhibitor/Skins/Skin0",
+      "sourceCharacterRecord": "Characters/Inhibitor/CharacterRecords/SR_Order",
+      "originalMatrixColumnMajor": [
+        -0.018913593143224716,
+        0.0,
+        0.9998219609260559,
+        0.0,
+        0.0,
+        0.9999999403953552,
+        0.0,
+        0.0,
+        -0.9998217821121216,
+        0.0,
+        -0.01891360431909561,
+        0.0,
+        1172.701904296875,
+        88.00346374511719,
+        3583.285888671875,
+        1.0
+      ],
+      "worldMatrixColumnMajor": [
+        -0.00018913593143224717,
+        0.0,
+        0.00999821960926056,
+        0.0,
+        0.0,
+        0.009999999403953552,
+        0.0,
+        0.0,
+        -0.009998217821121216,
+        0.0,
+        -0.00018913604319095611,
+        0.0,
+        -63.27298095703125,
+        0.8800346374511719,
+        -39.167141113281254,
+        1.0
+      ],
+      "position": [
+        -63.27298095703125,
+        0.8800346374511719,
+        -39.167141113281254
+      ],
+      "rotationYRadians": -1.5897110352756212,
+      "scale": [
+        0.010000008387774538,
+        0.009999999403953552,
+        0.010000006602068812
+      ],
+      "idleAnimation": 0
+    },
+    {
+      "id": "{81cada22}",
+      "model": "inhibitor-red",
+      "file": "structures/inhibitor-red.glb",
+      "scene": 0,
+      "team": 200,
+      "sourceSkin": "Characters/Inhibitor/Skins/Skin3",
+      "sourceCharacterRecord": "Characters/Inhibitor/CharacterRecords/SR_Chaos",
+      "originalMatrixColumnMajor": [
+        8.74227694680485e-08,
+        7.64274186065882e-15,
+        -0.9999999403953552,
+        0.0,
+        -5.210803119423896e-15,
+        0.9999998807907104,
+        7.64274186065882e-15,
+        0.0,
+        0.9999998211860657,
+        -1.894623814660632e-15,
+        8.74227694680485e-08,
+        0.0,
+        11275.23046875,
+        95.29100036621094,
+        13657.1728515625,
+        1.0
+      ],
+      "worldMatrixColumnMajor": [
+        8.74227694680485e-10,
+        7.64274186065882e-17,
+        -0.009999999403953552,
+        0.0,
+        -5.210803119423896e-17,
+        0.009999998807907105,
+        7.64274186065882e-17,
+        0.0,
+        0.009999998211860657,
+        -1.8946238146606322e-17,
+        8.74227694680485e-10,
+        0.0,
+        37.7523046875,
+        0.9529100036621094,
+        61.571728515625004,
+        1.0
+      ],
+      "position": [
+        37.7523046875,
+        0.9529100036621094,
+        61.571728515625004
+      ],
+      "rotationYRadians": 1.5707962393721115,
+      "scale": [
+        0.009999999403953592,
+        0.009999998807907105,
+        0.009999998211860695
+      ],
+      "idleAnimation": 0
+    },
+    {
+      "id": "{14114f88}",
+      "model": "turret-blue",
+      "file": "structures/turret-blue.glb",
+      "scene": 0,
+      "team": 100,
+      "sourceSkin": "Characters/Turret/Skins/Skin0",
+      "sourceCharacterRecord": "Characters/Turret/CharacterRecords/SR_Inner",
+      "originalMatrixColumnMajor": [
+        -0.015707154714706073,
+        0.0,
+        -0.8998628616369331,
+        0.0,
+        0.0,
+        0.8999999225139632,
+        0.0,
+        0.0,
+        0.8998628079927542,
+        0.0,
+        -0.015707153038325483,
+        0.0,
+        6919.0,
+        43.0,
+        1483.0,
+        1.0
+      ],
+      "worldMatrixColumnMajor": [
+        -0.00015707154714706073,
+        0.0,
+        -0.00899862861636933,
+        0.0,
+        0.0,
+        0.008999999225139632,
+        0.0,
+        0.0,
+        0.008998628079927542,
+        0.0,
+        -0.00015707153038325484,
+        0.0,
+        -5.8100000000000005,
+        0.43,
+        -60.17,
+        1.0
+      ],
+      "position": [
+        -5.8100000000000005,
+        0.43,
+        -60.17
+      ],
+      "rotationYRadians": 1.5882496092882596,
+      "scale": [
+        0.008999999358125765,
+        0.008999999225139632,
+        0.00899999882147311
+      ],
+      "idleAnimation": 0
+    },
+    {
+      "id": "{5f4d3dca}",
+      "model": "turret-red",
+      "file": "structures/turret-red.glb",
+      "scene": 0,
+      "team": 200,
+      "sourceSkin": "Characters/Turret/Skins/Skin3",
+      "sourceCharacterRecord": "Characters/Turret/CharacterRecords/SR_Inner",
+      "originalMatrixColumnMajor": [
+        -0.08889447897672653,
+        0.0,
+        0.9960409998893738,
+        0.0,
+        0.0,
+        0.9999999403953552,
+        0.0,
+        0.0,
+        -0.996040940284729,
+        0.0,
+        -0.08889447152614594,
+        0.0,
+        7943.0,
+        38.0,
+        13411.0,
+        1.0
+      ],
+      "worldMatrixColumnMajor": [
+        -0.0008889447897672654,
+        0.0,
+        0.009960409998893738,
+        0.0,
+        0.0,
+        0.009999999403953552,
+        0.0,
+        0.0,
+        -0.00996040940284729,
+        0.0,
+        -0.0008889447152614593,
+        0.0,
+        4.43,
+        0.38,
+        59.11,
+        1.0
+      ],
+      "position": [
+        4.43,
+        0.38,
+        59.11
+      ],
+      "rotationYRadians": -1.6598083111589421,
+      "scale": [
+        0.009999999509265823,
+        0.009999999403953552,
+        0.00999999890895594
+      ],
+      "idleAnimation": 0
+    },
+    {
+      "id": "{bae1072f}",
+      "model": "turret-blue",
+      "file": "structures/turret-blue.glb",
+      "scene": 0,
+      "team": 100,
+      "sourceSkin": "Characters/Turret/Skins/Skin0",
+      "sourceCharacterRecord": "Characters/Turret/CharacterRecords/SR_Outer",
+      "originalMatrixColumnMajor": [
+        -0.0034714923019104893,
+        0.0,
+        -0.8999932169916036,
+        0.0,
+        0.0,
+        0.8999999225139632,
+        0.0,
+        0.0,
+        0.8999931633474247,
+        0.0,
+        -0.0034714920923629156,
+        0.0,
+        10504.0,
+        41.0,
+        1029.0,
+        1.0
+      ],
+      "worldMatrixColumnMajor": [
+        -3.4714923019104894e-05,
+        0.0,
+        -0.008999932169916037,
+        0.0,
+        0.0,
+        0.008999999225139632,
+        0.0,
+        0.0,
+        0.008999931633474248,
+        0.0,
+        -3.471492092362916e-05,
+        0.0,
+        30.04,
+        0.41000000000000003,
+        -64.71000000000001,
+        1.0
+      ],
+      "position": [
+        30.04,
+        0.41000000000000003,
+        -64.71000000000001
+      ],
+      "rotationYRadians": 1.5746535506347876,
+      "scale": [
+        0.00899999912160939,
+        0.008999999225139632,
+        0.00899999858516351
+      ],
+      "idleAnimation": 0
+    },
+    {
+      "id": "{1fe1bb7c}",
+      "model": "turret-blue",
+      "file": "structures/turret-blue.glb",
+      "scene": 0,
+      "team": 100,
+      "sourceSkin": "Characters/Turret/Skins/Skin0",
+      "sourceCharacterRecord": "Characters/Turret/CharacterRecords/SR_Inner",
+      "originalMatrixColumnMajor": [
+        0.6792386769125542,
+        0.0,
+        -0.5904531084046596,
+        0.0,
+        0.0,
+        0.8999999225139632,
+        0.0,
+        0.0,
+        0.5904530547604807,
+        0.0,
+        0.6792386232683754,
+        0.0,
+        5048.0,
+        43.0,
+        4812.0,
+        1.0
+      ],
+      "worldMatrixColumnMajor": [
+        0.006792386769125543,
+        0.0,
+        -0.005904531084046596,
+        0.0,
+        0.0,
+        0.008999999225139632,
+        0.0,
+        0.0,
+        0.005904530547604807,
+        0.0,
+        0.006792386232683753,
+        0.0,
+        -24.52,
+        0.43,
+        -26.88,
+        1.0
+      ],
+      "position": [
+        -24.52,
+        0.43,
+        -26.88
+      ],
+      "rotationYRadians": 0.7155848936193285,
+      "scale": [
+        0.00900000029688134,
+        0.008999999225139632,
+        0.008999999540086108
+      ],
+      "idleAnimation": 0
+    },
+    {
+      "id": "{5d6ffe62}",
+      "model": "turret-red",
+      "file": "structures/turret-red.glb",
+      "scene": 0,
+      "team": 200,
+      "sourceSkin": "Characters/Turret/Skins/Skin3",
+      "sourceCharacterRecord": "Characters/Turret/CharacterRecords/SR_Inhibitor",
+      "originalMatrixColumnMajor": [
+        -0.054392486810684204,
+        0.0,
+        0.9985196590423584,
+        0.0,
+        0.0,
+        0.9999999403953552,
+        0.0,
+        0.0,
+        -0.9985195994377136,
+        0.0,
+        -0.054392483085393906,
+        0.0,
+        10481.0,
+        88.0,
+        13650.0,
+        1.0
+      ],
+      "worldMatrixColumnMajor": [
+        -0.000543924868106842,
+        0.0,
+        0.009985196590423585,
+        0.0,
+        0.0,
+        0.009999999403953552,
+        0.0,
+        0.0,
+        -0.009985195994377137,
+        0.0,
+        -0.000543924830853939,
+        0.0,
+        29.810000000000002,
+        0.88,
+        61.5,
+        1.0
+      ],
+      "position": [
+        29.810000000000002,
+        0.88,
+        61.5
+      ],
+      "rotationYRadians": -1.6252156716134762,
+      "scale": [
+        0.010000000260577586,
+        0.009999999403953552,
+        0.00999999966338723
+      ],
+      "idleAnimation": 0
+    },
+    {
+      "id": "{9f40533b}",
+      "model": "turret-red",
+      "file": "structures/turret-red.glb",
+      "scene": 0,
+      "team": 200,
+      "sourceSkin": "Characters/Turret/Skins/Skin3",
+      "sourceCharacterRecord": "Characters/Turret/CharacterRecords/SR_Outer",
+      "originalMatrixColumnMajor": [
+        -0.4226182699203491,
+        3.6946463666254203e-08,
+        0.9063078165054321,
+        0.0,
+        1.6665470070620358e-07,
+        0.9999998807907104,
+        3.6946463666254203e-08,
+        0.0,
+        -0.9063076972961426,
+        1.6665470070620358e-07,
+        -0.4226182699203491,
+        0.0,
+        4318.0,
+        38.0,
+        13875.0,
+        1.0
+      ],
+      "worldMatrixColumnMajor": [
+        -0.004226182699203491,
+        3.6946463666254204e-10,
+        0.009063078165054321,
+        0.0,
+        1.666547007062036e-09,
+        0.009999998807907105,
+        3.6946463666254204e-10,
+        0.0,
+        -0.009063076972961426,
+        1.666547007062036e-09,
+        -0.004226182699203491,
+        0.0,
+        -31.82,
+        0.38,
+        63.75,
+        1.0
+      ],
+      "position": [
+        -31.82,
+        0.38,
+        63.75
+      ],
+      "rotationYRadians": -2.00712868513274,
+      "scale": [
+        0.010000000301646567,
+        0.00999999880790725,
+        0.009999999221243637
+      ],
+      "idleAnimation": 0
+    },
+    {
+      "id": "{a83450b6}",
+      "model": "turret-blue",
+      "file": "structures/turret-blue.glb",
+      "scene": 0,
+      "team": 100,
+      "sourceSkin": "Characters/Turret/Skins/Skin0",
+      "sourceCharacterRecord": "Characters/Turret/CharacterRecords/SR_Outer",
+      "originalMatrixColumnMajor": [
+        0.6137984649658605,
+        0.0,
+        -0.6582183127080512,
+        0.0,
+        0.0,
+        0.8999999225139632,
+        0.0,
+        0.0,
+        0.6582182590638723,
+        0.0,
+        0.6137984113216817,
+        0.0,
+        5846.0,
+        44.0,
+        6396.0,
+        1.0
+      ],
+      "worldMatrixColumnMajor": [
+        0.0061379846496586055,
+        0.0,
+        -0.006582183127080512,
+        0.0,
+        0.0,
+        0.008999999225139632,
+        0.0,
+        0.0,
+        0.0065821825906387235,
+        0.0,
+        0.006137984113216817,
+        0.0,
+        -16.54,
+        0.44,
+        -11.040000000000001,
+        1.0
+      ],
+      "position": [
+        -16.54,
+        0.44,
+        -11.040000000000001
+      ],
+      "rotationYRadians": 0.8203047415971196,
+      "scale": [
+        0.008999999459881542,
+        0.008999999225139632,
+        0.008999998701700436
+      ],
+      "idleAnimation": 0
+    },
+    {
+      "id": "{1c131a19}",
+      "model": "turret-blue",
+      "file": "structures/turret-blue.glb",
+      "scene": 0,
+      "team": 100,
+      "sourceSkin": "Characters/Turret/Skins/Skin0",
+      "sourceCharacterRecord": "Characters/Turret/CharacterRecords/SR_Outer",
+      "originalMatrixColumnMajor": [
+        0.8965752244902916,
+        0.0,
+        -0.07844016120658548,
+        0.0,
+        0.0,
+        0.8999999225139632,
+        0.0,
+        0.0,
+        0.07844015450106312,
+        0.0,
+        0.8965751708461127,
+        0.0,
+        981.0,
+        37.0,
+        10441.0,
+        1.0
+      ],
+      "worldMatrixColumnMajor": [
+        0.008965752244902916,
+        0.0,
+        -0.0007844016120658548,
+        0.0,
+        0.0,
+        0.008999999225139632,
+        0.0,
+        0.0,
+        0.0007844015450106312,
+        0.0,
+        0.008965751708461128,
+        0.0,
+        -65.19,
+        0.37,
+        29.41,
+        1.0
+      ],
+      "position": [
+        -65.19,
+        0.37,
+        29.41
+      ],
+      "rotationYRadians": 0.08726644750177942,
+      "scale": [
+        0.00899999995588851,
+        0.008999999225139632,
+        0.008999999415643797
+      ],
+      "idleAnimation": 0
+    },
+    {
+      "id": "{dc97866f}",
+      "model": "turret-blue",
+      "file": "structures/turret-blue.glb",
+      "scene": 0,
+      "team": 100,
+      "sourceSkin": "Characters/Turret/Skins/Skin0",
+      "sourceCharacterRecord": "Characters/Turret/CharacterRecords/SR_Inner",
+      "originalMatrixColumnMajor": [
+        0.899862915281112,
+        0.0,
+        -0.015707164772989612,
+        0.0,
+        0.0,
+        0.8999999225139632,
+        0.0,
+        0.0,
+        0.015707163096609023,
+        0.0,
+        0.8998628616369331,
+        0.0,
+        1512.0,
+        42.0,
+        6699.0,
+        1.0
+      ],
+      "worldMatrixColumnMajor": [
+        0.008998629152811119,
+        0.0,
+        -0.00015707164772989611,
+        0.0,
+        0.0,
+        0.008999999225139632,
+        0.0,
+        0.0,
+        0.00015707163096609022,
+        0.0,
+        0.00899862861636933,
+        0.0,
+        -59.88,
+        0.42,
+        -8.01,
+        1.0
+      ],
+      "position": [
+        -59.88,
+        0.42,
+        -8.01
+      ],
+      "rotationYRadians": 0.017453289724682453,
+      "scale": [
+        0.008999999896241263,
+        0.008999999225139632,
+        0.008999999359588609
+      ],
+      "idleAnimation": 0
+    },
+    {
+      "id": "{46dfa372}",
+      "model": "turret-red",
+      "file": "structures/turret-red.glb",
+      "scene": 0,
+      "team": 200,
+      "sourceSkin": "Characters/Turret/Skins/Skin3",
+      "sourceCharacterRecord": "Characters/Turret/CharacterRecords/SR_Inner",
+      "originalMatrixColumnMajor": [
+        -0.70710688829422,
+        0.0,
+        0.7071067094802856,
+        0.0,
+        0.0,
+        0.9999999403953552,
+        0.0,
+        0.0,
+        -0.7071066498756409,
+        0.0,
+        -0.7071068286895752,
+        0.0,
+        9767.0,
+        38.0,
+        10113.0,
+        1.0
+      ],
+      "worldMatrixColumnMajor": [
+        -0.0070710688829422,
+        0.0,
+        0.007071067094802857,
+        0.0,
+        0.0,
+        0.009999999403953552,
+        0.0,
+        0.0,
+        -0.0070710664987564086,
+        0.0,
+        -0.007071068286895752,
+        0.0,
+        22.67,
+        0.38,
+        26.13,
+        1.0
+      ],
+      "position": [
+        22.67,
+        0.38,
+        26.13
+      ],
+      "rotationYRadians": -2.3561946587797418,
+      "scale": [
+        0.010000000250325856,
+        0.009999999403953552,
+        0.009999999407388884
+      ],
+      "idleAnimation": 0
+    },
+    {
+      "id": "{b50b555e}",
+      "model": "turret-red",
+      "file": "structures/turret-red.glb",
+      "scene": 0,
+      "team": 200,
+      "sourceSkin": "Characters/Turret/Skins/Skin3",
+      "sourceCharacterRecord": "Characters/Turret/CharacterRecords/SR_Inhibitor",
+      "originalMatrixColumnMajor": [
+        -0.70710688829422,
+        0.0,
+        0.7071067094802856,
+        0.0,
+        0.0,
+        0.9999999403953552,
+        0.0,
+        0.0,
+        -0.7071066498756409,
+        0.0,
+        -0.7071068286895752,
+        0.0,
+        11134.0,
+        88.0,
+        11207.0,
+        1.0
+      ],
+      "worldMatrixColumnMajor": [
+        -0.0070710688829422,
+        0.0,
+        0.007071067094802857,
+        0.0,
+        0.0,
+        0.009999999403953552,
+        0.0,
+        0.0,
+        -0.0070710664987564086,
+        0.0,
+        -0.007071068286895752,
+        0.0,
+        36.34,
+        0.88,
+        37.07,
+        1.0
+      ],
+      "position": [
+        36.34,
+        0.88,
+        37.07
+      ],
+      "rotationYRadians": -2.3561946587797418,
+      "scale": [
+        0.010000000250325856,
+        0.009999999403953552,
+        0.009999999407388884
+      ],
+      "idleAnimation": 0
+    },
+    {
+      "id": "{2eb2d42e}",
+      "model": "inhibitor-red",
+      "file": "structures/inhibitor-red.glb",
+      "scene": 0,
+      "team": 200,
+      "sourceSkin": "Characters/Inhibitor/Skins/Skin3",
+      "sourceCharacterRecord": "Characters/Inhibitor/CharacterRecords/SR_Chaos",
+      "originalMatrixColumnMajor": [
+        0.6961402297019958,
+        0.0,
+        -0.7179064750671387,
+        0.0,
+        0.0,
+        0.9999999403953552,
+        0.0,
+        0.0,
+        0.7179064750671387,
+        0.0,
+        0.6961402297019958,
+        0.0,
+        11593.5751953125,
+        88.00086212158203,
+        11669.5654296875,
+        1.0
+      ],
+      "worldMatrixColumnMajor": [
+        0.006961402297019958,
+        0.0,
+        -0.007179064750671387,
+        0.0,
+        0.0,
+        0.009999999403953552,
+        0.0,
+        0.0,
+        0.007179064750671387,
+        0.0,
+        0.006961402297019958,
+        0.0,
+        40.935751953125,
+        0.8800086212158204,
+        41.695654296875,
+        1.0
+      ],
+      "position": [
+        40.935751953125,
+        0.8800086212158204,
+        41.695654296875
+      ],
+      "rotationYRadians": 0.80078982368242,
+      "scale": [
+        0.010000004631763286,
+        0.009999999403953552,
+        0.010000004631763286
+      ],
+      "idleAnimation": 0
+    },
+    {
+      "id": "{8ee09cd6}",
+      "model": "turret-red",
+      "file": "structures/turret-red.glb",
+      "scene": 0,
+      "team": 200,
+      "sourceSkin": "Characters/Turret/Skins/Skin3",
+      "sourceCharacterRecord": "Characters/Turret/CharacterRecords/SR_Outer",
+      "originalMatrixColumnMajor": [
+        -0.6636779308319092,
+        0.0,
+        0.7480183243751526,
+        0.0,
+        0.0,
+        0.9999999403953552,
+        0.0,
+        0.0,
+        -0.7480182647705078,
+        0.0,
+        -0.6636778712272644,
+        0.0,
+        8955.0,
+        38.0,
+        8510.0,
+        1.0
+      ],
+      "worldMatrixColumnMajor": [
+        -0.006636779308319092,
+        0.0,
+        0.007480183243751526,
+        0.0,
+        0.0,
+        0.009999999403953552,
+        0.0,
+        0.0,
+        -0.007480182647705078,
+        0.0,
+        -0.006636778712272644,
+        0.0,
+        14.55,
+        0.38,
+        10.1,
+        1.0
+      ],
+      "position": [
+        14.55,
+        0.38,
+        10.1
+      ],
+      "rotationYRadians": -2.296521451430373,
+      "scale": [
+        0.009999999047371632,
+        0.009999999403953552,
+        0.009999998205935013
+      ],
+      "idleAnimation": 0
+    },
+    {
+      "id": "{ad5e0a25}",
+      "model": "turret-red",
+      "file": "structures/turret-red.glb",
+      "scene": 0,
+      "team": 200,
+      "sourceSkin": "Characters/Turret/Skins/Skin3",
+      "sourceCharacterRecord": "Characters/Turret/CharacterRecords/SR_Outer",
+      "originalMatrixColumnMajor": [
+        -0.9997074007987976,
+        0.0,
+        0.02418791502714157,
+        0.0,
+        0.0,
+        0.9999999403953552,
+        0.0,
+        0.0,
+        -0.024187913164496422,
+        0.0,
+        -0.9997073411941528,
+        0.0,
+        13866.0,
+        38.0,
+        4505.0,
+        1.0
+      ],
+      "worldMatrixColumnMajor": [
+        -0.009997074007987976,
+        0.0,
+        0.00024187915027141572,
+        0.0,
+        0.0,
+        0.009999999403953552,
+        0.0,
+        0.0,
+        -0.00024187913164496424,
+        0.0,
+        -0.009997073411941528,
+        0.0,
+        63.660000000000004,
+        0.38,
+        -29.95,
+        1.0
+      ],
+      "position": [
+        63.660000000000004,
+        0.38,
+        -29.95
+      ],
+      "rotationYRadians": -3.117402380562943,
+      "scale": [
+        0.009999999712226235,
+        0.009999999403953552,
+        0.009999999115903638
+      ],
+      "idleAnimation": 0
+    },
+    {
+      "id": "{8d9c90b8}",
+      "model": "inhibitor-red",
+      "file": "structures/inhibitor-red.glb",
+      "scene": 0,
+      "team": 200,
+      "sourceSkin": "Characters/Inhibitor/Skins/Skin3",
+      "sourceCharacterRecord": "Characters/Inhibitor/CharacterRecords/SR_Chaos",
+      "originalMatrixColumnMajor": [
+        0.9999999403953552,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.9999999403953552,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.9999998807907104,
+        0.0,
+        13599.1708984375,
+        88.0009994506836,
+        11319.9169921875,
+        1.0
+      ],
+      "worldMatrixColumnMajor": [
+        0.009999999403953552,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.009999999403953552,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.009999998807907105,
+        0.0,
+        60.991708984375,
+        0.8800099945068359,
+        38.199169921875004,
+        1.0
+      ],
+      "position": [
+        60.991708984375,
+        0.8800099945068359,
+        38.199169921875004
+      ],
+      "rotationYRadians": 0.0,
+      "scale": [
+        0.009999999403953552,
+        0.009999999403953552,
+        0.009999998807907105
+      ],
+      "idleAnimation": 0
+    },
+    {
+      "id": "{60658e10}",
+      "model": "turret-red",
+      "file": "structures/turret-red.glb",
+      "scene": 0,
+      "team": 200,
+      "sourceSkin": "Characters/Turret/Skins/Skin3",
+      "sourceCharacterRecord": "Characters/Turret/CharacterRecords/SR_Inhibitor",
+      "originalMatrixColumnMajor": [
+        -0.9999999403953552,
+        0.0,
+        8.742277657347586e-08,
+        0.0,
+        0.0,
+        0.9999999403953552,
+        0.0,
+        0.0,
+        -8.74227694680485e-08,
+        0.0,
+        -0.9999998807907104,
+        0.0,
+        13624.0,
+        88.0,
+        10572.0,
+        1.0
+      ],
+      "worldMatrixColumnMajor": [
+        -0.009999999403953552,
+        0.0,
+        8.742277657347585e-10,
+        0.0,
+        0.0,
+        0.009999999403953552,
+        0.0,
+        0.0,
+        -8.74227694680485e-10,
+        0.0,
+        -0.009999998807907105,
+        0.0,
+        61.24,
+        0.88,
+        30.72,
+        1.0
+      ],
+      "position": [
+        61.24,
+        0.88,
+        30.72
+      ],
+      "rotationYRadians": -3.1415925661670188,
+      "scale": [
+        0.009999999403953592,
+        0.009999999403953552,
+        0.009999998807907143
+      ],
+      "idleAnimation": 0
+    },
+    {
+      "id": "{750d8eb4}",
+      "model": "turret-red",
+      "file": "structures/turret-red.glb",
+      "scene": 0,
+      "team": 200,
+      "sourceSkin": "Characters/Turret/Skins/Skin3",
+      "sourceCharacterRecord": "Characters/Turret/CharacterRecords/SR_Inner",
+      "originalMatrixColumnMajor": [
+        -0.9999999403953552,
+        0.0,
+        8.742277657347586e-08,
+        0.0,
+        0.0,
+        0.9999999403953552,
+        0.0,
+        0.0,
+        -8.74227694680485e-08,
+        0.0,
+        -0.9999998807907104,
+        0.0,
+        13327.0,
+        38.0,
+        8226.0,
+        1.0
+      ],
+      "worldMatrixColumnMajor": [
+        -0.009999999403953552,
+        0.0,
+        8.742277657347585e-10,
+        0.0,
+        0.0,
+        0.009999999403953552,
+        0.0,
+        0.0,
+        -8.74227694680485e-10,
+        0.0,
+        -0.009999998807907105,
+        0.0,
+        58.27,
+        0.38,
+        7.26,
+        1.0
+      ],
+      "position": [
+        58.27,
+        0.38,
+        7.26
+      ],
+      "rotationYRadians": -3.1415925661670188,
+      "scale": [
+        0.009999999403953592,
+        0.009999999403953552,
+        0.009999998807907143
+      ],
+      "idleAnimation": 0
+    }
+  ],
+  "source": "Map11.wad.client / data/maps/mapgeometry/map11/base_srx.materials.bin / Maps/MapGeometry/Map11/Chunks/SRS_Structures",
+  "transformNote": "Use worldMatrixColumnMajor directly in world; OR originalMatrixColumnMajor under the Rift root(-75,0,-75),scale0.01. SkinScale is already included in both matrices.",
+  "unmappedSkins": []
+}
