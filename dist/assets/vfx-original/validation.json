@@ -1,0 +1,10 @@
+{
+  "texturesDecodedAndVerified": 522,
+  "meshGlbsValidated": 96,
+  "runtimeEmittersValidated": 412,
+  "phasesAtMost6": true,
+  "fontsOpened": 6,
+  "errors": [],
+  "bundleBytes": 25715375,
+  "note": "Asset and schema validation only; in-engine visuals are the owning game task."
+}

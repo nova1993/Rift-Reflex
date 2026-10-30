@@ -1,3 +1,21 @@
+struct Dash { start: Vec3, end: Vec3, elapsed: f32, duration: f32, arc: f32, damage: f32, radius: f32, stun: f32 }
+fn dash(g: &mut Game, end: Vec3, duration: f32, arc: f32, damage: f32, radius: f32, stun: f32) {
+    g.dash = Some(Dash {start:g.pos, end,elapsed:0.,duration,arc,damage,radius,stun});
+    g.velocity = Vec3::ZERO;
+    g.target = None;
+}
+fn update_dash(w: &mut World, a: &Art, g: &mut Game, dt: f32) {
+    if let Some(mut d) = g.dash.take() {
+        d.elapsed += dt;
+        let t = (d.elapsed / d.duration).min(1.);
+        g.pos = d.start.lerp(d.end, t);
+        resolve(&mut g.pos, &g.obstacles, g.nav.as_deref());
+        g.pos.y += (t * PI).sin() * d.arc;
+        if t >= 1. {
+            if d.damage > 0. { aoe(g, g.pos, d.radius, d.damage, false, d.stun); pulse(w,a,g,g.pos,d.radius,2,0.5); }
+        } else { g.dash = Some(d); }
+    }
+}
 fn cast(w: &mut World, a: &Art, g: &mut Game, k: usize, manual: bool) {
     if g.mode != 1 || g.cd[k] > 0. || k < 4 && g.rank[k] == 0 {
         return;
@@ -23,7 +41,7 @@ fn cast(w: &mut World, a: &Art, g: &mut Game, k: usize, manual: bool) {
     } else {
         nearest
     };
-    let dir = (target - g.pos).normalize_or_zero();
+    let dir = (target - g.pos).with_y(0.).normalize_or_zero();
     let dir = if dir.length() < 0.1 { g.dir } else { dir };
     let pos = g.pos;
     let s = g.stats;
@@ -41,14 +59,15 @@ fn cast(w: &mut World, a: &Art, g: &mut Game, k: usize, manual: bool) {
         pulse(w, a, g, pos, 3., 4, 0.6);
     } else if k == 5 {
         g.pos += dir * 6.;
-        resolve(&mut g.pos, &g.obstacles);
+        resolve(&mut g.pos, &g.obstacles, g.nav.as_deref());
         g.invul = 0.35;
         pulse(w, a, g, pos, 1.5, 5, 0.4);
     } else {
         if g.champ == 1 && k == 1 {
             return;
         }
-        let cost = if k == 3 { 65. } else { 20. };
+        let switching=matches!((g.champ,k),(0,0)|(4,3));
+        let cost = if switching {0.}else if k == 3 { 65. } else { 20. };
         if g.mana < cost {
             return;
         }
@@ -71,10 +90,13 @@ fn cast(w: &mut World, a: &Art, g: &mut Game, k: usize, manual: bool) {
             }
             _ => 3 + k,
         };
-        g.cast_timer = if k == 3 { 0.65 } else { 0.48 };
+        g.cast_timer = if switching {0.}else if k == 3 { 0.85 } else { 0.55 };
+        g.cast_basic = false;
+        g.attack_windup = None;
+        g.spell_slot = k;
         g.cast_dir = dir;
         g.anim_serial += 1;
-        vfx::cast(w, g.champ, k, pos, dir);
+        if !(g.champ==0&&k==0) && !(g.champ==4&&g.hammer&&k<3) {league_vfx::emit(w,g.champ,k,"cast",pos+Vec3::Y*1.1,dir,None,0.);}
         match (g.champ, k) {
             (0, 0) => {
                 g.rocket = !g.rocket;
@@ -131,10 +153,7 @@ fn cast(w: &mut World, a: &Art, g: &mut Game, k: usize, manual: bool) {
                 0.,
             ),
             (1, 0) => {
-                g.pos += dir * 5.;
-                resolve(&mut g.pos, &g.obstacles);
-                aoe(g, g.pos, 3.2, 35. + rank * 18. + s.ad * 1.3, false, 0.8);
-                pulse(w, a, g, g.pos, 3., 2, 0.4);
+                dash(g, pos + dir * 5., 0.3, 0., 35. + rank * 18. + s.ad * 1.3, 3.2, 0.8);
                 g.invul = 0.3;
             }
             (1, 2) => {
@@ -150,10 +169,7 @@ fn cast(w: &mut World, a: &Art, g: &mut Game, k: usize, manual: bool) {
                 pulse(w, a, g, pos + dir * 2., 3.8, 5, 0.35);
             }
             (1, 3) => {
-                g.pos = target - dir * 1.3;
-                resolve(&mut g.pos, &g.obstacles);
-                aoe(g, target, 4., 150. + s.ad * 1.4, false, 1.8);
-                pulse(w, a, g, target, 4., 2, 0.8);
+                dash(g, pos + dir * (target.distance(pos) - 1.3).clamp(0.,8.), 0.5, 1.8, 150. + s.ad * 1.4, 4., 1.8);
                 g.invul = 1.;
             }
             (2, 0) => shot(
@@ -189,8 +205,7 @@ fn cast(w: &mut World, a: &Art, g: &mut Game, k: usize, manual: bool) {
                 g.shield += 60. + s.ap * 0.8;
             }
             (2, 2) => {
-                g.pos += dir * 3.5;
-                resolve(&mut g.pos, &g.obstacles);
+                dash(g, pos + dir * 3.5, 0.24, 0.3, 0., 0., 0.);
                 g.empowered = true;
                 g.invul = 0.3;
                 pulse(w, a, g, pos, 2., 4, 0.35);
@@ -254,22 +269,16 @@ fn cast(w: &mut World, a: &Art, g: &mut Game, k: usize, manual: bool) {
                     false,
                     1.,
                 );
-                g.pos -= dir * 3.;
-                resolve(&mut g.pos, &g.obstacles);
+                dash(g, pos - dir * 3., 0.28, 0.25, 0., 0., 0.);
             }
             (3, 3) => {
-                if let Some(i) = g.nearest() {
-                    hit(g, i, 200. + s.ad * 2., false, 0.);
-                    pulse(w, a, g, target, 1.6, 8, 0.55);
-                }
+                g.cast_timer=1.1;
+                shot(w,a,g,pos+Vec3::Y,dir*35.,200.+s.ad*2.,false,5,0.,false,false,false,0.);
                 cooldown = 22.;
             }
             (4, 0) => {
                 if g.hammer {
-                    g.pos += dir * (target.distance(pos) - 1.5).clamp(0., 6.);
-                    resolve(&mut g.pos, &g.obstacles);
-                    aoe(g, g.pos, 3.6, 50. + s.ad * 1.2, false, 0.5);
-                    pulse(w, a, g, g.pos, 3.6, 2, 0.4);
+                    dash(g, pos + dir * (target.distance(pos) - 1.5).clamp(0., 6.), 0.48, 2., 50. + s.ad * 1.2, 3.6, 0.5);
                 } else {
                     shot(
                         w,
@@ -338,9 +347,8 @@ fn cast(w: &mut World, a: &Art, g: &mut Game, k: usize, manual: bool) {
                 cooldown = 8.;
             }
             (5, 0) => {
-                if let Some(i) = g.nearest() {
-                    hit(g, i, 35. + rank * 15. + s.ap * 0.5, true, 0.);
-                }
+                shot(w,a,g,pos+Vec3::Y,dir*30.,35.+rank*15.+s.ap*0.5,true,2,0.,false,false,false,0.);
+                league_vfx::emit(w,5,0,"field",pos+Vec3::Y,dir,g.hero.as_ref().map(|h|h.root),0.6);
                 g.shield += 45. + s.ap * 0.5;
                 g.empowered = true;
                 pulse(w, a, g, pos, 1.7, 2, 0.4);
@@ -393,6 +401,7 @@ fn cast(w: &mut World, a: &Art, g: &mut Game, k: usize, manual: bool) {
         if g.champ == 1 {
             g.shield = g.shield.max(s.hp * 0.12);
         }
+        if let (Some(dash),Some(hero))=(&g.dash,&g.hero) {league_vfx::emit(w,g.champ,k,"missile",pos+Vec3::Y,dir,Some(hero.root),dash.duration);}
         if g.inventory.contains(&6692) {
             g.shield = g.shield.max(40. + s.ad * 0.25);
         }
@@ -404,7 +413,7 @@ fn spawn_enemy(w: &mut World, a: &Art, g: &mut Game, boss: bool) {
     let angle = g.rand() * PI * 2.;
     let dist = 18. + g.rand() * 6.;
     let mut pos = g.pos + Vec3::new(angle.cos() * dist, 0., angle.sin() * dist);
-    resolve(&mut pos, &g.obstacles);
+    resolve(&mut pos, &g.obstacles, g.nav.as_deref());
     let n = g.rand();
     let kind = if boss {
         2
@@ -478,6 +487,8 @@ fn update_combat(w: &mut World, a: &Art, g: &mut Game, dt: f32) {
     let mut incoming = vec![];
     let mut hostile = vec![];
     let mut slams = vec![];
+    g.flow_tick-=dt;
+    if g.flow_tick<=0. {if let Some(nav)=&g.nav {g.flow=nav.flow(g.pos);}g.flow_tick=0.8;}
     let positions: Vec<Vec3> = g.enemies.iter().map(|e| e.pos).collect();
     for (idx, e) in g.enemies.iter_mut().enumerate() {
         e.cd -= dt;
@@ -494,7 +505,7 @@ fn update_combat(w: &mut World, a: &Art, g: &mut Game, dt: f32) {
         let desired = if ranged { 9. } else { 1.5 };
         let mut movement = Vec3::ZERO;
         if e.stun <= 0. && dist > desired {
-            movement = dir;
+            movement = if let Some(nav)=&g.nav {nav.chase(e.pos,g.pos,&g.flow)}else{dir};
             for (j, p) in positions.iter().enumerate() {
                 if idx != j {
                     let d = e.pos - *p;
@@ -508,7 +519,7 @@ fn update_combat(w: &mut World, a: &Art, g: &mut Game, dt: f32) {
                 * (if e.boss { 2.5 } else { 2.1 + g.time * 0.003 })
                 * (if e.slow > 0. { 0.45 } else { 1. })
                 * dt;
-            resolve(&mut e.pos, &g.obstacles);
+            resolve(&mut e.pos, &g.obstacles, g.nav.as_deref());
         }
         if e.cd <= 0. && e.stun <= 0. {
             if e.boss {
@@ -538,7 +549,7 @@ fn update_combat(w: &mut World, a: &Art, g: &mut Game, dt: f32) {
                     }
                     3 => {
                         e.pos += dir * 4.;
-                        resolve(&mut e.pos, &g.obstacles);
+                        resolve(&mut e.pos, &g.obstacles, g.nav.as_deref());
                         slams.push(e.pos);
                         e.cd = 2.8;
                     }
@@ -593,13 +604,18 @@ fn update_combat(w: &mut World, a: &Art, g: &mut Game, dt: f32) {
     for s in &mut g.shots {
         s.life -= dt;
         s.age += dt;
+        if s.age<0. {continue}
+        if s.age-dt<0. && !s.enemy {league_vfx::emit(w,s.champ,s.spell,"missile",s.pos,s.vel.normalize_or_zero(),Some(s.entity),2.);}
+        if let Some(target)=s.target {if let Some(enemy)=g.enemies.iter().find(|e|e.model.root==target&&e.hp>0.) {s.vel=(enemy.pos+Vec3::Y-s.pos).normalize_or_zero()*s.vel.length();}}
         let old = s.pos;
         if (s.age * 24.) as u32 != ((s.age - dt) * 24.) as u32 {
-            vfx::trail(w, s.pos, s.vel, s.color, s.radius > 0., s.returning);
+            if s.enemy {vfx::trail(w, s.pos, s.vel, s.color, false, false);}
         }
         if s.returning && s.age > 0.65 {
             if s.age - dt <= 0.65 {
                 s.hits.clear();
+                league_vfx::stop_bound(w,s.entity);
+                league_vfx::emit(w,s.champ,s.spell,"return",s.pos,s.vel.normalize_or_zero(),Some(s.entity),2.);
             }
             s.vel = (g.pos + Vec3::Y - s.pos).normalize_or_zero() * 18.;
             if s.pos.distance(g.pos + Vec3::Y) < 0.5 {
@@ -619,6 +635,7 @@ fn update_combat(w: &mut World, a: &Art, g: &mut Game, dt: f32) {
                     && seg_distance(e.pos + Vec3::Y, old, s.pos) < if e.boss { 1.8 } else { 0.9 }
                 {
                     s.hits.push(e.model.root);
+                    league_vfx::emit(w,s.champ,s.spell,"impact",e.pos+Vec3::Y,s.vel.normalize_or_zero(),None,0.);
                     if s.radius > 0. {
                         blasts.push((s.pos, s.radius, s.raw, s.magic, s.color));
                         s.life = 0.;
@@ -635,22 +652,10 @@ fn update_combat(w: &mut World, a: &Art, g: &mut Game, dt: f32) {
         }
         if let Some(mut tr) = w.get_mut::<Transform>(s.entity) {
             tr.translation = s.pos;
+            tr.rotation=Quat::from_rotation_arc(Vec3::Y,s.vel.normalize_or_zero());
         }
     }
     for (i, d, m, s) in hits {
-        if let Some(e) = g.enemies.get(i) {
-            vfx::particle(
-                w,
-                e.pos + Vec3::Y,
-                Vec3::ZERO,
-                3,
-                if m { 2 } else { 5 },
-                Vec2::splat(1.2),
-                Vec2::splat(0.05),
-                0.22,
-                false,
-            );
-        }
         hit(g, i, d, m, s);
     }
     for d in player_hits {
@@ -708,7 +713,7 @@ fn update_combat(w: &mut World, a: &Art, g: &mut Game, dt: f32) {
         }
         if let Some(mut tr) = w.get_mut::<Transform>(f.entity) {
             tr.translation = f.pos + Vec3::Y * 0.1;
-            tr.rotation = Quat::from_rotation_y(g.clock * 0.3);
+
         }
     }
     for (p, r, d, m, s) in areas {
@@ -759,8 +764,8 @@ fn update_combat(w: &mut World, a: &Art, g: &mut Game, dt: f32) {
                 xp: if e.kind == 2 { 3 } else { 1 },
             });
             if boss {
-                g.mode = 5;
-                g.events.push("victory".into());
+                if g.expedition {g.boss_spawned=false;g.duration=g.time+180.;g.message="Rift hunt complete · +500 gold".into();g.events.push("hunt".into());}
+                else {g.mode = 5;g.events.push("victory".into());}
             }
             if g.kills % 12 == 0 {
                 g.hp = (g.hp + 40.).min(g.stats.hp);
@@ -901,6 +906,6 @@ fn publish(w: &World, g: &mut Game) {
         .find(|e| e.boss)
         .map(|e| json!({"hp":e.hp.max(0.),"max":e.max}));
     let s = g.stats;
-    send_state(&json!({"mode":(["menu","play","upgrade","paused","dead","win"][g.mode as usize]),"champ":g.champ,"zone":g.zone,"build":g.build,"time":g.time,"duration":g.duration,"hp":g.hp,"maxhp":s.hp,"mana":g.mana,"shield":g.shield,"level":g.level,"xp":g.xp,"need":g.need(),"kills":g.kills,"gold":g.gold,"ranks":g.rank,"cooldowns":g.cd,"items":g.inventory,"choices":g.choices,"stats":{"ad":s.ad,"ap":s.ap,"armor":s.armor,"mr":s.mr,"haste":s.haste,"crit":s.crit,"lethality":s.lethality,"speed":s.speed},"pos":[g.pos.x,g.pos.z],"enemies":enemies,"bars":bars,"numbers":nums,"boss":boss,"rocket":g.rocket,"hammer":g.hammer,"message":g.message,"events":g.events,"modelReady":g.model_ready}).to_string());
+    send_state(&json!({"expedition":g.expedition,"explored":g.explored,"bonuses":g.bonuses,"mode":(["menu","play","upgrade","paused","dead","win"][g.mode as usize]),"champ":g.champ,"zone":g.zone,"build":g.build,"time":g.time,"duration":g.duration,"hp":g.hp,"maxhp":s.hp,"mana":g.mana,"shield":g.shield,"level":g.level,"xp":g.xp,"need":g.need(),"kills":g.kills,"gold":g.gold,"ranks":g.rank,"cooldowns":g.cd,"items":g.inventory,"choices":g.choices,"stats":{"ad":s.ad,"ap":s.ap,"armor":s.armor,"mr":s.mr,"haste":s.haste,"crit":s.crit,"lethality":s.lethality,"speed":s.speed},"pos":[g.pos.x,g.pos.z],"enemies":enemies,"bars":bars,"numbers":nums,"boss":boss,"rocket":g.rocket,"hammer":g.hammer,"message":g.message,"events":g.events,"modelReady":g.model_ready && league_vfx::ready(w,g.champ) && (g.zone!=5 || rift::ready(w))}).to_string());
     g.events.clear();
 }

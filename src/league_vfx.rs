@@ -1,0 +1,690 @@
+//! Original client effect recipes. Spatial units are converted once from League
+//! centimetres; original textures, curves, atlas frames and meshes are retained.
+use bevy::{
+    asset::RenderAssetUsages,
+    gltf::Gltf,
+    mesh::{Indices, PrimitiveTopology},
+};
+use bevy::{
+    light::{NotShadowCaster, NotShadowReceiver},
+    math::Affine2,
+    prelude::*,
+};
+use serde::Deserialize;
+use std::{collections::HashMap, sync::Arc};
+
+#[derive(Clone, Deserialize, Default)]
+#[serde(default, rename_all = "camelCase")]
+struct Recipe {
+    texture: String,
+    primitive: String,
+    mesh: Option<String>,
+    source_blend_mode: u8,
+    mesh_animated: bool,
+    rate: f32,
+    lifetime: f32,
+    emitter_duration: Option<f32>,
+    delay: f32,
+    single: bool,
+    size: [f32; 3],
+    scale: [f32; 3],
+    color: [f32; 4],
+    birth_color: [f32; 4],
+    velocity: [f32; 3],
+    acceleration: [f32; 3],
+    rotation: [f32; 3],
+    angular_velocity: [f32; 3],
+    offset: [f32; 3],
+    shape_offset: [f32; 3],
+    atlas: [f32; 2],
+    frames: u32,
+    fps: Option<f32>,
+    start_frame: f32,
+    random_frame: bool,
+    ground: bool,
+    uniform_scale: bool,
+    local: bool,
+    binding: f32,
+    emission_mode: String,
+    burst_count: usize,
+    continuous: bool,
+    bound_to_phase: bool,
+    scale_times: Vec<f32>,
+    scale_values: Vec<[f32; 3]>,
+    color_times: Vec<f32>,
+    color_values: Vec<[f32; 4]>,
+    birth_color_times: Vec<f32>,
+    birth_color_values: Vec<[f32; 4]>,
+}
+#[derive(Deserialize)]
+struct Manifest {
+    champions: HashMap<String, HashMap<String, HashMap<String, Vec<Recipe>>>>,
+}
+struct Asset {
+    recipe: Arc<Recipe>,
+    texture: Handle<Image>,
+    mesh: Handle<Mesh>,
+    gltf: Option<Handle<Gltf>>,
+}
+#[derive(Resource)]
+struct Bank {
+    assets: Vec<Asset>,
+    groups: HashMap<(usize, usize, String), Vec<usize>>,
+    materials: HashMap<(usize, u8, u32), Handle<StandardMaterial>>,
+    seed: u32,
+}
+#[derive(Component)]
+struct Emitter {
+    id: usize,
+    pos: Vec3,
+    dir: Vec3,
+    follow: Option<Entity>,
+    age: f32,
+    acc: f32,
+    first: bool,
+    duration: f32,
+}
+#[derive(Component)]
+struct Particle {
+    id: usize,
+    age: f32,
+    life: f32,
+    pos: Vec3,
+    vel: Vec3,
+    dir: Vec3,
+    follow: Option<Entity>,
+    offset: Vec3,
+    frame: u32,
+}
+#[derive(Component)]
+struct Trail {
+    id: usize,
+    follow: Entity,
+    points: Vec<(Vec3, f32)>,
+    clock: f32,
+    mesh: Handle<Mesh>,
+}
+#[derive(Component, Clone)]
+struct EffectRig {
+    graph: Handle<AnimationGraph>,
+    node: AnimationNodeIndex,
+}
+#[derive(Component)]
+struct RigStarted;
+#[derive(Component)]
+struct RigMaterial(Entity);
+fn curve<const N: usize>(
+    times: &[f32],
+    values: &[[f32; N]],
+    fallback: [f32; N],
+    t: f32,
+) -> [f32; N] {
+    if values.is_empty() || times.len() != values.len() {
+        return fallback;
+    }
+    let b = times.partition_point(|x| *x < t).min(times.len() - 1);
+    if b == 0 {
+        return values[0];
+    }
+    let a = b - 1;
+    let f = ((t - times[a]) / (times[b] - times[a]).max(0.00001)).clamp(0., 1.);
+    std::array::from_fn(|i| values[a][i] + (values[b][i] - values[a][i]) * f)
+}
+fn rand(w: &mut World) -> f32 {
+    let mut b = w.resource_mut::<Bank>();
+    b.seed ^= b.seed << 13;
+    b.seed ^= b.seed >> 17;
+    b.seed ^= b.seed << 5;
+    b.seed as f32 / u32::MAX as f32
+}
+pub fn setup(w: &mut World) {
+    let manifest: Manifest = serde_json::from_str(include_str!(
+        "../dist/assets/vfx-original/runtime-recipes.json"
+    ))
+    .expect("validated League recipes");
+    let quad = w.resource_mut::<Assets<Mesh>>().add(Rectangle::new(1., 1.));
+    let mut bank = Bank {
+        assets: vec![],
+        groups: HashMap::new(),
+        materials: HashMap::new(),
+        seed: 789131,
+    };
+    for (champ, name) in ["Jinx", "Vi", "Ekko", "Caitlyn", "Jayce", "Viktor"]
+        .iter()
+        .enumerate()
+    {
+        if let Some(spells) = manifest.champions.get(*name) {
+            for (k, key) in ["Q", "W", "E", "R", "BA"].iter().enumerate() {
+                if let Some(phases) = spells.get(*key) {
+                    for (phase, recipes) in phases {
+                        let mut ids = vec![];
+                        for recipe in recipes {
+                            if recipe.texture.is_empty() {
+                                continue;
+                            }
+                            let id = bank.assets.len();
+                            let server = w.resource::<AssetServer>();
+                            bank.assets.push(Asset {
+                                recipe: Arc::new(recipe.clone()),
+                                texture: server.load(recipe.texture.clone()),
+                                mesh: recipe
+                                    .mesh
+                                    .as_ref()
+                                    .map(|p| server.load(format!("{p}#Mesh0/Primitive0")))
+                                    .unwrap_or_else(|| quad.clone()),
+                                gltf: if recipe.mesh_animated {
+                                    recipe.mesh.as_ref().map(|p| server.load(p.clone()))
+                                } else {
+                                    None
+                                },
+                            });
+                            ids.push(id);
+                        }
+                        bank.groups.insert((champ, k, phase.clone()), ids);
+                    }
+                }
+            }
+        }
+    }
+    w.insert_resource(bank);
+    // Pre-create representative blend pipelines while the menu is visible.
+    let ids: Vec<usize> = w
+        .resource::<Bank>()
+        .assets
+        .iter()
+        .enumerate()
+        .filter(|(_, a)| a.recipe.mesh.is_none())
+        .take(12)
+        .map(|(i, _)| i)
+        .collect();
+    for id in ids {
+        let mat = material(w, id, 16, 0);
+        let mesh = w.resource::<Bank>().assets[id].mesh.clone();
+        w.spawn((
+            Mesh3d(mesh),
+            MeshMaterial3d(mat),
+            Transform::from_xyz(0., 0.55, 0.).with_scale(Vec3::splat(0.001)),
+            NotShadowCaster,
+            NotShadowReceiver,
+        ));
+    }
+}
+pub fn ready(w: &World, champ: usize) -> bool {
+    let b = w.resource::<Bank>();
+    b.groups
+        .iter()
+        .filter(|((c, _, _), _)| *c == champ)
+        .flat_map(|(_, v)| v)
+        .all(|i| {
+            w.resource::<Assets<Image>>()
+                .contains(b.assets[*i].texture.id())
+                && w.resource::<Assets<Mesh>>()
+                    .contains(b.assets[*i].mesh.id())
+        })
+}
+fn material(w: &mut World, id: usize, step: u8, frame: u32) -> Handle<StandardMaterial> {
+    if let Some(m) = w.resource::<Bank>().materials.get(&(id, step, frame)) {
+        return m.clone();
+    }
+    let b = w.resource::<Bank>();
+    let a = &b.assets[id];
+    let r = &a.recipe;
+    let t = step as f32 / 31.;
+    let c = curve(&r.color_times, &r.color_values, r.color, t);
+    let birth = curve(
+        &r.birth_color_times,
+        &r.birth_color_values,
+        r.birth_color,
+        t,
+    );
+    let gain = 1.;
+    let cols = r.atlas[0].max(0.01);
+    let rows = r.atlas[1].max(0.01);
+    let alpha = match r.source_blend_mode {
+        0 | 4 | 7 => AlphaMode::Add,
+        5 => AlphaMode::Premultiplied,
+        3 => AlphaMode::Opaque,
+        _ => AlphaMode::Blend,
+    };
+    let m = StandardMaterial {
+        base_color: Color::linear_rgba(
+            c[0] * birth[0] * gain,
+            c[1] * birth[1] * gain,
+            c[2] * birth[2] * gain,
+            (c[3] * birth[3]).clamp(0., 1.),
+        ),
+        base_color_texture: Some(a.texture.clone()),
+        alpha_mode: alpha,
+        unlit: true,
+        cull_mode: None,
+        double_sided: true,
+        uv_transform: Affine2::from_scale_angle_translation(
+            Vec2::new(1. / cols, 1. / rows),
+            0.,
+            Vec2::new(
+                (frame as f32 % cols) / cols,
+                ((frame as f32 / cols).floor() % rows) / rows,
+            ),
+        ),
+        ..default()
+    };
+    let handle = w.resource_mut::<Assets<StandardMaterial>>().add(m);
+    w.resource_mut::<Bank>()
+        .materials
+        .insert((id, step, frame), handle.clone());
+    handle
+}
+pub fn emit(
+    w: &mut World,
+    champ: usize,
+    k: usize,
+    phase: &str,
+    pos: Vec3,
+    dir: Vec3,
+    follow: Option<Entity>,
+    duration: f32,
+) {
+    let ids = w
+        .resource::<Bank>()
+        .groups
+        .get(&(champ, k, phase.into()))
+        .cloned()
+        .unwrap_or_default();
+    for id in ids {
+        if w.resource::<Bank>().assets[id].recipe.primitive == "ribbon" {
+            if let Some(follow) = follow {
+                let mesh = w.resource_mut::<Assets<Mesh>>().add(Mesh::new(
+                    PrimitiveTopology::TriangleList,
+                    RenderAssetUsages::MAIN_WORLD | RenderAssetUsages::RENDER_WORLD,
+                ));
+                let mat = material(w, id, 12, 0);
+                w.spawn((
+                    Mesh3d(mesh.clone()),
+                    MeshMaterial3d(mat),
+                    Transform::default(),
+                    NotShadowCaster,
+                    NotShadowReceiver,
+                    Trail {
+                        id,
+                        follow,
+                        points: vec![(pos, 0.)],
+                        clock: 0.,
+                        mesh,
+                    },
+                ));
+                continue;
+            }
+        }
+        w.spawn(Emitter {
+            id,
+            pos,
+            dir,
+            follow,
+            age: 0.,
+            acc: 0.,
+            first: true,
+            duration,
+        });
+    }
+}
+fn spawn_particle(w: &mut World, id: usize, pos: Vec3, dir: Vec3, follow: Option<Entity>) {
+    let r = w.resource::<Bank>().assets[id].recipe.clone();
+    let rot = Quat::from_rotation_arc(Vec3::Y, dir.normalize_or_zero());
+    let spread = Vec3::from_array(r.shape_offset) * 0.01;
+    let offset = rot * (Vec3::from_array(r.offset) * 0.01 + spread);
+    let frame = if r.random_frame {
+        (rand(w)
+            * (r.atlas[0].floor() * r.atlas[1].floor())
+                .max(r.frames as f32)
+                .max(1.)) as u32
+    } else {
+        r.start_frame as u32
+    };
+    let mat = material(w, id, 0, frame);
+    let mesh = w.resource::<Bank>().assets[id].mesh.clone();
+    let follow = if r.binding > 0.5 || r.local {
+        follow
+    } else {
+        None
+    };
+    let gltf = w.resource::<Bank>().assets[id].gltf.clone();
+    let scene = gltf
+        .and_then(|h| w.resource::<Assets<Gltf>>().get(&h))
+        .and_then(|g| Some((g.scenes.first()?.clone(), g.animations.first()?.clone())));
+    let entity = w
+        .spawn((
+            MeshMaterial3d(mat),
+            Transform::from_translation(pos + offset),
+            NotShadowCaster,
+            NotShadowReceiver,
+            Particle {
+                id,
+                age: 0.,
+                life: r.lifetime.clamp(0.08, 8.),
+                pos: pos + offset,
+                vel: rot * Vec3::from_array(r.velocity) * 0.01,
+                dir,
+                follow,
+                offset,
+                frame,
+            },
+        ))
+        .id();
+    if let Some((scene, clip)) = scene {
+        let (graph, nodes) = AnimationGraph::from_clips([clip]);
+        let graph = w.resource_mut::<Assets<AnimationGraph>>().add(graph);
+        w.entity_mut(entity).insert((
+            SceneRoot(scene),
+            EffectRig {
+                graph,
+                node: nodes[0],
+            },
+        ));
+    } else {
+        w.entity_mut(entity).insert(Mesh3d(mesh));
+    }
+}
+pub fn clear(w: &mut World) {
+    let ids: Vec<Entity> = w
+        .query_filtered::<Entity, Or<(With<Emitter>, With<Particle>, With<Trail>)>>()
+        .iter(w)
+        .collect();
+    for e in ids {
+        w.entity_mut(e).despawn();
+    }
+}
+pub fn stop_bound(w: &mut World, parent: Entity) {
+    let ids: Vec<Entity> = w
+        .query::<(Entity, &Particle)>()
+        .iter(w)
+        .filter(|(_, p)| p.follow == Some(parent))
+        .map(|(e, _)| e)
+        .collect();
+    for e in ids {
+        w.entity_mut(e).despawn();
+    }
+}
+pub fn update(w: &mut World) {
+    let g = w.resource::<crate::Game>();
+    if !matches!(g.mode, 0 | 1) {
+        return;
+    }
+    let camera = g
+        .camera
+        .and_then(|e| w.get::<Transform>(e))
+        .map(|t| t.rotation)
+        .unwrap_or_default();
+    let dt = w.resource::<Time>().delta_secs().min(0.05);
+    let mut budget =
+        1400usize.saturating_sub(w.query_filtered::<Entity, With<Particle>>().iter(w).count());
+    let recipes: Vec<_> = w
+        .resource::<Bank>()
+        .assets
+        .iter()
+        .map(|a| a.recipe.clone())
+        .collect();
+    let rig_children: Vec<Entity> = w
+        .query_filtered::<Entity, (With<Mesh3d>, Without<RigMaterial>, Without<Particle>)>()
+        .iter(w)
+        .collect();
+    for entity in rig_children {
+        let mut cursor = entity;
+        for _ in 0..24 {
+            if w.get::<EffectRig>(cursor).is_some() {
+                w.entity_mut(entity).insert(RigMaterial(cursor));
+                break;
+            }
+            if let Some(p) = w.get::<ChildOf>(cursor) {
+                cursor = p.parent();
+            } else {
+                break;
+            }
+        }
+    }
+    let players: Vec<Entity> = w
+        .query_filtered::<Entity, (With<AnimationPlayer>, Without<RigStarted>)>()
+        .iter(w)
+        .collect();
+    for entity in players {
+        let mut cursor = entity;
+        for _ in 0..24 {
+            if let Some(rig) = w.get::<EffectRig>(cursor).cloned() {
+                if let Some(mut p) = w.get_mut::<AnimationPlayer>(entity) {
+                    p.play(rig.node).repeat();
+                }
+                w.entity_mut(entity)
+                    .insert((AnimationGraphHandle(rig.graph), RigStarted));
+                break;
+            }
+            if let Some(p) = w.get::<ChildOf>(cursor) {
+                cursor = p.parent();
+            } else {
+                break;
+            }
+        }
+    }
+    let linked: Vec<_> = w
+        .query::<(Entity, &RigMaterial)>()
+        .iter(w)
+        .map(|(e, m)| (e, m.0))
+        .collect();
+    for (e, owner) in linked {
+        if let Some(mat) = w.get::<MeshMaterial3d<StandardMaterial>>(owner).cloned() {
+            w.entity_mut(e).insert(mat);
+        }
+    }
+    let trails: Vec<Entity> = w.query_filtered::<Entity, With<Trail>>().iter(w).collect();
+    for e in trails {
+        let Some(mut trail) = w.entity_mut(e).take::<Trail>() else {
+            continue;
+        };
+        trail.clock += dt;
+        let r = &recipes[trail.id];
+        if let Some(parent) = w.get::<Transform>(trail.follow) {
+            let p = parent.translation;
+            if trail
+                .points
+                .last()
+                .is_none_or(|(last, _)| last.distance(p) > 0.02)
+            {
+                let clock = trail.clock;
+                trail.points.push((p, clock));
+            }
+        }
+        trail
+            .points
+            .retain(|(_, t)| trail.clock - t < r.lifetime.clamp(0.08, 1.5));
+        if trail.points.len() < 2 && w.get::<Transform>(trail.follow).is_none() {
+            w.entity_mut(e).despawn();
+            continue;
+        }
+        let mut vertices = vec![];
+        let mut normals = vec![];
+        let mut uv = vec![];
+        let mut colors = vec![];
+        let mut indices = vec![];
+        for i in 0..trail.points.len() {
+            let (p, time) = trail.points[i];
+            let next = trail.points[(i + 1).min(trail.points.len() - 1)].0;
+            let prev = trail.points[i.saturating_sub(1)].0;
+            let direction = (next - prev).normalize_or_zero();
+            let side = direction.cross(camera * Vec3::Z).normalize_or_zero();
+            let age = ((trail.clock - time) / r.lifetime.max(0.08)).min(1.);
+            let s = curve(&r.scale_times, &r.scale_values, r.scale, age);
+            let width = (r.size[0] * s[0] * 0.005).abs().min(3.);
+            for (sign, v) in [(-1., 0.), (1., 1.)] {
+                vertices.push((p + side * width * sign).to_array());
+                normals.push((camera * Vec3::Z).to_array());
+                uv.push([i as f32 / (trail.points.len() - 1).max(1) as f32, v]);
+                colors.push([1., 1., 1., 1. - age]);
+            }
+            if i > 0 {
+                let j = i as u32 * 2;
+                indices.extend_from_slice(&[j - 2, j - 1, j, j, j - 1, j + 1]);
+            }
+        }
+        if let Some(mesh) = w.resource_mut::<Assets<Mesh>>().get_mut(&trail.mesh) {
+            mesh.insert_attribute(Mesh::ATTRIBUTE_POSITION, vertices);
+            mesh.insert_attribute(Mesh::ATTRIBUTE_NORMAL, normals);
+            mesh.insert_attribute(Mesh::ATTRIBUTE_UV_0, uv);
+            mesh.insert_attribute(Mesh::ATTRIBUTE_COLOR, colors);
+            mesh.insert_indices(Indices::U32(indices));
+        }
+        w.entity_mut(e).insert(trail);
+    }
+    let ids: Vec<Entity> = w
+        .query_filtered::<Entity, With<Emitter>>()
+        .iter(w)
+        .collect();
+    for id in ids {
+        let Some(mut e) = w.entity_mut(id).take::<Emitter>() else {
+            continue;
+        };
+        let r = &recipes[e.id];
+        e.age += dt;
+        if let Some(parent) = e.follow {
+            if let Some(t) = w.get::<Transform>(parent) {
+                e.pos = t.translation;
+                e.dir = if w.get::<crate::OriginalModel>(parent).is_some() {
+                    -t.rotation * Vec3::Z
+                } else {
+                    t.rotation * Vec3::Y
+                };
+            } else {
+                w.entity_mut(id).despawn();
+                continue;
+            }
+        }
+        let duration = if r.continuous && e.duration > 0. {
+            e.duration
+        } else {
+            r.emitter_duration
+                .unwrap_or(0.4)
+                .clamp(0.05, 2.)
+                .min(if e.duration > 0. { e.duration } else { 2. })
+        };
+        if e.age < r.delay.min(1.) {
+            w.entity_mut(id).insert(e);
+            continue;
+        }
+        let burst = r.single || r.emission_mode == "burst";
+        let count = if burst {
+            if e.first {
+                r.burst_count.clamp(1, 5)
+            } else {
+                0
+            }
+        } else if e.first {
+            ((r.rate * 0.035).ceil() as usize).clamp(1, 4)
+        } else {
+            e.acc += dt
+                * if r.primitive == "ribbon" {
+                    30.
+                } else {
+                    r.rate.clamp(0., 55.)
+                };
+            let n = e.acc as usize;
+            e.acc -= n as f32;
+            n
+        };
+        for _ in 0..count.min(budget) {
+            spawn_particle(w, e.id, e.pos, e.dir, e.follow);
+            budget = budget.saturating_sub(1);
+        }
+        e.first = false;
+        if e.age > duration + r.delay.min(1.) || burst {
+            w.entity_mut(id).despawn();
+        } else {
+            w.entity_mut(id).insert(e);
+        }
+    }
+    let ids: Vec<Entity> = w
+        .query_filtered::<Entity, With<Particle>>()
+        .iter(w)
+        .collect();
+    for id in ids {
+        let Some(mut p) = w.entity_mut(id).take::<Particle>() else {
+            continue;
+        };
+        p.age += dt;
+        if p.age >= p.life {
+            w.entity_mut(id).despawn();
+            continue;
+        }
+        let r = &recipes[p.id];
+        let t = (p.age / p.life).clamp(0., 1.);
+        if let Some(parent) = p.follow {
+            if let Some(tr) = w.get::<Transform>(parent) {
+                p.pos = tr.translation + p.offset;
+                p.dir = if w.get::<crate::OriginalModel>(parent).is_some() {
+                    -tr.rotation * Vec3::Z
+                } else {
+                    tr.rotation * Vec3::Y
+                };
+            } else {
+                w.entity_mut(id).despawn();
+                continue;
+            }
+        } else {
+            p.pos += p.vel * dt;
+            p.vel += Vec3::from_array(r.acceleration) * dt * 0.01;
+        }
+        let scale = Vec3::from_array(curve(&r.scale_times, &r.scale_values, r.scale, t));
+        let size = Vec3::from_array(r.size);
+        let size = if r.uniform_scale {
+            Vec3::splat(size.x)
+        } else {
+            size
+        };
+        let mut actual = if r.uniform_scale {
+            Vec3::splat(size.x * scale.x * 0.01)
+        } else {
+            size * scale * 0.01
+        };
+        let euler = (Vec3::from_array(r.rotation) + Vec3::from_array(r.angular_velocity) * p.age)
+            * std::f32::consts::PI
+            / 180.;
+        let original = Quat::from_euler(EulerRot::XYZ, euler.x, euler.y, euler.z);
+        let axis = p.dir.normalize_or_zero();
+        let normal = camera * Vec3::Z;
+        let mut facing = (normal - axis * normal.dot(axis)).normalize_or_zero();
+        if facing.length_squared() < 0.5 {
+            facing = (camera * Vec3::Y - axis * (camera * Vec3::Y).dot(axis)).normalize_or_zero();
+        }
+        let aligned = Quat::from_mat3(&Mat3::from_cols(
+            axis.cross(facing).normalize_or_zero(),
+            axis,
+            facing,
+        ));
+        let rotation = if r.mesh.is_some() {
+            Quat::from_rotation_arc(Vec3::Y, axis) * original
+        } else if r.ground {
+            Quat::from_rotation_x(-std::f32::consts::FRAC_PI_2) * Quat::from_rotation_z(euler.z)
+        } else if r.primitive == "ribbon" {
+            actual = Vec3::new((size.x * scale.x * 0.01).abs().clamp(0.06, 1.5), 0.9, 1.);
+            aligned
+        } else if r.primitive == "oriented" || r.primitive == "beam" {
+            aligned * Quat::from_rotation_z(euler.z)
+        } else {
+            camera * Quat::from_rotation_z(euler.z)
+        };
+        if r.mesh.is_none() {
+            actual.z = 1.;
+            actual.x = actual.x.abs().max(0.025);
+            actual.y = actual.y.abs().max(0.025);
+        }
+        let frame = if r.frames > 1 {
+            (p.frame + (p.age * r.fps.unwrap_or(r.frames as f32 / p.life)) as u32) % r.frames
+        } else {
+            p.frame
+        };
+        let mat = material(w, p.id, (t * 31.) as u8, frame);
+        w.entity_mut(id).insert((
+            Transform::from_translation(p.pos)
+                .with_rotation(rotation)
+                .with_scale(actual),
+            MeshMaterial3d(mat),
+            p,
+        ));
+    }
+}

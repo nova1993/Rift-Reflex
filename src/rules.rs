@@ -23,7 +23,7 @@ impl Default for Stats {
             armor: 24.,
             mr: 24.,
             haste: 0.,
-            speed: 6.8,
+            speed: 3.4,
             attack_speed: 1.,
             crit: 0.,
             lethality: 0.,
@@ -59,7 +59,7 @@ pub fn stats(
         }
         2 => {
             s.ap = 12.;
-            s.speed = 7.2;
+            s.speed = 3.6;
         }
         3 => {
             s.ad = 64.;
@@ -127,7 +127,7 @@ pub fn stats(
             3142 => {
                 s.ad += 45.;
                 s.lethality += 22.;
-                s.speed += 0.5;
+                s.speed += 0.25;
             }
             6692 => {
                 s.ad += 50.;
@@ -151,19 +151,19 @@ pub fn stats(
             }
             3047 => {
                 s.armor += 30.;
-                s.speed += 1.;
+                s.speed += 0.45;
             }
             3006 => {
                 s.attack_speed += 0.35;
-                s.speed += 1.;
+                s.speed += 0.45;
             }
             3020 => {
                 s.pen += 15.;
-                s.speed += 1.;
+                s.speed += 0.45;
             }
             3111 => {
                 s.mr += 30.;
-                s.speed += 1.;
+                s.speed += 0.45;
             }
             _ => {}
         }

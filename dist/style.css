@@ -1,6 +1,25 @@
 @font-face {
   font-family: LocalSerif;
-  src: local("Georgia");
+  src: url("assets/fonts/beaufortforlol-medium.otf") format("opentype");
+  font-display: swap;
+}
+@font-face {
+  font-family: Beaufort;
+  src: url("assets/fonts/beaufortforlol-bold.otf") format("opentype");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Spiegel;
+  src: url("assets/fonts/spiegel-regular.otf") format("opentype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: Spiegel;
+  src: url("assets/fonts/spiegel-bold.otf") format("opentype");
+  font-weight: 700;
+  font-display: swap;
 }
 * {
   box-sizing: border-box;
@@ -13,7 +32,7 @@ body {
   overflow: hidden;
   background: #061018;
   color: #eee8d6;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: Spiegel, Arial, sans-serif;
   font-size: 14px;
 }
 button,
@@ -1673,3 +1692,390 @@ body.orbiting * {
 #game {
   cursor: grab;
 }
+/* League's compact gold-edged UI, with the world visible around the shop. */
+body[data-mode="play"] #vignette {
+  box-shadow: inset 0 0 80px #020a1040;
+  background: linear-gradient(0deg, #030a1060, transparent 20%);
+}
+.portrait-wrap,
+.portrait-wrap img {
+  border-radius: 50%;
+}
+.hud-bottom {
+  bottom: 4px;
+  transform: translateX(-50%) scale(calc(var(--hud-scale, 1) * 0.92));
+}
+.spellbar {
+  border-color: #917b49;
+  box-shadow:
+    inset 0 0 0 2px #142e32,
+    0 0 0 1px #1a2831,
+    0 3px 16px #000b;
+}
+.ability kbd,
+.meter span {
+  font-family: Spiegel, Arial, sans-serif;
+}
+.minimap {
+  border: 3px ridge #a38b52;
+  box-shadow:
+    0 0 0 3px #18272a,
+    0 0 0 5px #6b5b36;
+  background: #06151c;
+}
+.minimap canvas {
+  width: 210px;
+  height: 210px;
+}
+#modal:has(.league-shop) {
+  background: #020a1018;
+  backdrop-filter: none;
+}
+#modalCard.league-shop {
+  width: min(1050px, 93vw);
+  max-width: none;
+  padding: 0;
+  background: linear-gradient(125deg, #072631f5, #031722fa);
+  border: 2px solid #9b824c;
+  box-shadow:
+    inset 0 0 0 2px #102b34,
+    0 12px 50px #0009;
+  max-height: 80vh;
+  overflow: auto;
+}
+.league-shop > .eyebrow,
+.league-shop > h2 {
+  display: none;
+}
+.league-shop .close {
+  top: 10px;
+  right: 10px;
+  font-family: Spiegel;
+  z-index: 2;
+  color: #a4a18a;
+}
+.league-shop-tabs {
+  display: flex;
+  height: 57px;
+  padding-right: 45px;
+  border-bottom: 1px solid #3b544e;
+  background: #061d28;
+}
+.league-shop-tabs button {
+  min-width: 210px;
+  border: 0;
+  background: transparent;
+  font-family: Beaufort, serif;
+  font-weight: bold;
+  color: #c8b77e;
+  letter-spacing: 1px;
+}
+.league-shop-tabs button.selected {
+  color: #e1d9bc;
+  border-bottom: 2px solid #4be1e5;
+  background: linear-gradient(0deg, #0d728340, transparent 40%);
+}
+.league-shop-body {
+  display: grid;
+  grid-template-columns: 150px 1fr 275px;
+  min-height: 470px;
+}
+.league-shop-bag {
+  padding: 18px 14px;
+  border-right: 1px solid #6b633f;
+  background: #031a23;
+}
+.league-shop-bag p,
+.shop-tier {
+  font-family: Beaufort;
+  font-weight: bold;
+  color: #c7bc9c;
+  font-size: 14px;
+  margin: 8px 0 16px;
+}
+.league-shop-bag small {
+  font-size: 11px;
+  color: #7a9195;
+  line-height: 1.5;
+}
+.league-shop .inventory-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  min-height: 180px;
+  align-content: start;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.shop-wallet {
+  display: block;
+  color: #e2ce84;
+  font-size: 18px;
+  margin-top: 26px;
+}
+.league-shop-catalog {
+  padding: 16px 14px;
+  position: relative;
+}
+#itemSearch {
+  width: 100%;
+  background: #101e25;
+  border: 1px solid #82764c;
+  padding: 8px 12px;
+  color: #d5cfb8;
+  font-size: 14px;
+  outline: none;
+}
+.league-shop .filters {
+  gap: 4px;
+  margin: 15px 0;
+  border-bottom: 1px solid #30464a;
+  padding-bottom: 10px;
+}
+.league-shop .filters button {
+  border: 0;
+  background: transparent;
+  color: #bbae76;
+  font-size: 12px;
+  padding: 6px 11px;
+  font-family: Beaufort;
+  font-weight: bold;
+}
+.league-shop .filters button.selected {
+  color: #f0dc9a;
+  border-bottom: 2px solid #e2bc57;
+}
+.league-shop .shop-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 17px 12px;
+  max-height: 310px;
+  overflow: auto;
+  align-content: start;
+}
+.shop-icon {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+.shop-icon img {
+  width: 43px;
+  height: 43px;
+  border: 1px solid #6e795f;
+  box-shadow: 0 0 0 2px #07151c;
+  object-fit: cover;
+}
+.shop-icon.selected img {
+  outline: 2px solid #cbb267;
+  box-shadow: 0 0 12px #b7aa5b40;
+}
+.shop-icon small {
+  color: #b6b08c;
+  font-size: 13px;
+}
+.shop-mode-note {
+  font-size: 11px;
+  color: #80928e;
+  margin-top: 28px;
+}
+.league-shop-detail {
+  border-left: 1px solid #626344;
+  padding: 22px 18px;
+  display: flex;
+  flex-direction: column;
+  background: #061a25b0;
+}
+.shop-item-title {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #454b35;
+}
+.shop-item-title img {
+  width: 54px;
+  height: 54px;
+  border: 1px solid #ac8d4c;
+}
+.shop-item-title b {
+  font-family: Beaufort;
+  color: #e6dab7;
+  font-size: 18px;
+  line-height: 1.2;
+}
+.shop-item-title span {
+  display: block;
+  font-size: 12px;
+  color: #849b9f;
+  margin-top: 5px;
+}
+.league-shop-detail > p {
+  color: #d2d1bb;
+  line-height: 1.6;
+  margin-top: 20px;
+  min-height: 110px;
+}
+.shop-price {
+  color: #dfc787;
+  font-size: 18px;
+  margin: 12px 0;
+}
+.league-shop-detail .primary {
+  width: 100%;
+  padding: 10px;
+  font-size: 14px;
+}
+.shop-return {
+  margin-top: auto;
+  padding: 11px 0;
+  border: 0;
+  background: transparent;
+  font-family: Beaufort;
+  color: #9caa9c;
+  font-size: 12px;
+}
+@media (max-width: 850px) {
+  .league-shop-body {
+    grid-template-columns: 100px 1fr 200px;
+  }
+  .league-shop .shop-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .league-shop-tabs button {
+    min-width: 140px;
+  }
+  .minimap canvas {
+    width: 150px;
+    height: 150px;
+  }
+}
+@media (max-width: 600px) {
+  .league-shop-body {
+    grid-template-columns: 1fr 170px;
+  }
+  .league-shop-bag {
+    display: none;
+  }
+  .league-shop .shop-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .shop-icon img {
+    width: 36px;
+    height: 36px;
+  }
+  .league-shop-detail {
+    padding: 12px;
+  }
+  .shop-item-title {
+    display: block;
+  }
+  .shop-item-title b {
+    font-size: 15px;
+  }
+}
+#questTracker {
+  position: absolute;
+  right: 25px;
+  top: 110px;
+  width: 220px;
+  text-shadow: 0 1px 3px #000;
+  color: #d9caa2;
+  border-left: 1px solid #b79d6050;
+  padding: 12px 15px;
+  background: linear-gradient(90deg, #04171c99, transparent);
+}
+#questTracker p {
+  font: 700 12px Beaufort;
+  letter-spacing: 2px;
+  color: #c8ac6b;
+  margin-bottom: 13px;
+}
+#questTracker b {
+  font: 700 17px Beaufort;
+  color: #f2d783;
+}
+#questTracker span {
+  display: block;
+  margin: 10px 0;
+}
+#questTracker small {
+  display: block;
+  font-size: 13px;
+  line-height: 1.9;
+}
+#questTracker .done {
+  color: #8dba88;
+}
+#questTracker em {
+  font-size: 11px;
+  color: #b1a37f;
+  font-style: normal;
+}
+#questTracker button {
+  display: block;
+  pointer-events: auto;
+  font: 700 10px Beaufort;
+  margin-top: 12px;
+  padding: 8px;
+  background: #071b23a0;
+}
+@media (max-width: 850px) {
+  #questTracker {
+    top: 70px;
+    right: 8px;
+    width: 175px;
+    padding: 9px;
+  }
+  #questTracker b {
+    font-size: 14px;
+  }
+  #questTracker small {
+    font-size: 11px;
+  }
+}
+#map {
+  pointer-events: auto;
+  cursor: crosshair;
+}
+@media (min-width: 851px) and (max-width: 1100px) {
+  .hud-bottom {
+    transform: translateX(-50%) scale(calc(var(--hud-scale, 1) * 0.76));
+  }
+  .minimap canvas {
+    width: 155px;
+    height: 155px;
+  }
+}
+@media (min-width: 701px) {
+  .menu-grid {
+    grid-template-rows: minmax(0, 1fr);
+  }
+  .location-panel {
+    height: 100%;
+    max-height: 100%;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .location-panel #locations {
+    min-height: 80px;
+    overflow: auto;
+    flex: 1;
+    scrollbar-width: thin;
+    scrollbar-color: #8b7442 #071922;
+  }
+  .location-panel > h2,
+  .location-panel > .eyebrow,
+  .location-panel #zoneIntel,
+  .location-panel .run-select,
+  .location-panel #startBtn {
+    flex-shrink: 0;
+  }
+  .champion-panel {
+    max-height: 100%;
+  }
+}
+.league-shop .inventory-list>.muted{grid-column:1/-1;line-height:1.5}

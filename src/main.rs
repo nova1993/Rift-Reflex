@@ -1,5 +1,7 @@
 mod art;
 mod environment;
+mod league_vfx;
+mod rift;
 mod rules;
 mod vfx;
 include!("combat.rs");
@@ -38,6 +40,20 @@ struct Input {
     target: Option<[f32; 2]>,
     aspect: f32,
     quality: u32,
+    progress: Option<Progress>,
+    world_target: Option<[f32; 2]>,
+}
+#[derive(Default, Deserialize)]
+#[serde(default)]
+struct Progress {
+    level: u32,
+    xp: u32,
+    gold: u32,
+    kills: u32,
+    items: Vec<u32>,
+    ranks: [u32; 4],
+    bonuses: [u32; 7],
+    explored: u32,
 }
 struct Enemy {
     model: Model,
@@ -58,6 +74,9 @@ struct Shot {
     vel: Vec3,
     life: f32,
     age: f32,
+    champ: usize,
+    spell: usize,
+    target: Option<Entity>,
     raw: f32,
     magic: bool,
     radius: f32,
@@ -110,6 +129,10 @@ struct Game {
     dir: Vec3,
     target: Option<Vec3>,
     obstacles: Vec<(Vec2, f32)>,
+    nav: Option<std::sync::Arc<rift::Navigation>>,
+    path: std::collections::VecDeque<Vec3>,
+    flow: Vec<u32>,
+    flow_tick: f32,
     enemies: Vec<Enemy>,
     shots: Vec<Shot>,
     fields: Vec<Field>,
@@ -153,10 +176,18 @@ struct Game {
     moving: bool,
     attacking: bool,
     cast_timer: f32,
+    cast_basic: bool,
+    velocity: Vec3,
+    attack_windup: Option<(f32, Entity)>,
+    dash: Option<Dash>,
+    spell_slot: usize,
     cast_clip: usize,
     cast_dir: Vec3,
     anim_serial: u32,
     aim: Option<Vec3>,
+    expedition: bool,
+    explored: u32,
+    effect_events: Vec<(usize, usize, Vec3)>,
 }
 impl Default for Game {
     fn default() -> Self {
@@ -172,6 +203,10 @@ impl Default for Game {
             dir: Vec3::NEG_Z,
             target: None,
             obstacles: vec![],
+            nav: None,
+            path: std::collections::VecDeque::new(),
+            flow: vec![],
+            flow_tick: 0.,
             enemies: vec![],
             shots: vec![],
             fields: vec![],
@@ -215,10 +250,18 @@ impl Default for Game {
             moving: false,
             attacking: false,
             cast_timer: 0.,
+            cast_basic: false,
+            velocity: Vec3::ZERO,
+            attack_windup: None,
+            dash: None,
+            spell_slot: 4,
             cast_clip: 0,
             cast_dir: Vec3::NEG_Z,
             anim_serial: 0,
             aim: None,
+            expedition: false,
+            explored: 0,
+            effect_events: vec![],
         }
     }
 }
@@ -264,28 +307,51 @@ fn main() {
             brightness: 320.,
             ..default()
         })
-        .add_plugins(DefaultPlugins.set(AssetPlugin { meta_check: bevy::asset::AssetMetaCheck::Never, ..default() }).set(WindowPlugin {
-            primary_window: Some(Window {
-                title: "Arcane Survivors".into(),
-                canvas: Some("#game".into()),
-                fit_canvas_to_parent: true,
-                prevent_default_event_handling: true,
-                ..default()
-            }),
-            ..default()
-        }))
+        .add_plugins(
+            DefaultPlugins
+                .set(AssetPlugin {
+                    meta_check: bevy::asset::AssetMetaCheck::Never,
+                    ..default()
+                })
+                .set(WindowPlugin {
+                    primary_window: Some(Window {
+                        title: "Arcane Survivors".into(),
+                        canvas: Some("#game".into()),
+                        fit_canvas_to_parent: true,
+                        prevent_default_event_handling: true,
+                        ..default()
+                    }),
+                    ..default()
+                }),
+        )
         .init_resource::<Game>()
         .add_systems(Startup, setup)
-        .add_systems(Update, (tick, update_models, vfx::update).chain())
+        .add_systems(
+            Update,
+            (
+                tick,
+                update_models,
+                vfx::update,
+                league_vfx::update,
+                rift::animate,
+            )
+                .chain(),
+        )
         .run();
 }
 fn setup(w: &mut World) {
     art::setup(w);
     vfx::setup(w);
+    league_vfx::setup(w);
+    rift::setup(w);
     let cam = w
         .spawn((
             Camera3d::default(),
             Tonemapping::TonyMcMapface,
+            bevy::post_process::bloom::Bloom {
+                intensity: 0.12,
+                ..bevy::post_process::bloom::Bloom::NATURAL
+            },
             Transform::from_xyz(7., 7., 11.).looking_at(Vec3::Y, Vec3::Y),
             DistanceFog {
                 color: Color::srgb(0.035, 0.09, 0.1),
@@ -309,7 +375,7 @@ fn setup(w: &mut World) {
         Transform::from_rotation(Quat::from_euler(EulerRot::XYZ, -1.1, -0.6, 0.)),
     ));
     let mut g = w.remove_resource::<Game>().unwrap();
-    reset(w, &mut g, 0, 1, 1, false, 180.);
+    reset(w, &mut g, 0, 5, 1, false, 180.);
     w.insert_resource(g);
 }
 fn despawn(w: &mut World, e: Entity) {
@@ -319,6 +385,7 @@ fn despawn(w: &mut World, e: Entity) {
 }
 fn clear(w: &mut World, g: &mut Game) {
     vfx::clear(w);
+    league_vfx::clear(w);
     if let Some(e) = g.stage.take() {
         despawn(w, e);
     }
@@ -364,9 +431,14 @@ fn reset(
     g.camera = cam;
     g.clock = clock;
     g.champ = champ.min(5);
-    g.zone = zone.min(4);
+    g.zone = zone.min(5);
     g.build = build.min(3);
     g.duration = if duration < 100. { 60. } else { 180. };
+    g.expedition = duration == 0. && g.zone == 5;
+    if g.expedition {
+        g.duration = 180.;
+        g.explored = 1;
+    }
     g.mode = if play { 1 } else { 0 };
     if g.champ == 4 {
         g.rank[3] = 1;
@@ -375,10 +447,26 @@ fn reset(
     g.recompute();
     g.hp = g.stats.hp;
     let a = w.resource::<Art>().clone();
-    let (stage, obs) = art::arena(w, &a, g.zone);
+    let (stage, obs) = if g.zone == 5 {
+        g.nav = Some(w.resource::<rift::Rift>().nav.clone());
+        g.pos = if play && g.expedition {
+            Vec3::new(-62.76, 0.93, -62.92)
+        } else {
+            Vec3::new(0.239, 0.533, 0.078)
+        };
+        g.nav.as_ref().unwrap().snap(&mut g.pos);
+        (rift::spawn(w), vec![])
+    } else {
+        art::arena(w, &a, g.zone)
+    };
     g.stage = Some(stage);
     g.obstacles = obs;
     g.hero = Some(art::person(w, &a, g.champ, false, 0));
+    w.resource_mut::<ClearColor>().0 = if g.zone == 5 {
+        Color::srgb(0.14, 0.23, 0.28)
+    } else {
+        Color::srgb(0.025, 0.055, 0.07)
+    };
     if let Some(c) = cam {
         if let Some(mut f) = w.get_mut::<DistanceFog>(c) {
             f.color = match g.zone {
@@ -386,7 +474,19 @@ fn reset(
                 2 => Color::srgb(0.08, 0.025, 0.13),
                 3 => Color::srgb(0.04, 0.13, 0.09),
                 4 => Color::srgb(0.04, 0.11, 0.18),
+                5 => Color::srgb(0.14, 0.23, 0.28),
                 _ => Color::srgb(0.025, 0.09, 0.075),
+            };
+            f.falloff = if g.zone == 5 {
+                FogFalloff::Linear {
+                    start: 45.,
+                    end: 170.,
+                }
+            } else {
+                FogFalloff::Linear {
+                    start: 24.,
+                    end: 80.,
+                }
             };
         }
     }
@@ -415,15 +515,72 @@ fn tick(w: &mut World) {
                 );
             }
         }
-        "start" => reset(
-            w,
-            &mut g,
-            inp.champ,
-            inp.zone,
-            inp.build,
-            true,
-            inp.duration,
-        ),
+        "start" => {
+            reset(
+                w,
+                &mut g,
+                inp.champ,
+                inp.zone,
+                inp.build,
+                true,
+                inp.duration,
+            );
+            if g.expedition {
+                if let Some(p) = inp.progress.as_ref() {
+                    g.level = p.level.clamp(1, 50);
+                    g.xp = p.xp.min(1000);
+                    g.gold = p.gold.min(1000000);
+                    g.kills = p.kills.min(100000);
+                    g.inventory = p
+                        .items
+                        .iter()
+                        .copied()
+                        .filter(|i| rules::ITEM_IDS.contains(i))
+                        .take(6)
+                        .collect();
+                    g.rank = p.ranks.map(|x| x.min(5));
+                    for k in 0..3 {
+                        g.rank[k] = g.rank[k].max(1);
+                    }
+                    if g.level >= 6 || g.champ == 4 {
+                        g.rank[3] = g.rank[3].max(1);
+                    }
+                    g.bonuses = p.bonuses.map(|x| x.min(100));
+                    g.explored = p.explored & 15;
+                    g.recompute();
+                    g.hp = g.stats.hp;
+                }
+            }
+        }
+        "recall" | "respawn" => {
+            if g.expedition && (g.mode == 1 || g.mode == 3 || g.mode == 4) {
+                for e in g.enemies.drain(..) {
+                    despawn(w, e.model.root);
+                }
+                for s in g.shots.drain(..) {
+                    despawn(w, s.entity);
+                }
+                for f in g.fields.drain(..) {
+                    despawn(w, f.entity);
+                }
+                league_vfx::clear(w);
+                g.mode = 1;
+                g.hp = g.stats.hp;
+                g.mana = 400.;
+                g.pos = Vec3::new(-62.76, 0.93, -62.92);
+                if let Some(nav) = &g.nav {
+                    nav.snap(&mut g.pos);
+                }
+                g.target = None;
+                g.path.clear();
+                g.velocity = Vec3::ZERO;
+                g.dash = None;
+                g.attack_windup = None;
+                g.cast_timer = 0.;
+                g.invul = 5.;
+                g.message = "Returned to Blue Sanctuary".into();
+            }
+        }
         "menu" => {
             let (c, z, b, d) = (g.champ, g.zone, g.build, g.duration);
             reset(w, &mut g, c, z, b, false, d);
@@ -470,6 +627,10 @@ fn tick(w: &mut World) {
         _ => {}
     }
     if g.mode == 1 {
+        if (g.zone == 5 && !rift::ready(w)) || !league_vfx::ready(w, g.champ) {
+            w.insert_resource(g);
+            return;
+        }
         g.time += dt;
         g.spawn -= dt;
         g.attack -= dt;
@@ -487,12 +648,24 @@ fn tick(w: &mut World) {
         for c in &mut g.cd {
             *c = (*c - dt).max(0.);
         }
+        if let (Some(nav), Some(t)) = (&g.nav, inp.world_target) {
+            let target = Vec3::new(t[0], 0., t[1]);
+            g.target = Some(target);
+            g.path = nav.path(g.pos, target);
+        }
         if let Some(t) = inp.target {
             if let Some(cam) = g.camera.and_then(|c| w.get::<Transform>(c)) {
                 let d = cam.rotation
                     * Vec3::new(t[0] * inp.aspect.max(0.4) * 0.4142, t[1] * 0.4142, -1.);
                 if d.y < -0.05 {
-                    g.target = Some(cam.translation + d * (-cam.translation.y / d.y));
+                    g.target = if let Some(nav) = &g.nav {
+                        nav.ray(cam.translation, d)
+                    } else {
+                        Some(cam.translation + d * (-cam.translation.y / d.y))
+                    };
+                    if let (Some(nav), Some(target)) = (&g.nav, g.target) {
+                        g.path = nav.path(g.pos, target);
+                    }
                 }
             }
         }
@@ -500,28 +673,41 @@ fn tick(w: &mut World) {
             let d =
                 cam.rotation * Vec3::new(t[0] * inp.aspect.max(0.4) * 0.4142, t[1] * 0.4142, -1.);
             if d.y < -0.05 {
-                g.aim = Some(cam.translation + d * (-cam.translation.y / d.y));
+                g.aim = if let Some(nav) = &g.nav {
+                    nav.ray(cam.translation, d)
+                } else {
+                    Some(cam.translation + d * (-cam.translation.y / d.y))
+                };
             }
         }
         let mut mv = Vec3::new(inp.mx, 0., inp.mz);
         if mv.length_squared() > 0.01 {
             g.target = None;
+            g.path.clear();
             mv = Quat::from_rotation_y(inp.yaw) * mv.normalize_or_zero();
-        } else if let Some(t) = g.target {
-            let d = t - g.pos;
-            if d.length() < 0.35 {
+        } else if let Some(t) = g.path.front().copied().or(g.target) {
+            let d = (t - g.pos).with_y(0.);
+            if d.length() < 0.2 && !g.path.is_empty() {
+                g.path.pop_front();
+            }
+            if d.length() < 0.18 && g.path.is_empty() {
                 g.target = None;
             } else {
                 mv = d.normalize_or_zero();
             }
         }
-        g.moving = mv.length_squared() > 0.01;
+        let locked = g.attack_windup.is_some() || (g.cast_timer > 0.18 && !g.cast_basic);
+        if locked {
+            mv = Vec3::ZERO;
+        }
+        let speed = g.stats.speed * if g.excited > 0. { 1.4 } else { 1. };
+        g.velocity = g.velocity.lerp(mv * speed, 1. - (-dt * 24.).exp());
+        g.moving = g.velocity.length_squared() > 0.025;
         if g.moving {
-            g.dir = mv;
-            let speed = g.stats.speed * if g.excited > 0. { 1.4 } else { 1. };
-            g.pos += mv * speed * dt;
+            g.dir = g.velocity.normalize_or_zero();
+            g.pos += g.velocity * dt;
             let obs = g.obstacles.clone();
-            resolve(&mut g.pos, &obs);
+            resolve(&mut g.pos, &obs, g.nav.as_deref());
         }
         g.history.push((g.time, g.pos, g.hp));
         while g.history.first().is_some_and(|p| g.time - p.0 > 4.2) {
@@ -541,12 +727,48 @@ fn tick(w: &mut World) {
                 }
             }
         }
-        if g.spawn <= 0. && g.enemies.len() < 85 {
+        let sanctuary = g.expedition && Vec2::new(g.pos.x + 62.76, g.pos.z + 62.92).length() < 7.;
+        if sanctuary {
+            g.hp = (g.hp + g.stats.hp * dt * 0.1).min(g.stats.hp);
+            g.mana = (g.mana + 60. * dt).min(400.);
+        }
+        if g.expedition {
+            for (n, point) in [
+                Vec3::new(-62.76, 0., -62.92),
+                Vec3::ZERO,
+                Vec3::new(-18., 0., 19.),
+                Vec3::new(61., 0., 61.),
+            ]
+            .into_iter()
+            .enumerate()
+            {
+                if g.explored & (1 << n) == 0 && (g.pos - point).with_y(0.).length() < 9. {
+                    g.explored |= 1 << n;
+                    g.gold += 75;
+                    g.xp += 15;
+                    g.message = format!(
+                        "Discovered {} · +75 gold",
+                        [
+                            "Blue Sanctuary",
+                            "Mid Lane",
+                            "River Crossing",
+                            "Red Citadel"
+                        ][n]
+                    );
+                    g.events.push("discovery".into());
+                }
+            }
+        }
+        if g.spawn <= 0. && g.enemies.len() < if g.expedition { 30 } else { 85 } && !sanctuary {
             let wave = 1 + (g.time / 35.) as usize;
             for _ in 0..wave.min(4) {
                 spawn_enemy(w, &a, &mut g, false);
             }
-            g.spawn = (1.3 - g.time * 0.003).max(0.4);
+            g.spawn = if g.expedition {
+                3.
+            } else {
+                (1.3 - g.time * 0.003).max(0.4)
+            };
         }
         if g.time >= g.duration && !g.boss_spawned {
             g.boss_spawned = true;
@@ -554,80 +776,133 @@ fn tick(w: &mut World) {
             g.message = "DISTRICT BOSS — defeat it to escape".into();
             g.events.push("boss".into());
         }
-        if g.attack <= 0. {
+        update_dash(w, &a, &mut g, dt);
+        if g.attack <= 0. && g.cast_timer <= 0. && g.attack_windup.is_none() {
             if let Some(i) = g.nearest() {
                 let pos = g.enemies[i].pos;
                 let range = if g.champ == 1 || g.champ == 2 || (g.champ == 4 && g.hammer) {
                     3.1
                 } else {
-                    17.
+                    6.5
                 };
                 if pos.distance(g.pos) < range {
-                    if g.cast_timer <= 0. {
-                        g.cast_timer = 0.38;
-                        g.cast_clip = if g.champ == 4 && !g.hammer { 5 } else { 0 };
+                    {
+                        g.cast_timer = 0.6 / g.stats.attack_speed.max(0.6);
+                        g.cast_basic = true;
+                        g.cast_clip = if g.champ == 4 && !g.hammer {
+                            5
+                        } else if g.champ == 0 && g.rocket {
+                            6
+                        } else {
+                            0
+                        };
                         g.cast_dir = (pos - g.pos).normalize_or_zero();
                         g.anim_serial += 1;
+                        g.attack_windup = Some((
+                            0.22 / g.stats.attack_speed.max(0.6),
+                            g.enemies[i].model.root,
+                        ));
+                        g.attack = 0.9 / g.stats.attack_speed.max(0.6);
                     }
-                    let mut dmg = g.stats.ad;
-                    g.attack_count += 1;
-                    let critical = g.rand() < g.stats.crit;
-                    if critical {
-                        dmg *= if g.inventory.contains(&3031) {
-                            2.1
-                        } else {
-                            1.75
-                        };
-                    }
-                    if g.champ == 3 && (g.attack_count % 6 == 0 || g.enemies[i].stun > 0.) {
-                        dmg *= 1.9;
-                    }
-                    if g.empowered {
-                        dmg += if g.champ == 2 || g.champ == 5 {
-                            50. + g.stats.ap * 0.6
-                        } else {
-                            g.stats.ad * 0.6
-                        };
-                        g.empowered = false;
-                    }
-                    if g.champ == 0 && g.rocket && g.mana > 3. {
-                        g.mana -= 3.;
-                        dmg *= 1.15;
-                    }
-                    let atk = g.pos + Vec3::Y * 1.2;
-                    if range < 4. {
-                        hit(&mut g, i, dmg, false, 0.);
-                        pulse(w, &a, &mut g, pos, 1.3, if critical { 5 } else { 2 }, 0.22);
-                    } else {
-                        let dir = (pos + Vec3::Y - atk).normalize_or_zero();
-                        let r = if g.champ == 0 && g.rocket { 2.2 } else { 0. };
-                        let magic = g.champ == 5;
-                        shot(
-                            w,
-                            &a,
-                            &mut g,
-                            atk,
-                            dir * 24.,
-                            dmg,
-                            magic,
-                            if magic { 2 } else { 5 },
-                            r,
-                            false,
-                            false,
-                            false,
-                            0.,
-                        );
-                    }
-                    g.attack = 0.72
-                        / (g.stats.attack_speed
-                            * if g.excited > 0. { 1.6 } else { 1. }
-                            * if g.champ == 4 && g.buff > 0. { 2.4 } else { 1. }
-                            * if g.champ == 0 && !g.rocket { 1.35 } else { 1. });
-                    g.attacking = true;
                 }
             }
         }
+        if let Some((mut wait, target)) = g.attack_windup.take() {
+            wait -= dt;
+            if wait > 0. {
+                g.attack_windup = Some((wait, target));
+            } else if let Some(i) = g
+                .enemies
+                .iter()
+                .position(|e| e.model.root == target && e.hp > 0.)
+            {
+                let pos = g.enemies[i].pos;
+                let range = if g.champ == 1 || g.champ == 2 || (g.champ == 4 && g.hammer) {
+                    3.1
+                } else {
+                    6.5
+                };
+                g.spell_slot = if g.champ == 0 && g.rocket { 0 } else { 4 };
+                let mut dmg = g.stats.ad;
+                g.attack_count += 1;
+                let critical = g.rand() < g.stats.crit;
+                if critical {
+                    dmg *= if g.inventory.contains(&3031) {
+                        2.1
+                    } else {
+                        1.75
+                    };
+                }
+                if g.champ == 3 && (g.attack_count % 6 == 0 || g.enemies[i].stun > 0.) {
+                    dmg *= 1.9;
+                }
+                if g.empowered {
+                    dmg += if g.champ == 2 || g.champ == 5 {
+                        50. + g.stats.ap * 0.6
+                    } else {
+                        g.stats.ad * 0.6
+                    };
+                    g.empowered = false;
+                }
+                if g.champ == 0 && g.rocket && g.mana > 3. {
+                    g.mana -= 3.;
+                    dmg *= 1.15;
+                }
+                let atk = g.pos + Vec3::Y * 1.2;
+                if range < 4. {
+                    league_vfx::emit(
+                        w,
+                        g.champ,
+                        4,
+                        if g.champ == 4 { "melee" } else { "cast" },
+                        g.pos + Vec3::Y,
+                        g.cast_dir,
+                        None,
+                        0.,
+                    );
+                    hit(&mut g, i, dmg, false, 0.);
+                    pulse(w, &a, &mut g, pos, 1.3, if critical { 5 } else { 2 }, 0.22);
+                } else {
+                    let dir = (pos + Vec3::Y - atk).normalize_or_zero();
+                    let r = if g.champ == 0 && g.rocket { 2.2 } else { 0. };
+                    let magic = g.champ == 5;
+                    shot(
+                        w,
+                        &a,
+                        &mut g,
+                        atk,
+                        dir * 24.,
+                        dmg,
+                        magic,
+                        if magic { 2 } else { 5 },
+                        r,
+                        false,
+                        false,
+                        false,
+                        0.,
+                    );
+                }
+                g.attack = 0.72
+                    / (g.stats.attack_speed
+                        * if g.excited > 0. { 1.6 } else { 1. }
+                        * if g.champ == 4 && g.buff > 0. { 2.4 } else { 1. }
+                        * if g.champ == 0 && !g.rocket { 1.35 } else { 1. });
+                g.attacking = true;
+            }
+        }
         update_combat(w, &a, &mut g, dt);
+        for (champ, slot, pos) in g.effect_events.drain(..) {
+            league_vfx::emit(
+                w,
+                champ,
+                slot,
+                "impact",
+                pos + Vec3::Y * 0.2,
+                Vec3::Y,
+                None,
+                0.,
+            );
+        }
         if g.inventory.contains(&3068) && ((g.time * 2.) as u32 != ((g.time - dt) * 2.) as u32) {
             let (pos, dmg) = (g.pos, 12. + g.stats.hp * 0.012);
             aoe(&mut g, pos, 3.2, dmg, true, 0.);
@@ -661,7 +936,7 @@ fn tick(w: &mut World) {
     if let Some(h) = &g.hero {
         if let Some(mut tr) = w.get_mut::<Transform>(h.root) {
             tr.translation = g.pos;
-            tr.rotation = Quat::from_rotation_y(if g.mode == 0 {
+            let rotation = Quat::from_rotation_y(if g.mode == 0 {
                 PI + 0.3 + (g.clock * 0.22).sin() * 0.18
             } else {
                 {
@@ -669,6 +944,7 @@ fn tick(w: &mut World) {
                     (-d.x).atan2(-d.z)
                 }
             });
+            tr.rotation = tr.rotation.slerp(rotation, 1. - (-dt * 18.).exp());
         }
         art::animate(
             w,
@@ -686,7 +962,11 @@ fn tick(w: &mut World) {
     }
     w.insert_resource(g);
 }
-fn resolve(pos: &mut Vec3, obs: &[(Vec2, f32)]) {
+fn resolve(pos: &mut Vec3, obs: &[(Vec2, f32)], nav: Option<&rift::Navigation>) {
+    if let Some(nav) = nav {
+        nav.snap(pos);
+        return;
+    }
     pos.x = pos.x.clamp(-32., 32.);
     pos.z = pos.z.clamp(-32., 32.);
     for (o, r) in obs {
@@ -707,7 +987,7 @@ fn resolve(pos: &mut Vec3, obs: &[(Vec2, f32)]) {
 }
 fn shot(
     w: &mut World,
-    a: &Art,
+    _a: &Art,
     g: &mut Game,
     pos: Vec3,
     vel: Vec3,
@@ -722,57 +1002,34 @@ fn shot(
 ) {
     let e = art::root(w, pos);
     let direction = vel.normalize_or_zero();
-    if radius > 0. && g.champ == 0 && !enemy {
-        art::mesh(
-            w,
-            a,
-            e,
-            2,
-            11,
-            Vec3::ZERO,
-            Vec3::new(0.24, 1.1, 0.24),
-            Quat::from_rotation_arc(Vec3::Y, direction),
-        );
-        art::mesh(
-            w,
-            a,
-            e,
-            3,
-            12,
-            direction * 0.5,
-            Vec3::new(0.3, 0.45, 0.3),
-            Quat::from_rotation_arc(Vec3::Y, direction),
-        );
-    } else if returning {
-        art::mesh(w, a, e, 4, 4, Vec3::ZERO, Vec3::splat(0.8), Quat::IDENTITY);
+    let delay = if enemy || g.cast_basic {
+        0.
+    } else if g.champ == 3 && g.spell_slot == 3 {
+        0.8
     } else {
-        art::mesh(
-            w,
-            a,
-            e,
-            1,
-            color,
-            Vec3::ZERO,
-            Vec3::new(
-                if enemy { 0.13 } else { 0.08 },
-                0.08,
-                if pierce { 1.8 } else { 0.8 },
-            ),
-            Quat::from_rotation_arc(Vec3::Z, direction),
-        );
-    }
+        0.16
+    };
+    w.entity_mut(e).insert(
+        Transform::from_translation(pos).with_rotation(Quat::from_rotation_arc(Vec3::Y, direction)),
+    );
     if !enemy {
-        vfx::particle(
-            w,
-            pos,
-            Vec3::ZERO,
-            9,
-            color,
-            Vec2::splat(0.8),
-            Vec2::splat(0.05),
-            0.12,
-            false,
-        );
+        if delay == 0. {
+            league_vfx::emit(
+                w,
+                g.champ,
+                g.spell_slot,
+                "missile",
+                pos,
+                direction,
+                Some(e),
+                2.,
+            );
+        }
+        if g.spell_slot == 4 {
+            league_vfx::emit(w, g.champ, 4, "cast", pos, direction, None, 0.15);
+        }
+    } else {
+        vfx::trail(w, pos, vel, color, false, false);
     }
     g.shots.push(Shot {
         entity: e,
@@ -786,17 +1043,54 @@ fn shot(
         enemy,
         returning,
         stun,
-        life: if enemy { 4. } else { 2. },
-        age: 0.,
+        life: delay
+            + if enemy {
+                4.
+            } else {
+                match (g.champ, g.spell_slot) {
+                    (0, 1) => 0.55,
+                    (0, 3) => 8.,
+                    (3, 0) => 0.45,
+                    (3, 2) => 0.7,
+                    (4, 0) => 0.7,
+                    (5, 2) => 0.42,
+                    _ => 2.,
+                }
+            },
+        age: -delay,
+        champ: g.champ,
+        spell: g.spell_slot,
+        target: if !enemy && (g.cast_basic || matches!((g.champ, g.spell_slot), (3, 3) | (5, 0))) {
+            g.nearest().map(|i| g.enemies[i].model.root)
+        } else {
+            None
+        },
         hits: vec![],
     });
 }
-fn pulse(w: &mut World, _a: &Art, _g: &mut Game, pos: Vec3, r: f32, color: usize, _life: f32) {
-    vfx::burst(w, pos, r, color);
+fn pulse(w: &mut World, _a: &Art, g: &mut Game, pos: Vec3, r: f32, color: usize, _life: f32) {
+    if g.spell_slot < 5 {
+        league_vfx::emit(
+            w,
+            g.champ,
+            g.spell_slot,
+            if g.champ == 4 && g.hammer && g.spell_slot == 0 {
+                "melee"
+            } else {
+                "impact"
+            },
+            pos + Vec3::Y * 0.4,
+            g.cast_dir,
+            None,
+            0.,
+        );
+    } else {
+        vfx::burst(w, pos, r, color);
+    }
 }
 fn field(
     w: &mut World,
-    a: &Art,
+    _a: &Art,
     g: &mut Game,
     pos: Vec3,
     r: f32,
@@ -809,20 +1103,19 @@ fn field(
     color: usize,
 ) {
     let e = art::root(w, pos + Vec3::Y * 0.08);
-    vfx::decal(w, e, r, color, kind);
-    if kind == 1 {
-        for x in [-0.25, 0.25] {
-            art::mesh(
-                w,
-                a,
-                e,
-                3,
-                1,
-                Vec3::new(x, 0.2, 0.),
-                Vec3::new(0.3, 0.4, 0.6),
-                Quat::from_rotation_z(x * 2.),
-            );
-        }
+    if kind == 2 {
+        vfx::decal(w, e, r, color, kind);
+    } else {
+        league_vfx::emit(
+            w,
+            g.champ,
+            g.spell_slot,
+            "field",
+            pos + Vec3::Y * 0.08,
+            g.cast_dir,
+            Some(e),
+            life,
+        );
     }
     g.fields.push(Field {
         entity: e,
@@ -877,6 +1170,7 @@ fn hit(g: &mut Game, i: usize, raw: f32, magic: bool, stun: f32) {
     }
     e.hits += 1;
     if g.champ == 1 && e.hits % 3 == 0 {
+        g.effect_events.push((1, 1, e.pos));
         d += e.max * 0.04;
         e.shred = 4.;
         g.shield = g.shield.max(g.stats.hp * 0.06);

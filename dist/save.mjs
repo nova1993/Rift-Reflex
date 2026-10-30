@@ -1,5 +1,5 @@
 export const DEFAULTS = {
-  movement: "wasd",
+  movement: "league",
   auto: false,
   invertX: false,
   invertY: false,
@@ -45,7 +45,7 @@ export function validateSave(v) {
             r.champ < 6 &&
             Number.isInteger(r.zone) &&
             r.zone >= 0 &&
-            r.zone < 5 &&
+            r.zone < 6 &&
             typeof r.win === "boolean" &&
             Number.isFinite(r.time) &&
             r.time >= 0 &&
@@ -72,6 +72,7 @@ export function validateSave(v) {
     : [];
   return {
     version: 1,
+    characters: validateCharacters(v.characters),
     settings,
     records,
     selection: {
@@ -84,7 +85,7 @@ export function validateSave(v) {
       ),
       zone: Math.max(
         0,
-        Math.min(4, Number.isInteger(v.selection?.zone) ? v.selection.zone : 1),
+        Math.min(5, Number.isInteger(v.selection?.zone) ? v.selection.zone : 5),
       ),
       build: Math.max(
         0,
@@ -95,4 +96,34 @@ export function validateSave(v) {
       ),
     },
   };
+}
+
+export function validateCharacters(value) {
+  const out = {};
+  if (!value || typeof value !== "object") return out;
+  const num = (x, min, max, fallback = 0) =>
+    Number.isInteger(x) ? Math.max(min, Math.min(max, x)) : fallback;
+  const valid = new Set([
+    3089, 4645, 3157, 3031, 3072, 3036, 3142, 6692, 6694, 3068, 3075, 3083,
+    3047, 3006, 3020, 3111,
+  ]);
+  for (let c = 0; c < 6; c++) {
+    let p = value[c];
+    if (!p || typeof p !== "object") continue;
+    out[c] = {
+      level: num(p.level, 1, 50, 1),
+      xp: num(p.xp, 0, 1000),
+      gold: num(p.gold, 0, 1000000, 100),
+      kills: num(p.kills, 0, 100000),
+      items: [...new Set(Array.isArray(p.items) ? p.items : [])]
+        .filter((x) => valid.has(x))
+        .slice(0, 6),
+      ranks: Array.from({ length: 4 }, (_, i) =>
+        num(p.ranks?.[i], 0, 5, i < 3 ? 1 : 0),
+      ),
+      bonuses: Array.from({ length: 7 }, (_, i) => num(p.bonuses?.[i], 0, 100)),
+      explored: num(p.explored, 0, 15),
+    };
+  }
+  return out;
 }

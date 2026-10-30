@@ -243,86 +243,6 @@ pub fn decal(w: &mut World, parent: Entity, r: f32, color: usize, kind: u8) {
         .id();
     w.entity_mut(parent).add_child(e);
 }
-pub fn beam(w: &mut World, start: Vec3, dir: Vec3, length: f32, color: usize, tex: usize) {
-    // A crossed pair of ribbons stays visible from both a low and overhead camera.
-    let quad = w.resource::<VfxAssets>().quad.clone();
-    let mat = material(w, tex, color, 15, 0);
-    let axis = dir.normalize_or_zero();
-    let rot = Quat::from_rotation_arc(Vec3::Y, axis);
-    for roll in [0., PI / 2.] {
-        w.spawn((
-            Mesh3d(quad.clone()),
-            MeshMaterial3d(mat.clone()),
-            Transform::from_translation(start + axis * length * 0.5)
-                .with_rotation(rot * Quat::from_rotation_y(roll))
-                .with_scale(Vec3::new(0.5, length, 1.)),
-            NotShadowCaster,
-            NotShadowReceiver,
-            BeamLife {
-                life: 0.18,
-                max: 0.18,
-                tex,
-                color,
-            },
-        ));
-    }
-}
-#[derive(Component)]
-struct BeamLife {
-    life: f32,
-    max: f32,
-    tex: usize,
-    color: usize,
-}
-pub fn cast(w: &mut World, champ: usize, k: usize, pos: Vec3, dir: Vec3) {
-    let color = match champ {
-        0 => {
-            if k == 3 {
-                12
-            } else {
-                2
-            }
-        }
-        1 | 4 => 2,
-        2 => 4,
-        3 => 5,
-        _ => 3,
-    };
-    particle(
-        w,
-        pos + Vec3::Y * 1.2,
-        Vec3::ZERO,
-        9,
-        color,
-        Vec2::splat(2.),
-        Vec2::splat(0.2),
-        0.22,
-        false,
-    );
-    if (champ == 5 && k == 2) || (champ == 0 && k == 1) {
-        beam(
-            w,
-            pos + Vec3::Y,
-            dir,
-            if champ == 5 { 12. } else { 6. },
-            color,
-            if champ == 5 { 5 } else { 10 },
-        );
-    }
-    if (champ == 1 && k == 2) || (champ == 4 && k == 2) {
-        particle(
-            w,
-            pos + dir * 1.5 + Vec3::Y,
-            dir * 2.,
-            8,
-            color,
-            Vec2::new(4., 2.),
-            Vec2::new(5., 0.1),
-            0.35,
-            false,
-        );
-    }
-}
 pub fn trail(w: &mut World, pos: Vec3, vel: Vec3, color: usize, rocket: bool, returning: bool) {
     let tex = if returning { 8 } else { 0 };
     let size = if rocket { 0.8 } else { 0.35 };
@@ -353,7 +273,7 @@ pub fn trail(w: &mut World, pos: Vec3, vel: Vec3, color: usize, rocket: bool, re
 }
 pub fn clear(w: &mut World) {
     let ids: Vec<Entity> = w
-        .query_filtered::<Entity, Or<(With<Particle>, With<BeamLife>)>>()
+        .query_filtered::<Entity, With<Particle>>()
         .iter(w)
         .collect();
     for e in ids {
@@ -401,14 +321,6 @@ pub fn update(w: &mut World) {
             ((1. - age) * 15.) as u8,
             if p.tex == 6 { (age * 3.99) as u8 } else { 0 },
         ));
-    }
-    for (e, mut b) in w.query::<(Entity, &mut BeamLife)>().iter_mut(w) {
-        b.life -= dt;
-        if b.life <= 0. {
-            dead.push(e);
-        } else {
-            updates.push((e, b.tex, b.color, (b.life / b.max * 15.) as u8, 0));
-        }
     }
     for (e, tex, color, fade, frame) in updates {
         let mat = material(w, tex, color, fade, frame);

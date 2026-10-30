@@ -4,7 +4,6 @@ struct LoadedModel {
     scene: Handle<Scene>,
     graph: Handle<AnimationGraph>,
     nodes: Vec<AnimationNodeIndex>,
-    durations: Vec<f32>,
 }
 #[derive(Resource)]
 struct ModelBank {
@@ -72,22 +71,12 @@ fn update_models(w: &mut World) {
             .get(&bank.handles[i])
             .map(|x| (x.scenes.first().cloned(), x.animations.clone()));
         if let Some((Some(scene), clips)) = loaded {
-            let durations = clips
-                .iter()
-                .map(|h| {
-                    w.resource::<Assets<AnimationClip>>()
-                        .get(h)
-                        .map(|c| c.duration())
-                        .unwrap_or(1.)
-                })
-                .collect();
             let (graph, nodes) = AnimationGraph::from_clips(clips);
             let graph = w.resource_mut::<Assets<AnimationGraph>>().add(graph);
             bank.loaded[i] = Some(LoadedModel {
                 scene,
                 graph,
                 nodes,
-                durations,
             });
         }
     }
@@ -105,7 +94,7 @@ fn update_models(w: &mut World) {
             continue;
         }
         let index = if e.boss {
-            [4, 6, 7, 8, 4][g.zone]
+            [4, 6, 7, 8, 4, 8][g.zone]
         } else if e.kind == 1 {
             10
         } else if e.kind == 2 {
@@ -153,7 +142,9 @@ fn update_models(w: &mut World) {
                     g.cast_clip
                 } else {
                     let base = if g.moving { 2 } else { 1 };
-                    if g.champ == 4 && !g.hammer {
+                    if g.champ == 0 && g.rocket {
+                        base + 6
+                    } else if g.champ == 4 && !g.hammer {
                         base + 5
                     } else {
                         base
@@ -178,17 +169,24 @@ fn update_models(w: &mut World) {
                 .is_none_or(|v| v.0 != desired || (hero && g.cast_timer > 0. && v.1 != serial))
             {
                 if let Some(mut player) = w.get_mut::<AnimationPlayer>(id) {
-                    player.stop_all();
-                    let animation = player.play(a.model.nodes[desired]);
+                    // Start at the original clip rate: windup and recovery are not
+                    // the same thing. Compressing a two-second clip into 0.38s
+                    // caused the violent snapping visible in the old build.
+                    player.resume_all();
+                }
+                let mut transitions = w.entity_mut(id).take::<AnimationTransitions>().unwrap_or_default();
+                if let Some(mut player) = w.get_mut::<AnimationPlayer>(id) {
+                    let animation = transitions.play(&mut player, a.model.nodes[desired], std::time::Duration::from_millis(if hero && g.cast_timer > 0. { 65 } else { 140 }));
                     if hero && g.cast_timer > 0. {
-                        animation.set_speed(a.model.durations[desired] / g.cast_timer.max(0.1));
+                        animation.set_speed(if g.cast_basic { g.stats.attack_speed.min(2.2) } else { 1. });
                     } else {
-                        animation.repeat();
+                        animation.repeat().set_speed(if (hero && g.moving) || (!hero && desired == 2) { (g.stats.speed / 3.4).clamp(0.7, 1.8) } else { 1. });
                     }
                 }
                 w.entity_mut(id).insert((
                     AnimationGraphHandle(a.model.graph),
                     ActiveAnimation(desired, serial),
+                    transitions,
                 ));
             }
             if let Some(mut player) = w.get_mut::<AnimationPlayer>(id) {
@@ -203,3 +201,4 @@ fn update_models(w: &mut World) {
     w.insert_resource(bank);
     w.insert_resource(g);
 }
+
