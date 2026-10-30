@@ -264,7 +264,7 @@ fn main() {
             brightness: 320.,
             ..default()
         })
-        .add_plugins(DefaultPlugins.set(WindowPlugin {
+        .add_plugins(DefaultPlugins.set(AssetPlugin { meta_check: bevy::asset::AssetMetaCheck::Never, ..default() }).set(WindowPlugin {
             primary_window: Some(Window {
                 title: "Arcane Survivors".into(),
                 canvas: Some("#game".into()),

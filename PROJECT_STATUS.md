@@ -32,3 +32,5 @@ Reuse .openai/hosting.json project_id appgprj_6ae4483b5064819193effd6e4d616a60. 
 Task-local Rust toolchain: ../../work/rust-tools/{cargo,rustup}; CARGO_TARGET_DIR ../../work/rust-target. wasm-bindgen binary under ../../work/rust-tools/wasm-bindgen-0.2.108-x86_64-pc-windows-msvc. ../../work/build-arcane.ps1 configures local environment. Public build.ps1 uses conventional toolchain installation.
 
 Preview server port4173 is running from serve.mjs. The user is actively trying preview tabs; do not reload or end their current run. Use a separately identified QA tab. A browser tab's current state may have changed because the user is playing it; inspect before mutating it.
+
+Live publication correction: the first production check exposed SPA fallback responses for optional Bevy .meta requests. AssetPlugin now disables optional metadata checks because this build ships only final assets. Rebuild/republication and live verification follow.
