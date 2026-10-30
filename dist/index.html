@@ -9,9 +9,9 @@
     <meta name="theme-color" content="#07121b" />
     <meta
       name="description"
-      content="Choose a League champion. Survive Piltover and Zaun. A 3D browser survivor fan game with champion-specific abilities and four build paths."
+      content="Practice League-style movement and dodge original champion skillshots on Summoner’s Rift."
     />
-    <title>Arcane Survivors</title>
+    <title>Rift Reflex — League Dodge Trainer</title>
     <link rel="icon" href="assets/champion-Jinx.png" />
     <link rel="stylesheet" href="style.css" />
   </head>
@@ -20,8 +20,8 @@
     <div id="vignette"></div>
     <div id="boot">
       <div class="emblem">◈</div>
-      <p class="eyebrow">PILTOVER & ZAUN</p>
-      <h1>ARCANE<br /><span>SURVIVORS</span></h1>
+      <p class="eyebrow">SUMMONER’S RIFT</p>
+      <h1>RIFT<br /><span>REFLEX</span></h1>
       <p id="bootText">Loading the Rift engine…</p>
       <div class="loading-track"><i id="bootProgress"></i></div>
       <small id="bootDetail">Rust · Bevy · WebGPU</small
@@ -29,8 +29,8 @@
     </div>
     <main id="menu" hidden>
       <header>
-        <a class="brand" href="#" aria-label="Arcane Survivors home"
-          ><b>◈</b> ARCANE <span>SURVIVORS</span></a
+        <a class="brand" href="#" aria-label="Rift Reflex home"
+          ><b>◈</b> RIFT <span>REFLEX</span></a
         >
         <nav>
           <button class="nav active" id="playTab">PLAY</button
@@ -57,32 +57,32 @@
             <h1 id="heroName">JINX</h1>
             <div class="menu-spells" id="menuSpells"></div>
             <div class="build-heading">
-              <span>BUILD PATH</span><small id="buildDetail"></small>
+              <span>DIFFICULTY</span><small id="buildDetail"></small>
             </div>
             <div id="builds" class="builds"></div>
             <p class="muted small">
-              Your starting specialty. Items and upgrades shape the rest.
+              Read the cast. Make a short click. Keep your streak alive.
             </p>
           </div>
         </section>
         <section class="panel location-panel">
-          <p class="eyebrow">02 / YOUR BATTLEGROUND</p>
-          <h2>LOCATION</h2>
+          <p class="eyebrow">02 / YOUR TRAINING</p>
+          <h2>CHOOSE A DRILL</h2>
           <div id="locations"></div>
           <div id="zoneIntel"></div>
           <label class="run-select"
-            >ADVENTURE<select id="duration">
-              <option value="0">Open world · saved champion</option>
-              <option value="180">Survivor · boss at 3:00</option>
-              <option value="60">Quick run · boss at 1:00</option>
+            >SESSION LENGTH<select id="duration">
+              <option value="60">60 seconds · quick practice</option>
+              <option value="90" selected>90 seconds · standard drill</option>
+              <option value="180">3 minutes · endurance</option>
             </select></label
           ><button id="startBtn" class="primary" disabled>
-            ENTER THE LANES <span>→</span>
+            START TRAINING <span>→</span>
           </button>
         </section>
       </div>
       <footer>
-        <span>UNOFFICIAL FAN GAME <i>•</i> FIRST PLAYABLE EDITION</span
+        <span>UNOFFICIAL LEAGUE FAN TRAINER <i>•</i> RIFT REFLEX</span
         ><span id="saveStatus">Records saved on this browser</span
         ><button id="creditsBtn">CREDITS</button>
       </footer>
@@ -153,6 +153,6 @@
     </div>
     <div id="tooltip" role="tooltip" hidden></div>
     <input id="importSave" type="file" accept="application/json,.json" hidden />
-    <script type="module" src="app.js"></script>
+    <script type="module" src="trainer.js"></script>
   </body>
 </html>

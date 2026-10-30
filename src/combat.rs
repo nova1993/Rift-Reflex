@@ -823,8 +823,8 @@ fn update_camera(w: &mut World, g: &mut Game, inp: &Input, dt: f32) {
     if let Some(id) = g.camera {
         let menu = g.mode == 0;
         let zoom = inp.zoom.clamp(5., 30.);
-        let yaw = if menu { inp.yaw + 0.25 } else { inp.yaw };
-        let target = g.pos + Vec3::Y * if menu { 1.2 } else { 0.7 };
+        let yaw = if g.drill.is_some() { dodge::CAMERA_YAW } else if menu { inp.yaw + 0.25 } else { inp.yaw };
+        let target = if g.drill.is_some() { dodge::CENTER + Vec3::Y*0.6 } else { g.pos + Vec3::Y * if menu { 1.2 } else { 0.7 } };
         let pitch = if menu {
             (inp.pitch - 0.36).clamp(0.08, 1.1)
         } else {
@@ -906,6 +906,6 @@ fn publish(w: &World, g: &mut Game) {
         .find(|e| e.boss)
         .map(|e| json!({"hp":e.hp.max(0.),"max":e.max}));
     let s = g.stats;
-    send_state(&json!({"expedition":g.expedition,"explored":g.explored,"bonuses":g.bonuses,"mode":(["menu","play","upgrade","paused","dead","win"][g.mode as usize]),"champ":g.champ,"zone":g.zone,"build":g.build,"time":g.time,"duration":g.duration,"hp":g.hp,"maxhp":s.hp,"mana":g.mana,"shield":g.shield,"level":g.level,"xp":g.xp,"need":g.need(),"kills":g.kills,"gold":g.gold,"ranks":g.rank,"cooldowns":g.cd,"items":g.inventory,"choices":g.choices,"stats":{"ad":s.ad,"ap":s.ap,"armor":s.armor,"mr":s.mr,"haste":s.haste,"crit":s.crit,"lethality":s.lethality,"speed":s.speed},"pos":[g.pos.x,g.pos.z],"enemies":enemies,"bars":bars,"numbers":nums,"boss":boss,"rocket":g.rocket,"hammer":g.hammer,"message":g.message,"events":g.events,"modelReady":g.model_ready && league_vfx::ready(w,g.champ) && (g.zone!=5 || rift::ready(w))}).to_string());
+    send_state(&json!({"drill":dodge::state(g),"expedition":g.expedition,"explored":g.explored,"bonuses":g.bonuses,"mode":(["menu","play","upgrade","paused","dead","win"][g.mode as usize]),"champ":g.champ,"zone":g.zone,"build":g.build,"time":g.time,"duration":g.duration,"hp":g.hp,"maxhp":s.hp,"mana":g.mana,"shield":g.shield,"level":g.level,"xp":g.xp,"need":g.need(),"kills":g.kills,"gold":g.gold,"ranks":g.rank,"cooldowns":g.cd,"items":g.inventory,"choices":g.choices,"stats":{"ad":s.ad,"ap":s.ap,"armor":s.armor,"mr":s.mr,"haste":s.haste,"crit":s.crit,"lethality":s.lethality,"speed":s.speed},"pos":[g.pos.x,g.pos.z],"enemies":enemies,"bars":bars,"numbers":nums,"boss":boss,"rocket":g.rocket,"hammer":g.hammer,"message":g.message,"events":g.events,"modelReady":g.model_ready && league_vfx::ready(w,g.champ) && (g.zone!=5 || rift::ready(w))}).to_string());
     g.events.clear();
 }

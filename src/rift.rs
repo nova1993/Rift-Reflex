@@ -30,6 +30,43 @@ impl Navigation {
     fn open(&self, i: usize) -> bool {
         self.flags.get(i).is_some_and(|v| v & 2 == 0)
     }
+    fn walkable(&self, p: Vec3) -> bool {
+        self.index(p).is_some_and(|i| self.open(i))
+    }
+    pub fn line_clear(&self, a: Vec3, b: Vec3) -> bool {
+        let n = ((b - a).with_y(0.).length() / 0.12).ceil().max(1.) as usize;
+        (0..=n).all(|i| {
+            let p = a.lerp(b, i as f32 / n as f32);
+            [
+                Vec3::ZERO,
+                Vec3::X * 0.13,
+                Vec3::NEG_X * 0.13,
+                Vec3::Z * 0.13,
+                Vec3::NEG_Z * 0.13,
+            ]
+            .into_iter()
+            .all(|offset| self.walkable(p + offset))
+        })
+    }
+    pub fn slide(&self, from: Vec3, mut to: Vec3) -> Vec3 {
+        let clear = |a: Vec3, b: Vec3| {
+            let n = ((b - a).with_y(0.).length() / 0.12).ceil().max(1.) as usize;
+            (1..=n).all(|i| self.walkable(a.lerp(b, i as f32 / n as f32)))
+        };
+        if !clear(from, to) {
+            let x = Vec3::new(to.x, from.y, from.z);
+            let z = Vec3::new(from.x, from.y, to.z);
+            to = if clear(from, x) {
+                x
+            } else if clear(from, z) {
+                z
+            } else {
+                from
+            };
+        }
+        to.y = self.height(to);
+        to
+    }
     pub fn point(&self, i: usize) -> Vec3 {
         Vec3::new(
             (self.origin[0] + (i % self.width) as f32 * self.cell_size + self.cell_size * 0.5
@@ -144,6 +181,9 @@ impl Navigation {
     }
     pub fn path(&self, start: Vec3, mut end: Vec3) -> VecDeque<Vec3> {
         self.snap(&mut end);
+        if self.line_clear(start, end) {
+            return VecDeque::from([end]);
+        }
         let (Some(a), Some(b)) = (self.index(start), self.index(end)) else {
             return VecDeque::new();
         };
@@ -182,7 +222,24 @@ impl Navigation {
             i = prev[i];
         }
         path.push_back(end);
-        path
+        let points: Vec<_> = path.into_iter().collect();
+        let mut smooth = VecDeque::new();
+        let mut anchor = start;
+        let mut i = 0;
+        while i < points.len() {
+            let mut far = i;
+            for j in i + 1..points.len() {
+                if self.line_clear(anchor, points[j]) {
+                    far = j
+                } else {
+                    break;
+                }
+            }
+            anchor = points[far];
+            smooth.push_back(anchor);
+            i = far + 1;
+        }
+        smooth
     }
     pub fn flow(&self, target: Vec3) -> Vec<u32> {
         let mut distance = vec![u32::MAX; self.flags.len()];

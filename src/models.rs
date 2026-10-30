@@ -137,7 +137,8 @@ fn update_models(w: &mut World) {
         }
         if let Some(a) = actor {
             let hero = g.hero.as_ref().is_some_and(|h| h.root == a.owner);
-            let mut desired = if hero {
+            let trainer = w.get::<dodge::Caster>(a.owner).map(|c|(c.clip,c.idle,c.casting));
+            let mut desired = if let Some((clip,idle,casting))=trainer {if casting {clip}else{idle}} else if hero {
                 if g.cast_timer > 0. {
                     g.cast_clip
                 } else {
@@ -180,7 +181,7 @@ fn update_models(w: &mut World) {
                     if hero && g.cast_timer > 0. {
                         animation.set_speed(if g.cast_basic { g.stats.attack_speed.min(2.2) } else { 1. });
                     } else {
-                        animation.repeat().set_speed(if (hero && g.moving) || (!hero && desired == 2) { (g.stats.speed / 3.4).clamp(0.7, 1.8) } else { 1. });
+                        if trainer.is_some_and(|c|c.2) { animation.set_speed(1.); }else{animation.repeat().set_speed(if (hero && g.moving) || (!hero && desired == 2) { (g.stats.speed / 3.4).clamp(0.7, 1.8) } else { 1. });}
                     }
                 }
                 w.entity_mut(id).insert((
@@ -190,6 +191,7 @@ fn update_models(w: &mut World) {
                 ));
             }
             if let Some(mut player) = w.get_mut::<AnimationPlayer>(id) {
+                if hero && g.moving && g.cast_timer<=0. {if let Some(animation)=player.animation_mut(a.model.nodes[desired]){animation.set_speed((g.velocity.length()/3.4).clamp(0.5,1.8));}}
                 if g.mode == 0 || g.mode == 1 {
                     player.resume_all();
                 } else {

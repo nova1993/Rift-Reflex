@@ -1,4 +1,6 @@
 mod art;
+mod dodge;
+mod dodge_rules;
 mod environment;
 mod league_vfx;
 mod rift;
@@ -42,6 +44,9 @@ struct Input {
     quality: u32,
     progress: Option<Progress>,
     world_target: Option<[f32; 2]>,
+    training: bool,
+    difficulty: usize,
+    pattern: usize,
 }
 #[derive(Default, Deserialize)]
 #[serde(default)]
@@ -118,6 +123,7 @@ struct Number {
 }
 #[derive(Resource)]
 struct Game {
+    drill: Option<dodge::Drill>,
     mode: u8,
     champ: usize,
     zone: usize,
@@ -192,6 +198,7 @@ struct Game {
 impl Default for Game {
     fn default() -> Self {
         Self {
+            drill: None,
             mode: 0,
             champ: 0,
             zone: 1,
@@ -425,6 +432,7 @@ fn reset(
     play: bool,
     duration: f32,
 ) {
+    dodge::clear(w, g);
     clear(w, g);
     let (cam, clock) = (g.camera, g.clock);
     *g = Game::default();
@@ -525,6 +533,9 @@ fn tick(w: &mut World) {
                 true,
                 inp.duration,
             );
+            if inp.training {
+                dodge::start(w, &mut g, &inp);
+            }
             if g.expedition {
                 if let Some(p) = inp.progress.as_ref() {
                     g.level = p.level.clamp(1, 50);
@@ -592,6 +603,12 @@ fn tick(w: &mut World) {
                 g.mode = 1;
             }
         }
+        "stop" => {
+            g.target = None;
+            g.path.clear();
+            g.velocity = Vec3::ZERO;
+            g.moving = false;
+        }
         "pick" => {
             if g.mode == 2 && inp.arg >= 0 && (inp.arg as usize) < g.choices.len() {
                 let pick = g.choices[inp.arg as usize];
@@ -627,7 +644,10 @@ fn tick(w: &mut World) {
         _ => {}
     }
     if g.mode == 1 {
-        if (g.zone == 5 && !rift::ready(w)) || !league_vfx::ready(w, g.champ) {
+        if (g.zone == 5 && !rift::ready(w))
+            || !league_vfx::ready(w, g.champ)
+            || (g.drill.is_some() && !dodge::ready(w))
+        {
             w.insert_resource(g);
             return;
         }
@@ -649,9 +669,14 @@ fn tick(w: &mut World) {
             *c = (*c - dt).max(0.);
         }
         if let (Some(nav), Some(t)) = (&g.nav, inp.world_target) {
-            let target = Vec3::new(t[0], 0., t[1]);
+            let target = if g.drill.is_some() {
+                dodge::constrain(&g, Vec3::new(t[0], 0., t[1]))
+            } else {
+                Vec3::new(t[0], 0., t[1])
+            };
             g.target = Some(target);
             g.path = nav.path(g.pos, target);
+            g.target = g.path.back().copied();
         }
         if let Some(t) = inp.target {
             if let Some(cam) = g.camera.and_then(|c| w.get::<Transform>(c)) {
@@ -663,8 +688,15 @@ fn tick(w: &mut World) {
                     } else {
                         Some(cam.translation + d * (-cam.translation.y / d.y))
                     };
+                    if g.drill.is_some() {
+                        g.target = g.target.map(|p| dodge::constrain(&g, p));
+                    }
                     if let (Some(nav), Some(target)) = (&g.nav, g.target) {
                         g.path = nav.path(g.pos, target);
+                        g.target = g.path.back().copied();
+                    }
+                    if let Some(target) = g.target {
+                        dodge::click(w, &mut g, target);
                     }
                 }
             }
@@ -680,20 +712,30 @@ fn tick(w: &mut World) {
                 };
             }
         }
+        let previous_pos = g.pos;
         let mut mv = Vec3::new(inp.mx, 0., inp.mz);
+        let mut waypoint = None;
         if mv.length_squared() > 0.01 {
             g.target = None;
             g.path.clear();
             mv = Quat::from_rotation_y(inp.yaw) * mv.normalize_or_zero();
-        } else if let Some(t) = g.path.front().copied().or(g.target) {
-            let d = (t - g.pos).with_y(0.);
-            if d.length() < 0.2 && !g.path.is_empty() {
+        } else {
+            while g
+                .path
+                .front()
+                .is_some_and(|p| (*p - g.pos).with_y(0.).length() < 0.04)
+            {
                 g.path.pop_front();
             }
-            if d.length() < 0.18 && g.path.is_empty() {
-                g.target = None;
-            } else {
-                mv = d.normalize_or_zero();
+            if let Some(t) = g.path.front().copied().or(g.target) {
+                let d = (t - g.pos).with_y(0.);
+                if d.length() < 0.025 {
+                    g.target = None;
+                    g.path.clear();
+                } else {
+                    mv = d.normalize_or_zero();
+                    waypoint = Some(t);
+                }
             }
         }
         let locked = g.attack_windup.is_some() || (g.cast_timer > 0.18 && !g.cast_basic);
@@ -701,236 +743,263 @@ fn tick(w: &mut World) {
             mv = Vec3::ZERO;
         }
         let speed = g.stats.speed * if g.excited > 0. { 1.4 } else { 1. };
-        g.velocity = g.velocity.lerp(mv * speed, 1. - (-dt * 24.).exp());
-        g.moving = g.velocity.length_squared() > 0.025;
+        g.velocity = mv * speed;
+        if mv.length_squared() > 0.001 {
+            let mut next = g.pos + g.velocity * dt;
+            if let Some(t) = waypoint {
+                let p = dodge_rules::step_toward([g.pos.x, g.pos.z], [t.x, t.z], speed * dt);
+                next.x = p[0];
+                next.z = p[1];
+            }
+            if g.drill.is_some() {
+                next = dodge::constrain(&g, next);
+            }
+            if let Some(nav) = &g.nav {
+                g.pos = nav.slide(g.pos, next);
+            } else {
+                g.pos = next;
+                let obs = g.obstacles.clone();
+                resolve(&mut g.pos, &obs, None);
+            }
+        }
+        g.velocity = (g.pos - previous_pos).with_y(0.) / dt.max(0.0001);
+        g.moving = g.velocity.length_squared() > 0.01;
         if g.moving {
             g.dir = g.velocity.normalize_or_zero();
-            g.pos += g.velocity * dt;
-            let obs = g.obstacles.clone();
-            resolve(&mut g.pos, &obs, g.nav.as_deref());
         }
         g.history.push((g.time, g.pos, g.hp));
         while g.history.first().is_some_and(|p| g.time - p.0 > 4.2) {
             g.history.remove(0);
         }
-        if inp.cmd == "cast" {
-            cast(w, &a, &mut g, inp.arg.clamp(0, 5) as usize, true);
-        }
-        if inp.auto && g.nearest().is_some() {
-            for k in 0..4 {
-                if (g.champ == 0 && k == 0) || (g.champ == 1 && k == 1) || (g.champ == 4 && k == 3)
-                {
-                    continue;
-                }
-                if g.cd[k] <= 0. && g.rank[k] > 0 {
-                    cast(w, &a, &mut g, k, false);
-                }
+        if g.drill.is_some() {
+            if inp.cmd == "cast" && inp.arg == 5 {
+                dodge::flash(w, &a, &mut g);
             }
-        }
-        let sanctuary = g.expedition && Vec2::new(g.pos.x + 62.76, g.pos.z + 62.92).length() < 7.;
-        if sanctuary {
-            g.hp = (g.hp + g.stats.hp * dt * 0.1).min(g.stats.hp);
-            g.mana = (g.mana + 60. * dt).min(400.);
-        }
-        if g.expedition {
-            for (n, point) in [
-                Vec3::new(-62.76, 0., -62.92),
-                Vec3::ZERO,
-                Vec3::new(-18., 0., 19.),
-                Vec3::new(61., 0., 61.),
-            ]
-            .into_iter()
-            .enumerate()
-            {
-                if g.explored & (1 << n) == 0 && (g.pos - point).with_y(0.).length() < 9. {
-                    g.explored |= 1 << n;
-                    g.gold += 75;
-                    g.xp += 15;
-                    g.message = format!(
-                        "Discovered {} · +75 gold",
-                        [
-                            "Blue Sanctuary",
-                            "Mid Lane",
-                            "River Crossing",
-                            "Red Citadel"
-                        ][n]
-                    );
-                    g.events.push("discovery".into());
-                }
+            dodge::tick(w, &a, &mut g, dt);
+        } else {
+            if inp.cmd == "cast" {
+                cast(w, &a, &mut g, inp.arg.clamp(0, 5) as usize, true);
             }
-        }
-        if g.spawn <= 0. && g.enemies.len() < if g.expedition { 30 } else { 85 } && !sanctuary {
-            let wave = 1 + (g.time / 35.) as usize;
-            for _ in 0..wave.min(4) {
-                spawn_enemy(w, &a, &mut g, false);
-            }
-            g.spawn = if g.expedition {
-                3.
-            } else {
-                (1.3 - g.time * 0.003).max(0.4)
-            };
-        }
-        if g.time >= g.duration && !g.boss_spawned {
-            g.boss_spawned = true;
-            spawn_enemy(w, &a, &mut g, true);
-            g.message = "DISTRICT BOSS — defeat it to escape".into();
-            g.events.push("boss".into());
-        }
-        update_dash(w, &a, &mut g, dt);
-        if g.attack <= 0. && g.cast_timer <= 0. && g.attack_windup.is_none() {
-            if let Some(i) = g.nearest() {
-                let pos = g.enemies[i].pos;
-                let range = if g.champ == 1 || g.champ == 2 || (g.champ == 4 && g.hammer) {
-                    3.1
-                } else {
-                    6.5
-                };
-                if pos.distance(g.pos) < range {
+            if inp.auto && g.nearest().is_some() {
+                for k in 0..4 {
+                    if (g.champ == 0 && k == 0)
+                        || (g.champ == 1 && k == 1)
+                        || (g.champ == 4 && k == 3)
                     {
-                        g.cast_timer = 0.6 / g.stats.attack_speed.max(0.6);
-                        g.cast_basic = true;
-                        g.cast_clip = if g.champ == 4 && !g.hammer {
-                            5
-                        } else if g.champ == 0 && g.rocket {
-                            6
-                        } else {
-                            0
-                        };
-                        g.cast_dir = (pos - g.pos).normalize_or_zero();
-                        g.anim_serial += 1;
-                        g.attack_windup = Some((
-                            0.22 / g.stats.attack_speed.max(0.6),
-                            g.enemies[i].model.root,
-                        ));
-                        g.attack = 0.9 / g.stats.attack_speed.max(0.6);
+                        continue;
+                    }
+                    if g.cd[k] <= 0. && g.rank[k] > 0 {
+                        cast(w, &a, &mut g, k, false);
                     }
                 }
             }
-        }
-        if let Some((mut wait, target)) = g.attack_windup.take() {
-            wait -= dt;
-            if wait > 0. {
-                g.attack_windup = Some((wait, target));
-            } else if let Some(i) = g
-                .enemies
-                .iter()
-                .position(|e| e.model.root == target && e.hp > 0.)
-            {
-                let pos = g.enemies[i].pos;
-                let range = if g.champ == 1 || g.champ == 2 || (g.champ == 4 && g.hammer) {
-                    3.1
+            let sanctuary =
+                g.expedition && Vec2::new(g.pos.x + 62.76, g.pos.z + 62.92).length() < 7.;
+            if sanctuary {
+                g.hp = (g.hp + g.stats.hp * dt * 0.1).min(g.stats.hp);
+                g.mana = (g.mana + 60. * dt).min(400.);
+            }
+            if g.expedition {
+                for (n, point) in [
+                    Vec3::new(-62.76, 0., -62.92),
+                    Vec3::ZERO,
+                    Vec3::new(-18., 0., 19.),
+                    Vec3::new(61., 0., 61.),
+                ]
+                .into_iter()
+                .enumerate()
+                {
+                    if g.explored & (1 << n) == 0 && (g.pos - point).with_y(0.).length() < 9. {
+                        g.explored |= 1 << n;
+                        g.gold += 75;
+                        g.xp += 15;
+                        g.message = format!(
+                            "Discovered {} · +75 gold",
+                            [
+                                "Blue Sanctuary",
+                                "Mid Lane",
+                                "River Crossing",
+                                "Red Citadel"
+                            ][n]
+                        );
+                        g.events.push("discovery".into());
+                    }
+                }
+            }
+            if g.spawn <= 0. && g.enemies.len() < if g.expedition { 30 } else { 85 } && !sanctuary {
+                let wave = 1 + (g.time / 35.) as usize;
+                for _ in 0..wave.min(4) {
+                    spawn_enemy(w, &a, &mut g, false);
+                }
+                g.spawn = if g.expedition {
+                    3.
                 } else {
-                    6.5
+                    (1.3 - g.time * 0.003).max(0.4)
                 };
-                g.spell_slot = if g.champ == 0 && g.rocket { 0 } else { 4 };
-                let mut dmg = g.stats.ad;
-                g.attack_count += 1;
-                let critical = g.rand() < g.stats.crit;
-                if critical {
-                    dmg *= if g.inventory.contains(&3031) {
-                        2.1
+            }
+            if g.time >= g.duration && !g.boss_spawned {
+                g.boss_spawned = true;
+                spawn_enemy(w, &a, &mut g, true);
+                g.message = "DISTRICT BOSS — defeat it to escape".into();
+                g.events.push("boss".into());
+            }
+            update_dash(w, &a, &mut g, dt);
+            if g.attack <= 0. && g.cast_timer <= 0. && g.attack_windup.is_none() {
+                if let Some(i) = g.nearest() {
+                    let pos = g.enemies[i].pos;
+                    let range = if g.champ == 1 || g.champ == 2 || (g.champ == 4 && g.hammer) {
+                        3.1
                     } else {
-                        1.75
+                        6.5
                     };
+                    if pos.distance(g.pos) < range {
+                        {
+                            g.cast_timer = 0.6 / g.stats.attack_speed.max(0.6);
+                            g.cast_basic = true;
+                            g.cast_clip = if g.champ == 4 && !g.hammer {
+                                5
+                            } else if g.champ == 0 && g.rocket {
+                                6
+                            } else {
+                                0
+                            };
+                            g.cast_dir = (pos - g.pos).normalize_or_zero();
+                            g.anim_serial += 1;
+                            g.attack_windup = Some((
+                                0.22 / g.stats.attack_speed.max(0.6),
+                                g.enemies[i].model.root,
+                            ));
+                            g.attack = 0.9 / g.stats.attack_speed.max(0.6);
+                        }
+                    }
                 }
-                if g.champ == 3 && (g.attack_count % 6 == 0 || g.enemies[i].stun > 0.) {
-                    dmg *= 1.9;
-                }
-                if g.empowered {
-                    dmg += if g.champ == 2 || g.champ == 5 {
-                        50. + g.stats.ap * 0.6
+            }
+            if let Some((mut wait, target)) = g.attack_windup.take() {
+                wait -= dt;
+                if wait > 0. {
+                    g.attack_windup = Some((wait, target));
+                } else if let Some(i) = g
+                    .enemies
+                    .iter()
+                    .position(|e| e.model.root == target && e.hp > 0.)
+                {
+                    let pos = g.enemies[i].pos;
+                    let range = if g.champ == 1 || g.champ == 2 || (g.champ == 4 && g.hammer) {
+                        3.1
                     } else {
-                        g.stats.ad * 0.6
+                        6.5
                     };
-                    g.empowered = false;
+                    g.spell_slot = if g.champ == 0 && g.rocket { 0 } else { 4 };
+                    let mut dmg = g.stats.ad;
+                    g.attack_count += 1;
+                    let critical = g.rand() < g.stats.crit;
+                    if critical {
+                        dmg *= if g.inventory.contains(&3031) {
+                            2.1
+                        } else {
+                            1.75
+                        };
+                    }
+                    if g.champ == 3 && (g.attack_count % 6 == 0 || g.enemies[i].stun > 0.) {
+                        dmg *= 1.9;
+                    }
+                    if g.empowered {
+                        dmg += if g.champ == 2 || g.champ == 5 {
+                            50. + g.stats.ap * 0.6
+                        } else {
+                            g.stats.ad * 0.6
+                        };
+                        g.empowered = false;
+                    }
+                    if g.champ == 0 && g.rocket && g.mana > 3. {
+                        g.mana -= 3.;
+                        dmg *= 1.15;
+                    }
+                    let atk = g.pos + Vec3::Y * 1.2;
+                    if range < 4. {
+                        league_vfx::emit(
+                            w,
+                            g.champ,
+                            4,
+                            if g.champ == 4 { "melee" } else { "cast" },
+                            g.pos + Vec3::Y,
+                            g.cast_dir,
+                            None,
+                            0.,
+                        );
+                        hit(&mut g, i, dmg, false, 0.);
+                        pulse(w, &a, &mut g, pos, 1.3, if critical { 5 } else { 2 }, 0.22);
+                    } else {
+                        let dir = (pos + Vec3::Y - atk).normalize_or_zero();
+                        let r = if g.champ == 0 && g.rocket { 2.2 } else { 0. };
+                        let magic = g.champ == 5;
+                        shot(
+                            w,
+                            &a,
+                            &mut g,
+                            atk,
+                            dir * 24.,
+                            dmg,
+                            magic,
+                            if magic { 2 } else { 5 },
+                            r,
+                            false,
+                            false,
+                            false,
+                            0.,
+                        );
+                    }
+                    g.attack = 0.72
+                        / (g.stats.attack_speed
+                            * if g.excited > 0. { 1.6 } else { 1. }
+                            * if g.champ == 4 && g.buff > 0. { 2.4 } else { 1. }
+                            * if g.champ == 0 && !g.rocket { 1.35 } else { 1. });
+                    g.attacking = true;
                 }
-                if g.champ == 0 && g.rocket && g.mana > 3. {
-                    g.mana -= 3.;
-                    dmg *= 1.15;
+            }
+            update_combat(w, &a, &mut g, dt);
+            for (champ, slot, pos) in g.effect_events.drain(..) {
+                league_vfx::emit(
+                    w,
+                    champ,
+                    slot,
+                    "impact",
+                    pos + Vec3::Y * 0.2,
+                    Vec3::Y,
+                    None,
+                    0.,
+                );
+            }
+            if g.inventory.contains(&3068) && ((g.time * 2.) as u32 != ((g.time - dt) * 2.) as u32)
+            {
+                let (pos, dmg) = (g.pos, 12. + g.stats.hp * 0.012);
+                aoe(&mut g, pos, 3.2, dmg, true, 0.);
+            }
+            if g.mode == 1 && g.xp >= g.need() {
+                g.xp -= g.need();
+                g.level += 1;
+                if g.level == 6 {
+                    g.rank[3] = 1;
                 }
-                let atk = g.pos + Vec3::Y * 1.2;
-                if range < 4. {
-                    league_vfx::emit(
-                        w,
-                        g.champ,
-                        4,
-                        if g.champ == 4 { "melee" } else { "cast" },
-                        g.pos + Vec3::Y,
-                        g.cast_dir,
-                        None,
-                        0.,
-                    );
-                    hit(&mut g, i, dmg, false, 0.);
-                    pulse(w, &a, &mut g, pos, 1.3, if critical { 5 } else { 2 }, 0.22);
-                } else {
-                    let dir = (pos + Vec3::Y - atk).normalize_or_zero();
-                    let r = if g.champ == 0 && g.rocket { 2.2 } else { 0. };
-                    let magic = g.champ == 5;
-                    shot(
-                        w,
-                        &a,
-                        &mut g,
-                        atk,
-                        dir * 24.,
-                        dmg,
-                        magic,
-                        if magic { 2 } else { 5 },
-                        r,
-                        false,
-                        false,
-                        false,
-                        0.,
-                    );
+                g.recompute();
+                g.mode = 2;
+                let mut pool: Vec<usize> = (0..4)
+                    .filter(|i| g.rank[*i] < 5 && (*i < 3 || g.level >= 6))
+                    .collect();
+                pool.extend(4..11);
+                let mut choices = vec![];
+                for _ in 0..3 {
+                    let i = (g.rand() * pool.len() as f32) as usize;
+                    choices.push(pool.remove(i.min(pool.len() - 1)));
                 }
-                g.attack = 0.72
-                    / (g.stats.attack_speed
-                        * if g.excited > 0. { 1.6 } else { 1. }
-                        * if g.champ == 4 && g.buff > 0. { 2.4 } else { 1. }
-                        * if g.champ == 0 && !g.rocket { 1.35 } else { 1. });
-                g.attacking = true;
+                g.choices = choices;
+                g.events.push("level".into());
             }
-        }
-        update_combat(w, &a, &mut g, dt);
-        for (champ, slot, pos) in g.effect_events.drain(..) {
-            league_vfx::emit(
-                w,
-                champ,
-                slot,
-                "impact",
-                pos + Vec3::Y * 0.2,
-                Vec3::Y,
-                None,
-                0.,
-            );
-        }
-        if g.inventory.contains(&3068) && ((g.time * 2.) as u32 != ((g.time - dt) * 2.) as u32) {
-            let (pos, dmg) = (g.pos, 12. + g.stats.hp * 0.012);
-            aoe(&mut g, pos, 3.2, dmg, true, 0.);
-        }
-        if g.mode == 1 && g.xp >= g.need() {
-            g.xp -= g.need();
-            g.level += 1;
-            if g.level == 6 {
-                g.rank[3] = 1;
+            if g.hp <= 0. {
+                g.hp = 0.;
+                g.mode = 4;
+                g.events.push("death".into());
             }
-            g.recompute();
-            g.mode = 2;
-            let mut pool: Vec<usize> = (0..4)
-                .filter(|i| g.rank[*i] < 5 && (*i < 3 || g.level >= 6))
-                .collect();
-            pool.extend(4..11);
-            let mut choices = vec![];
-            for _ in 0..3 {
-                let i = (g.rand() * pool.len() as f32) as usize;
-                choices.push(pool.remove(i.min(pool.len() - 1)));
-            }
-            g.choices = choices;
-            g.events.push("level".into());
-        }
-        if g.hp <= 0. {
-            g.hp = 0.;
-            g.mode = 4;
-            g.events.push("death".into());
         }
     }
     if let Some(h) = &g.hero {
@@ -944,7 +1013,7 @@ fn tick(w: &mut World) {
                     (-d.x).atan2(-d.z)
                 }
             });
-            tr.rotation = tr.rotation.slerp(rotation, 1. - (-dt * 18.).exp());
+            tr.rotation = tr.rotation.slerp(rotation, 1. - (-dt * 35.).exp());
         }
         art::animate(
             w,

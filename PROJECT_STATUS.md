@@ -1,5 +1,16 @@
 # Arcane Survivors checkpoint — 2026-10-30
 
+## Latest direction: Rift Reflex dodge trainer
+The user replaced the MMORPG/survivor goal with a League dodge simulator after reporting poor movement. The current entry point is dist/trainer.js. Six selectable champions, three drill patterns, three difficulties,60/90/180-second sessions; four incoming original champion skillshots; cast warnings; five-hit limit; dodge/streak/score results and separate browser-local records. No waves, automatic attacks or shop in this mode. F is a15-second practice Flash without invulnerability.
+
+Movement fixes: right-click targets on pointerdown, continuous held-right steering, fixed arena camera, constant speed, bounded steps, smoothed paths and wall sliding. Run rate follows actual movement. Relative swept collision handles moving players and fast missiles.
+
+New Rust movement/collision tests(6), trainer save validation/round-trip, legacy save regression and final release compilation passed. Asset audit:615 files/~250.3MiB,419 effect recipes, all dependencies present. Browser: standing still reached five-hit failure; retry reset counters; held right-click moved the model without orbiting; a warm-up registered10 dodges,3 hits and a4-dodge streak. See ../Arcane-Delivery.txt for final publication and additional QA.
+
+The sections below are historical; the dodge request supersedes their gameplay direction. Original assets and old saves remain available.
+
+Final browser checks: Vi Crossfire started; F incremented Flash uses and showed15-second cooldown; pause held timer and cooldown constant; resume continued the same round; Crossfire registered a dodge and a hit with original caster models and visible ground warning. Final browser ERROR log query was empty. Screenshots07-Dodge-Trainer-Menu.jpg and08-Dodge-Trainer-Gameplay.jpg are actual gameplay/UI. Full-duration success and mobile remain unverified.
+
 ## Current requested direction
 Original League champions, attacks and spell visuals with a WoW-style open-world/MMORPG feel; original League font/shop/HUD matching the user-supplied screenshot. User explicitly requested Summoner’s Rift and authorized installed League assets. WoW folder D:\World of Warcraft 3.3.5a (no install) exists and is authorized as reference; no WoW assets were copied or installation modified. Jawabli/Viva remain untouched.
 

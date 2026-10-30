@@ -2079,3 +2079,20 @@ body[data-mode="play"] #vignette {
   }
 }
 .league-shop .inventory-list>.muted{grid-column:1/-1;line-height:1.5}
+/* Rift Reflex training presentation */
+.incoming-icon{display:inline-block;position:relative;width:44px;height:44px;border:1px solid #8f7747;margin:0 4px;}
+.incoming-icon img{width:100%;height:100%;object-fit:cover}.incoming-icon kbd{position:absolute;bottom:-6px;right:-4px;background:#07121b;border:1px solid #8f7747;padding:1px 4px;font:10px Spiegel}
+#builds{grid-template-columns:repeat(3,1fr)}
+#autoBtn,.inventory,#joystick,#touchFlash{display:none!important}
+.incoming-label{align-self:center;font:700 8px Spiegel;letter-spacing:1.5px;color:#b6aa88;writing-mode:vertical-rl;transform:rotate(180deg);margin:0 5px}
+.incoming-skill{display:inline-block;position:relative;opacity:.8;cursor:default}
+.drill-metrics{display:flex;justify-content:space-between;gap:12px;margin:12px 0}.drill-metrics span{display:flex;flex-direction:column}.drill-metrics b{font:700 27px Beaufort!important;color:#e7d7aa}.drill-metrics small{font:10px Spiegel;letter-spacing:1px;color:#93aeb5}
+.last-cast{font:13px Spiegel;color:#d4e8ea;border-top:1px solid #34494e;padding:12px 0;min-height:54px}
+#questTracker{width:238px;padding:16px;background:linear-gradient(135deg,#071b24e6,#07131bd9);border:1px solid #71613a}
+.score-grid{grid-template-columns:repeat(4,1fr)}
+#modalCard{position:relative}.close-modal{position:absolute;right:15px;top:10px;border:0;background:none;color:#a89b77;font-size:25px;cursor:pointer}
+#modelStatus{font-size:10px;letter-spacing:1.4px}
+#runHint{font-size:11px;line-height:1.9;color:#c4d1d3}
+#locations{flex:initial!important}.location-panel #zoneIntel{margin-top:auto}
+.minimap{opacity:.9}.minimap canvas{pointer-events:none!important}
+@media(max-width:900px){#questTracker{width:186px;padding:10px;top:82px;right:8px}.drill-metrics b{font-size:23px!important}.drill-metrics small{font-size:9px}.last-cast{font-size:11px;min-height:44px}.score-grid{grid-template-columns:repeat(2,1fr)}}
