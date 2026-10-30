@@ -1,0 +1,32 @@
+{
+  "chunks": 16,
+  "sharedTextures": 137,
+  "totalBytes": 185335062,
+  "maxChunkBytes": 4873248,
+  "heightChecks": {
+    "blueBase": {
+      "expected": 94.748,
+      "hits": [
+        94.748
+      ],
+      "nearest": 94.748,
+      "error": 0.0
+    },
+    "midLane": {
+      "expected": 43.791,
+      "hits": [
+        43.791
+      ],
+      "nearest": 43.791,
+      "error": 0.0
+    },
+    "redBase": {
+      "expected": 90.43,
+      "hits": [
+        90.43
+      ],
+      "nearest": 90.43,
+      "error": 0.0
+    }
+  }
+}

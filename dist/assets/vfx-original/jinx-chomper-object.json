@@ -1,0 +1,69 @@
+{
+  "sourceWad": "Game/DATA/FINAL/Champions/Jinx.wad.client",
+  "sourceSkinDefinition": "data/characters/jinxmine/skins/skin0.bin",
+  "sourceMesh": "assets/characters/jinxmine/skins/base/jinxmine.skn",
+  "sourceTexture": "assets/characters/jinx/skins/base/jinx_base_tx_cm.tex",
+  "glb": "vfx-original/meshes/jinx-base-chomper.glb",
+  "texture": "vfx-original/textures/jinx-chomper-original-diffuse.png",
+  "skinScale": 1.1,
+  "recommendedWorldScale": 0.011,
+  "bounds": {
+    "min": [
+      -22.702651977539062,
+      0.37464451789855957,
+      -39.431861877441406
+    ],
+    "max": [
+      22.702651977539062,
+      60.890140533447266,
+      39.431861877441406
+    ]
+  },
+  "animations": [
+    {
+      "index": 0,
+      "name": "jinxmine_idle",
+      "duration": 3.0333335399627686
+    },
+    {
+      "index": 1,
+      "name": "jinxmine_attack",
+      "duration": 3.3333334922790527
+    },
+    {
+      "index": 2,
+      "name": "jinxmine_idle2",
+      "duration": 3.0333335399627686
+    },
+    {
+      "index": 3,
+      "name": "jinxmine_idle3",
+      "duration": 3.0333335399627686
+    },
+    {
+      "index": 4,
+      "name": "jinxmine_idle4",
+      "duration": 3.0333335399627686
+    },
+    {
+      "index": 5,
+      "name": "jinxmine_attack2",
+      "duration": 3.3333334922790527
+    },
+    {
+      "index": 6,
+      "name": "jinxmine_attack3",
+      "duration": 3.3333334922790527
+    }
+  ],
+  "animationRoles": {
+    "idle": 0,
+    "triggerAttack": 1
+  },
+  "embeddedTextures": 1,
+  "meshCount": 1,
+  "materialNames": [
+    "JinxMine_Base_Mat"
+  ],
+  "note": "Persistent chompers are original JinxMine character objects, not the empty E_Mine_Idle_Green particle sound system. Spawn one object per trap; gameplay positions/duration control the effect."
+}
