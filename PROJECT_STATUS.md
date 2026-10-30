@@ -1,7 +1,7 @@
 # Arcane Survivors checkpoint — 2026-10-30
 
 ## Current requested direction
-Original League champions, attacks and spell visuals with a WoW-style open-world/MMORPG feel; original League font/shop/HUD matching the user-supplied screenshot. User explicitly requested Summoner’s Rift and authorized installed League assets. WoW folder D:\World of Warcraft3.3.5a (no install) exists and is authorized as reference; no WoW assets were copied or installation modified. Jawabli/Viva remain untouched.
+Original League champions, attacks and spell visuals with a WoW-style open-world/MMORPG feel; original League font/shop/HUD matching the user-supplied screenshot. User explicitly requested Summoner’s Rift and authorized installed League assets. WoW folder D:\World of Warcraft 3.3.5a (no install) exists and is authorized as reference; no WoW assets were copied or installation modified. Jawabli/Viva remain untouched.
 
 ## Implemented in this revision
 - Original complete Map11/SRX terrain:16 GLBs,137 shared original texture files, navigation grid295x296, floor heights matched to original triangles, painted minimap. Restored missing brush/puddle/decal texture bindings and omitted runtime-only helper geometry that appeared white.
@@ -14,7 +14,7 @@ Original League champions, attacks and spell visuals with a WoW-style open-world
 ## Verification actually performed
 - Final release WASM compiled without warnings before packaging; compressed engine~7.8MiB.
 - Five Rust damage/item/build tests passed. JS syntax/save tests passed, including new expedition bounds/round-trip/Rift records/invalid-item filtering.
-- Static asset audit:1028 files/~264MiB before final documentation; largest7.8MiB (<25MiB hosting limit), all runtime effect/map references exist.
+- Static asset audit:613 published files/~250.2MiB, largest7.8MiB (<25MiB per-file and256MiB expanded hosting limits). All runtime effect/map and external GLB dependencies exist.415 unused extraction files (13.7MiB) remain in source-assets/vfx-original outside the published dist; runtime assets are unchanged.
 - Browser loaded original map/champions and final structures without ERROR logs. Jinx normal attacks killed enemies and triggered levels2–4; Q changed weapon state, W displayed original textured electricity, E displayed three animated original Chompers. Final sanctuary and painted minimap visible. New shop layout visually checked. Saved expedition kills/gold restored on entering.
 - Do not claim exhaustive testing of all six champions, multiplayer, mobile, FPS targets, every path or final full-length boss completion. Previous prototype had a verified full quick-run victory, not a verification of this revision’s entire run.
 

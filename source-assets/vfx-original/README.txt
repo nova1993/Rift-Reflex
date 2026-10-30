@@ -1,0 +1,1 @@
+Original extraction assets not referenced by runtime-recipes.json. Retained here for source/provenance and future effect work, excluded from dist to meet the hosting expanded-size limit. Published runtime texture and mesh paths are unchanged.
