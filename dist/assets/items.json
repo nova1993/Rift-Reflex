@@ -1,0 +1,245 @@
+[
+  {
+    "id": 3089,
+    "name": "Rabadon's Deathcap",
+    "icon": "item-3089.png",
+    "stats": {
+      "FlatMagicDamageMod": 130
+    },
+    "description": "130 Ability Power Magical Opus Increases your total Ability Power by 30% .",
+    "price": 3500,
+    "tags": [
+      "SpellDamage"
+    ]
+  },
+  {
+    "id": 4645,
+    "name": "Shadowflame",
+    "icon": "item-4645.png",
+    "stats": {
+      "FlatMagicDamageMod": 110
+    },
+    "description": "110 Ability Power 15 Magic Penetration Cinderbloom Magic and true damage Critically Strike enemies below 40% Health, dealing 20% increased damage.",
+    "price": 3200,
+    "tags": [
+      "SpellDamage",
+      "MagicPenetration"
+    ]
+  },
+  {
+    "id": 3157,
+    "name": "Zhonya's Hourglass",
+    "icon": "item-3157.png",
+    "stats": {
+      "FlatMagicDamageMod": 105,
+      "FlatArmorMod": 50
+    },
+    "description": "105 Ability Power 50 Armor Time Stop Enter Stasis for 2.5 seconds.",
+    "price": 3250,
+    "tags": [
+      "Armor",
+      "SpellDamage",
+      "Active"
+    ]
+  },
+  {
+    "id": 3031,
+    "name": "Infinity Edge",
+    "icon": "item-3031.png",
+    "stats": {
+      "FlatCritChanceMod": 0.25,
+      "FlatPhysicalDamageMod": 75
+    },
+    "description": "75 Attack Damage 25% Critical Strike Chance 30% Critical Strike Damage",
+    "price": 3500,
+    "tags": [
+      "CriticalStrike",
+      "Damage"
+    ]
+  },
+  {
+    "id": 3072,
+    "name": "Bloodthirster",
+    "icon": "item-3072.png",
+    "stats": {
+      "FlatPhysicalDamageMod": 80,
+      "PercentLifeStealMod": 0.15
+    },
+    "description": "80 Attack Damage 15% Life Steal Ichorshield Convert excess healing from your Lifesteal to a Shield .",
+    "price": 3400,
+    "tags": [
+      "Damage",
+      "LifeSteal"
+    ]
+  },
+  {
+    "id": 3036,
+    "name": "Lord Dominik's Regards",
+    "icon": "item-3036.png",
+    "stats": {
+      "FlatCritChanceMod": 0.25,
+      "FlatPhysicalDamageMod": 35
+    },
+    "description": "35 Attack Damage 35% Armor Penetration 25% Critical Strike Chance Giant Slayer Deal up to 15% bonus damage against champions based on their bonus Health. Maximum damage bonus reached at 1500 bonus Health.",
+    "price": 3300,
+    "tags": [
+      "Damage",
+      "CriticalStrike",
+      "ArmorPenetration"
+    ]
+  },
+  {
+    "id": 3142,
+    "name": "Youmuu's Ghostblade",
+    "icon": "item-3142.png",
+    "stats": {
+      "FlatPhysicalDamageMod": 55,
+      "PercentMovementSpeedMod": 0.04
+    },
+    "description": "55 Attack Damage 18 Lethality 4% Move Speed Haunt Gain Move Speed while out of combat. Wraith Step Gain Move Speed and Ghosting for seconds.",
+    "price": 2800,
+    "tags": [
+      "Damage",
+      "Active",
+      "NonbootsMovement",
+      "ArmorPenetration"
+    ]
+  },
+  {
+    "id": 6692,
+    "name": "Eclipse",
+    "icon": "item-6692.png",
+    "stats": {
+      "FlatPhysicalDamageMod": 60
+    },
+    "description": "60 Attack Damage 15 Ability Haste Ever Rising Moon Hitting a champion with 2 separate Attacks or Abilities within 2 seconds grants you a Shield for 2 seconds.",
+    "price": 2900,
+    "tags": [
+      "Damage",
+      "CooldownReduction",
+      "AbilityHaste"
+    ]
+  },
+  {
+    "id": 6694,
+    "name": "Serylda's Grudge",
+    "icon": "item-6694.png",
+    "stats": {
+      "FlatPhysicalDamageMod": 45
+    },
+    "description": "45 Attack Damage 35% Armor Penetration 15 Ability Haste Bitter Cold Damaging Abilities Slow enemies below 50% Health by 30% for 1 second.",
+    "price": 3000,
+    "tags": [
+      "Damage",
+      "CooldownReduction",
+      "ArmorPenetration",
+      "AbilityHaste"
+    ]
+  },
+  {
+    "id": 3083,
+    "name": "Warmog's Armor",
+    "icon": "item-3083.png",
+    "stats": {
+      "FlatHPPoolMod": 1000
+    },
+    "description": "1000 Health 100% Base Health Regen Warmog's Heart If you have 2000 bonus Health and have not taken damage within 8 seconds, restore Health per second. Warmog's Vitality Gain bonus Health equal to 12% of your Item Health ( 0 ).",
+    "price": 3100,
+    "tags": [
+      "Health",
+      "HealthRegen"
+    ]
+  },
+  {
+    "id": 3075,
+    "name": "Thornmail",
+    "icon": "item-3075.png",
+    "stats": {
+      "FlatHPPoolMod": 150,
+      "FlatArmorMod": 75
+    },
+    "description": "150 Health 75 Armor Thorns When struck by an Attack, deal magic damage to the attacker and apply 40% Wounds for 3 seconds if they are a champion.",
+    "price": 2450,
+    "tags": [
+      "Health",
+      "Armor"
+    ]
+  },
+  {
+    "id": 3068,
+    "name": "Sunfire Aegis",
+    "icon": "item-3068.png",
+    "stats": {
+      "FlatHPPoolMod": 350,
+      "FlatArmorMod": 50
+    },
+    "description": "350 Health 50 Armor 10 Ability Haste Immolate After taking or dealing damage, deal magic damage per second to nearby enemies for 3 seconds.",
+    "price": 2800,
+    "tags": [
+      "Health",
+      "Armor",
+      "Aura",
+      "AbilityHaste"
+    ]
+  },
+  {
+    "id": 3047,
+    "name": "Plated Steelcaps",
+    "icon": "item-3047.png",
+    "stats": {
+      "FlatMovementSpeedMod": 45,
+      "FlatArmorMod": 25
+    },
+    "description": "25 Armor 45 Move Speed Plating Reduces incoming damage from Attacks by 10%.",
+    "price": 1200,
+    "tags": [
+      "Armor",
+      "Boots"
+    ]
+  },
+  {
+    "id": 3006,
+    "name": "Berserker's Greaves",
+    "icon": "item-3006.png",
+    "stats": {
+      "FlatMovementSpeedMod": 45,
+      "PercentAttackSpeedMod": 0.3
+    },
+    "description": "30% Attack Speed 45 Move Speed",
+    "price": 1100,
+    "tags": [
+      "AttackSpeed",
+      "Boots"
+    ]
+  },
+  {
+    "id": 3020,
+    "name": "Sorcerer's Shoes",
+    "icon": "item-3020.png",
+    "stats": {
+      "FlatMovementSpeedMod": 45
+    },
+    "description": "12 Magic Penetration 45 Move Speed",
+    "price": 1100,
+    "tags": [
+      "Boots",
+      "MagicPenetration"
+    ]
+  },
+  {
+    "id": 3111,
+    "name": "Mercury's Treads",
+    "icon": "item-3111.png",
+    "stats": {
+      "FlatSpellBlockMod": 20,
+      "FlatMovementSpeedMod": 45
+    },
+    "description": "20 Magic Resist 45 Move Speed 30% Tenacity",
+    "price": 1250,
+    "tags": [
+      "Boots",
+      "SpellBlock",
+      "Tenacity"
+    ]
+  }
+]

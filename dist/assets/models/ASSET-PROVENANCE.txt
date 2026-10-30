@@ -1,0 +1,39 @@
+Original League of Legends character models for a private fan prototype
+
+The user authorized copying needed assets from their installed League of Legends client on 2026-10-30. The source installation was only read and was not changed.
+
+Source game: League of Legends, Riot Games.
+Source installation: C:/Riot Games/League of Legends
+Sources within the installation:
+Game/DATA/FINAL/Champions/Jinx.wad.client
+Game/DATA/FINAL/Champions/Vi.wad.client
+Game/DATA/FINAL/Champions/Ekko.wad.client
+Game/DATA/FINAL/Champions/Caitlyn.wad.client
+Game/DATA/FINAL/Champions/Jayce.wad.client
+Game/DATA/FINAL/Champions/Viktor.wad.client
+Game/DATA/FINAL/Champions/Singed.wad.client
+Game/DATA/FINAL/Champions/DrMundo.wad.client
+Game/DATA/FINAL/Champions/Warwick.wad.client
+Game/DATA/FINAL/Maps/Shipping/Map11.wad.client (melee and caster minions)
+
+Models, textures, skeletons and animations remain Riot Games materials. No ownership or new license to Riot content is asserted. This fan prototype is not endorsed by Riot Games.
+
+Conversion tools and sources:
+CommunityDragon Toolbox (CDTB) 1.3.0, obtained from PyPI: https://pypi.org/project/cdtb/1.3.0/
+CDTB source, LGPL-3.0: https://github.com/CommunityDragon/CDTB
+Hash dictionary: https://raw.communitydragon.org/data/hashes/lol/hashes.game.txt
+lol2gltf official release 2025-02-28-d36a532: https://github.com/Crauzer/lol2gltf/releases/tag/2025-02-28-d36a532
+Ritoddstex official release v1.5: https://github.com/Morilli/Ritoddstex/releases/tag/v1.5
+Pillow 13.0.0 was used to inspect converted textures.
+
+Conversion details:
+- Read WAD archive entries without changing the installation.
+- Converted TEX texture containers to DDS and embedded PNG images in GLB.
+- Converted SKN meshes, SKL skeletons, and selected ANM clips into glTF 2.0 binary.
+- Kept original base appearances; red-team texture variants were selected for minions.
+- Removed unused emote props (Vi's teacup; Caitlyn's flag and teacup) and Mundo's unused ultimate/emote variant submeshes so they are not visible during ordinary gameplay. Skeleton joints and active idle/run/attack clips remain.
+- Set material metallic factor to zero and roughness to one for the painted diffuse textures.
+- Animation indices 0/1/2 are attack/idle/run for every model. Additional champion clips and bounds are listed in model-index.json.
+- All files use Scene0, embedded PNG textures, and no external resource URIs or required compressed-mesh extensions.
+
+Tool source-code licenses apply to those tools, not to the extracted Riot models. The conversion tools themselves are not shipped in this game asset folder.

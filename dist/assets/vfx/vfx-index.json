@@ -1,0 +1,648 @@
+[
+  {
+    "file": "glow-ring.png",
+    "kind": "soft ring glow",
+    "width": 256,
+    "height": 256,
+    "channelExtrema": [
+      [
+        0,
+        189
+      ],
+      [
+        0,
+        190
+      ],
+      [
+        0,
+        189
+      ],
+      [
+        255,
+        255
+      ]
+    ],
+    "bytes": 26081,
+    "sourceWad": "Game/DATA/FINAL/Champions/Jinx.wad.client",
+    "sourceAsset": "assets/characters/jinx/skins/base/particles/jinx_base_glow3.tex",
+    "recommendedBlend": "additive",
+    "geometry": "ground ring or billboard",
+    "atlas": {
+      "columns": 1,
+      "rows": 1
+    },
+    "notes": "Black RGB background; use additive blending, not opaque alpha."
+  },
+  {
+    "file": "glow-soft.png",
+    "kind": "soft glow",
+    "width": 128,
+    "height": 128,
+    "channelExtrema": [
+      [
+        0,
+        115
+      ],
+      [
+        0,
+        113
+      ],
+      [
+        0,
+        115
+      ],
+      [
+        255,
+        255
+      ]
+    ],
+    "bytes": 5748,
+    "sourceWad": "Game/DATA/FINAL/Champions/Jinx.wad.client",
+    "sourceAsset": "assets/characters/jinx/skins/base/particles/jinx_base_q_glow.tex",
+    "recommendedBlend": "additive",
+    "geometry": "camera-facing billboard",
+    "atlas": {
+      "columns": 1,
+      "rows": 1
+    },
+    "notes": "Soft radial grayscale glow; multiply by champion color."
+  },
+  {
+    "file": "muzzle-flash-jinx.png",
+    "kind": "muzzle flash",
+    "width": 512,
+    "height": 512,
+    "channelExtrema": [
+      [
+        0,
+        222
+      ],
+      [
+        0,
+        223
+      ],
+      [
+        0,
+        222
+      ],
+      [
+        0,
+        214
+      ]
+    ],
+    "bytes": 81352,
+    "sourceWad": "Game/DATA/FINAL/Champions/Jinx.wad.client",
+    "sourceAsset": "assets/characters/jinx/skins/base/particles/jinx_muzzle_flash.tex",
+    "recommendedBlend": "additive",
+    "geometry": "weapon-facing billboard",
+    "atlas": {
+      "columns": 2,
+      "rows": 2
+    },
+    "notes": "Four distinct flash shapes; choose a cell or animate briefly. Grid inferred visually."
+  },
+  {
+    "file": "smoke-jinx.png",
+    "kind": "smoke",
+    "width": 128,
+    "height": 128,
+    "channelExtrema": [
+      [
+        96,
+        255
+      ],
+      [
+        97,
+        255
+      ],
+      [
+        96,
+        255
+      ],
+      [
+        0,
+        255
+      ]
+    ],
+    "bytes": 14804,
+    "sourceWad": "Game/DATA/FINAL/Champions/Jinx.wad.client",
+    "sourceAsset": "assets/characters/jinx/skins/base/particles/jinx_base_q_rocket_groundaoe_smoke.tex",
+    "recommendedBlend": "alpha",
+    "geometry": "camera-facing billboard",
+    "atlas": {
+      "columns": 1,
+      "rows": 1
+    },
+    "notes": "Single stylized gray smoke sprite; preserve alpha and fade opacity."
+  },
+  {
+    "file": "sparks-jinx.png",
+    "kind": "sparks",
+    "width": 64,
+    "height": 64,
+    "channelExtrema": [
+      [
+        90,
+        255
+      ],
+      [
+        48,
+        235
+      ],
+      [
+        0,
+        165
+      ],
+      [
+        0,
+        255
+      ]
+    ],
+    "bytes": 2892,
+    "sourceWad": "Game/DATA/FINAL/Champions/Jinx.wad.client",
+    "sourceAsset": "assets/characters/jinx/skins/base/particles/jinx_base_q_sparks.tex",
+    "recommendedBlend": "additive",
+    "geometry": "camera-facing billboard",
+    "atlas": {
+      "columns": 1,
+      "rows": 1
+    },
+    "notes": "Tiny orange flare suitable for projectile trails and impacts."
+  },
+  {
+    "file": "lightning-jinx.png",
+    "kind": "lightning",
+    "width": 256,
+    "height": 256,
+    "channelExtrema": [
+      [
+        255,
+        255
+      ],
+      [
+        255,
+        255
+      ],
+      [
+        255,
+        255
+      ],
+      [
+        0,
+        255
+      ]
+    ],
+    "bytes": 15905,
+    "sourceWad": "Game/DATA/FINAL/Champions/Jinx.wad.client",
+    "sourceAsset": "assets/characters/jinx/skins/base/particles/jinx_base_w_lightning01.tex",
+    "recommendedBlend": "additive",
+    "geometry": "camera-facing or ground billboard",
+    "atlas": {
+      "columns": 1,
+      "rows": 1
+    },
+    "notes": "One composite electric arc sprite; randomize rotation and brief lifetime."
+  },
+  {
+    "file": "beam-jayce.png",
+    "kind": "beam",
+    "width": 128,
+    "height": 2048,
+    "channelExtrema": [
+      [
+        0,
+        255
+      ],
+      [
+        0,
+        255
+      ],
+      [
+        0,
+        255
+      ],
+      [
+        255,
+        255
+      ]
+    ],
+    "bytes": 49170,
+    "sourceWad": "Game/DATA/FINAL/Champions/Jayce.wad.client",
+    "sourceAsset": "assets/characters/jayce/skins/base/particles/jayce_plasma_beam1.tex",
+    "recommendedBlend": "additive",
+    "geometry": "narrow ribbon along beam",
+    "atlas": {
+      "columns": 1,
+      "rows": 1
+    },
+    "notes": "Continuous vertical 1:16 texture, not an atlas. Map V along length."
+  },
+  {
+    "file": "lightning-flipbook-jayce.png",
+    "kind": "lightning atlas",
+    "width": 512,
+    "height": 512,
+    "channelExtrema": [
+      [
+        189,
+        255
+      ],
+      [
+        195,
+        255
+      ],
+      [
+        189,
+        255
+      ],
+      [
+        0,
+        255
+      ]
+    ],
+    "bytes": 63522,
+    "sourceWad": "Game/DATA/FINAL/Champions/Jayce.wad.client",
+    "sourceAsset": "assets/characters/jayce/skins/base/particles/jayce_base_lightning_flipbook.tex",
+    "recommendedBlend": "additive",
+    "geometry": "camera-facing billboard",
+    "atlas": {
+      "columns": 3,
+      "rows": 3
+    },
+    "notes": "Nine arc shapes in a visually inferred 3x3 grid; use normalized UV thirds. Original playback order/rate not extracted."
+  },
+  {
+    "file": "smoke-atlas-2x2.png",
+    "kind": "smoke atlas",
+    "width": 512,
+    "height": 512,
+    "channelExtrema": [
+      [
+        76,
+        165
+      ],
+      [
+        78,
+        162
+      ],
+      [
+        76,
+        165
+      ],
+      [
+        0,
+        239
+      ]
+    ],
+    "bytes": 225873,
+    "sourceWad": "Game/DATA/FINAL/Champions/Jayce.wad.client",
+    "sourceAsset": "assets/characters/jayce/skins/base/particles/common_smoke_clouds_2x2.tex",
+    "recommendedBlend": "alpha",
+    "geometry": "camera-facing billboard",
+    "atlas": {
+      "columns": 2,
+      "rows": 2
+    },
+    "notes": "Four smoke clouds; choose randomized cell; source explicitly says 2x2."
+  },
+  {
+    "file": "shockwave-jayce.png",
+    "kind": "impact ring",
+    "width": 256,
+    "height": 256,
+    "channelExtrema": [
+      [
+        0,
+        249
+      ],
+      [
+        0,
+        248
+      ],
+      [
+        0,
+        249
+      ],
+      [
+        0,
+        255
+      ]
+    ],
+    "bytes": 32526,
+    "sourceWad": "Game/DATA/FINAL/Champions/Jayce.wad.client",
+    "sourceAsset": "assets/characters/jayce/skins/base/particles/jayce_base_shockwave.tex",
+    "recommendedBlend": "additive",
+    "geometry": "cylindrical shockwave band",
+    "atlas": {
+      "columns": 1,
+      "rows": 1
+    },
+    "notes": "Unwrapped upper edge strip, not a complete circular sprite. Wrap U around circumference."
+  },
+  {
+    "file": "ring-ekko.png",
+    "kind": "ground ring",
+    "width": 512,
+    "height": 512,
+    "channelExtrema": [
+      [
+        0,
+        206
+      ],
+      [
+        0,
+        203
+      ],
+      [
+        0,
+        206
+      ],
+      [
+        255,
+        255
+      ]
+    ],
+    "bytes": 54841,
+    "sourceWad": "Game/DATA/FINAL/Champions/Ekko.wad.client",
+    "sourceAsset": "assets/characters/ekko/skins/base/particles/ekko_base_w_indicator_ring.tex",
+    "recommendedBlend": "additive",
+    "geometry": "horizontal ground plane",
+    "atlas": {
+      "columns": 1,
+      "rows": 1
+    },
+    "notes": "Circular spell indicator; keep slightly above floor to avoid z fighting."
+  },
+  {
+    "file": "rune-ring-ekko.png",
+    "kind": "ground rune ring",
+    "width": 256,
+    "height": 256,
+    "channelExtrema": [
+      [
+        0,
+        189
+      ],
+      [
+        0,
+        186
+      ],
+      [
+        0,
+        181
+      ],
+      [
+        255,
+        255
+      ]
+    ],
+    "bytes": 52930,
+    "sourceWad": "Game/DATA/FINAL/Champions/Ekko.wad.client",
+    "sourceAsset": "assets/characters/ekko/skins/base/particles/ekko_base_r_ringrune.tex",
+    "recommendedBlend": "additive",
+    "geometry": "horizontal ground plane",
+    "atlas": {
+      "columns": 1,
+      "rows": 1
+    },
+    "notes": "Colored rune ring with radial rays; brief expansion/fade or slow rotation."
+  },
+  {
+    "file": "slash-ekko.png",
+    "kind": "slash trail",
+    "width": 512,
+    "height": 128,
+    "channelExtrema": [
+      [
+        0,
+        255
+      ],
+      [
+        0,
+        255
+      ],
+      [
+        0,
+        236
+      ],
+      [
+        0,
+        255
+      ]
+    ],
+    "bytes": 44121,
+    "sourceWad": "Game/DATA/FINAL/Champions/Ekko.wad.client",
+    "sourceAsset": "assets/characters/ekko/skins/base/particles/ekko_base_e_weapontrail.tex",
+    "recommendedBlend": "additive",
+    "geometry": "weapon trail ribbon",
+    "atlas": {
+      "columns": 1,
+      "rows": 1
+    },
+    "notes": "Horizontal 4:1 teal streak; map U along movement."
+  },
+  {
+    "file": "hit-flash-ekko.png",
+    "kind": "impact flash",
+    "width": 256,
+    "height": 256,
+    "channelExtrema": [
+      [
+        0,
+        239
+      ],
+      [
+        0,
+        255
+      ],
+      [
+        0,
+        255
+      ],
+      [
+        255,
+        255
+      ]
+    ],
+    "bytes": 20425,
+    "sourceWad": "Game/DATA/FINAL/Champions/Ekko.wad.client",
+    "sourceAsset": "assets/characters/ekko/skins/base/particles/ekko_base_ba_hit_flash.tex",
+    "recommendedBlend": "additive",
+    "geometry": "camera-facing billboard",
+    "atlas": {
+      "columns": 1,
+      "rows": 1
+    },
+    "notes": "Bright blue radial burst; particularly useful for impact flashes."
+  },
+  {
+    "file": "smoke-atlas-2x2-viktor.png",
+    "kind": "smoke atlas",
+    "width": 256,
+    "height": 256,
+    "channelExtrema": [
+      [
+        255,
+        255
+      ],
+      [
+        255,
+        255
+      ],
+      [
+        255,
+        255
+      ],
+      [
+        0,
+        223
+      ]
+    ],
+    "bytes": 21899,
+    "sourceWad": "Game/DATA/FINAL/Champions/Viktor.wad.client",
+    "sourceAsset": "assets/characters/viktor/skins/base/particles/viktor_rework_base_4x4smoke_white.tex",
+    "recommendedBlend": "alpha",
+    "geometry": "camera-facing billboard",
+    "atlas": {
+      "columns": 2,
+      "rows": 2
+    },
+    "notes": "Four visible cells. Original filename says 4x4smoke, but inspected pixels show 2x2; do not use 4x4 UVs."
+  },
+  {
+    "file": "beam-atlas-4x1.png",
+    "kind": "beam atlas",
+    "width": 128,
+    "height": 128,
+    "channelExtrema": [
+      [
+        0,
+        214
+      ],
+      [
+        0,
+        219
+      ],
+      [
+        0,
+        214
+      ],
+      [
+        255,
+        255
+      ]
+    ],
+    "bytes": 3986,
+    "sourceWad": "Game/DATA/FINAL/Champions/Viktor.wad.client",
+    "sourceAsset": "assets/characters/viktor/skins/base/particles/viktor_base_softbeams_4x1.tex",
+    "recommendedBlend": "additive",
+    "geometry": "beam-facing narrow quad",
+    "atlas": {
+      "columns": 4,
+      "rows": 1
+    },
+    "notes": "Four narrow streaks across one row. Select one quarter-width UV range; glyphs occupy lower part of each cell."
+  },
+  {
+    "file": "impact-cross-viktor.png",
+    "kind": "impact flash",
+    "width": 64,
+    "height": 64,
+    "channelExtrema": [
+      [
+        0,
+        255
+      ],
+      [
+        0,
+        255
+      ],
+      [
+        0,
+        255
+      ],
+      [
+        0,
+        255
+      ]
+    ],
+    "bytes": 4908,
+    "sourceWad": "Game/DATA/FINAL/Champions/Viktor.wad.client",
+    "sourceAsset": "assets/characters/viktor/skins/base/particles/viktor_rework_base_q_impact_cross.tex",
+    "recommendedBlend": "additive",
+    "geometry": "camera-facing billboard",
+    "atlas": {
+      "columns": 1,
+      "rows": 1
+    },
+    "notes": "Small white star-shaped impact; tint to champion color."
+  },
+  {
+    "file": "laser-viktor.png",
+    "kind": "beam mask",
+    "width": 128,
+    "height": 256,
+    "channelExtrema": [
+      [
+        0,
+        181
+      ],
+      [
+        0,
+        223
+      ],
+      [
+        0,
+        255
+      ],
+      [
+        0,
+        253
+      ]
+    ],
+    "bytes": 14820,
+    "sourceWad": "Game/DATA/FINAL/Champions/Viktor.wad.client",
+    "sourceAsset": "assets/characters/viktor/skins/base/particles/viktor_base_e_beam_mask.tex",
+    "recommendedBlend": "additive",
+    "geometry": "beam-facing quad",
+    "atlas": {
+      "columns": 1,
+      "rows": 1
+    },
+    "notes": "Single vertical blue-violet tapered laser sprite; map V along beam."
+  },
+  {
+    "file": "lightning-viktor.png",
+    "kind": "lightning",
+    "width": 128,
+    "height": 256,
+    "channelExtrema": [
+      [
+        0,
+        247
+      ],
+      [
+        0,
+        255
+      ],
+      [
+        0,
+        255
+      ],
+      [
+        61,
+        246
+      ]
+    ],
+    "bytes": 27058,
+    "sourceWad": "Game/DATA/FINAL/Champions/Viktor.wad.client",
+    "sourceAsset": "assets/characters/viktor/skins/base/particles/viktor_base_r_proc_lightning.tex",
+    "recommendedBlend": "additive",
+    "geometry": "beam-facing quad",
+    "atlas": {
+      "columns": 1,
+      "rows": 1
+    },
+    "notes": "Two narrow blue bolts in one sprite; alpha never reaches zero so additive blending avoids a visible rectangular backdrop."
+  }
+]

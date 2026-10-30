@@ -1,0 +1,15 @@
+Original Piltover and Zaun environment textures, copied from the user's installed League of Legends client by explicit authorization.
+Source: C:/Riot Games/League of Legends/Game/DATA/FINAL/Maps/Shipping/Map12.wad.client
+Internal source prefix: assets/maps/kitpieces/howling_abyss/crepe/textures/
+Individual paths, crop coordinates, original sizes, and output sizes are in environment-index.json.
+
+These are original Bridge of Progress art textures. Small material regions were cropped from the original UV sheets for reusable surfaces; large pavement patches were reduced to 1024px maximum dimension. No generated substitutes or recoloring. The source game installation was read only and remains unchanged.
+
+The cropped stone, masonry, mosaic, and wood surfaces can use mirror-repeat addressing; they are not certified originally seamless textures. The two large ground textures are painted map patches, and the metal grate is a prop panel: use them once per suitable surface with clamp-to-edge, not as uniformly repeating ground tiles. All outputs are RGB opaque color textures; they do not include normal or roughness maps. Avoid stretching a complete UV prop atlas onto generic geometry.
+
+Extraction: CommunityDragon/CDTB 1.3.0, https://github.com/CommunityDragon/CDTB
+TEX decoding: Morilli/Ritoddstex v1.5, https://github.com/Morilli/Ritoddstex
+PNG conversion/cropping/resizing: Pillow 13
+Tool license copies are in assets/models.
+
+Copyright Riot Games, Inc. League of Legends, related characters, artwork, and names belong to Riot Games. This private noncommercial fan prototype is not endorsed by Riot Games. Tool licenses do not grant rights in Riot's artwork.

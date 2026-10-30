@@ -1,0 +1,79 @@
+League of Legends asset sources
+Data Dragon patch: 16.21.1
+Source base: https://ddragon.leagueoflegends.com/cdn/16.21.1
+Fetched: 2026-10-30
+
+Champion portraits, spell icons, passive icons, item icons, summoner spell icons, names, descriptions and splash illustrations are Riot Games materials. League of Legends and its characters are trademarks/copyright of Riot Games. This is an unofficial fan project, not endorsed by Riot Games.
+
+The six splash images use each champion's original base skin. Arcane skin identifiers, where available, are included in champions.json; these additional images were not downloaded.
+Gameplay adaptations may differ from the original League of Legends stats and mechanics.
+
+Exact source URLs:
+https://ddragon.leagueoflegends.com/cdn/16.21.1/data/en_US/champion/Caitlyn.json
+https://ddragon.leagueoflegends.com/cdn/16.21.1/data/en_US/champion/Ekko.json
+https://ddragon.leagueoflegends.com/cdn/16.21.1/data/en_US/champion/Jayce.json
+https://ddragon.leagueoflegends.com/cdn/16.21.1/data/en_US/champion/Jinx.json
+https://ddragon.leagueoflegends.com/cdn/16.21.1/data/en_US/champion/Vi.json
+https://ddragon.leagueoflegends.com/cdn/16.21.1/data/en_US/champion/Viktor.json
+https://ddragon.leagueoflegends.com/cdn/16.21.1/data/en_US/item.json
+https://ddragon.leagueoflegends.com/cdn/16.21.1/data/en_US/summoner.json
+https://ddragon.leagueoflegends.com/cdn/16.21.1/img/champion/Caitlyn.png
+https://ddragon.leagueoflegends.com/cdn/16.21.1/img/champion/Ekko.png
+https://ddragon.leagueoflegends.com/cdn/16.21.1/img/champion/Jayce.png
+https://ddragon.leagueoflegends.com/cdn/16.21.1/img/champion/Jinx.png
+https://ddragon.leagueoflegends.com/cdn/16.21.1/img/champion/Vi.png
+https://ddragon.leagueoflegends.com/cdn/16.21.1/img/champion/Viktor.png
+https://ddragon.leagueoflegends.com/cdn/16.21.1/img/item/3006.png
+https://ddragon.leagueoflegends.com/cdn/16.21.1/img/item/3020.png
+https://ddragon.leagueoflegends.com/cdn/16.21.1/img/item/3031.png
+https://ddragon.leagueoflegends.com/cdn/16.21.1/img/item/3036.png
+https://ddragon.leagueoflegends.com/cdn/16.21.1/img/item/3047.png
+https://ddragon.leagueoflegends.com/cdn/16.21.1/img/item/3068.png
+https://ddragon.leagueoflegends.com/cdn/16.21.1/img/item/3072.png
+https://ddragon.leagueoflegends.com/cdn/16.21.1/img/item/3075.png
+https://ddragon.leagueoflegends.com/cdn/16.21.1/img/item/3083.png
+https://ddragon.leagueoflegends.com/cdn/16.21.1/img/item/3089.png
+https://ddragon.leagueoflegends.com/cdn/16.21.1/img/item/3111.png
+https://ddragon.leagueoflegends.com/cdn/16.21.1/img/item/3142.png
+https://ddragon.leagueoflegends.com/cdn/16.21.1/img/item/3157.png
+https://ddragon.leagueoflegends.com/cdn/16.21.1/img/item/4645.png
+https://ddragon.leagueoflegends.com/cdn/16.21.1/img/item/6692.png
+https://ddragon.leagueoflegends.com/cdn/16.21.1/img/item/6694.png
+https://ddragon.leagueoflegends.com/cdn/16.21.1/img/passive/Caitlyn_Headshot.png
+https://ddragon.leagueoflegends.com/cdn/16.21.1/img/passive/Ekko_P.png
+https://ddragon.leagueoflegends.com/cdn/16.21.1/img/passive/Jayce_Passive.png
+https://ddragon.leagueoflegends.com/cdn/16.21.1/img/passive/Jinx_Passive.png
+https://ddragon.leagueoflegends.com/cdn/16.21.1/img/passive/ViPassive.png
+https://ddragon.leagueoflegends.com/cdn/16.21.1/img/passive/Viktor_Passive.png
+https://ddragon.leagueoflegends.com/cdn/16.21.1/img/spell/CaitlynE.png
+https://ddragon.leagueoflegends.com/cdn/16.21.1/img/spell/CaitlynQ.png
+https://ddragon.leagueoflegends.com/cdn/16.21.1/img/spell/CaitlynR.png
+https://ddragon.leagueoflegends.com/cdn/16.21.1/img/spell/CaitlynW.png
+https://ddragon.leagueoflegends.com/cdn/16.21.1/img/spell/EkkoE.png
+https://ddragon.leagueoflegends.com/cdn/16.21.1/img/spell/EkkoQ.png
+https://ddragon.leagueoflegends.com/cdn/16.21.1/img/spell/EkkoR.png
+https://ddragon.leagueoflegends.com/cdn/16.21.1/img/spell/EkkoW.png
+https://ddragon.leagueoflegends.com/cdn/16.21.1/img/spell/JayceStanceHtG.png
+https://ddragon.leagueoflegends.com/cdn/16.21.1/img/spell/JayceStaticField.png
+https://ddragon.leagueoflegends.com/cdn/16.21.1/img/spell/JayceThunderingBlow.png
+https://ddragon.leagueoflegends.com/cdn/16.21.1/img/spell/JayceToTheSkies.png
+https://ddragon.leagueoflegends.com/cdn/16.21.1/img/spell/JinxE.png
+https://ddragon.leagueoflegends.com/cdn/16.21.1/img/spell/JinxQ.png
+https://ddragon.leagueoflegends.com/cdn/16.21.1/img/spell/JinxR.png
+https://ddragon.leagueoflegends.com/cdn/16.21.1/img/spell/JinxW.png
+https://ddragon.leagueoflegends.com/cdn/16.21.1/img/spell/SummonerFlash.png
+https://ddragon.leagueoflegends.com/cdn/16.21.1/img/spell/SummonerHeal.png
+https://ddragon.leagueoflegends.com/cdn/16.21.1/img/spell/ViE.png
+https://ddragon.leagueoflegends.com/cdn/16.21.1/img/spell/ViQ.png
+https://ddragon.leagueoflegends.com/cdn/16.21.1/img/spell/ViR.png
+https://ddragon.leagueoflegends.com/cdn/16.21.1/img/spell/ViW.png
+https://ddragon.leagueoflegends.com/cdn/16.21.1/img/spell/ViktorE.png
+https://ddragon.leagueoflegends.com/cdn/16.21.1/img/spell/ViktorQ.png
+https://ddragon.leagueoflegends.com/cdn/16.21.1/img/spell/ViktorR.png
+https://ddragon.leagueoflegends.com/cdn/16.21.1/img/spell/ViktorW.png
+https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Caitlyn_0.jpg
+https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Ekko_0.jpg
+https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Jayce_0.jpg
+https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Jinx_0.jpg
+https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Vi_0.jpg
+https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Viktor_0.jpg

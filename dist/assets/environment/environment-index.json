@@ -1,0 +1,176 @@
+[
+  {
+    "file": "piltover-stone.png",
+    "kind": "paving or masonry",
+    "width": 504,
+    "height": 504,
+    "sourceAsset": "assets/maps/kitpieces/howling_abyss/crepe/textures/crepe_struc_piltover_docks_stonetile_a.tex",
+    "sourceWad": "C:/Riot Games/League of Legends/Game/DATA/FINAL/Maps/Shipping/Map12.wad.client",
+    "cropPixels": [
+      4,
+      4,
+      508,
+      508
+    ],
+    "originalSize": [
+      512,
+      512
+    ],
+    "recommendedWrap": "mirror-repeat",
+    "tileable": true,
+    "seamlessOriginal": false,
+    "maxDimensionReducedTo": 1024,
+    "bytes": 59391
+  },
+  {
+    "file": "zaun-stone.png",
+    "kind": "cool slate paving or masonry",
+    "width": 504,
+    "height": 504,
+    "sourceAsset": "assets/maps/kitpieces/howling_abyss/crepe/textures/crepe_struc_zaun_docks_stonetile_a.tex",
+    "sourceWad": "C:/Riot Games/League of Legends/Game/DATA/FINAL/Maps/Shipping/Map12.wad.client",
+    "cropPixels": [
+      4,
+      4,
+      508,
+      508
+    ],
+    "originalSize": [
+      512,
+      512
+    ],
+    "recommendedWrap": "mirror-repeat",
+    "tileable": true,
+    "seamlessOriginal": false,
+    "maxDimensionReducedTo": 1024,
+    "bytes": 64912
+  },
+  {
+    "file": "piltover-mosaic.png",
+    "kind": "decorative pavement",
+    "width": 480,
+    "height": 450,
+    "sourceAsset": "assets/maps/kitpieces/howling_abyss/crepe/textures/crepe_struc_piltover_docks_stonetile_b.tex",
+    "sourceWad": "C:/Riot Games/League of Legends/Game/DATA/FINAL/Maps/Shipping/Map12.wad.client",
+    "cropPixels": [
+      20,
+      50,
+      500,
+      500
+    ],
+    "originalSize": [
+      512,
+      512
+    ],
+    "recommendedWrap": "mirror-repeat",
+    "tileable": true,
+    "seamlessOriginal": false,
+    "maxDimensionReducedTo": 1024,
+    "bytes": 80174
+  },
+  {
+    "file": "piltover-stonewall.png",
+    "kind": "smooth stone wall",
+    "width": 258,
+    "height": 488,
+    "sourceAsset": "assets/maps/kitpieces/howling_abyss/crepe/textures/crepe_struc_piltover_docks_stonewall_a.tex",
+    "sourceWad": "C:/Riot Games/League of Legends/Game/DATA/FINAL/Maps/Shipping/Map12.wad.client",
+    "cropPixels": [
+      12,
+      12,
+      270,
+      500
+    ],
+    "originalSize": [
+      512,
+      512
+    ],
+    "recommendedWrap": "mirror-repeat",
+    "tileable": true,
+    "seamlessOriginal": false,
+    "maxDimensionReducedTo": 1024,
+    "bytes": 12923
+  },
+  {
+    "file": "wood-planks.png",
+    "kind": "horizontal timber boards",
+    "width": 494,
+    "height": 348,
+    "sourceAsset": "assets/maps/kitpieces/howling_abyss/crepe/textures/crepe_prop_piltover_trim_sheet_misc_a.tex",
+    "sourceWad": "C:/Riot Games/League of Legends/Game/DATA/FINAL/Maps/Shipping/Map12.wad.client",
+    "cropPixels": [
+      8,
+      78,
+      502,
+      426
+    ],
+    "originalSize": [
+      512,
+      512
+    ],
+    "recommendedWrap": "mirror-repeat",
+    "tileable": true,
+    "seamlessOriginal": false,
+    "maxDimensionReducedTo": 1024,
+    "bytes": 64374
+  },
+  {
+    "file": "zaun-metal-grate.png",
+    "kind": "individual vent panel",
+    "width": 480,
+    "height": 165,
+    "sourceAsset": "assets/maps/kitpieces/howling_abyss/crepe/textures/crepe_prop_vent_a.tex",
+    "sourceWad": "C:/Riot Games/League of Legends/Game/DATA/FINAL/Maps/Shipping/Map12.wad.client",
+    "cropPixels": [
+      16,
+      315,
+      496,
+      480
+    ],
+    "originalSize": [
+      512,
+      512
+    ],
+    "recommendedWrap": "clamp-to-edge",
+    "tileable": false,
+    "seamlessOriginal": false,
+    "maxDimensionReducedTo": 1024,
+    "bytes": 7500
+  },
+  {
+    "file": "zaun-ground.png",
+    "kind": "large painted street patch",
+    "width": 1024,
+    "height": 1024,
+    "sourceAsset": "assets/maps/kitpieces/howling_abyss/crepe/textures/crepe_struc_zaun_baseground_a.tex",
+    "sourceWad": "C:/Riot Games/League of Legends/Game/DATA/FINAL/Maps/Shipping/Map12.wad.client",
+    "cropPixels": null,
+    "originalSize": [
+      2048,
+      2048
+    ],
+    "recommendedWrap": "clamp-to-edge",
+    "tileable": false,
+    "seamlessOriginal": false,
+    "maxDimensionReducedTo": 1024,
+    "bytes": 499834
+  },
+  {
+    "file": "bridge-pavement.png",
+    "kind": "large painted bridge patch",
+    "width": 1024,
+    "height": 1024,
+    "sourceAsset": "assets/maps/kitpieces/howling_abyss/crepe/textures/crepe_struc_bridge_b_ground_a.tex",
+    "sourceWad": "C:/Riot Games/League of Legends/Game/DATA/FINAL/Maps/Shipping/Map12.wad.client",
+    "cropPixels": null,
+    "originalSize": [
+      2048,
+      2048
+    ],
+    "recommendedWrap": "clamp-to-edge",
+    "tileable": false,
+    "seamlessOriginal": false,
+    "maxDimensionReducedTo": 1024,
+    "bytes": 482051
+  }
+]

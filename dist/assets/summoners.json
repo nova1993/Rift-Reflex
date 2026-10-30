@@ -1,0 +1,20 @@
+{
+  "SummonerFlash": {
+    "id": "SummonerFlash",
+    "name": "Flash",
+    "icon": "SummonerFlash.png",
+    "description": "Teleports you a short distance toward your cursor.",
+    "cooldown": [
+      300
+    ]
+  },
+  "SummonerHeal": {
+    "id": "SummonerHeal",
+    "name": "Heal",
+    "icon": "SummonerHeal.png",
+    "description": "Restores Health and grants Move Speed to you and target allied champion.",
+    "cooldown": [
+      240
+    ]
+  }
+}

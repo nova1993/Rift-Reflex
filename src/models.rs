@@ -1,0 +1,205 @@
+use bevy::gltf::Gltf;
+#[derive(Clone)]
+struct LoadedModel {
+    scene: Handle<Scene>,
+    graph: Handle<AnimationGraph>,
+    nodes: Vec<AnimationNodeIndex>,
+    durations: Vec<f32>,
+}
+#[derive(Resource)]
+struct ModelBank {
+    handles: Vec<Handle<Gltf>>,
+    loaded: Vec<Option<LoadedModel>>,
+}
+#[derive(Component, Clone)]
+struct ActorAnimation {
+    model: LoadedModel,
+    owner: Entity,
+}
+#[derive(Component)]
+struct ActiveAnimation(usize, u32);
+#[derive(Component)]
+struct OriginalModel;
+fn attach_model(w: &mut World, owner: Entity, model: LoadedModel, scale: f32) {
+    let children = w
+        .get::<Children>(owner)
+        .map(|c| c.to_vec())
+        .unwrap_or_default();
+    for child in children {
+        despawn(w, child);
+    }
+    let child = w
+        .spawn((
+            SceneRoot(model.scene.clone()),
+            Transform::from_scale(Vec3::splat(scale)).with_rotation(Quat::from_rotation_y(PI)),
+            ActorAnimation { model, owner },
+        ))
+        .id();
+    w.entity_mut(owner).add_child(child).insert(OriginalModel);
+}
+fn update_models(w: &mut World) {
+    if !w.contains_resource::<ModelBank>() {
+        let names = [
+            "Jinx",
+            "Vi",
+            "Ekko",
+            "Caitlyn",
+            "Jayce",
+            "Viktor",
+            "enemy-singed",
+            "enemy-mundo",
+            "enemy-warwick",
+            "enemy-melee-minion",
+            "enemy-caster-minion",
+        ];
+        let server = w.resource::<AssetServer>();
+        let handles = names
+            .iter()
+            .map(|n| server.load(format!("models/{n}.glb")))
+            .collect();
+        w.insert_resource(ModelBank {
+            handles,
+            loaded: vec![None; 11],
+        });
+    }
+    let mut bank = w.remove_resource::<ModelBank>().unwrap();
+    for i in 0..bank.handles.len() {
+        if bank.loaded[i].is_some() {
+            continue;
+        }
+        let loaded = w
+            .resource::<Assets<Gltf>>()
+            .get(&bank.handles[i])
+            .map(|x| (x.scenes.first().cloned(), x.animations.clone()));
+        if let Some((Some(scene), clips)) = loaded {
+            let durations = clips
+                .iter()
+                .map(|h| {
+                    w.resource::<Assets<AnimationClip>>()
+                        .get(h)
+                        .map(|c| c.duration())
+                        .unwrap_or(1.)
+                })
+                .collect();
+            let (graph, nodes) = AnimationGraph::from_clips(clips);
+            let graph = w.resource_mut::<Assets<AnimationGraph>>().add(graph);
+            bank.loaded[i] = Some(LoadedModel {
+                scene,
+                graph,
+                nodes,
+                durations,
+            });
+        }
+    }
+    let mut g = w.remove_resource::<Game>().unwrap();
+    if g.visual_champ != g.champ {
+        if let (Some(hero), Some(model)) = (&g.hero, bank.loaded[g.champ].clone()) {
+            let scale = [0.0102, 0.0105, 0.011, 0.0102, 0.01, 0.009][g.champ];
+            attach_model(w, hero.root, model, scale);
+            g.model_ready = true;
+            g.visual_champ = g.champ;
+        }
+    }
+    for e in &g.enemies {
+        if w.get::<OriginalModel>(e.model.root).is_some() {
+            continue;
+        }
+        let index = if e.boss {
+            [4, 6, 7, 8, 4][g.zone]
+        } else if e.kind == 1 {
+            10
+        } else if e.kind == 2 {
+            7
+        } else if e.kind == 4 {
+            8
+        } else {
+            9
+        };
+        if let Some(model) = bank.loaded[index].clone() {
+            let scale = if index == 7 {
+                0.007
+            } else if index == 8 {
+                0.008
+            } else if index >= 9 {
+                0.014
+            } else {
+                0.01
+            };
+            attach_model(w, e.model.root, model, scale);
+        }
+    }
+    let players: Vec<Entity> = w
+        .query_filtered::<Entity, With<AnimationPlayer>>()
+        .iter(w)
+        .collect();
+    for id in players {
+        let mut cursor = id;
+        let mut actor = None;
+        for _ in 0..30 {
+            if let Some(a) = w.get::<ActorAnimation>(cursor) {
+                actor = Some(a.clone());
+                break;
+            }
+            if let Some(p) = w.get::<ChildOf>(cursor) {
+                cursor = p.parent();
+            } else {
+                break;
+            }
+        }
+        if let Some(a) = actor {
+            let hero = g.hero.as_ref().is_some_and(|h| h.root == a.owner);
+            let mut desired = if hero {
+                if g.cast_timer > 0. {
+                    g.cast_clip
+                } else {
+                    let base = if g.moving { 2 } else { 1 };
+                    if g.champ == 4 && !g.hammer {
+                        base + 5
+                    } else {
+                        base
+                    }
+                }
+            } else {
+                let attacking = g
+                    .enemies
+                    .iter()
+                    .find(|e| e.model.root == a.owner)
+                    .is_some_and(|e| e.pos.distance(g.pos) < if e.kind == 1 { 10. } else { 2. });
+                if attacking { 0 } else { 2 }
+            };
+            let serial = if hero { g.anim_serial } else { 0 };
+            if desired >= a.model.nodes.len() {
+                desired = 1.min(a.model.nodes.len().saturating_sub(1));
+            }
+            if a.model.nodes.is_empty() {
+                continue;
+            }
+            if w.get::<ActiveAnimation>(id)
+                .is_none_or(|v| v.0 != desired || (hero && g.cast_timer > 0. && v.1 != serial))
+            {
+                if let Some(mut player) = w.get_mut::<AnimationPlayer>(id) {
+                    player.stop_all();
+                    let animation = player.play(a.model.nodes[desired]);
+                    if hero && g.cast_timer > 0. {
+                        animation.set_speed(a.model.durations[desired] / g.cast_timer.max(0.1));
+                    } else {
+                        animation.repeat();
+                    }
+                }
+                w.entity_mut(id).insert((
+                    AnimationGraphHandle(a.model.graph),
+                    ActiveAnimation(desired, serial),
+                ));
+            }
+            if let Some(mut player) = w.get_mut::<AnimationPlayer>(id) {
+                if g.mode == 0 || g.mode == 1 {
+                    player.resume_all();
+                } else {
+                    player.pause_all();
+                }
+            }
+        }
+    }
+    w.insert_resource(bank);
+    w.insert_resource(g);
+}

@@ -1,0 +1,782 @@
+{
+  "Jinx": {
+    "file": "Jinx.glb",
+    "bytes": 3130536,
+    "scene": 0,
+    "sceneCount": 1,
+    "meshCount": 1,
+    "materialNames": [
+      "Jinx_Base_Mat"
+    ],
+    "skinCount": 1,
+    "embeddedTextureCount": 1,
+    "meshBounds": {
+      "min": [
+        -49.35247802734375,
+        -0.15838010609149933,
+        -110.70999908447266
+      ],
+      "max": [
+        49.681556701660156,
+        227.54159545898438,
+        71.62439727783203
+      ]
+    },
+    "rootNodes": [
+      {
+        "index": 0,
+        "name": "skinned_mesh"
+      }
+    ],
+    "animations": [
+      {
+        "index": 0,
+        "name": "jinx_minigun_attack1",
+        "duration": 1.533333420753479
+      },
+      {
+        "index": 1,
+        "name": "jinx_minigun_idle1",
+        "duration": 1.0666667222976685
+      },
+      {
+        "index": 2,
+        "name": "jinx_minigun_run",
+        "duration": 0.9000000357627869
+      },
+      {
+        "index": 3,
+        "name": "jinx_minigun_spell2",
+        "duration": 1.4666666984558105
+      },
+      {
+        "index": 4,
+        "name": "jinx_minigun_spell3",
+        "duration": 1.3000000715255737
+      },
+      {
+        "index": 5,
+        "name": "jinx_minigun_spell4",
+        "duration": 1.7666667699813843
+      }
+    ],
+    "sourceWad": "Game/DATA/FINAL/Champions/Jinx.wad.client",
+    "sourceMesh": "assets/characters/jinx/skins/base/jinx.skn",
+    "animationRoles": {
+      "attack": 0,
+      "idle": 1,
+      "run": 2
+    },
+    "recommendedScale": 0.01,
+    "removedInactiveSubmeshes": []
+  },
+  "Vi": {
+    "file": "Vi.glb",
+    "bytes": 2604828,
+    "scene": 0,
+    "sceneCount": 1,
+    "meshCount": 1,
+    "materialNames": [
+      "Body",
+      "Teacup"
+    ],
+    "skinCount": 1,
+    "embeddedTextureCount": 1,
+    "meshBounds": {
+      "min": [
+        -70.15092468261719,
+        -0.7993146777153015,
+        -31.056621551513672
+      ],
+      "max": [
+        70.15084075927734,
+        210.3594970703125,
+        31.19306182861328
+      ]
+    },
+    "rootNodes": [
+      {
+        "index": 0,
+        "name": "skinned_mesh"
+      }
+    ],
+    "animations": [
+      {
+        "index": 0,
+        "name": "vi_attack1",
+        "duration": 1.633333444595337
+      },
+      {
+        "index": 1,
+        "name": "vi_idle1",
+        "duration": 1.3333333730697632
+      },
+      {
+        "index": 2,
+        "name": "vi_run1",
+        "duration": 0.8387096524238586
+      },
+      {
+        "index": 3,
+        "name": "vi_spell1",
+        "duration": 1.633333444595337
+      },
+      {
+        "index": 4,
+        "name": "vi_spell2",
+        "duration": 1.6666667461395264
+      },
+      {
+        "index": 5,
+        "name": "vi_spell3",
+        "duration": 1.6666667461395264
+      },
+      {
+        "index": 6,
+        "name": "vi_spell4",
+        "duration": 0.6129032373428345
+      }
+    ],
+    "sourceWad": "Game/DATA/FINAL/Champions/Vi.wad.client",
+    "sourceMesh": "assets/characters/vi/skins/base/vi_base.skn",
+    "animationRoles": {
+      "attack": 0,
+      "idle": 1,
+      "run": 2
+    },
+    "recommendedScale": 0.01,
+    "removedInactiveSubmeshes": [
+      "Teacup"
+    ]
+  },
+  "Ekko": {
+    "file": "Ekko.glb",
+    "bytes": 2879872,
+    "scene": 0,
+    "sceneCount": 1,
+    "meshCount": 1,
+    "materialNames": [
+      "PunkGenius_Geo_Base_Mat",
+      "Weapon_BackGlass_Mat"
+    ],
+    "skinCount": 1,
+    "embeddedTextureCount": 2,
+    "meshBounds": {
+      "min": [
+        -43.68111038208008,
+        -1.9132421016693115,
+        -35.21657943725586
+      ],
+      "max": [
+        43.69728088378906,
+        200.89520263671875,
+        106.93579864501953
+      ]
+    },
+    "rootNodes": [
+      {
+        "index": 0,
+        "name": "skinned_mesh"
+      }
+    ],
+    "animations": [
+      {
+        "index": 0,
+        "name": "punkgenius_attack1",
+        "duration": 2.3000001907348633
+      },
+      {
+        "index": 1,
+        "name": "punkgenius_idle01",
+        "duration": 5.466667175292969
+      },
+      {
+        "index": 2,
+        "name": "punkgenius_run1",
+        "duration": 1.033333420753479
+      },
+      {
+        "index": 3,
+        "name": "punkgenius_spell1",
+        "duration": 0.6333333849906921
+      },
+      {
+        "index": 4,
+        "name": "punkgenius_spell2",
+        "duration": 2.9666669368743896
+      },
+      {
+        "index": 5,
+        "name": "punkgenius_spell3",
+        "duration": 0.23333334922790527
+      },
+      {
+        "index": 6,
+        "name": "punkgenius_spell4",
+        "duration": 0.8000000715255737
+      }
+    ],
+    "sourceWad": "Game/DATA/FINAL/Champions/Ekko.wad.client",
+    "sourceMesh": "assets/characters/ekko/skins/base/ekko.skn",
+    "animationRoles": {
+      "attack": 0,
+      "idle": 1,
+      "run": 2
+    },
+    "recommendedScale": 0.01,
+    "removedInactiveSubmeshes": []
+  },
+  "Caitlyn": {
+    "file": "Caitlyn.glb",
+    "bytes": 5422376,
+    "scene": 0,
+    "sceneCount": 1,
+    "meshCount": 1,
+    "materialNames": [
+      "Body",
+      "Flag",
+      "Teacup",
+      "Weapon"
+    ],
+    "skinCount": 1,
+    "embeddedTextureCount": 3,
+    "meshBounds": {
+      "min": [
+        -60.39165115356445,
+        0.02219429984688759,
+        -91.47689056396484
+      ],
+      "max": [
+        60.39165115356445,
+        216.92449951171875,
+        81.2717514038086
+      ]
+    },
+    "rootNodes": [
+      {
+        "index": 0,
+        "name": "skinned_mesh"
+      }
+    ],
+    "animations": [
+      {
+        "index": 0,
+        "name": "attack1",
+        "duration": 0.2666666805744171
+      },
+      {
+        "index": 1,
+        "name": "idle1",
+        "duration": 4.066667079925537
+      },
+      {
+        "index": 2,
+        "name": "run",
+        "duration": 0.9333333969116211
+      },
+      {
+        "index": 3,
+        "name": "spell1",
+        "duration": 1.0666667222976685
+      },
+      {
+        "index": 4,
+        "name": "spell2",
+        "duration": 0.6333333849906921
+      },
+      {
+        "index": 5,
+        "name": "spell3",
+        "duration": 1.0666667222976685
+      },
+      {
+        "index": 6,
+        "name": "spell4",
+        "duration": 2.2333333492279053
+      }
+    ],
+    "sourceWad": "Game/DATA/FINAL/Champions/Caitlyn.wad.client",
+    "sourceMesh": "assets/characters/caitlyn/skins/base/caitlyn_base.skn",
+    "animationRoles": {
+      "attack": 0,
+      "idle": 1,
+      "run": 2
+    },
+    "recommendedScale": 0.01,
+    "removedInactiveSubmeshes": [
+      "Flag",
+      "Teacup"
+    ]
+  },
+  "Jayce": {
+    "file": "Jayce.glb",
+    "bytes": 4959196,
+    "scene": 0,
+    "sceneCount": 1,
+    "meshCount": 1,
+    "materialNames": [
+      "MAT_Jayce"
+    ],
+    "skinCount": 1,
+    "embeddedTextureCount": 1,
+    "meshBounds": {
+      "min": [
+        -86.39998626708984,
+        -39.58311080932617,
+        -159.53030395507812
+      ],
+      "max": [
+        86.79378509521484,
+        220.3035888671875,
+        139.67269897460938
+      ]
+    },
+    "rootNodes": [
+      {
+        "index": 0,
+        "name": "skinned_mesh"
+      }
+    ],
+    "animations": [
+      {
+        "index": 0,
+        "name": "jayce_melee_attack1",
+        "duration": 1.4666666984558105
+      },
+      {
+        "index": 1,
+        "name": "jayce_melee_idle1",
+        "duration": 2.700000047683716
+      },
+      {
+        "index": 2,
+        "name": "jayce_melee_run1",
+        "duration": 0.9666666984558105
+      },
+      {
+        "index": 3,
+        "name": "jayce_melee_spell1",
+        "duration": 1.5000001192092896
+      },
+      {
+        "index": 4,
+        "name": "jayce_melee_spell3",
+        "duration": 1.7666667699813843
+      },
+      {
+        "index": 5,
+        "name": "jayce_ranged_attack1",
+        "duration": 1.4666666984558105
+      },
+      {
+        "index": 6,
+        "name": "jayce_ranged_idle1",
+        "duration": 2.9666669368743896
+      },
+      {
+        "index": 7,
+        "name": "jayce_ranged_run1",
+        "duration": 0.9666666984558105
+      },
+      {
+        "index": 8,
+        "name": "jayce_ranged_spell1",
+        "duration": 1.4666666984558105
+      },
+      {
+        "index": 9,
+        "name": "jayce_ranged_spell3",
+        "duration": 0.9677419066429138
+      }
+    ],
+    "sourceWad": "Game/DATA/FINAL/Champions/Jayce.wad.client",
+    "sourceMesh": "assets/characters/jayce/skins/base/jayce.skn",
+    "animationRoles": {
+      "attack": 0,
+      "idle": 1,
+      "run": 2
+    },
+    "recommendedScale": 0.01,
+    "removedInactiveSubmeshes": []
+  },
+  "Viktor": {
+    "file": "Viktor.glb",
+    "bytes": 7718464,
+    "scene": 0,
+    "sceneCount": 1,
+    "meshCount": 1,
+    "materialNames": [
+      "Body",
+      "Cape",
+      "Weapon"
+    ],
+    "skinCount": 1,
+    "embeddedTextureCount": 2,
+    "meshBounds": {
+      "min": [
+        -79.35221862792969,
+        -0.635292649269104,
+        -174.5056915283203
+      ],
+      "max": [
+        79.35221862792969,
+        260.68170166015625,
+        116.14659118652344
+      ]
+    },
+    "rootNodes": [
+      {
+        "index": 0,
+        "name": "skinned_mesh"
+      }
+    ],
+    "animations": [
+      {
+        "index": 0,
+        "name": "attack1_a",
+        "duration": 0.23333334922790527
+      },
+      {
+        "index": 1,
+        "name": "idle1",
+        "duration": 7.966667175292969
+      },
+      {
+        "index": 2,
+        "name": "run",
+        "duration": 8.533333778381348
+      },
+      {
+        "index": 3,
+        "name": "spell1",
+        "duration": 0.30000001192092896
+      },
+      {
+        "index": 4,
+        "name": "spell2",
+        "duration": 0.3333333432674408
+      },
+      {
+        "index": 5,
+        "name": "spell3_0",
+        "duration": 1
+      },
+      {
+        "index": 6,
+        "name": "spell4",
+        "duration": 0.4333333671092987
+      }
+    ],
+    "sourceWad": "Game/DATA/FINAL/Champions/Viktor.wad.client",
+    "sourceMesh": "assets/characters/viktor/skins/base/viktor_base.skn",
+    "animationRoles": {
+      "attack": 0,
+      "idle": 1,
+      "run": 2
+    },
+    "recommendedScale": 0.01,
+    "removedInactiveSubmeshes": []
+  },
+  "Singed": {
+    "file": "enemy-singed.glb",
+    "bytes": 1046516,
+    "scene": 0,
+    "sceneCount": 1,
+    "meshCount": 1,
+    "materialNames": [
+      "Singed"
+    ],
+    "skinCount": 1,
+    "embeddedTextureCount": 1,
+    "meshBounds": {
+      "min": [
+        -57.631019592285156,
+        -0.32396000623703003,
+        -35.658119201660156
+      ],
+      "max": [
+        36.688560485839844,
+        151.58169555664062,
+        38.57197189331055
+      ]
+    },
+    "rootNodes": [
+      {
+        "index": 0,
+        "name": "skinned_mesh"
+      }
+    ],
+    "animations": [
+      {
+        "index": 0,
+        "name": "singed_attack1",
+        "duration": 0.9333333969116211
+      },
+      {
+        "index": 1,
+        "name": "singed_idle1",
+        "duration": 1.633333444595337
+      },
+      {
+        "index": 2,
+        "name": "singed_run",
+        "duration": 0.9333333969116211
+      }
+    ],
+    "sourceWad": "Game/DATA/FINAL/Champions/Singed.wad.client",
+    "sourceMesh": "assets/characters/singed/skins/base/singed.skn",
+    "animationRoles": {
+      "attack": 0,
+      "idle": 1,
+      "run": 2
+    },
+    "recommendedScale": 0.01,
+    "removedInactiveSubmeshes": []
+  },
+  "DrMundo": {
+    "file": "enemy-mundo.glb",
+    "bytes": 5147484,
+    "scene": 0,
+    "sceneCount": 1,
+    "meshCount": 1,
+    "materialNames": [
+      "BodyNormal",
+      "Body",
+      "Tongue",
+      "Weapon",
+      "L_Capacitor",
+      "R_Capacitor",
+      "BodyUlt",
+      "WeaponUlt",
+      "R_CapacitorUlt",
+      "L_CapacitorUlt",
+      "Bag",
+      "ToeTag",
+      "Clipboard",
+      "BagProps"
+    ],
+    "skinCount": 1,
+    "embeddedTextureCount": 4,
+    "meshBounds": {
+      "min": [
+        -202.68548583984375,
+        -0.08336791396141052,
+        -54.48414611816406
+      ],
+      "max": [
+        202.68548583984375,
+        296.6719970703125,
+        104.41879272460938
+      ]
+    },
+    "rootNodes": [
+      {
+        "index": 0,
+        "name": "skinned_mesh"
+      }
+    ],
+    "animations": [
+      {
+        "index": 0,
+        "name": "drmundo_attack1",
+        "duration": 0.8166667222976685
+      },
+      {
+        "index": 1,
+        "name": "drmundo_idle01",
+        "duration": 1.9000000953674316
+      },
+      {
+        "index": 2,
+        "name": "drmundo_run",
+        "duration": 1.033333420753479
+      }
+    ],
+    "sourceWad": "Game/DATA/FINAL/Champions/DrMundo.wad.client",
+    "sourceMesh": "assets/characters/drmundo/skins/base/drmundo_base.skn",
+    "animationRoles": {
+      "attack": 0,
+      "idle": 1,
+      "run": 2
+    },
+    "recommendedScale": 0.01,
+    "removedInactiveSubmeshes": [
+      "BodyUlt",
+      "WeaponUlt",
+      "R_CapacitorUlt",
+      "L_CapacitorUlt",
+      "Bag",
+      "ToeTag",
+      "Clipboard",
+      "BagProps"
+    ]
+  },
+  "Warwick": {
+    "file": "enemy-warwick.glb",
+    "bytes": 2711060,
+    "scene": 0,
+    "sceneCount": 1,
+    "meshCount": 1,
+    "materialNames": [
+      "Warwick_MAT"
+    ],
+    "skinCount": 1,
+    "embeddedTextureCount": 1,
+    "meshBounds": {
+      "min": [
+        -126.61529541015625,
+        -0.3159275949001312,
+        -297.869384765625
+      ],
+      "max": [
+        119.65779113769531,
+        269.6824951171875,
+        106.02529907226562
+      ]
+    },
+    "rootNodes": [
+      {
+        "index": 0,
+        "name": "skinned_mesh"
+      }
+    ],
+    "animations": [
+      {
+        "index": 0,
+        "name": "warwick_attack1",
+        "duration": 2
+      },
+      {
+        "index": 1,
+        "name": "warwick_idle",
+        "duration": 4.233333587646484
+      },
+      {
+        "index": 2,
+        "name": "warwick_run",
+        "duration": 3.000000238418579
+      }
+    ],
+    "sourceWad": "Game/DATA/FINAL/Champions/Warwick.wad.client",
+    "sourceMesh": "assets/characters/warwick/skins/base/warwick.skn",
+    "animationRoles": {
+      "attack": 0,
+      "idle": 1,
+      "run": 2
+    },
+    "recommendedScale": 0.01,
+    "removedInactiveSubmeshes": []
+  },
+  "SRU_OrderMinionMelee": {
+    "file": "enemy-melee-minion.glb",
+    "bytes": 623248,
+    "scene": 0,
+    "sceneCount": 1,
+    "meshCount": 1,
+    "materialNames": [
+      "lambert1"
+    ],
+    "skinCount": 1,
+    "embeddedTextureCount": 1,
+    "meshBounds": {
+      "min": [
+        -110.35979461669922,
+        1.8849561214447021,
+        -52.98505783081055
+      ],
+      "max": [
+        81.10015106201172,
+        103.90170288085938,
+        82.55706787109375
+      ]
+    },
+    "rootNodes": [
+      {
+        "index": 0,
+        "name": "skinned_mesh"
+      }
+    ],
+    "animations": [
+      {
+        "index": 0,
+        "name": "minion_melee_attack",
+        "duration": 0.9000000357627869
+      },
+      {
+        "index": 1,
+        "name": "minion_melee_idle",
+        "duration": 0.9666666984558105
+      },
+      {
+        "index": 2,
+        "name": "minion_melee_run",
+        "duration": 0.7666667103767395
+      }
+    ],
+    "sourceWad": "Game/DATA/FINAL/Maps/Shipping/Map11.wad.client",
+    "sourceMesh": "assets/characters/sru_orderminionmelee/skins/base/order_minion_melee.skn",
+    "animationRoles": {
+      "attack": 0,
+      "idle": 1,
+      "run": 2
+    },
+    "recommendedScale": 0.01,
+    "removedInactiveSubmeshes": []
+  },
+  "SRU_OrderMinionRanged": {
+    "file": "enemy-caster-minion.glb",
+    "bytes": 750368,
+    "scene": 0,
+    "sceneCount": 1,
+    "meshCount": 1,
+    "materialNames": [
+      "lambert1"
+    ],
+    "skinCount": 1,
+    "embeddedTextureCount": 1,
+    "meshBounds": {
+      "min": [
+        -99.65575408935547,
+        2.777740001678467,
+        -58.54724884033203
+      ],
+      "max": [
+        62.123207092285156,
+        96.76921844482422,
+        88.14901733398438
+      ]
+    },
+    "rootNodes": [
+      {
+        "index": 0,
+        "name": "skinned_mesh"
+      }
+    ],
+    "animations": [
+      {
+        "index": 0,
+        "name": "minion_caster_attack1",
+        "duration": 1.633333444595337
+      },
+      {
+        "index": 1,
+        "name": "minion_caster_idle",
+        "duration": 1.5666667222976685
+      },
+      {
+        "index": 2,
+        "name": "minion_caster_run",
+        "duration": 1.5666667222976685
+      }
+    ],
+    "sourceWad": "Game/DATA/FINAL/Maps/Shipping/Map11.wad.client",
+    "sourceMesh": "assets/characters/sru_orderminionranged/skins/base/order_minion_caster.skn",
+    "animationRoles": {
+      "attack": 0,
+      "idle": 1,
+      "run": 2
+    },
+    "recommendedScale": 0.01,
+    "removedInactiveSubmeshes": []
+  }
+}

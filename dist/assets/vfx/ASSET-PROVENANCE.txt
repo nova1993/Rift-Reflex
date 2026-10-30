@@ -1,0 +1,22 @@
+Original League of Legends spell effect textures
+
+Source installation: C:/Riot Games/League of Legends
+Source archives: Game/DATA/FINAL/Champions/{Jinx,Jayce,Ekko,Viktor}.wad.client
+The exact source archive and internal TEX path are recorded per file in vfx-index.json.
+These assets were copied at the user's explicit request for their private noncommercial fan prototype. The installation was read only and was not modified.
+
+Copyright Riot Games, Inc. League of Legends and related characters, artwork, and names belong to Riot Games. This prototype is not endorsed by Riot Games. Tool licenses do not grant ownership or a license to Riot's artwork.
+
+Conversion: selected archive entries extracted with CommunityDragon/CDTB 1.3.0; TEX decoded to DDS with Morilli/Ritoddstex v1.5; PNG conversion with Pillow 13. Original dimensions, RGB channels, and alpha were preserved; no AI-generated substitutes.
+Tool source links:
+https://github.com/CommunityDragon/CDTB
+https://github.com/Morilli/Ritoddstex
+Tool license copies are retained in assets/models.
+
+Rendering notes:
+- Most energy sprites use a black RGB background and require additive blending. A fully opaque alpha channel is expected for some original sprites.
+- Smoke uses normal alpha blending. Keep depth testing enabled and depth writes disabled for transparent particles.
+- Atlas dimensions and suggested geometry are in vfx-index.json. Atlas dimensions labeled as visually inferred were checked against the actual image, not game effect definitions.
+- Atlas frame order, timing, emitters, and complete League VFX behavior were not extracted. These are reusable original textures, not complete original spell simulations.
+- Avoid rendering whole atlases on one quad. Select a UV cell. Thin beams and weapon trails should be ribbons, while glow/impact particles should face the camera.
+- contact-sheet.jpg shows the textures on a dark background for inspection.

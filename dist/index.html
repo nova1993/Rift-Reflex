@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#07121b" />
+    <meta
+      name="description"
+      content="Choose a League champion. Survive Piltover and Zaun. A 3D browser survivor fan game with champion-specific abilities and four build paths."
+    />
+    <title>Arcane Survivors</title>
+    <link rel="icon" href="assets/champion-Jinx.png" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <canvas id="game" tabindex="0" aria-label="3D game world"></canvas>
+    <div id="vignette"></div>
+    <div id="boot">
+      <div class="emblem">◈</div>
+      <p class="eyebrow">PILTOVER & ZAUN</p>
+      <h1>ARCANE<br /><span>SURVIVORS</span></h1>
+      <p id="bootText">Loading the Rift engine…</p>
+      <div class="loading-track"><i id="bootProgress"></i></div>
+      <small id="bootDetail">Rust · Bevy · WebGPU</small
+      ><button id="retryBoot" hidden>RELOAD</button>
+    </div>
+    <main id="menu" hidden>
+      <header>
+        <a class="brand" href="#" aria-label="Arcane Survivors home"
+          ><b>◈</b> ARCANE <span>SURVIVORS</span></a
+        >
+        <nav>
+          <button class="nav active" id="playTab">PLAY</button
+          ><button class="nav" id="recordsBtn">RECORDS</button
+          ><button class="nav" id="helpBtn">HOW TO PLAY</button>
+        </nav>
+        <button class="icon" id="settingsBtn" aria-label="Settings">⚙</button
+        ><button class="icon" id="fullscreenBtn" aria-label="Fullscreen">
+          ⛶
+        </button>
+      </header>
+      <div class="menu-grid">
+        <section class="panel champion-panel">
+          <p class="eyebrow">01 / YOUR LEGEND</p>
+          <h2>CHAMPION</h2>
+          <div id="champions"></div>
+        </section>
+        <section class="hero-info">
+          <div id="modelStatus" class="model-status">
+            Loading champion model…
+          </div>
+          <div class="hero-card">
+            <p class="eyebrow" id="heroTitle"></p>
+            <h1 id="heroName">JINX</h1>
+            <div class="menu-spells" id="menuSpells"></div>
+            <div class="build-heading">
+              <span>BUILD PATH</span><small id="buildDetail"></small>
+            </div>
+            <div id="builds" class="builds"></div>
+            <p class="muted small">
+              Your starting specialty. Items and upgrades shape the rest.
+            </p>
+          </div>
+        </section>
+        <section class="panel location-panel">
+          <p class="eyebrow">02 / YOUR BATTLEGROUND</p>
+          <h2>LOCATION</h2>
+          <div id="locations"></div>
+          <div id="zoneIntel"></div>
+          <label class="run-select"
+            >RUN LENGTH<select id="duration">
+              <option value="180">Survivor · boss at 3:00</option>
+              <option value="60">Quick run · boss at 1:00</option>
+            </select></label
+          ><button id="startBtn" class="primary" disabled>
+            ENTER THE LANES <span>→</span>
+          </button>
+        </section>
+      </div>
+      <footer>
+        <span>UNOFFICIAL FAN GAME <i>•</i> FIRST PLAYABLE EDITION</span
+        ><span id="saveStatus">Records saved on this browser</span
+        ><button id="creditsBtn">CREDITS</button>
+      </footer>
+    </main>
+    <div id="hud" hidden>
+      <div class="run-heading">
+        <p id="zoneName"></p>
+        <span id="bossCountdown"></span>
+        <div id="bossBar" hidden>
+          <span id="bossName"></span>
+          <div class="meter"><i></i></div>
+        </div>
+      </div>
+      <div class="run-top">
+        <span>✦ <b id="kills">0</b></span
+        ><span id="timer">00:00</span
+        ><button class="icon" id="autoBtn" aria-label="Toggle automatic spells">
+          AUTO</button
+        ><button class="icon" id="pauseBtn" aria-label="Pause game">Ⅱ</button>
+      </div>
+      <div id="floatLayer"></div>
+      <div id="runHint"></div>
+      <div id="notification" role="status"></div>
+      <div class="hud-bottom">
+        <div class="champ-stats" id="champStats"></div>
+        <div class="spellbar">
+          <div class="portrait-wrap">
+            <img id="hudPortrait" alt="Champion" /><span id="level">1</span>
+          </div>
+          <div class="abilities-wrap">
+            <div class="abilities" id="abilities"></div>
+            <div class="health meter">
+              <i id="hpFill"></i><span id="hpText"></span>
+            </div>
+            <div class="mana meter">
+              <i id="manaFill"></i><span id="manaText"></span>
+            </div>
+            <div class="xp meter"><i id="xpFill"></i></div>
+          </div>
+          <div class="inventory">
+            <div id="itemSlots"></div>
+            <button id="shopBtn">
+              <span>◉</span> <b id="gold">100</b> <small>SHOP · B</small>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="minimap">
+        <canvas
+          id="map"
+          width="180"
+          height="180"
+          aria-label="District minimap"
+        ></canvas
+        ><span id="mapName"></span>
+      </div>
+      <div id="joystick"><i></i></div>
+      <button id="touchFlash">F<br /><small>FLASH</small></button>
+    </div>
+    <div id="modal" hidden>
+      <section
+        id="modalCard"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modalTitle"
+      ></section>
+    </div>
+    <div id="tooltip" role="tooltip" hidden></div>
+    <input id="importSave" type="file" accept="application/json,.json" hidden />
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
