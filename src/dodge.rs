@@ -1,6 +1,8 @@
 use super::*;
 pub const CENTER: Vec3 = Vec3::new(0.239, 0.533, 0.078);
 pub const RADIUS: f32 = 7.8;
+pub fn center(g:&Game)->Vec3{if g.arena==0{CENTER}else{Vec3::new(-19.715886,if g.arena==1{-1.84242}else{-1.84715},-19.56009)}}
+pub fn radius(g:&Game)->f32{if g.arena==0{RADIUS}else{6.8}}
 pub const CAMERA_YAW: f32 = -std::f32::consts::FRAC_PI_2;
 #[derive(Component)]
 pub struct Caster {
@@ -24,7 +26,7 @@ const SPELLS: [Spell; 4] = [
         slot: 1,
         clip: 3,
         name: "Jinx · Zap!",
-        speed: 28.,
+        speed: 33.,
         width: 0.30,
         windup: 0.6,
     },
@@ -68,6 +70,9 @@ struct Threat {
     age: f32,
     hit: bool,
     released: bool,
+    fake: bool,
+    cancelled: bool,
+    blocked: bool,
 }
 pub struct Drill {
     pub difficulty: usize,
@@ -86,7 +91,7 @@ pub struct Drill {
     marker: Entity,
     marker_time: f32,
     center: Vec3,
-    previous: Vec3,
+    pub previous: Vec3,
 }
 pub fn ready(w: &World) -> bool {
     [0, 3, 4].into_iter().all(|c| {
@@ -124,16 +129,16 @@ pub fn start(w: &mut World, g: &mut Game, inp: &Input) {
     g.stats.hp = 5.;
     g.hp = 5.;
     g.gold = 0;
-    g.rank = [0; 4];
-    g.pos = CENTER;
+    training::start(w,g,inp);
+    g.pos = center(g);
     if let Some(nav) = &g.nav {
         nav.snap(&mut g.pos);
     }
-    let boundary = ring(w, g.pos, RADIUS, Color::srgba(0.3, 0.84, 0.84, 0.32));
+    let boundary = ring(w, g.pos, radius(g), Color::srgba(0.3, 0.84, 0.84, 0.32));
     let marker = ring(w, g.pos, 0.28, Color::srgba(0.28, 1., 0.52, 0.9));
     w.entity_mut(marker).insert(Visibility::Hidden);
     g.drill = Some(Drill {
-        difficulty: inp.difficulty.min(2),
+        difficulty: inp.difficulty.min(3),
         pattern: inp.pattern.min(2),
         dodged: 0,
         hits: 0,
@@ -154,6 +159,7 @@ pub fn start(w: &mut World, g: &mut Game, inp: &Input) {
     g.message = "Right-click to dodge. Hold right mouse to steer. F: Flash · S: stop.".into();
 }
 pub fn clear(w: &mut World, g: &mut Game) {
+    training::clear(w,g);
     if let Some(d) = g.drill.take() {
         for t in d.threats {
             despawn(w, t.entity);
@@ -164,10 +170,10 @@ pub fn clear(w: &mut World, g: &mut Game) {
         despawn(w, d.marker);
     }
 }
-pub fn constrain(_g: &Game, p: Vec3) -> Vec3 {
-    let d = (p - CENTER).with_y(0.);
-    if d.length() > RADIUS {
-        CENTER + d.normalize_or_zero() * RADIUS
+pub fn constrain(g: &Game, p: Vec3) -> Vec3 {
+    let d = (p - center(g)).with_y(0.);
+    if d.length() > radius(g) {
+        center(g) + d.normalize_or_zero() * radius(g)
     } else {
         p
     }
@@ -194,7 +200,9 @@ pub fn flash(w: &mut World, a: &Art, g: &mut Game) {
     g.target = None;
     g.path.clear();
     g.velocity = Vec3::ZERO;
-    g.cd[5] = 15.;
+    g.cd[5] = 300.;
+    g.mobility.motion=None;
+    g.mobility.lift=0.;
     if let Some(d) = &mut g.drill {
         d.flash_uses += 1;
         d.previous = g.pos;
@@ -215,7 +223,7 @@ fn spawn(w: &mut World, g: &mut Game, d: &mut Drill, offset: f32) {
     if let Some(nav) = &g.nav {
         nav.snap(&mut origin);
     }
-    let prediction = if d.difficulty == 2 {
+    let prediction = if d.difficulty >= 2 {
         g.velocity * 0.12
     } else {
         Vec3::ZERO
@@ -268,10 +276,12 @@ fn spawn(w: &mut World, g: &mut Game, d: &mut Drill, offset: f32) {
                 .with_rotation(
                     Quat::from_rotation_y((-dir.x).atan2(-dir.z)) * Quat::from_rotation_x(-PI / 2.),
                 ),
-            Visibility::default(),
+            if training_rules::guides(d.difficulty){Visibility::Visible}else{Visibility::Hidden},
         ))
         .id();
-    let windup = spell.windup + if d.difficulty == 0 { 0.35 } else { 0. };
+    let windup = spell.windup;
+    let fake = training_rules::fake_cast(d.difficulty,g.rand());
+    g.events.push(format!("spell{index}"));
     league_vfx::emit(
         w,
         spell.champ,
@@ -294,6 +304,7 @@ fn spawn(w: &mut World, g: &mut Game, d: &mut Drill, offset: f32) {
         age: 0.,
         hit: false,
         released: false,
+        fake, cancelled:false, blocked:false,
     });
     d.casts += 1;
     d.last = spell.name.into();
@@ -307,13 +318,18 @@ pub fn tick(w: &mut World, a: &Art, g: &mut Game, dt: f32) {
     }
     if d.next <= 0. && g.time < g.duration - 2.5 {
         spawn(w, g, &mut d, 0.);
-        if d.pattern == 2 {
+        if d.pattern == 2 || (d.difficulty>=2 && training_rules::stage(g.time)>=8 && d.casts%3==0) {
             spawn(w, g, &mut d, PI);
         }
-        d.next = [1.8, 1.25, 0.9][d.difficulty];
+        d.next = training_rules::interval(d.difficulty,training_rules::stage(g.time));
     }
     for t in &mut d.threats {
         t.delay -= dt;
+        if t.fake && t.delay <= t.spell.windup*0.3 {
+            t.cancelled=true;
+            league_vfx::stop_bound(w,t.caster);
+            continue;
+        }
         if t.delay > 0. {
             continue;
         }
@@ -336,7 +352,7 @@ pub fn tick(w: &mut World, a: &Art, g: &mut Game, dt: f32) {
         }
         t.age += dt;
         let old = t.pos;
-        let speed = t.spell.speed * if d.difficulty == 0 { 0.78 } else { 1. };
+        let speed = t.spell.speed;
         t.pos += t.dir * speed * dt;
         if let Some(nav) = &g.nav {
             t.pos.y = nav.height(t.pos) + 1.;
@@ -344,7 +360,8 @@ pub fn tick(w: &mut World, a: &Art, g: &mut Game, dt: f32) {
         if let Some(mut tr) = w.get_mut::<Transform>(t.entity) {
             tr.translation = t.pos;
         }
-        if !t.hit
+        if !t.hit && training::blocked(g,old,t.pos,t.spell.width) {t.blocked=true;t.hit=true;}
+        if !t.hit && g.invul<=0.
             && d.hits < 5
             && dodge_rules::swept_hit(
                 [d.previous.x, d.previous.z],
@@ -376,9 +393,9 @@ pub fn tick(w: &mut World, a: &Art, g: &mut Game, dt: f32) {
     }
     let mut i = 0;
     while i < d.threats.len() {
-        if d.threats[i].hit || d.threats[i].pos.distance(d.threats[i].origin) > 27. {
+        if d.threats[i].cancelled || d.threats[i].hit || d.threats[i].pos.distance(d.threats[i].origin) > 27. {
             let t = d.threats.swap_remove(i);
-            if !t.hit {
+            if !t.hit && !t.cancelled {
                 d.dodged += 1;
                 d.streak += 1;
                 d.best = d.best.max(d.streak);
@@ -418,5 +435,5 @@ pub fn tick(w: &mut World, a: &Art, g: &mut Game, dt: f32) {
     g.drill = Some(d);
 }
 pub fn state(g: &Game) -> serde_json::Value {
-    g.drill.as_ref().map(|d|json!({"difficulty":d.difficulty,"pattern":d.pattern,"dodged":d.dodged,"hits":d.hits,"streak":d.streak,"best":d.best,"score":d.score,"casts":d.casts,"last":d.last,"flashUses":d.flash_uses,"next":d.next})).unwrap_or(serde_json::Value::Null)
+    g.drill.as_ref().map(|d|json!({"difficulty":d.difficulty,"pattern":d.pattern,"dodged":d.dodged,"hits":d.hits,"streak":d.streak,"best":d.best,"score":d.score,"casts":d.casts,"last":d.last,"flashUses":d.flash_uses,"next":d.next,"stage":training_rules::stage(g.time),"guides":training_rules::guides(d.difficulty)})).unwrap_or(serde_json::Value::Null)
 }

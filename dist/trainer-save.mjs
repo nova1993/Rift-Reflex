@@ -5,9 +5,12 @@ export function cleanTrainingSave(value) {
     Math.round(clamp(n, min, max, fallback));
   const v = value && typeof value === "object" ? value : {};
   return {
-    champ: integer(v.champ, 0, 5, 0),
+    champ: integer(v.champ, 0, 10, 10),
+    championLevel: integer(v.championLevel, 1, 18, 6),
+    arena: integer(v.arena, 0, 2, 0),
+    progression: v.progression !== false,
     pattern: integer(v.pattern, 0, 2, 1),
-    difficulty: integer(v.difficulty, 0, 2, 1),
+    difficulty: integer(v.difficulty, 0, 3, 0),
     duration: [60, 90, 180].includes(v.duration) ? v.duration : 90,
     zoom: clamp(v.zoom, 18, 30, 23),
     quality: v.quality === 0 ? 0 : 1,
@@ -19,7 +22,7 @@ export function cleanTrainingSave(value) {
               r &&
               Number.isInteger(r.champ) &&
               r.champ >= 0 &&
-              r.champ < 6 &&
+              r.champ < 11 &&
               Number.isFinite(r.score) &&
               Number.isFinite(r.hits) &&
               Number.isFinite(r.dodged),
@@ -28,7 +31,7 @@ export function cleanTrainingSave(value) {
           .map((r) => ({
             champ: r.champ,
             pattern: integer(r.pattern, 0, 2, 1),
-            difficulty: integer(r.difficulty, 0, 2, 1),
+            difficulty: integer(r.difficulty, 0, 3, 0),
             score: integer(r.score, 0, 1000000, 0),
             hits: integer(r.hits, 0, 5, 0),
             dodged: integer(r.dodged, 0, 1000, 0),

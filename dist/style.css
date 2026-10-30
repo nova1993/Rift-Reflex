@@ -2078,21 +2078,261 @@ body[data-mode="play"] #vignette {
     max-height: 100%;
   }
 }
-.league-shop .inventory-list>.muted{grid-column:1/-1;line-height:1.5}
+.league-shop .inventory-list > .muted {
+  grid-column: 1/-1;
+  line-height: 1.5;
+}
 /* Rift Reflex training presentation */
-.incoming-icon{display:inline-block;position:relative;width:44px;height:44px;border:1px solid #8f7747;margin:0 4px;}
-.incoming-icon img{width:100%;height:100%;object-fit:cover}.incoming-icon kbd{position:absolute;bottom:-6px;right:-4px;background:#07121b;border:1px solid #8f7747;padding:1px 4px;font:10px Spiegel}
-#builds{grid-template-columns:repeat(3,1fr)}
-#autoBtn,.inventory,#joystick,#touchFlash{display:none!important}
-.incoming-label{align-self:center;font:700 8px Spiegel;letter-spacing:1.5px;color:#b6aa88;writing-mode:vertical-rl;transform:rotate(180deg);margin:0 5px}
-.incoming-skill{display:inline-block;position:relative;opacity:.8;cursor:default}
-.drill-metrics{display:flex;justify-content:space-between;gap:12px;margin:12px 0}.drill-metrics span{display:flex;flex-direction:column}.drill-metrics b{font:700 27px Beaufort!important;color:#e7d7aa}.drill-metrics small{font:10px Spiegel;letter-spacing:1px;color:#93aeb5}
-.last-cast{font:13px Spiegel;color:#d4e8ea;border-top:1px solid #34494e;padding:12px 0;min-height:54px}
-#questTracker{width:238px;padding:16px;background:linear-gradient(135deg,#071b24e6,#07131bd9);border:1px solid #71613a}
-.score-grid{grid-template-columns:repeat(4,1fr)}
-#modalCard{position:relative}.close-modal{position:absolute;right:15px;top:10px;border:0;background:none;color:#a89b77;font-size:25px;cursor:pointer}
-#modelStatus{font-size:10px;letter-spacing:1.4px}
-#runHint{font-size:11px;line-height:1.9;color:#c4d1d3}
-#locations{flex:initial!important}.location-panel #zoneIntel{margin-top:auto}
-.minimap{opacity:.9}.minimap canvas{pointer-events:none!important}
-@media(max-width:900px){#questTracker{width:186px;padding:10px;top:82px;right:8px}.drill-metrics b{font-size:23px!important}.drill-metrics small{font-size:9px}.last-cast{font-size:11px;min-height:44px}.score-grid{grid-template-columns:repeat(2,1fr)}}
+.incoming-icon {
+  display: inline-block;
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #8f7747;
+  margin: 0 4px;
+}
+.incoming-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.incoming-icon kbd {
+  position: absolute;
+  bottom: -6px;
+  right: -4px;
+  background: #07121b;
+  border: 1px solid #8f7747;
+  padding: 1px 4px;
+  font: 10px Spiegel;
+}
+#builds {
+  grid-template-columns: repeat(3, 1fr);
+}
+#autoBtn,
+.inventory,
+#joystick,
+#touchFlash {
+  display: none !important;
+}
+.incoming-label {
+  align-self: center;
+  font: 700 8px Spiegel;
+  letter-spacing: 1.5px;
+  color: #b6aa88;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  margin: 0 5px;
+}
+.incoming-skill {
+  display: inline-block;
+  position: relative;
+  opacity: 0.8;
+  cursor: default;
+}
+.drill-metrics {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 12px 0;
+}
+.drill-metrics span {
+  display: flex;
+  flex-direction: column;
+}
+.drill-metrics b {
+  font: 700 27px Beaufort !important;
+  color: #e7d7aa;
+}
+.drill-metrics small {
+  font: 10px Spiegel;
+  letter-spacing: 1px;
+  color: #93aeb5;
+}
+.last-cast {
+  font: 13px Spiegel;
+  color: #d4e8ea;
+  border-top: 1px solid #34494e;
+  padding: 12px 0;
+  min-height: 54px;
+}
+#questTracker {
+  width: 238px;
+  padding: 16px;
+  background: linear-gradient(135deg, #071b24e6, #07131bd9);
+  border: 1px solid #71613a;
+}
+.score-grid {
+  grid-template-columns: repeat(4, 1fr);
+}
+#modalCard {
+  position: relative;
+}
+.close-modal {
+  position: absolute;
+  right: 15px;
+  top: 10px;
+  border: 0;
+  background: none;
+  color: #a89b77;
+  font-size: 25px;
+  cursor: pointer;
+}
+#modelStatus {
+  font-size: 10px;
+  letter-spacing: 1.4px;
+}
+#runHint {
+  font-size: 11px;
+  line-height: 1.9;
+  color: #c4d1d3;
+}
+#locations {
+  flex: initial !important;
+}
+.location-panel #zoneIntel {
+  margin-top: auto;
+}
+.minimap {
+  opacity: 0.9;
+}
+.minimap canvas {
+  pointer-events: none !important;
+}
+@media (max-width: 900px) {
+  #questTracker {
+    width: 186px;
+    padding: 10px;
+    top: 82px;
+    right: 8px;
+  }
+  .drill-metrics b {
+    font-size: 23px !important;
+  }
+  .drill-metrics small {
+    font-size: 9px;
+  }
+  .last-cast {
+    font-size: 11px;
+    min-height: 44px;
+  }
+  .score-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Champion mobility trainer */
+#builds {
+  grid-template-columns: repeat(4, 1fr);
+}
+#builds button {
+  font-size: 10px;
+  padding: 10px 4px;
+}
+.champion-panel #champions {
+  overflow-y: auto;
+  min-height: 0;
+  scrollbar-width: thin;
+}
+.champion-panel {
+  display: flex;
+  flex-direction: column;
+}
+.champion-button {
+  flex-shrink: 0;
+}
+.kit-description {
+  font: 12px Spiegel;
+  color: #b9d5d6;
+  letter-spacing: 0;
+  line-height: 1.5;
+  margin: 14px 0 0;
+}
+.inactive-mobility {
+  opacity: 0.3;
+}
+.active-mobility {
+  box-shadow: 0 0 12px #32d7e233;
+}
+.location-panel {
+  overflow-y: auto !important;
+}
+.run-select {
+  margin-top: 10px;
+}
+.progress-toggle {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font: 12px Spiegel;
+  color: #b7c7c8;
+  margin: 10px 0;
+}
+.spell-rank {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -13px;
+  color: #cfb778;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+.ability:disabled {
+  cursor: default;
+}
+.ability.recast {
+  border-color: #53e4e8;
+  box-shadow: 0 0 10px #31d7e250;
+}
+.mobility-status {
+  font: 12px Spiegel;
+  color: #67d9da;
+  line-height: 1.6;
+  margin: 10px 0;
+}
+.target-locks {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+}
+.target-locks span {
+  font: 10px Spiegel;
+  padding: 4px;
+  background: #153d37;
+  color: #77e8be;
+  text-align: center;
+}
+.target-locks .locked {
+  background: #332b25;
+  color: #c5ac81;
+}
+#notification {
+  max-width: 600px;
+  font-size: 13px;
+  pointer-events: none;
+}
+#menuSpells {
+  flex-wrap: wrap;
+}
+.kit-description {
+  width: 100%;
+}
+.hero-card .muted.small {
+  margin-top: 14px;
+}
+@media (max-height: 780px) {
+  .location-panel #zoneIntel {
+    display: none;
+  }
+  .champion-button {
+    min-height: 54px;
+  }
+  .hero-card {
+    padding: 18px;
+  }
+  .hero-card h1 {
+    font-size: 38px;
+  }
+  .run-select {
+    margin-top: 7px;
+  }
+}

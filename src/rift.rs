@@ -281,6 +281,7 @@ impl Navigation {
 #[derive(Resource)]
 pub struct Rift {
     pub nav: Arc<Navigation>,
+    pub arena: usize,
     scenes: Vec<Handle<Scene>>,
     structures: Vec<(Handle<Scene>, Handle<Gltf>, Transform)>,
 }
@@ -341,10 +342,20 @@ pub fn setup(w: &mut World) {
         })
         .collect();
     w.insert_resource(Rift {
+        arena:0,
         nav,
         scenes,
         structures,
     });
+}
+pub fn select(w:&mut World,arena:usize){
+    if w.resource::<Rift>().arena==arena{return;}
+    if arena==0{setup(w);return;}
+    let (folder,index,nav)=if arena==1{("howling-abyss",include_str!("../dist/assets/maps/howling-abyss/map-index.json"),include_str!("../dist/assets/maps/howling-abyss/navigation.json"))}else{("butchers-bridge",include_str!("../dist/assets/maps/butchers-bridge/map-index.json"),include_str!("../dist/assets/maps/butchers-bridge/navigation.json"))};
+    let index:Index=serde_json::from_str(index).expect("validated ARAM index");
+    let nav=Arc::new(serde_json::from_str(nav).expect("validated ARAM navigation"));
+    let server=w.resource::<AssetServer>();let scenes=index.chunks.iter().map(|c|server.load(format!("maps/{folder}/{}#Scene0",c.file))).collect();
+    w.insert_resource(Rift{arena,nav,scenes,structures:vec![]});
 }
 pub fn spawn(w: &mut World) -> Entity {
     let scenes = w.resource::<Rift>().scenes.clone();
@@ -358,6 +369,12 @@ pub fn spawn(w: &mut World) -> Entity {
     let structures = w.resource::<Rift>().structures.clone();
     for (scene, gltf, tr) in structures {
         let e = w.spawn((SceneRoot(scene), tr, Structure(gltf))).id();
+        w.entity_mut(root).add_child(e);
+    }
+    if w.resource::<Rift>().arena==2 {
+        let scene=w.resource::<AssetServer>().load("maps/magma/magma-lava.glb#Scene0");
+        // Convert the world-unit lava plane to the terrain parent coordinate system.
+        let e=w.spawn((SceneRoot(scene),Transform::from_translation(Vec3::new(5528.4114,-584.715,5543.991)).with_scale(Vec3::splat(100.)))).id();
         w.entity_mut(root).add_child(e);
     }
     root

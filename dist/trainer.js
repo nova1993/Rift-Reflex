@@ -1,8 +1,38 @@
+import { installAssetPacks } from "./asset-packs.mjs";
 import { cleanTrainingSave } from "./trainer-save.mjs";
 const $ = (s) => document.querySelector(s),
   $$ = (s) => [...document.querySelectorAll(s)];
-const NAMES = ["Jinx", "Vi", "Ekko", "Caitlyn", "Jayce", "Viktor"];
-const DIFFICULTIES = ["WARM-UP", "STANDARD", "EXPERT"];
+const NAMES = [
+  "Jinx",
+  "Vi",
+  "Ekko",
+  "Caitlyn",
+  "Jayce",
+  "Viktor",
+  "Riven",
+  "Ahri",
+  "Nidalee",
+  "Sylas",
+  "Yasuo",
+];
+const KITS = {
+  2: { slots: [2, 3], text: "E: roll + target blink · R: rewind" },
+  6: { slots: [0, 2], text: "Q: three casts · E: dash" },
+  7: { slots: [3], text: "R: three Spirit Rush dashes" },
+  8: { slots: [1, 3], text: "W: cougar Pounce · R: transform" },
+  9: { slots: [1, 2], text: "E: dash + chain · W: target dash" },
+  10: { slots: [0, 1, 2], text: "Q: tornado · E: minion dash · W: wall" },
+};
+const MAPS = ["Summoner’s Rift", "Howling Abyss", "Magma Bridge (custom)"];
+const ORDER = [10, 6, 9, 2, 7, 8, 1, 3, 4, 0, 5];
+const SPELL_AUDIO = [
+  "cast-0-jinx-w.wav",
+  "cast-1-caitlyn-q.wav",
+  "cast-2-jayce-q.wav",
+  "cast-3-jinx-r.wav",
+];
+const spellSounds = SPELL_AUDIO.map((f) => new Audio("assets/cast-audio/" + f));
+const DIFFICULTIES = ["NEWBIE", "STANDARD", "EXPERT", "MASTER"];
 const PATTERNS = [
   {
     name: "Precision",
@@ -123,6 +153,9 @@ window.arcaneInput = () => {
     training: true,
     difficulty: saved.difficulty,
     pattern: saved.pattern,
+    champion_level: saved.championLevel,
+    progression: saved.progression,
+    arena: saved.arena,
     mx: active
       ? Number(keys.has("ArrowRight")) - Number(keys.has("ArrowLeft"))
       : 0,
@@ -145,20 +178,40 @@ window.arcaneInput = () => {
 function renderMenu() {
   if (!champions.Jinx) return;
   const c = champions[NAMES[saved.champ]];
-  $("#champions").innerHTML = NAMES.map(
-    (n, i) =>
-      `<button class="champion-button ${i === saved.champ ? "selected" : ""}" data-champ="${i}" aria-label="Select ${n}" aria-pressed="${i === saved.champ}">${img(champions[n].portrait)}<span><b>${n.toUpperCase()}</b><small>350 MOVE SPEED</small></span></button>`,
-  ).join("");
+  $("#champions").innerHTML = ORDER.map((i) => {
+    const n = NAMES[i];
+    return `<button class="champion-button ${i === saved.champ ? "selected" : ""}" data-champ="${i}" aria-label="Select ${n}" aria-pressed="${i === saved.champ}">${img(champions[n].portrait)}<span><b>${n.toUpperCase()}</b><small>${KITS[i] ? "MOBILITY KIT" : "FOOTWORK ONLY"}</small></span></button>`;
+  }).join("");
   $("#heroName").textContent = c.name.toUpperCase();
   $("#heroTitle").textContent = c.title.toUpperCase();
-  $("#menuSpells").innerHTML = SKILLS.map(([c, s]) => {
-    const spell = champions[NAMES[c]].spells[s];
-    return `<span class="incoming-icon" title="${esc(NAMES[c] + ": " + spell.name)}">${img(spell.icon)}<kbd>${"QWER"[s]}</kbd></span>`;
-  }).join("");
+  $("#menuSpells").innerHTML =
+    c.spells
+      .map(
+        (spell, i) =>
+          '<span class="incoming-icon ' +
+          (KITS[saved.champ]?.slots.includes(i)
+            ? "active-mobility"
+            : "inactive-mobility") +
+          '" title="' +
+          esc(spell.name) +
+          '">' +
+          img(spell.icon) +
+          "<kbd>" +
+          "QWER"[i] +
+          "</kbd></span>",
+      )
+      .join("") +
+    '<p class="kit-description">' +
+    esc(
+      KITS[saved.champ]?.text ||
+        "Practice right-click movement with Flash and Ghost",
+    ) +
+    "</p>";
   $("#buildDetail").textContent = [
-    "Slower missiles · longer warnings",
-    "Normal missile speeds · steady pressure",
-    "Shorter gaps · predictive aim",
+    "Red guides · spaced casts",
+    "No guides · cast animation + sound",
+    "No guides · crossfire + predictive aim",
+    "No guides · fake casts + maximum pressure",
   ][saved.difficulty];
   $("#builds").innerHTML = DIFFICULTIES.map(
     (n, i) =>
@@ -169,29 +222,60 @@ function renderMenu() {
       `<button class="location ${i === saved.pattern ? "selected" : ""}" style="--zone:#49b5bf" data-pattern="${i}" aria-pressed="${i === saved.pattern}"><span class="zone-symbol">${p.icon}</span><span><b>${p.name}</b><small>${p.sub}</small></span></button>`,
   ).join("");
   $("#zoneIntel").innerHTML =
-    `<div class="intel"><b>THE DRILL</b><p>${PATTERNS[saved.pattern].text}</p><b>YOUR OBJECTIVE</b><p>Dodge for ${saved.duration} seconds. Five hits end the round.</p></div>`;
+    `<div class="intel"><b>THE DRILL</b><p>${PATTERNS[saved.pattern].text}</p><b>${esc(MAPS[saved.arena])}</b><p>Stages become harder every 10 seconds. Five hits end the round. ${saved.champ === 10 ? "Build Q on minions, chain E through fresh targets, block missiles with W." : "Aim your mobility spells with the cursor."}</p></div>`;
   $("#startBtn").innerHTML = "START TRAINING <span>→</span>";
-  $("#startBtn").disabled = !ready;
+  $("#startBtn").disabled = !ready || !state?.modelReady;
   $("#duration").value = String(saved.duration);
+  $("#arena").value = String(saved.arena);
+  $("#championLevel").innerHTML = Array.from(
+    { length: 18 },
+    (_, i) =>
+      `<option value="${i + 1}" ${saved.championLevel === i + 1 ? "selected" : ""}>Level ${i + 1}</option>`,
+  ).join("");
+  $("#progression").checked = saved.progression;
   save();
 }
 function prepareHUD() {
   const c = champions[NAMES[state.champ]];
   $("#hudPortrait").src = "assets/" + c.portrait;
   $("#hudPortrait").alt = c.name;
-  $("#level").textContent = "◈";
+  $("#level").textContent = state.level;
   $("#zoneName").textContent = "RIFT REFLEX";
-  $("#mapName").textContent = "MID LANE · TRAINING";
+  $("#mapName").textContent = MAPS[saved.arena];
   $("#abilities").innerHTML =
-    `<span class="incoming-label">INCOMING</span>` +
-    SKILLS.map(
-      ([n, i]) =>
-        `<span class="ability incoming-skill" title="${esc(NAMES[n] + ": " + champions[NAMES[n]].spells[i].name)}">${img(champions[NAMES[n]].spells[i].icon)}<kbd>${"QWER"[i]}</kbd></span>`,
-    ).join("") +
-    `<button class="ability summoner" id="flashBtn" aria-label="Cast Flash">${img("SummonerFlash.png")}<div class="cooldown" hidden></div><kbd>F</kbd></button>`;
-  $("#flashBtn").onclick = () => send("cast", 5);
+    c.spells
+      .map(
+        (spell, i) =>
+          '<button class="ability" data-slot="' +
+          i +
+          '" title="' +
+          esc(spell.name) +
+          '">' +
+          img(spell.icon) +
+          '<div class="cooldown" hidden></div><kbd>' +
+          "QWER"[i] +
+          '</kbd><small class="spell-rank"></small></button>',
+      )
+      .join("") +
+    [4, 5]
+      .map(
+        (i) =>
+          '<button class="ability summoner" data-slot="' +
+          i +
+          '" aria-label="Cast ' +
+          (i === 4 ? "Ghost" : "Flash") +
+          '">' +
+          img(i === 4 ? "SummonerHaste.png" : "SummonerFlash.png") +
+          '<div class="cooldown" hidden></div><kbd>' +
+          "DF"[i - 4] +
+          "</kbd></button>",
+      )
+      .join("");
+  $$("#abilities [data-slot]").forEach(
+    (b) => (b.onclick = () => send("cast", +b.dataset.slot)),
+  );
   $("#runHint").innerHTML =
-    "<b>RIGHT-CLICK</b> move · hold to steer<br><b>S</b> stop · <b>F</b> Flash · <b>Esc</b> pause<br>Wheel zoom · fixed camera";
+    "<b>RIGHT-CLICK</b> move · hold to steer<br><b>Q W E R</b> champion · <b>D</b> Ghost · <b>F</b> Flash<br><b>S</b> stop · <b>Esc</b> pause · Wheel zoom";
   $("#questTracker").hidden = false;
   $("#bossBar").hidden = true;
 }
@@ -207,16 +291,46 @@ function updateHUD() {
   $("#xpFill").style.width =
     Math.min(100, (state.time / state.duration) * 100) + "%";
   $("#bossCountdown").textContent =
-    PATTERNS[d.pattern].name + " · " + DIFFICULTIES[d.difficulty];
+    "STAGE " +
+    d.stage +
+    " / 18 · " +
+    DIFFICULTIES[d.difficulty] +
+    (d.guides ? " · GUIDES ON" : " · NO GUIDES");
   $("#champStats").innerHTML =
-    `<span>MOVE SPEED <b>350</b></span><span>DODGED <b>${d.dodged}</b></span><span>STREAK <b>${d.streak}</b></span><span>BEST <b>${d.best}</b></span>`;
+    `<span>MOVE SPEED <b>${Math.round(state.stats.speed * 100)}</b></span><span>DODGED <b>${d.dodged}</b></span><span>STREAK <b>${d.streak}</b></span><span>BEST <b>${d.best}</b></span>`;
   $("#questTracker").innerHTML =
-    `<p>SESSION</p><div class="drill-metrics"><span><b>${d.dodged}</b><small>DODGED</small></span><span><b>${d.hits}</b><small>HITS</small></span><span><b>${d.streak}</b><small>STREAK</small></span></div><div class="last-cast">${esc(d.last)}</div><small class="muted">F: Flash · ${d.flashUses} used</small>`;
-  const cooldown = $("#flashBtn .cooldown");
-  if (cooldown) {
-    cooldown.hidden = state.cooldowns[5] < 0.1;
-    cooldown.textContent = Math.ceil(state.cooldowns[5]);
-  }
+    `<p>${NAMES[state.champ].toUpperCase()} · LEVEL ${state.level}</p><div class="drill-metrics"><span><b>${d.dodged}</b><small>DODGED</small></span><span><b>${d.hits}</b><small>HITS</small></span><span><b>${d.streak}</b><small>STREAK</small></span></div><div class="last-cast">${esc(d.last)}</div><small class="muted">${esc(KITS[state.champ]?.text || "Footwork drill")}</small><p class="mobility-status">${state.champ === 10 ? `Q ${state.mobility.qStacks}/2 · ${state.mobility.qWindow.toFixed(1)}s<br>Wind Wall blocked: ${state.mobility.blocked}` : state.mobility.remaining ? `${state.mobility.remaining} recasts · ${state.mobility.window.toFixed(1)}s` : state.champ === 8 ? (state.mobility.cougar ? "COUGAR FORM" : "HUMAN FORM") : ""}</p><div class="target-locks">${state.champ === 10 ? state.mobility.targetLocks.map((t, i) => `<span class="${t > 0 ? "locked" : ""}" title="E target ${i + 1}">${i + 1}: ${t > 0 ? t.toFixed(1) : "✓"}</span>`).join("") : ""}</div>`;
+  $("#level").textContent = state.level;
+  $$("#abilities [data-slot]").forEach((b) => {
+    const i = +b.dataset.slot,
+      m = state.mobility;
+    let remaining = state.cooldowns[i];
+    let learned =
+      i >= 4 || (KITS[state.champ]?.slots.includes(i) && state.ranks[i] > 0);
+    if (state.champ === 8 && i === 1 && !m.cougar) learned = false;
+    const recast =
+      (((state.champ === 6 && i === 0) ||
+        (state.champ === 7 && i === 3) ||
+        (state.champ === 2 && i === 2)) &&
+        m.remaining > 0 &&
+        m.window > 0) ||
+      (state.champ === 9 && i === 2 && m.sylasRecast && m.window > 0);
+    if (recast) remaining = m.recast;
+    const c = b.querySelector(".cooldown");
+    c.hidden = learned && remaining < 0.05;
+    c.textContent = !learned
+      ? i === 3 && state.level < 6
+        ? "LV6"
+        : "—"
+      : remaining >= 10
+        ? Math.ceil(remaining)
+        : remaining.toFixed(1);
+    b.disabled = !learned || remaining > 0.05;
+    b.classList.toggle("recast", !!recast);
+    const r = b.querySelector(".spell-rank");
+    if (r) r.textContent = state.ranks[i] ? "•".repeat(state.ranks[i]) : "";
+  });
+  if (state.message) $("#notification").textContent = state.message;
   document.body.classList.toggle(
     "low-health",
     d.hits === 4 && state.mode === "play",
@@ -227,6 +341,7 @@ window.arcaneState = (raw) => {
   try {
     state = JSON.parse(raw);
     document.body.dataset.mode = state.mode;
+    if (state.mode === "menu") $("#startBtn").disabled = !state.modelReady;
     if (state.modelReady && !ready) {
       ready = true;
       $("#boot").hidden = true;
@@ -275,13 +390,27 @@ window.arcaneState = (raw) => {
     }
     if (state.drill) updateHUD();
     for (const event of state.events || [])
-      if (["hurt", "dodge", "start", "cast5"].includes(event)) cue(event);
+      if (/^spell[0-3]$/.test(event) && saved.sound) {
+        const clip = spellSounds[+event.slice(-1)].cloneNode();
+        clip.volume = 0.55;
+        clip.play().catch(() => {});
+      } else if (
+        ["hurt", "dodge", "start", "cast5", "cast4", "mobility"].includes(event)
+      )
+        cue(event);
   } catch (error) {
     console.error("Trainer UI:", error);
   }
 };
 const mapImage = new Image();
-mapImage.src = "assets/rift/minimap.png";
+function mapSource() {
+  mapImage.src = [
+    "assets/rift/minimap.png",
+    "assets/maps/howling-abyss/minimap.png",
+    "assets/maps/butchers-bridge/minimap.png",
+  ][saved.arena];
+}
+mapSource();
 function drawMap() {
   const ctx = $("#map").getContext("2d");
   ctx.clearRect(0, 0, 180, 180);
@@ -292,7 +421,7 @@ function drawMap() {
   ctx.strokeStyle = "#42e3cf";
   ctx.lineWidth = 1;
   ctx.beginPath();
-  ctx.arc(91, 89, 10, 0, Math.PI * 2);
+  ctx.arc(saved.arena ? 67 : 91, saved.arena ? 113 : 89, 10, 0, Math.PI * 2);
   ctx.stroke();
   ctx.fillStyle = "#fff4b6";
   ctx.beginPath();
@@ -334,7 +463,7 @@ function showSettings() {
   modal(
     "settings",
     "TRAINING OPTIONS",
-    `<label class="setting"><span>Graphics<small>Lower anti-aliasing for faster response.</small></span><select id="quality"><option value="1" ${saved.quality ? "selected" : ""}>High</option><option value="0" ${!saved.quality ? "selected" : ""}>Performance</option></select></label><label class="setting"><span>Sound cues</span><input id="sound" type="checkbox" ${saved.sound ? "checked" : ""}></label><p class="dialog-intro">Right-click issues a move immediately. Hold it to steer. S stops movement. F flashes toward your cursor (15-second training cooldown). The camera stays fixed during the drill; scroll to zoom.</p><div class="dialog-actions"><button class="primary" data-action="close">DONE</button></div>`,
+    `<label class="setting"><span>Graphics<small>Lower anti-aliasing for faster response.</small></span><select id="quality"><option value="1" ${saved.quality ? "selected" : ""}>High</option><option value="0" ${!saved.quality ? "selected" : ""}>Performance</option></select></label><label class="setting"><span>Sound cues</span><input id="sound" type="checkbox" ${saved.sound ? "checked" : ""}></label><p class="dialog-intro">Right-click issues a move immediately. Hold it to steer. S stops movement. F flashes toward your cursor (300-second cooldown). The camera stays fixed during the drill; scroll to zoom.</p><div class="dialog-actions"><button class="primary" data-action="close">DONE</button></div>`,
   );
 }
 function showRecords() {
@@ -348,7 +477,7 @@ function showHelp() {
   modal(
     "help",
     "READ. SIDESTEP. REPEAT.",
-    '<p class="dialog-intro">Choose your champion, drill and difficulty. Enemy champions cast toward your position. The orange ground warning shows the locked direction; move aside before the missile arrives. Stay inside the training circle.</p><div class="setting"><span>Move / steer</span><b>Right-click / hold right mouse</b></div><div class="setting"><span>Stop / Flash</span><b>S / F</b></div><div class="setting"><span>Pause / zoom</span><b>Esc / mouse wheel</b></div><p class="dialog-intro">Five hits end the drill. Every avoided skillshot earns100 points, with a streak bonus. Flash has a15-second training cooldown and does not grant invulnerability. There are no automatic attacks, item purchases or survivor waves.</p><div class="dialog-actions"><button class="primary" data-action="close">START PRACTICING</button></div>',
+    '<p class="dialog-intro">Choose your champion, drill and difficulty. Enemy champions cast toward your position. Only Newbie displays red direction guides. Standard, Expert and Master use original cast animation and sound. Master also includes fake casts. Stay inside the training circle.</p><div class="setting"><span>Move / steer</span><b>Right-click / hold right mouse</b></div><div class="setting"><span>Stop / Flash</span><b>S / F</b></div><div class="setting"><span>Pause / zoom</span><b>Esc / mouse wheel</b></div><p class="dialog-intro">Five hits end the drill. Every avoided skillshot earns 100 points, with a streak bonus. Flash has a 300-second cooldown and does not grant invulnerability. There are no automatic attacks, item purchases or survivor waves.</p><div class="dialog-actions"><button class="primary" data-action="close">START PRACTICING</button></div>',
   );
 }
 function action(a) {
@@ -379,6 +508,20 @@ document.addEventListener("click", (e) => {
     }
   if (b.dataset.action) action(b.dataset.action);
 });
+$("#arena").onchange = (e) => {
+  saved.arena = +e.target.value;
+  mapSource();
+  renderMenu();
+  send("select");
+};
+$("#championLevel").onchange = (e) => {
+  saved.championLevel = +e.target.value;
+  renderMenu();
+};
+$("#progression").onchange = (e) => {
+  saved.progression = e.target.checked;
+  save();
+};
 $("#duration").onchange = (e) => {
   saved.duration = +e.target.value;
   renderMenu();
@@ -398,7 +541,7 @@ $("#creditsBtn").onclick = () =>
   modal(
     "credits",
     "A LEAGUE FAN TRAINER",
-    '<p class="dialog-intro">An unofficial, noncommercial browser prototype. League of Legends, champion models, animations, fonts, map and spell assets belong to Riot Games. Not affiliated with or endorsed by Riot Games.</p><p class="dialog-intro">Original assets with an adapted training simulation: speeds, hitboxes and cooldowns are not a substitute for the live League client. Six player champions; four incoming skillshots.</p>',
+    '<p class="dialog-intro">An unofficial, noncommercial browser prototype. League of Legends, champion models, animations, fonts, map and spell assets belong to Riot Games. Not affiliated with or endorsed by Riot Games.</p><p class="dialog-intro">Original assets with an adapted training simulation: speeds, hitboxes and cooldowns are not a substitute for the live League client. Eleven player models, with mobility kits for Riven, Ahri, Nidalee, Sylas, Ekko and Yasuo. Yasuo Q/E/W include target dummies. Non-mobility combat spells are not enabled. Four incoming skillshots. Some script-only dash timings are approximations.</p>',
   );
 $("#fullscreenBtn").onclick = () =>
   document.fullscreenElement
@@ -428,7 +571,13 @@ document.addEventListener("keydown", (e) => {
   }
   if (modalType || state?.mode !== "play") return;
   keys.add(e.code);
-  if (e.code === "KeyF") send("cast", 5);
+  const spellKey = ["KeyQ", "KeyW", "KeyE", "KeyR", "KeyD", "KeyF"].indexOf(
+    e.code,
+  );
+  if (spellKey >= 0) {
+    e.preventDefault();
+    send("cast", spellKey);
+  }
   if (e.code === "KeyS") {
     rightHeld = false;
     target = null;
@@ -511,6 +660,7 @@ async function boot() {
       throw Error(
         "WebGPU is required. Open in a current Chrome or Edge browser.",
       );
+    await installAssetPacks();
     champions = await fetch("assets/champions.json").then((r) => r.json());
     renderMenu();
     $("#bootText").textContent = "Loading the training engine…";

@@ -17,6 +17,8 @@ use std::{collections::HashMap, sync::Arc};
 #[serde(default, rename_all = "camelCase")]
 struct Recipe {
     texture: String,
+    league_y_up: bool,
+    uv_scroll: [f32;2],
     primitive: String,
     mesh: Option<String>,
     source_blend_mode: u8,
@@ -149,7 +151,7 @@ pub fn setup(w: &mut World) {
         materials: HashMap::new(),
         seed: 789131,
     };
-    for (champ, name) in ["Jinx", "Vi", "Ekko", "Caitlyn", "Jayce", "Viktor"]
+    for (champ, name) in ["Jinx", "Vi", "Ekko", "Caitlyn", "Jayce", "Viktor", "Yasuo"]
         .iter()
         .enumerate()
     {
@@ -262,8 +264,8 @@ fn material(w: &mut World, id: usize, step: u8, frame: u32) -> Handle<StandardMa
             Vec2::new(1. / cols, 1. / rows),
             0.,
             Vec2::new(
-                (frame as f32 % cols) / cols,
-                ((frame as f32 / cols).floor() % rows) / rows,
+                (frame as f32 % cols) / cols + r.uv_scroll[0]*r.lifetime*t,
+                ((frame as f32 / cols).floor() % rows) / rows + r.uv_scroll[1]*r.lifetime*t,
             ),
         ),
         ..default()
@@ -329,7 +331,7 @@ pub fn emit(
 }
 fn spawn_particle(w: &mut World, id: usize, pos: Vec3, dir: Vec3, follow: Option<Entity>) {
     let r = w.resource::<Bank>().assets[id].recipe.clone();
-    let rot = Quat::from_rotation_arc(Vec3::Y, dir.normalize_or_zero());
+    let rot = if r.league_y_up {Quat::from_rotation_y(dir.x.atan2(dir.z))}else{Quat::from_rotation_arc(Vec3::Y, dir.normalize_or_zero())};
     let spread = Vec3::from_array(r.shape_offset) * 0.01;
     let offset = rot * (Vec3::from_array(r.offset) * 0.01 + spread);
     let frame = if r.random_frame {
@@ -657,7 +659,7 @@ pub fn update(w: &mut World) {
             facing,
         ));
         let rotation = if r.mesh.is_some() {
-            Quat::from_rotation_arc(Vec3::Y, axis) * original
+            if r.league_y_up {Quat::from_rotation_y(axis.x.atan2(axis.z))*original}else{Quat::from_rotation_arc(Vec3::Y, axis)*original}
         } else if r.ground {
             Quat::from_rotation_x(-std::f32::consts::FRAC_PI_2) * Quat::from_rotation_z(euler.z)
         } else if r.primitive == "ribbon" {

@@ -50,6 +50,7 @@ fn update_models(w: &mut World) {
             "enemy-warwick",
             "enemy-melee-minion",
             "enemy-caster-minion",
+            "Riven", "Ahri", "NidaleeCougar", "Sylas", "Nidalee", "Yasuo",
         ];
         let server = w.resource::<AssetServer>();
         let handles = names
@@ -58,7 +59,7 @@ fn update_models(w: &mut World) {
             .collect();
         w.insert_resource(ModelBank {
             handles,
-            loaded: vec![None; 11],
+            loaded: vec![None; 17],
         });
     }
     let mut bank = w.remove_resource::<ModelBank>().unwrap();
@@ -81,13 +82,17 @@ fn update_models(w: &mut World) {
         }
     }
     let mut g = w.remove_resource::<Game>().unwrap();
-    if g.visual_champ != g.champ {
-        if let (Some(hero), Some(model)) = (&g.hero, bank.loaded[g.champ].clone()) {
-            let scale = [0.0102, 0.0105, 0.011, 0.0102, 0.01, 0.009][g.champ];
+    let visual = training::visual(&g);
+    if g.visual_champ != visual {
+        if let (Some(hero), Some(model)) = (&g.hero, bank.loaded[visual].clone()) {
+            let scale = if visual>=11 {if visual==14 {0.011}else if visual==16 {0.0093}else{0.01}} else {[0.0102, 0.0105, 0.011, 0.0102, 0.01, 0.009][g.champ]};
             attach_model(w, hero.root, model, scale);
             g.model_ready = true;
-            g.visual_champ = g.champ;
+            g.visual_champ = visual;
         }
+    }
+    for d in &g.mobility.dummies {
+        if w.get::<OriginalModel>(d.entity).is_none(){if let Some(m)=bank.loaded[9].clone(){attach_model(w,d.entity,m,0.012);}}
     }
     for e in &g.enemies {
         if w.get::<OriginalModel>(e.model.root).is_some() {
@@ -142,10 +147,10 @@ fn update_models(w: &mut World) {
                 if g.cast_timer > 0. {
                     g.cast_clip
                 } else {
-                    let base = if g.moving { 2 } else { 1 };
-                    if g.champ == 0 && g.rocket {
+                    let base = if g.player>=6 && g.player!=10 {if g.moving{1}else{0}}else if g.moving{2}else{1};
+                    if g.player == 0 && g.rocket {
                         base + 6
-                    } else if g.champ == 4 && !g.hammer {
+                    } else if g.player == 4 && !g.hammer {
                         base + 5
                     } else {
                         base

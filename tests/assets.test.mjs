@@ -1,0 +1,32 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {gunzipSync} from 'node:zlib';
+import assert from 'node:assert/strict';
+
+const dist=path.resolve('dist');
+const packs=JSON.parse(fs.readFileSync(path.join(dist,'asset-packs.json'))).files;
+const files=[];
+function walk(dir){for(const e of fs.readdirSync(dir,{withFileTypes:true})){const f=path.join(dir,e.name);if(e.isDirectory())walk(f);else files.push(f);}}
+walk(dist);
+function exists(logical){return fs.existsSync(path.join(dist,logical))||!!packs[logical];}
+let bytes=0,largest=0,glbs=0,emitters=0;
+for(const f of files){const size=fs.statSync(f).size;bytes+=size;largest=Math.max(largest,size);assert(size<25*1048576,`File too large: ${f}`);}
+assert(bytes<256*1048576,'Deployment exceeds expanded archive limit');
+for(const [logical,entry] of Object.entries(packs)){
+  const b=gunzipSync(fs.readFileSync(path.join(dist,entry.file)));
+  assert.equal(b.length,entry.bytes,logical);
+  if(!logical.endsWith('.glb'))continue;
+  glbs++;assert.equal(b.toString('ascii',0,4),'glTF',logical);assert.equal(b.readUInt32LE(8),b.length,logical);
+  const j=JSON.parse(b.subarray(20,20+b.readUInt32LE(12)).toString());
+  assert(!(j.extensionsRequired??[]).includes('EXT_texture_webp'),`Use Bevy image loading, not unsupported glTF WebP extension: ${logical}`);
+  for(const ref of [...(j.images??[]),...(j.buffers??[])])if(ref.uri&&!ref.uri.startsWith('data:')){
+    const dep=path.posix.normalize(path.posix.join(path.posix.dirname(logical),decodeURIComponent(ref.uri)));
+    assert(exists(dep),`${logical} missing ${dep}`);
+  }
+  for(const node of j.nodes??[])if(node.mesh!==undefined)assert(node.mesh<j.meshes.length,`Invalid mesh in ${logical}`);
+}
+const recipes=JSON.parse(fs.readFileSync(path.join(dist,'assets/vfx-original/runtime-recipes.json')));
+for(const champ of Object.values(recipes.champions))for(const spell of Object.values(champ))for(const phase of Object.values(spell))for(const recipe of phase){
+  emitters++;for(const p of [recipe.texture,recipe.mesh].filter(Boolean))assert(exists('assets/'+p),`Missing VFX asset: ${p}`);
+}
+console.log(JSON.stringify({files:files.length,packedGlbs:glbs,effectEmitters:emitters,archiveMiB:+(bytes/1048576).toFixed(2),largestFileMiB:+(largest/1048576).toFixed(2)}));

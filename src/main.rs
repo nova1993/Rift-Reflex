@@ -1,6 +1,8 @@
 mod art;
 mod dodge;
 mod dodge_rules;
+mod training;
+mod training_rules;
 mod environment;
 mod league_vfx;
 mod rift;
@@ -47,6 +49,9 @@ struct Input {
     training: bool,
     difficulty: usize,
     pattern: usize,
+    champion_level: u32,
+    progression: bool,
+    arena: usize,
 }
 #[derive(Default, Deserialize)]
 #[serde(default)]
@@ -123,6 +128,9 @@ struct Number {
 }
 #[derive(Resource)]
 struct Game {
+    player: usize,
+    arena: usize,
+    mobility: training::Mobility,
     drill: Option<dodge::Drill>,
     mode: u8,
     champ: usize,
@@ -199,6 +207,9 @@ impl Default for Game {
     fn default() -> Self {
         Self {
             drill: None,
+            player: 0,
+            arena: 0,
+            mobility: training::Mobility::default(),
             mode: 0,
             champ: 0,
             zone: 1,
@@ -382,7 +393,7 @@ fn setup(w: &mut World) {
         Transform::from_rotation(Quat::from_euler(EulerRot::XYZ, -1.1, -0.6, 0.)),
     ));
     let mut g = w.remove_resource::<Game>().unwrap();
-    reset(w, &mut g, 0, 5, 1, false, 180.);
+    reset(w, &mut g, 0, 5, 1, false, 180., 0);
     w.insert_resource(g);
 }
 fn despawn(w: &mut World, e: Entity) {
@@ -431,6 +442,7 @@ fn reset(
     build: usize,
     play: bool,
     duration: f32,
+    arena: usize,
 ) {
     dodge::clear(w, g);
     clear(w, g);
@@ -439,6 +451,10 @@ fn reset(
     g.camera = cam;
     g.clock = clock;
     g.champ = champ.min(5);
+    g.player = champ.min(10);
+    g.arena=arena.min(2);
+    rift::select(w,g.arena);
+    training::preview(g);
     g.zone = zone.min(5);
     g.build = build.min(3);
     g.duration = if duration < 100. { 60. } else { 180. };
@@ -460,7 +476,7 @@ fn reset(
         g.pos = if play && g.expedition {
             Vec3::new(-62.76, 0.93, -62.92)
         } else {
-            Vec3::new(0.239, 0.533, 0.078)
+            dodge::center(g)
         };
         g.nav.as_ref().unwrap().snap(&mut g.pos);
         (rift::spawn(w), vec![])
@@ -520,6 +536,7 @@ fn tick(w: &mut World) {
                     inp.build,
                     false,
                     inp.duration,
+                    inp.arena,
                 );
             }
         }
@@ -532,6 +549,7 @@ fn tick(w: &mut World) {
                 inp.build,
                 true,
                 inp.duration,
+                inp.arena,
             );
             if inp.training {
                 dodge::start(w, &mut g, &inp);
@@ -593,8 +611,8 @@ fn tick(w: &mut World) {
             }
         }
         "menu" => {
-            let (c, z, b, d) = (g.champ, g.zone, g.build, g.duration);
-            reset(w, &mut g, c, z, b, false, d);
+            let (c, z, b, d, m) = (g.player, g.zone, g.build, g.duration, g.arena);
+            reset(w, &mut g, c, z, b, false, d,m);
         }
         "pause" => {
             if g.mode == 1 {
@@ -645,7 +663,8 @@ fn tick(w: &mut World) {
     }
     if g.mode == 1 {
         if (g.zone == 5 && !rift::ready(w))
-            || !league_vfx::ready(w, g.champ)
+            || !g.model_ready
+            || !league_vfx::ready(w, if g.player==10 {6}else{g.champ})
             || (g.drill.is_some() && !dodge::ready(w))
         {
             w.insert_resource(g);
@@ -738,7 +757,7 @@ fn tick(w: &mut World) {
                 }
             }
         }
-        let locked = g.attack_windup.is_some() || (g.cast_timer > 0.18 && !g.cast_basic);
+        let locked = g.mobility.motion.is_some() || g.attack_windup.is_some() || (g.cast_timer > 0.18 && !g.cast_basic);
         if locked {
             mv = Vec3::ZERO;
         }
@@ -772,9 +791,10 @@ fn tick(w: &mut World) {
             g.history.remove(0);
         }
         if g.drill.is_some() {
-            if inp.cmd == "cast" && inp.arg == 5 {
-                dodge::flash(w, &a, &mut g);
+            if inp.cmd == "cast" {
+                training::cast(w, &a, &mut g, inp.arg.clamp(0,5) as usize);
             }
+            training::tick(w, &mut g, dt);
             dodge::tick(w, &a, &mut g, dt);
         } else {
             if inp.cmd == "cast" {
@@ -1004,7 +1024,7 @@ fn tick(w: &mut World) {
     }
     if let Some(h) = &g.hero {
         if let Some(mut tr) = w.get_mut::<Transform>(h.root) {
-            tr.translation = g.pos;
+            tr.translation = g.pos + Vec3::Y * g.mobility.lift;
             let rotation = Quat::from_rotation_y(if g.mode == 0 {
                 PI + 0.3 + (g.clock * 0.22).sin() * 0.18
             } else {
