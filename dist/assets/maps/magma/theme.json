@@ -1,0 +1,145 @@
+{
+  "id": "magma-bridge",
+  "title": "Magma Bridge",
+  "subtitle": "Custom fire-lit Butcher\u2019s Bridge",
+  "officialMap": false,
+  "baseMap": "butchers-bridge",
+  "baseMapIndex": "../pack/butchers-bridge/map-index.json",
+  "reuseNavigation": "../pack/butchers-bridge/navigation.json",
+  "arena": {
+    "centerOriginal": [
+      5528.411407470703,
+      -184.715,
+      5543.9910888671875
+    ],
+    "centerWorld": [
+      -19.71588592529297,
+      -1.84715,
+      -19.560089111328125
+    ],
+    "centerCell": [
+      102,
+      104
+    ],
+    "safeRadiusWorld": 6.8,
+    "wallClearanceWorld": 7.424621202458749,
+    "heroRadiusAllowance": 0.6,
+    "height": {
+      "sample": "Cell-center triangle-refined navigation height",
+      "worldY": -1.84715,
+      "originalY": -184.715
+    },
+    "note": "Entire circle is inside original walkable navigation with0.6world-unit margin. Apply sampled per-position ground height throughout the circle, not a constant plane."
+  },
+  "terrainRoot": {
+    "translation": [
+      -75,
+      0,
+      -75
+    ],
+    "scale": [
+      0.01,
+      0.01,
+      0.01
+    ],
+    "formula": "world=(original-[7500,0,7500])*0.01"
+  },
+  "effects": [
+    {
+      "file": "magma-lava.glb",
+      "scene": 0,
+      "translation": [
+        -19.71588592529297,
+        -5.84715,
+        -19.560089111328125
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "coordinateSpace": "World units; do not parent under scaled League terrain root",
+      "note": "Custom flat background only. Original lava-flow.webp image, repeated12times across200world units. Below walkable bridge. Does not replace original terrain."
+    }
+  ],
+  "suggestedRuntimeTheme": {
+    "bridgeBaseColorMultiplier": [
+      1,
+      0.72,
+      0.52,
+      1
+    ],
+    "fogColor": [
+      0.16,
+      0.045,
+      0.025
+    ],
+    "clearColor": [
+      0.08,
+      0.018,
+      0.008
+    ],
+    "note": "Optional artistic theme values, not original League material parameters. Unlit terrain requires a material color multiplier; point lights alone do not tint it."
+  },
+  "fireSprites": {
+    "file": "brazier-flipbook.webp",
+    "columns": 4,
+    "rows": 2,
+    "frames": 8,
+    "framesPerSecond": 12,
+    "blend": "alpha or additive",
+    "billboardSize": [
+      1.2,
+      2.4
+    ],
+    "suggestedWorldPositions": [
+      [
+        -31.45385849298966,
+        -1.6471500000000001,
+        -20.550038604989293
+      ],
+      [
+        -27.211217805870373,
+        -1.6471500000000001,
+        -16.307397917870006
+      ],
+      [
+        -22.96857711875109,
+        -1.6471500000000001,
+        -12.064757230750722
+      ],
+      [
+        -18.7259364316318,
+        -1.6471500000000001,
+        -7.822116543631436
+      ],
+      [
+        -20.705835418954138,
+        -1.6471500000000001,
+        -31.298061679024812
+      ],
+      [
+        -16.46319473183485,
+        -1.6471500000000001,
+        -27.055420991905528
+      ],
+      [
+        -12.220554044715566,
+        -1.6471500000000001,
+        -22.812780304786244
+      ],
+      [
+        -7.977913357596281,
+        -1.6471500000000001,
+        -18.570139617666957
+      ]
+    ],
+    "note": "Original texture frames; custom effect placements and timing."
+  },
+  "glow": {
+    "file": "fire-glow.webp",
+    "blend": "additive"
+  },
+  "sourceManifest": "asset-sources.json",
+  "runtimeLimitations": "No original League magma simulation shader ported. This uses original static bridge geometry and lava/fire textures with an explicit custom visual theme."
+}

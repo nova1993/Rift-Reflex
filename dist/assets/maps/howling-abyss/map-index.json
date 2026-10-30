@@ -1,0 +1,1366 @@
+{
+  "version": 2,
+  "id": "howling-abyss",
+  "title": "Howling Abyss",
+  "sourceArchive": "Map12.wad.client",
+  "sourceGeometry": "data/maps/mapgeometry/map12/base.mapgeo",
+  "sourceMaterials": "data/maps/mapgeometry/map12/base.materials.bin",
+  "scale": 0.01,
+  "origin": [
+    7500,
+    0,
+    7500
+  ],
+  "transformFormula": "world = (original-origin)*scale",
+  "visibilityLayer": 1,
+  "sourceVisibilityFlags": {
+    "255": 424
+  },
+  "chunks": [
+    {
+      "file": "chunk-00.glb",
+      "compressedFile": "chunk-00.glb.gz",
+      "contentEncoding": "gzip",
+      "scene": 0,
+      "bounds": {
+        "min": [
+          -2089.9580078125,
+          -11213.38671875,
+          -2208.755126953125
+        ],
+        "max": [
+          6523.66943359375,
+          1624.7808837890625,
+          6795.40869140625
+        ]
+      },
+      "bytes": 4088980,
+      "compressedBytes": 1652362,
+      "meshes": 71,
+      "triangles": 52299
+    },
+    {
+      "file": "chunk-01.glb",
+      "compressedFile": "chunk-01.glb.gz",
+      "contentEncoding": "gzip",
+      "scene": 0,
+      "bounds": {
+        "min": [
+          -4965.025390625,
+          -35178.21484375,
+          2701.50634765625
+        ],
+        "max": [
+          3997.82177734375,
+          1278.57373046875,
+          9762.56640625
+        ]
+      },
+      "bytes": 1121968,
+      "compressedBytes": 450127,
+      "meshes": 31,
+      "triangles": 14492
+    },
+    {
+      "file": "chunk-02.glb",
+      "compressedFile": "chunk-02.glb.gz",
+      "contentEncoding": "gzip",
+      "scene": 0,
+      "bounds": {
+        "min": [
+          -264.4659423828125,
+          -2725.290283203125,
+          8382.5009765625
+        ],
+        "max": [
+          255.13668823242188,
+          -1286.9224853515625,
+          9124.056640625
+        ]
+      },
+      "bytes": 3456,
+      "compressedBytes": 1964,
+      "meshes": 1,
+      "triangles": 18
+    },
+    {
+      "file": "chunk-03.glb",
+      "compressedFile": "chunk-03.glb.gz",
+      "contentEncoding": "gzip",
+      "scene": 0,
+      "bounds": {
+        "min": [
+          -44449.2265625,
+          -35955.4140625,
+          2965.80078125
+        ],
+        "max": [
+          24627.21484375,
+          -2805.403076171875,
+          58745.21875
+        ]
+      },
+      "bytes": 158800,
+      "compressedBytes": 66603,
+      "meshes": 3,
+      "triangles": 2261
+    },
+    {
+      "file": "chunk-04.glb",
+      "compressedFile": "chunk-04.glb.gz",
+      "contentEncoding": "gzip",
+      "scene": 0,
+      "bounds": {
+        "min": [
+          -3661.8017578125,
+          -35109.82421875,
+          -6368.85546875
+        ],
+        "max": [
+          11623.58984375,
+          852.9911499023438,
+          6425.96484375
+        ]
+      },
+      "bytes": 1164636,
+      "compressedBytes": 470943,
+      "meshes": 30,
+      "triangles": 14593
+    },
+    {
+      "file": "chunk-05.glb",
+      "compressedFile": "chunk-05.glb.gz",
+      "contentEncoding": "gzip",
+      "scene": 0,
+      "bounds": {
+        "min": [
+          2672.564453125,
+          -4533.4970703125,
+          2711.514404296875
+        ],
+        "max": [
+          10007.69140625,
+          2918.44677734375,
+          10051.25
+        ]
+      },
+      "bytes": 5191664,
+      "compressedBytes": 1999936,
+      "meshes": 98,
+      "triangles": 55870
+    },
+    {
+      "file": "chunk-06.glb",
+      "compressedFile": "chunk-06.glb.gz",
+      "contentEncoding": "gzip",
+      "scene": 0,
+      "bounds": {
+        "min": [
+          4428.6630859375,
+          -6385.81298828125,
+          6803.626953125
+        ],
+        "max": [
+          9822.994140625,
+          2918.44677734375,
+          13894.30859375
+        ]
+      },
+      "bytes": 710616,
+      "compressedBytes": 307386,
+      "meshes": 24,
+      "triangles": 9405
+    },
+    {
+      "file": "chunk-07.glb",
+      "compressedFile": "chunk-07.glb.gz",
+      "contentEncoding": "gzip",
+      "scene": 0,
+      "bounds": {
+        "min": [
+          4683.1142578125,
+          -7800.55126953125,
+          8906.189453125
+        ],
+        "max": [
+          8514.1484375,
+          1015.4468994140625,
+          16926.9765625
+        ]
+      },
+      "bytes": 266552,
+      "compressedBytes": 117481,
+      "meshes": 2,
+      "triangles": 3693
+    },
+    {
+      "file": "chunk-08.glb",
+      "compressedFile": "chunk-08.glb.gz",
+      "contentEncoding": "gzip",
+      "scene": 0,
+      "bounds": {
+        "min": [
+          7471.92529296875,
+          -8293.271484375,
+          5109.423828125
+        ],
+        "max": [
+          12725.93359375,
+          773.0708618164062,
+          9227.439453125
+        ]
+      },
+      "bytes": 469388,
+      "compressedBytes": 204031,
+      "meshes": 6,
+      "triangles": 6482
+    },
+    {
+      "file": "chunk-09.glb",
+      "compressedFile": "chunk-09.glb.gz",
+      "contentEncoding": "gzip",
+      "scene": 0,
+      "bounds": {
+        "min": [
+          6163.23291015625,
+          -4533.4970703125,
+          6403.8349609375
+        ],
+        "max": [
+          13664.6064453125,
+          683.7540893554688,
+          13325.5791015625
+        ]
+      },
+      "bytes": 2403632,
+      "compressedBytes": 934872,
+      "meshes": 44,
+      "triangles": 28984
+    },
+    {
+      "file": "chunk-10.glb",
+      "compressedFile": "chunk-10.glb.gz",
+      "contentEncoding": "gzip",
+      "scene": 0,
+      "bounds": {
+        "min": [
+          489.5390625,
+          -33375.01953125,
+          10057.9228515625
+        ],
+        "max": [
+          14845.080078125,
+          1128.261962890625,
+          30750.09375
+        ]
+      },
+      "bytes": 2503616,
+      "compressedBytes": 1036542,
+      "meshes": 40,
+      "triangles": 35293
+    },
+    {
+      "file": "chunk-11.glb",
+      "compressedFile": "chunk-11.glb.gz",
+      "contentEncoding": "gzip",
+      "scene": 0,
+      "bounds": {
+        "min": [
+          14309.765625,
+          -7870.69775390625,
+          2788.354736328125
+        ],
+        "max": [
+          16821.3125,
+          -3138.713623046875,
+          4065.392822265625
+        ]
+      },
+      "bytes": 3708,
+      "compressedBytes": 2030,
+      "meshes": 1,
+      "triangles": 20
+    },
+    {
+      "file": "chunk-12.glb",
+      "compressedFile": "chunk-12.glb.gz",
+      "contentEncoding": "gzip",
+      "scene": 0,
+      "bounds": {
+        "min": [
+          10120.8740234375,
+          -7022.7890625,
+          3855.24072265625
+        ],
+        "max": [
+          14419.123046875,
+          217.7518310546875,
+          8288.34375
+        ]
+      },
+      "bytes": 123648,
+      "compressedBytes": 53770,
+      "meshes": 4,
+      "triangles": 1329
+    },
+    {
+      "file": "chunk-13.glb",
+      "compressedFile": "chunk-13.glb.gz",
+      "contentEncoding": "gzip",
+      "scene": 0,
+      "bounds": {
+        "min": [
+          4554.5751953125,
+          -35851.65234375,
+          2827.8408203125
+        ],
+        "max": [
+          39211.046875,
+          1102.4114990234375,
+          16135.373046875
+        ]
+      },
+      "bytes": 2238456,
+      "compressedBytes": 928159,
+      "meshes": 54,
+      "triangles": 30107
+    },
+    {
+      "file": "chunk-14.glb",
+      "compressedFile": "chunk-14.glb.gz",
+      "contentEncoding": "gzip",
+      "scene": 0,
+      "bounds": {
+        "min": [
+          10606.6640625,
+          -588.0989990234375,
+          10790.2099609375
+        ],
+        "max": [
+          13547.509765625,
+          1624.781005859375,
+          13612.294921875
+        ]
+      },
+      "bytes": 1030128,
+      "compressedBytes": 348680,
+      "meshes": 15,
+      "triangles": 11120
+    }
+  ],
+  "navigation": "navigation.json",
+  "navigationCompressed": "navigation.json.gz",
+  "minimap": "minimap.png",
+  "placements": "placements.json",
+  "bounds": {
+    "min": [
+      -44449.2265625,
+      -35955.4140625,
+      -6368.85546875
+    ],
+    "max": [
+      39211.046875,
+      2918.44677734375,
+      58745.21875
+    ]
+  },
+  "minimapBounds": {
+    "min": [
+      -28.429981231689453,
+      -19.02829360961914
+    ],
+    "max": [
+      12849.095703125,
+      12858.4970703125
+    ],
+    "axes": "Original X,Z; image vertical coordinate is inverted Z."
+  },
+  "materials": "Original full-resolution decoded RGBA; pixel-identical lossless WebP. Unlit preserves baked painted appearance. Shader limitations listed in material-compatibility.json.",
+  "totalGlbBytes": 21479248,
+  "totalGzipBytes": 8574886,
+  "textureBytes": 24649554,
+  "meshCount": 424,
+  "triangles": 265966,
+  "textures": [
+    {
+      "file": "textures/ae03b6b0a3c942ef335961a6.webp",
+      "size": [
+        2048,
+        2048
+      ],
+      "bytes": 1503618,
+      "source": "15",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "sha256RGBA": "ae03b6b0a3c942ef335961a6"
+    },
+    {
+      "file": "textures/3379f56a15d2638323fb9ab2.webp",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 353150,
+      "source": "shopkeeper_viking_cm_v4",
+      "alphaRange": [
+        255,
+        255
+      ],
+      "sha256RGBA": "3379f56a15d2638323fb9ab2"
+    },
+    {
+      "file": "textures/7e4a8f1436d5ce85d1cdde84.webp",
+      "size": [
+        2048,
+        2048
+      ],
+      "bytes": 737034,
+      "source": "11",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "sha256RGBA": "7e4a8f1436d5ce85d1cdde84"
+    },
+    {
+      "file": "textures/dee8072adc4b9750268bcfe7.webp",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 215566,
+      "source": "prop_icicles_c",
+      "alphaRange": [
+        255,
+        255
+      ],
+      "sha256RGBA": "dee8072adc4b9750268bcfe7"
+    },
+    {
+      "file": "textures/0f3b7e70c53af1102317b3a1.webp",
+      "size": [
+        2048,
+        2048
+      ],
+      "bytes": 938214,
+      "source": "14",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "sha256RGBA": "0f3b7e70c53af1102317b3a1"
+    },
+    {
+      "file": "textures/e4ac675549600dd2258b439a.webp",
+      "size": [
+        2048,
+        2048
+      ],
+      "bytes": 571804,
+      "source": "12",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "sha256RGBA": "e4ac675549600dd2258b439a"
+    },
+    {
+      "file": "textures/aa9d9247507dcbac1f3ddc7f.webp",
+      "size": [
+        2048,
+        2048
+      ],
+      "bytes": 965164,
+      "source": "10",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "sha256RGBA": "aa9d9247507dcbac1f3ddc7f"
+    },
+    {
+      "file": "textures/85c41ea8459fcb1134d34747.webp",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 438796,
+      "source": "statue_base",
+      "alphaRange": [
+        128,
+        255
+      ],
+      "sha256RGBA": "85c41ea8459fcb1134d34747"
+    },
+    {
+      "file": "textures/f01cf789dc30e61d160f5c8e.webp",
+      "size": [
+        2048,
+        2048
+      ],
+      "bytes": 450706,
+      "source": "5",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "sha256RGBA": "f01cf789dc30e61d160f5c8e"
+    },
+    {
+      "file": "textures/265685338337a1ae1a84949c.webp",
+      "size": [
+        2048,
+        2048
+      ],
+      "bytes": 406082,
+      "source": "7",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "sha256RGBA": "265685338337a1ae1a84949c"
+    },
+    {
+      "file": "textures/c7004e2ed1502dba9d678b0f.webp",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 444010,
+      "source": "structure_base_wall_g",
+      "alphaRange": [
+        255,
+        255
+      ],
+      "sha256RGBA": "c7004e2ed1502dba9d678b0f"
+    },
+    {
+      "file": "textures/a8119d2341a25d3ef7e124dd.webp",
+      "size": [
+        2048,
+        2048
+      ],
+      "bytes": 818068,
+      "source": "9",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "sha256RGBA": "a8119d2341a25d3ef7e124dd"
+    },
+    {
+      "file": "textures/881e6e46c287907219f4dfaa.webp",
+      "size": [
+        2048,
+        2048
+      ],
+      "bytes": 805370,
+      "source": "13",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "sha256RGBA": "881e6e46c287907219f4dfaa"
+    },
+    {
+      "file": "textures/010db5f0028f9ece1664f326.webp",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 325050,
+      "source": "ha_ap_hero_tower2",
+      "alphaRange": [
+        255,
+        255
+      ],
+      "sha256RGBA": "010db5f0028f9ece1664f326"
+    },
+    {
+      "file": "textures/a8af949d75af44eb5ca1377a.webp",
+      "size": [
+        1024,
+        2048
+      ],
+      "bytes": 85054,
+      "source": "16",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "sha256RGBA": "a8af949d75af44eb5ca1377a"
+    },
+    {
+      "file": "textures/44e41bda7fe0c443e8e4dcbf.webp",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 514644,
+      "source": "structure_base_wall_f",
+      "alphaRange": [
+        255,
+        255
+      ],
+      "sha256RGBA": "44e41bda7fe0c443e8e4dcbf"
+    },
+    {
+      "file": "textures/836084ae1ec3a575635d0439.webp",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 285166,
+      "source": "structure_base_wall_d",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "sha256RGBA": "836084ae1ec3a575635d0439"
+    },
+    {
+      "file": "textures/f66e0928eae5a9c342e73127.webp",
+      "size": [
+        2048,
+        2048
+      ],
+      "bytes": 439110,
+      "source": "6",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "sha256RGBA": "f66e0928eae5a9c342e73127"
+    },
+    {
+      "file": "textures/608832aa52e9ffdf0d70353e.webp",
+      "size": [
+        2048,
+        2048
+      ],
+      "bytes": 406498,
+      "source": "8",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "sha256RGBA": "608832aa52e9ffdf0d70353e"
+    },
+    {
+      "file": "textures/2ed6cd5997ef7f0157ac98e5.webp",
+      "size": [
+        512,
+        512
+      ],
+      "bytes": 71828,
+      "source": "structure_base_lower_wall",
+      "alphaRange": [
+        255,
+        255
+      ],
+      "sha256RGBA": "2ed6cd5997ef7f0157ac98e5"
+    },
+    {
+      "file": "textures/2203fc25099d3782679a95e5.webp",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 355268,
+      "source": "structure_base_wall_e",
+      "alphaRange": [
+        255,
+        255
+      ],
+      "sha256RGBA": "2203fc25099d3782679a95e5"
+    },
+    {
+      "file": "textures/52de1e954c3fc545b46fa2f7.webp",
+      "size": [
+        128,
+        128
+      ],
+      "bytes": 8752,
+      "source": "prop_chainlink",
+      "alphaRange": [
+        255,
+        255
+      ],
+      "sha256RGBA": "52de1e954c3fc545b46fa2f7"
+    },
+    {
+      "file": "textures/988737e979c8749e73394a73.webp",
+      "size": [
+        512,
+        512
+      ],
+      "bytes": 73188,
+      "source": "prop_bracket",
+      "alphaRange": [
+        255,
+        255
+      ],
+      "sha256RGBA": "988737e979c8749e73394a73"
+    },
+    {
+      "file": "textures/5405243e658b8cd3000c914f.webp",
+      "size": [
+        512,
+        512
+      ],
+      "bytes": 34876,
+      "source": "prop_chain_base_plate",
+      "alphaRange": [
+        255,
+        255
+      ],
+      "sha256RGBA": "5405243e658b8cd3000c914f"
+    },
+    {
+      "file": "textures/60a30dd4f87548124cc7a2ec.webp",
+      "size": [
+        2048,
+        2048
+      ],
+      "bytes": 545410,
+      "source": "prop_icecliff_h",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "sha256RGBA": "60a30dd4f87548124cc7a2ec"
+    },
+    {
+      "file": "textures/94b272bd4106d1fea59b3231.webp",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 287610,
+      "source": "basesnow",
+      "alphaRange": [
+        255,
+        255
+      ],
+      "sha256RGBA": "94b272bd4106d1fea59b3231"
+    },
+    {
+      "file": "textures/e44ace9bf3d7628539f0c1fa.webp",
+      "size": [
+        2048,
+        2048
+      ],
+      "bytes": 1452504,
+      "source": "structure_base_ground",
+      "alphaRange": [
+        255,
+        255
+      ],
+      "sha256RGBA": "e44ace9bf3d7628539f0c1fa"
+    },
+    {
+      "file": "textures/ec459cead5e4eecf9d9ca57a.webp",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 491700,
+      "source": "prop_ice_chunksa",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "sha256RGBA": "ec459cead5e4eecf9d9ca57a"
+    },
+    {
+      "file": "textures/d68c66e7404edf966f13fc50.webp",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 509902,
+      "source": "props_icicles_b",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "sha256RGBA": "d68c66e7404edf966f13fc50"
+    },
+    {
+      "file": "textures/534e5a38cb64ecfbb8b92b9e.webp",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 298046,
+      "source": "shop_keeper_magic_ice1",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "sha256RGBA": "534e5a38cb64ecfbb8b92b9e"
+    },
+    {
+      "file": "textures/03153fa617de9187d800a2a9.webp",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 538332,
+      "source": "props_sw_shop_ice_frame",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "sha256RGBA": "03153fa617de9187d800a2a9"
+    },
+    {
+      "file": "textures/7689ab65665b7da6f0703166.webp",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 414040,
+      "source": "structure_keep_a",
+      "alphaRange": [
+        255,
+        255
+      ],
+      "sha256RGBA": "7689ab65665b7da6f0703166"
+    },
+    {
+      "file": "textures/f2c9bcac4f97c5006ef7adfa.webp",
+      "size": [
+        512,
+        512
+      ],
+      "bytes": 99670,
+      "source": "prop_woodbeam_endcaps",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "sha256RGBA": "f2c9bcac4f97c5006ef7adfa"
+    },
+    {
+      "file": "textures/dcd92756ab36251220e6f3a4.webp",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 261258,
+      "source": "prop_cloth",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "sha256RGBA": "dcd92756ab36251220e6f3a4"
+    },
+    {
+      "file": "textures/9577d445957f201e95317fc1.webp",
+      "size": [
+        512,
+        512
+      ],
+      "bytes": 58506,
+      "source": "decal_swbase_cloth",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "sha256RGBA": "9577d445957f201e95317fc1"
+    },
+    {
+      "file": "textures/8e098e2fb7ae9ee442adec00.webp",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 340874,
+      "source": "prop_woodbeams",
+      "alphaRange": [
+        255,
+        255
+      ],
+      "sha256RGBA": "8e098e2fb7ae9ee442adec00"
+    },
+    {
+      "file": "textures/6f95975c1d893762acb52d50.webp",
+      "size": [
+        512,
+        512
+      ],
+      "bytes": 140352,
+      "source": "prop_brazier_2",
+      "alphaRange": [
+        255,
+        255
+      ],
+      "sha256RGBA": "6f95975c1d893762acb52d50"
+    },
+    {
+      "file": "textures/1201e62535425aa07f242179.webp",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 376756,
+      "source": "statue_breakable_03",
+      "alphaRange": [
+        255,
+        255
+      ],
+      "sha256RGBA": "1201e62535425aa07f242179"
+    },
+    {
+      "file": "textures/72c7266dbd4a1052b602b0d3.webp",
+      "size": [
+        256,
+        256
+      ],
+      "bytes": 12012,
+      "source": "prop_icecliff_f",
+      "alphaRange": [
+        255,
+        255
+      ],
+      "sha256RGBA": "72c7266dbd4a1052b602b0d3"
+    },
+    {
+      "file": "textures/1e48373a8c257e63a7a03f15.webp",
+      "size": [
+        2048,
+        2048
+      ],
+      "bytes": 124706,
+      "source": "0",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "sha256RGBA": "1e48373a8c257e63a7a03f15"
+    },
+    {
+      "file": "textures/8d7e877595357f10030f9cfc.webp",
+      "size": [
+        2048,
+        2048
+      ],
+      "bytes": 485048,
+      "source": "ha_skybox_01",
+      "alphaRange": [
+        255,
+        255
+      ],
+      "sha256RGBA": "8d7e877595357f10030f9cfc"
+    },
+    {
+      "file": "textures/16ab8116f9386e75b92d9b30.webp",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 181858,
+      "source": "structure_periph_base",
+      "alphaRange": [
+        255,
+        255
+      ],
+      "sha256RGBA": "16ab8116f9386e75b92d9b30"
+    },
+    {
+      "file": "textures/eb6b400925feb929d7080ce8.webp",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 179184,
+      "source": "3b04d1cd239174f7",
+      "alphaRange": [
+        255,
+        255
+      ],
+      "sha256RGBA": "eb6b400925feb929d7080ce8"
+    },
+    {
+      "file": "textures/213428efafa5121357a29cb9.webp",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 498844,
+      "source": "prop_statue_hero_towera",
+      "alphaRange": [
+        255,
+        255
+      ],
+      "sha256RGBA": "213428efafa5121357a29cb9"
+    },
+    {
+      "file": "textures/598512f7bfd37fba02dbd149.webp",
+      "size": [
+        2048,
+        2048
+      ],
+      "bytes": 112358,
+      "source": "3",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "sha256RGBA": "598512f7bfd37fba02dbd149"
+    },
+    {
+      "file": "textures/ecc69ab303f552fec7a290e4.webp",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 294446,
+      "source": "prop_bridge_keystone",
+      "alphaRange": [
+        255,
+        255
+      ],
+      "sha256RGBA": "ecc69ab303f552fec7a290e4"
+    },
+    {
+      "file": "textures/cd9f7571044a4b2bc0f87032.webp",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 442728,
+      "source": "structure_lane_stairs",
+      "alphaRange": [
+        255,
+        255
+      ],
+      "sha256RGBA": "cd9f7571044a4b2bc0f87032"
+    },
+    {
+      "file": "textures/12d905002631722035c6d150.webp",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 577614,
+      "source": "structure_lane_walls2",
+      "alphaRange": [
+        255,
+        255
+      ],
+      "sha256RGBA": "12d905002631722035c6d150"
+    },
+    {
+      "file": "textures/fdcddfed101c4100bd2eae2d.webp",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 477204,
+      "source": "structure_lane_walls",
+      "alphaRange": [
+        255,
+        255
+      ],
+      "sha256RGBA": "fdcddfed101c4100bd2eae2d"
+    },
+    {
+      "file": "textures/7c159138d7c099e1322be69d.webp",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 218360,
+      "source": "structure_hole",
+      "alphaRange": [
+        255,
+        255
+      ],
+      "sha256RGBA": "7c159138d7c099e1322be69d"
+    },
+    {
+      "file": "textures/d1eee6bc2d3facda24a5da75.webp",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 228296,
+      "source": "64755455029cfb54",
+      "alphaRange": [
+        255,
+        255
+      ],
+      "sha256RGBA": "d1eee6bc2d3facda24a5da75"
+    },
+    {
+      "file": "textures/9412e75e8f065feb21342112.webp",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 446938,
+      "source": "structure_lane_middlehole",
+      "alphaRange": [
+        255,
+        255
+      ],
+      "sha256RGBA": "9412e75e8f065feb21342112"
+    },
+    {
+      "file": "textures/3db6f7f67c96011c9d12dbba.webp",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 301812,
+      "source": "structure_middlehole",
+      "alphaRange": [
+        255,
+        255
+      ],
+      "sha256RGBA": "3db6f7f67c96011c9d12dbba"
+    },
+    {
+      "file": "textures/a75f5b3b8dad26aba251b12a.webp",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 498438,
+      "source": "structure_lane_ground",
+      "alphaRange": [
+        255,
+        255
+      ],
+      "sha256RGBA": "a75f5b3b8dad26aba251b12a"
+    },
+    {
+      "file": "textures/e386a2dcbb8a349d8a0618f6.webp",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 46512,
+      "source": "7e008883c786c800",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "sha256RGBA": "e386a2dcbb8a349d8a0618f6"
+    },
+    {
+      "file": "textures/21c75e34f538afafbef57564.webp",
+      "size": [
+        1024,
+        512
+      ],
+      "bytes": 65414,
+      "source": "assets/maps/kitpieces/ha_bilgewater/textures/ha_brush.tex",
+      "alphaRange": [
+        255,
+        255
+      ],
+      "sha256RGBA": "21c75e34f538afafbef57564"
+    },
+    {
+      "file": "textures/8a2a07d9ccd5d572d7a8ce4c.webp",
+      "size": [
+        512,
+        512
+      ],
+      "bytes": 53508,
+      "source": "de83bf8aa955f955",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "sha256RGBA": "8a2a07d9ccd5d572d7a8ce4c"
+    },
+    {
+      "file": "textures/7d29d38fdbe8dfbc9b588672.webp",
+      "size": [
+        512,
+        512
+      ],
+      "bytes": 698,
+      "source": "e662a19904f88b33",
+      "alphaRange": [
+        255,
+        255
+      ],
+      "sha256RGBA": "7d29d38fdbe8dfbc9b588672"
+    },
+    {
+      "file": "textures/d5b442f801a8fd8aa8bc1720.webp",
+      "size": [
+        256,
+        256
+      ],
+      "bytes": 36400,
+      "source": "prop_healthpack",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "sha256RGBA": "d5b442f801a8fd8aa8bc1720"
+    },
+    {
+      "file": "textures/4efc1add91c837601f9bf9b6.webp",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 166636,
+      "source": "059ce86a094e11de",
+      "alphaRange": [
+        255,
+        255
+      ],
+      "sha256RGBA": "4efc1add91c837601f9bf9b6"
+    },
+    {
+      "file": "textures/e58d22623153ce86ef341c0d.webp",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 402352,
+      "source": "ea1500157ae36fa4",
+      "alphaRange": [
+        255,
+        255
+      ],
+      "sha256RGBA": "e58d22623153ce86ef341c0d"
+    },
+    {
+      "file": "textures/7dd50e1b99104cb0164f95d3.webp",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 488806,
+      "source": "structure_north_shop_comp3",
+      "alphaRange": [
+        255,
+        255
+      ],
+      "sha256RGBA": "7dd50e1b99104cb0164f95d3"
+    },
+    {
+      "file": "textures/a75ae695054566579fc60506.webp",
+      "size": [
+        512,
+        512
+      ],
+      "bytes": 115446,
+      "source": "shelves2",
+      "alphaRange": [
+        255,
+        255
+      ],
+      "sha256RGBA": "a75ae695054566579fc60506"
+    },
+    {
+      "file": "textures/51db0e585ea3ca6711994af7.webp",
+      "size": [
+        512,
+        512
+      ],
+      "bytes": 153644,
+      "source": "shop_items2",
+      "alphaRange": [
+        255,
+        255
+      ],
+      "sha256RGBA": "51db0e585ea3ca6711994af7"
+    },
+    {
+      "file": "textures/1c2f029babb389ad7856e55c.webp",
+      "size": [
+        512,
+        512
+      ],
+      "bytes": 118560,
+      "source": "crane3",
+      "alphaRange": [
+        255,
+        255
+      ],
+      "sha256RGBA": "1c2f029babb389ad7856e55c"
+    },
+    {
+      "file": "textures/06ae50d29f5a47ceb5c1042f.webp",
+      "size": [
+        512,
+        512
+      ],
+      "bytes": 51652,
+      "source": "ice_cave_2",
+      "alphaRange": [
+        255,
+        255
+      ],
+      "sha256RGBA": "06ae50d29f5a47ceb5c1042f"
+    },
+    {
+      "file": "textures/c0c8571c2e4db999c8702476.webp",
+      "size": [
+        512,
+        512
+      ],
+      "bytes": 75846,
+      "source": "prop_icecliff_snowtransition",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "sha256RGBA": "c0c8571c2e4db999c8702476"
+    },
+    {
+      "file": "textures/1b36d3a8befa71feb9663aff.webp",
+      "size": [
+        2048,
+        2048
+      ],
+      "bytes": 305394,
+      "source": "1",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "sha256RGBA": "1b36d3a8befa71feb9663aff"
+    },
+    {
+      "file": "textures/43cf7b028ed0a67d60cdfba7.webp",
+      "size": [
+        2048,
+        2048
+      ],
+      "bytes": 88618,
+      "source": "2",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "sha256RGBA": "43cf7b028ed0a67d60cdfba7"
+    },
+    {
+      "file": "textures/a80be296dfea34864524cd97.webp",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 338246,
+      "source": "prop_ne_base_gate",
+      "alphaRange": [
+        255,
+        255
+      ],
+      "sha256RGBA": "a80be296dfea34864524cd97"
+    }
+  ]
+}

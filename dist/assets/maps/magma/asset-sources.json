@@ -1,0 +1,88 @@
+{
+  "title": "Original League fire textures for a custom Magma Bridge theme",
+  "officialMap": false,
+  "sourceGeometry": "Butcher\u2019s Bridge; environment theme is custom, not an official Magma ARAM map",
+  "assets": [
+    {
+      "id": "brazier-flipbook",
+      "file": "brazier-flipbook.webp",
+      "source": "assets/maps/particles/sr/base_env_mb_brazierfire_flipbook_01.tex",
+      "sourceArchive": "Map11.wad.client",
+      "size": [
+        256,
+        128
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "bytes": 21464,
+      "lossless": true
+    },
+    {
+      "id": "lava-flow",
+      "file": "lava-flow.webp",
+      "source": "assets/maps/particles/sr/srx_infernal_brazier_lavaflow.tex",
+      "sourceArchive": "Map11.wad.client",
+      "size": [
+        128,
+        128
+      ],
+      "alphaRange": [
+        255,
+        255
+      ],
+      "bytes": 6144,
+      "lossless": true
+    },
+    {
+      "id": "infernal-ground",
+      "file": "infernal-ground.webp",
+      "source": "assets/maps/kitpieces/srx/fire/textures/fire_river_dragoncamp_ground_a.tex",
+      "sourceArchive": "Map11.wad.client",
+      "size": [
+        2048,
+        2048
+      ],
+      "alphaRange": [
+        255,
+        255
+      ],
+      "bytes": 1587832,
+      "lossless": true
+    },
+    {
+      "id": "infernal-fire",
+      "file": "infernal-fire.webp",
+      "source": "assets/maps/particles/sr/srx_infernal_fire_mult.tex",
+      "sourceArchive": "Map11.wad.client",
+      "size": [
+        128,
+        128
+      ],
+      "alphaRange": [
+        94,
+        254
+      ],
+      "bytes": 16534,
+      "lossless": true
+    },
+    {
+      "id": "fire-glow",
+      "file": "fire-glow.webp",
+      "source": "assets/maps/particles/sr/sru_brazierfire_glow.tex",
+      "sourceArchive": "Map11.wad.client",
+      "size": [
+        256,
+        256
+      ],
+      "alphaRange": [
+        0,
+        250
+      ],
+      "bytes": 36756,
+      "lossless": true
+    }
+  ],
+  "missing": []
+}
