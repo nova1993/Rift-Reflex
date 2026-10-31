@@ -1,0 +1,2730 @@
+{
+  "patch": "16.21.829.8620",
+  "units": "Original client distance units and seconds; project world scale = 0.01 distance only",
+  "preset": {
+    "level": 6,
+    "abilityHaste": 0,
+    "bonusAttackSpeedFromItemsOrRunes": 0,
+    "skillRanks": {
+      "Jinx": {
+        "Q": 3,
+        "W": 1,
+        "E": 1,
+        "R": 1
+      },
+      "Caitlyn": {
+        "Q": 3,
+        "W": 1,
+        "E": 1,
+        "R": 1
+      },
+      "Jayce": {
+        "Q": 3,
+        "W": 1,
+        "E": 2
+      }
+    },
+    "note": "Explicit proposed training preset, not a claim that level 6 determines skill ranks. Jayce Q has the same 8-second base cooldown at every rank."
+  },
+  "threats": [
+    {
+      "id": 0,
+      "champion": "Jinx",
+      "slot": "W",
+      "rank": 1,
+      "cooldownSeconds": 8.0,
+      "cooldownTimeRawIndex0To6": [
+        9.0,
+        8.0,
+        7.0,
+        6.0,
+        5.0,
+        4.0,
+        3.0
+      ],
+      "cooldownRank1Onwards": [
+        8.0,
+        7.0,
+        6.0,
+        5.0,
+        4.0,
+        3.0
+      ],
+      "castSpellObject": "Characters/Jinx/Spells/JinxWAbility/JinxW",
+      "missileSpellObject": "Characters/Jinx/Spells/JinxWAbility/JinxWMissile",
+      "sourceBin": "data/characters/jinx/jinx.bin",
+      "sourceWad": "C:\\Riot Games\\League of Legends\\Game\\DATA\\FINAL\\Champions\\Jinx.wad.client",
+      "parsedSourceSha256": "6beb39e458b9aee83f990b861fa843600f9682712f4cbb25b00044295fff7036",
+      "rangeClientUnits": 1500.0,
+      "missileSpeedClientUnitsPerSecond": 3300.0,
+      "missileWidthFieldClientUnits": 60.0,
+      "castRangeDisplayOverride": [
+        1450.0,
+        1450.0,
+        1450.0,
+        1450.0,
+        1450.0,
+        1450.0,
+        1450.0
+      ],
+      "castTimingFields": {
+        "mCastTime": 0.25,
+        "spellCastTime": 0.25,
+        "spellTotalTime": 0.0,
+        "castFrame": 1.9800000190734863
+      },
+      "animation": "",
+      "rawCastSpell": {
+        "flags": 4,
+        "mAffectsTypeFlags": 13327,
+        "mRequiredUnitTags": {
+          "mObjectTagList": [
+            "{ea595ca6}"
+          ],
+          "__type": "ObjectTags"
+        },
+        "mSpellTags": [
+          "Trait_DamageAbility",
+          "Trait_SignatureSpell",
+          "Trait_Ranged_StopsFirstHit"
+        ],
+        "DataValues": [
+          {
+            "name": "JinxLowEndWCastTime",
+            "values": [
+              0.4000000059604645,
+              0.4000000059604645,
+              0.4000000059604645,
+              0.4000000059604645,
+              0.4000000059604645,
+              0.4000000059604645,
+              0.4000000059604645
+            ],
+            "__type": "SpellDataValue"
+          },
+          {
+            "name": "JinxWASpeedCastTimeScalarPerHundrethSecond",
+            "values": [
+              0.07999999821186066,
+              0.07999999821186066,
+              0.07999999821186066,
+              0.07999999821186066,
+              0.07999999821186066,
+              0.07999999821186066,
+              0.07999999821186066
+            ],
+            "__type": "SpellDataValue"
+          },
+          {
+            "name": "Damage",
+            "values": [
+              -40.0,
+              10.0,
+              60.0,
+              110.0,
+              160.0,
+              210.0,
+              260.0
+            ],
+            "__type": "SpellDataValue"
+          },
+          {
+            "name": "SlowPercent",
+            "values": [
+              30.0,
+              40.0,
+              50.0,
+              60.0,
+              70.0,
+              80.0,
+              90.0
+            ],
+            "__type": "SpellDataValue"
+          },
+          {
+            "name": "SlowDuration",
+            "values": [
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0
+            ],
+            "__type": "SpellDataValue"
+          },
+          {
+            "name": "ADRatio",
+            "values": [
+              1.399999976158142,
+              1.399999976158142,
+              1.399999976158142,
+              1.399999976158142,
+              1.399999976158142,
+              1.399999976158142,
+              1.399999976158142
+            ],
+            "__type": "SpellDataValue"
+          }
+        ],
+        "DataValuesModeOverride": {
+          "cherry": {
+            "SpellDataValues": [
+              {
+                "name": "ADRatio",
+                "values": [
+                  2.0,
+                  2.0,
+                  2.0,
+                  2.0,
+                  2.0,
+                  2.0,
+                  2.0
+                ],
+                "__type": "SpellDataValue"
+              },
+              {
+                "name": "Damage",
+                "values": [
+                  -50.0,
+                  10.0,
+                  70.0,
+                  130.0,
+                  190.0,
+                  250.0,
+                  310.0
+                ],
+                "__type": "SpellDataValue"
+              }
+            ],
+            "__type": "SpellDataValueVector"
+          }
+        },
+        "mSpellCalculations": {
+          "TotalDamage": {
+            "mFormulaParts": [
+              {
+                "mDataValue": "Damage",
+                "__type": "NamedDataValueCalculationPart"
+              },
+              {
+                "mStat": 2,
+                "mDataValue": "ADRatio",
+                "__type": "StatByNamedDataValueCalculationPart"
+              }
+            ],
+            "__type": "GameCalculation"
+          }
+        },
+        "mAnimationName": "",
+        "mImgIconName": [
+          "ASSETS/Characters/Jinx/HUD/Icons2D/Jinx_W.dds"
+        ],
+        "mCastTime": 0.25,
+        "spellCastTime": 0.25,
+        "spellTotalTime": 0.0,
+        "cooldownTime": [
+          9.0,
+          8.0,
+          7.0,
+          6.0,
+          5.0,
+          4.0,
+          3.0
+        ],
+        "Cooldown": {
+          "values": [
+            9.0,
+            8.0,
+            7.0,
+            6.0,
+            5.0,
+            4.0,
+            3.0
+          ],
+          "{0a3e0478}": 9.0,
+          "__type": "{0a0eddc9}"
+        },
+        "mCantCancelWhileWindingUp": true,
+        "castRange": [
+          10000.0,
+          10000.0,
+          10000.0,
+          10000.0,
+          10000.0,
+          10000.0,
+          10000.0
+        ],
+        "castRangeValues": {
+          "values": [
+            10000.0,
+            10000.0,
+            10000.0,
+            10000.0,
+            10000.0,
+            10000.0,
+            10000.0
+          ],
+          "{0a3e0478}": 10000.0,
+          "__type": "{0a0eddc9}"
+        },
+        "castRangeDisplayOverride": [
+          1450.0,
+          1450.0,
+          1450.0,
+          1450.0,
+          1450.0,
+          1450.0,
+          1450.0
+        ],
+        "castRadius": [
+          210.0,
+          210.0,
+          210.0,
+          210.0,
+          210.0,
+          210.0,
+          210.0
+        ],
+        "castConeDistance": 100.0,
+        "castFrame": 1.9800000190734863,
+        "missileSpeed": 1200.0,
+        "mLineWidth": 60.0,
+        "mHitBoneName": "C_BUFFBONE_GLB_HEAD_LOC",
+        "mFloatVarsDecimals": [
+          0,
+          0,
+          0,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "mana": [
+          40.0,
+          45.0,
+          50.0,
+          55.0,
+          60.0,
+          65.0
+        ],
+        "manaValues": {
+          "values": [
+            40.0,
+            45.0,
+            50.0,
+            55.0,
+            60.0,
+            65.0
+          ],
+          "{0a3e0478}": 40.0,
+          "__type": "{630af303}"
+        },
+        "selectionPriority": 2,
+        "mTargetingTypeData": {
+          "__type": "Location"
+        },
+        "mCastingBreaksStealth": true,
+        "mClientData": {
+          "mTooltipData": {
+            "mObjectName": "JinxW",
+            "mFormat": "{d7c27163}",
+            "mLocKeys": {
+              "keyName": "Spell_JinxW_Name",
+              "keySummary": "Spell_JinxW_Summary",
+              "keyTooltip": "Spell_JinxW_Tooltip",
+              "keyTooltipExtendedBelowLine": "Spell_JinxW_TooltipExtendedBelowLine"
+            },
+            "mLists": {
+              "LevelUp": {
+                "levelCount": 5,
+                "Elements": [
+                  {
+                    "type": "Damage",
+                    "typeIndex": 1,
+                    "nameOverride": "Spell_ListType_Damage",
+                    "__type": "TooltipInstanceListElement"
+                  },
+                  {
+                    "type": "SlowPercent",
+                    "typeIndex": 2,
+                    "nameOverride": "Spell_ListType_Slow",
+                    "Style": 1,
+                    "__type": "TooltipInstanceListElement"
+                  },
+                  {
+                    "type": "Cooldown",
+                    "__type": "TooltipInstanceListElement"
+                  },
+                  {
+                    "type": "Cost",
+                    "__type": "TooltipInstanceListElement"
+                  }
+                ],
+                "__type": "TooltipInstanceList"
+              }
+            },
+            "__type": "TooltipInstanceSpell"
+          },
+          "mTargeterDefinitions": [
+            {
+              "hideWithLineIndicator": true,
+              "__type": "TargeterDefinitionRange"
+            },
+            {
+              "endLocator": {
+                "basePosition": 3,
+                "__type": "DrawablePositionLocator"
+              },
+              "lineStopsAtEndPosition": false,
+              "lineWidth": {
+                "mPerLevelValues": [
+                  60.0,
+                  60.0,
+                  60.0,
+                  60.0,
+                  60.0,
+                  60.0
+                ],
+                "mValueType": 2,
+                "__type": "FloatPerSpellLevel"
+              },
+              "__type": "TargeterDefinitionLine"
+            }
+          ],
+          "__type": "SpellDataResourceClient"
+        },
+        "__type": "SpellDataResource"
+      },
+      "rawMissileSpell": {
+        "mAffectsTypeFlags": 6154,
+        "mAlternateName": "EzrealMysticShotMissile",
+        "mEffectAmount": [
+          {
+            "value": [
+              30.0,
+              90.0,
+              150.0,
+              245.0,
+              315.0,
+              440.0,
+              565.0
+            ],
+            "__type": "SpellEffectAmount"
+          },
+          {
+            "value": [
+              2.25,
+              2.5,
+              2.75,
+              3.0,
+              3.25,
+              3.5,
+              3.75
+            ],
+            "__type": "SpellEffectAmount"
+          },
+          {
+            "__type": "SpellEffectAmount"
+          },
+          {
+            "__type": "SpellEffectAmount"
+          },
+          {
+            "__type": "SpellEffectAmount"
+          },
+          {
+            "__type": "SpellEffectAmount"
+          },
+          {
+            "__type": "SpellEffectAmount"
+          },
+          {
+            "__type": "SpellEffectAmount"
+          },
+          {
+            "__type": "SpellEffectAmount"
+          },
+          {
+            "__type": "SpellEffectAmount"
+          }
+        ],
+        "mCoefficient": 1.2000000476837158,
+        "mAnimationName": "Spell2",
+        "mImgIconName": [
+          "FallenAngel_DarkBinding.dds"
+        ],
+        "mCastTime": 0.6000000238418579,
+        "spellCastTime": 0.25,
+        "spellTotalTime": 1.0,
+        "cooldownTime": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Cooldown": {
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "{0a3e0478}": 0.0,
+          "__type": "{0a0eddc9}"
+        },
+        "mCantCancelWhileWindingUp": true,
+        "useAnimatorFramerate": true,
+        "castRange": [
+          1500.0,
+          1500.0,
+          1500.0,
+          1500.0,
+          1500.0,
+          1500.0,
+          1500.0
+        ],
+        "castRangeValues": {
+          "values": [
+            1500.0,
+            1500.0,
+            1500.0,
+            1500.0,
+            1500.0,
+            1500.0,
+            1500.0
+          ],
+          "{0a3e0478}": 1500.0,
+          "__type": "{0a0eddc9}"
+        },
+        "castRangeDisplayOverride": [
+          1175.0,
+          1175.0,
+          1175.0,
+          1175.0,
+          1175.0,
+          1175.0,
+          1175.0
+        ],
+        "castRadius": [
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0
+        ],
+        "castConeDistance": 100.0,
+        "mMissileSpec": {
+          "mMissileWidth": 60.0,
+          "movementComponent": {
+            "mUseHeightOffsetAtEnd": true,
+            "{03046674}": true,
+            "mTracksTarget": false,
+            "mTargetHeightAugment": 100.0,
+            "mStartBoneName": "Pistol",
+            "mStartBoneSkinOverrides": {
+              "60": "Cstm_Buffbone_Rocket_Launcher"
+            },
+            "mProjectTargetToCastRange": true,
+            "mSpeed": 3300.0,
+            "__type": "FixedSpeedMovement"
+          },
+          "heightSolver": {
+            "__type": "BlendedLinearHeightSolver"
+          },
+          "verticalFacing": {
+            "__type": "VerticalFacingFaceTarget"
+          },
+          "behaviors": [
+            {
+              "__type": "CastOnHit"
+            },
+            {
+              "__type": "DestroyOnMovementComplete"
+            }
+          ],
+          "__type": "MissileSpecification"
+        },
+        "mCastType": 3,
+        "castFrame": 7.53000020980835,
+        "missileSpeed": 3300.0,
+        "mMissileEffectKey": "Jinx_W_Mis",
+        "mLineWidth": 60.0,
+        "bHaveHitBone": true,
+        "mHitBoneName": "root",
+        "selectionPriority": 2,
+        "mTargetingTypeData": {
+          "__type": "Location"
+        },
+        "mClientData": {
+          "mUseTooltipFromAnotherSpell": "Characters/Jinx/Spells/JinxWAbility/JinxW",
+          "mTargeterDefinitions": [
+            {
+              "hideWithLineIndicator": true,
+              "useCasterBoundingBox": false,
+              "__type": "TargeterDefinitionRange"
+            },
+            {
+              "endLocator": {
+                "basePosition": 3,
+                "__type": "DrawablePositionLocator"
+              },
+              "lineStopsAtEndPosition": false,
+              "lineWidth": {
+                "mPerLevelValues": [
+                  60.0,
+                  60.0,
+                  60.0,
+                  60.0,
+                  60.0,
+                  60.0
+                ],
+                "mValueType": 2,
+                "__type": "FloatPerSpellLevel"
+              },
+              "__type": "TargeterDefinitionLine"
+            }
+          ],
+          "__type": "SpellDataResourceClient"
+        },
+        "__type": "SpellDataResource"
+      },
+      "integrationNotes": [
+        "W rank1 cooldown8s. Wrapper castRange10000 and missileSpeed1200 are not projectile travel parameters; use JinxWMissile range1500/speed3300.",
+        "W windup is modified by attack speed in script. DataValues declare low-end cast0.4 and scalar0.08. mCastTime/spellCastTime0.25 in wrapper are not proof of final actual windup. Do not call current fixed windup exact without script/reference verification."
+      ],
+      "sourceBinPathHash64": "4ab560656bc8f338",
+      "sourceBinSha256": "ad41277460a0e23746242f0ce6c55806e17fe0091aa42ff9fab9cf575035aaab"
+    },
+    {
+      "id": 1,
+      "champion": "Caitlyn",
+      "slot": "Q",
+      "rank": 3,
+      "cooldownSeconds": 8.0,
+      "cooldownTimeRawIndex0To6": [
+        11.0,
+        10.0,
+        9.0,
+        8.0,
+        7.0,
+        6.0,
+        6.0
+      ],
+      "cooldownRank1Onwards": [
+        10.0,
+        9.0,
+        8.0,
+        7.0,
+        6.0,
+        6.0
+      ],
+      "castSpellObject": "Characters/Caitlyn/Spells/CaitlynQAbility/CaitlynQ",
+      "missileSpellObject": "Characters/Caitlyn/Spells/CaitlynQAbility/CaitlynQ",
+      "sourceBin": "data/characters/caitlyn/caitlyn.bin",
+      "sourceWad": "C:\\Riot Games\\League of Legends\\Game\\DATA\\FINAL\\Champions\\Caitlyn.wad.client",
+      "parsedSourceSha256": "089e2a91a0e88a4b1bb6d4b6800a18241187632ad9b52cb9ef9fc7a887a88d00",
+      "rangeClientUnits": 1300.0,
+      "missileSpeedClientUnitsPerSecond": 2200.0,
+      "missileWidthFieldClientUnits": 60.0,
+      "castRangeDisplayOverride": [
+        1250.0,
+        1250.0,
+        1250.0,
+        1250.0,
+        1250.0,
+        1250.0,
+        1250.0
+      ],
+      "castTimingFields": {
+        "spellCastTime": 0.625,
+        "spellTotalTime": 1.0,
+        "castFrame": 30.0
+      },
+      "animation": "Spell1",
+      "rawCastSpell": {
+        "flags": 4194304,
+        "mAffectsTypeFlags": 6154,
+        "mSpellTags": [
+          "Trait_DamageAbility",
+          "Trait_Ranged_Piercing",
+          "Trait_AoE"
+        ],
+        "mEffectAmount": [
+          {
+            "__type": "SpellEffectAmount"
+          },
+          {
+            "__type": "SpellEffectAmount"
+          },
+          {
+            "value": [
+              50.0,
+              50.0,
+              50.0,
+              50.0,
+              50.0,
+              50.0,
+              50.0
+            ],
+            "__type": "SpellEffectAmount"
+          },
+          {
+            "value": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "__type": "SpellEffectAmount"
+          },
+          {
+            "value": [
+              1.2999999523162842,
+              1.2999999523162842,
+              1.4500000476837158,
+              1.600000023841858,
+              1.75,
+              1.899999976158142,
+              2.049999952316284
+            ],
+            "__type": "SpellEffectAmount"
+          },
+          {
+            "__type": "SpellEffectAmount"
+          },
+          {
+            "__type": "SpellEffectAmount"
+          },
+          {
+            "__type": "SpellEffectAmount"
+          },
+          {
+            "__type": "SpellEffectAmount"
+          },
+          {
+            "__type": "SpellEffectAmount"
+          }
+        ],
+        "DataValues": [
+          {
+            "name": "BaseDamage",
+            "values": [
+              5.0,
+              50.0,
+              95.0,
+              140.0,
+              185.0,
+              230.0,
+              275.0
+            ],
+            "__type": "SpellDataValue"
+          },
+          {
+            "name": "SecondaryMult",
+            "values": [
+              0.6000000238418579,
+              0.6000000238418579,
+              0.6000000238418579,
+              0.6000000238418579,
+              0.6000000238418579,
+              0.6000000238418579,
+              0.6000000238418579
+            ],
+            "__type": "SpellDataValue"
+          },
+          {
+            "name": "tADRatio",
+            "values": [
+              1.0499999523162842,
+              1.25,
+              1.4500000476837158,
+              1.649999976158142,
+              1.850000023841858,
+              2.049999952316284,
+              2.25
+            ],
+            "__type": "SpellDataValue"
+          }
+        ],
+        "DataValuesModeOverride": {
+          "ARAM": {
+            "SpellDataValues": [
+              {
+                "name": "tADRatio",
+                "values": [
+                  1.100000023841858,
+                  1.25,
+                  1.399999976158142,
+                  1.5499999523162842,
+                  1.7000000476837158,
+                  1.850000023841858,
+                  2.0
+                ],
+                "__type": "SpellDataValue"
+              }
+            ],
+            "__type": "SpellDataValueVector"
+          },
+          "Kiwi": {
+            "SpellDataValues": [
+              {
+                "name": "tADRatio",
+                "values": [
+                  1.100000023841858,
+                  1.25,
+                  1.399999976158142,
+                  1.5499999523162842,
+                  1.7000000476837158,
+                  1.850000023841858,
+                  2.0
+                ],
+                "__type": "SpellDataValue"
+              }
+            ],
+            "__type": "SpellDataValueVector"
+          }
+        },
+        "mSpellCalculations": {
+          "InitialDamage": {
+            "mFormulaParts": [
+              {
+                "mDataValue": "BaseDamage",
+                "__type": "NamedDataValueCalculationPart"
+              },
+              {
+                "mStat": 2,
+                "mSubpart": {
+                  "mDataValue": "tADRatio",
+                  "__type": "NamedDataValueCalculationPart"
+                },
+                "__type": "StatBySubPartCalculationPart"
+              }
+            ],
+            "__type": "GameCalculation"
+          },
+          "SecondaryDamage": {
+            "mMultiplier": {
+              "mDataValue": "SecondaryMult",
+              "__type": "NamedDataValueCalculationPart"
+            },
+            "mModifiedGameCalculation": "InitialDamage",
+            "__type": "GameCalculationModified"
+          }
+        },
+        "mAnimationName": "Spell1",
+        "mImgIconName": [
+          "ASSETS/Characters/Caitlyn/HUD/Icons2D/CaitlynQ.dds",
+          ""
+        ],
+        "spellCastTime": 0.625,
+        "spellTotalTime": 1.0,
+        "cooldownTime": [
+          11.0,
+          10.0,
+          9.0,
+          8.0,
+          7.0,
+          6.0,
+          6.0
+        ],
+        "Cooldown": {
+          "values": [
+            11.0,
+            10.0,
+            9.0,
+            8.0,
+            7.0,
+            6.0,
+            6.0
+          ],
+          "__type": "{0a0eddc9}"
+        },
+        "mCantCancelWhileWindingUp": true,
+        "mSpellRevealsChampion": false,
+        "alwaysSnapFacing": true,
+        "castRange": [
+          1300.0,
+          1300.0,
+          1300.0,
+          1300.0,
+          1300.0,
+          1300.0,
+          1300.0
+        ],
+        "castRangeValues": {
+          "values": [
+            1300.0,
+            1300.0,
+            1300.0,
+            1300.0,
+            1300.0,
+            1300.0,
+            1300.0
+          ],
+          "{0a3e0478}": 1300.0,
+          "__type": "{0a0eddc9}"
+        },
+        "castRangeDisplayOverride": [
+          1250.0,
+          1250.0,
+          1250.0,
+          1250.0,
+          1250.0,
+          1250.0,
+          1250.0
+        ],
+        "castRadius": [
+          90.0,
+          90.0,
+          90.0,
+          90.0,
+          90.0,
+          90.0,
+          90.0
+        ],
+        "castConeDistance": 100.0,
+        "luaOnMissileUpdateDistanceInterval": 51.0,
+        "mMissileSpec": {
+          "mMissileWidth": 60.0,
+          "movementComponent": {
+            "mUseHeightOffsetAtEnd": true,
+            "mTracksTarget": false,
+            "mStartBoneName": "",
+            "mProjectTargetToCastRange": true,
+            "mSpeed": 2200.0,
+            "__type": "FixedSpeedMovement"
+          },
+          "heightSolver": {
+            "__type": "BlendedLinearHeightSolver"
+          },
+          "verticalFacing": {
+            "__type": "VerticalFacingFaceTarget"
+          },
+          "behaviors": [
+            {
+              "__type": "CastOnHit"
+            },
+            {
+              "__type": "DestroyOnMovementComplete"
+            }
+          ],
+          "__type": "MissileSpecification"
+        },
+        "mCastType": 3,
+        "castFrame": 30.0,
+        "missileSpeed": 2200.0,
+        "mMissileEffectKey": "Caitlyn_Q_mis",
+        "mLineWidth": 60.0,
+        "mFloatVarsDecimals": [
+          0,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "mana": [
+          55.0,
+          60.0,
+          65.0,
+          70.0,
+          75.0,
+          80.0
+        ],
+        "manaValues": {
+          "values": [
+            55.0,
+            60.0,
+            65.0,
+            70.0,
+            75.0,
+            80.0
+          ],
+          "{0a3e0478}": 55.0,
+          "__type": "{630af303}"
+        },
+        "selectionPriority": 1,
+        "mTargetingTypeData": {
+          "__type": "Direction"
+        },
+        "mCastingBreaksStealth": true,
+        "mClientData": {
+          "mTooltipData": {
+            "mObjectName": "CaitlynQ",
+            "mFormat": "{d7c27163}",
+            "mLocKeys": {
+              "keyName": "Spell_CaitlynPiltoverPeacemaker_Name",
+              "keySummary": "Spell_CaitlynPiltoverPeacemaker_Summary",
+              "keyTooltip": "Spell_CaitlynPiltoverPeacemaker_Tooltip"
+            },
+            "mLists": {
+              "LevelUp": {
+                "levelCount": 5,
+                "Elements": [
+                  {
+                    "type": "BaseDamage",
+                    "typeIndex": 1,
+                    "nameOverride": "Spell_ListType_Damage",
+                    "__type": "TooltipInstanceListElement"
+                  },
+                  {
+                    "type": "tADRatio",
+                    "typeIndex": 5,
+                    "multiplier": 100.0,
+                    "nameOverride": "Spell_ListType_TotalADRatio",
+                    "Style": 1,
+                    "__type": "TooltipInstanceListElement"
+                  },
+                  {
+                    "type": "Cooldown",
+                    "__type": "TooltipInstanceListElement"
+                  },
+                  {
+                    "type": "Cost",
+                    "__type": "TooltipInstanceListElement"
+                  }
+                ],
+                "__type": "TooltipInstanceList"
+              }
+            },
+            "__type": "TooltipInstanceSpell"
+          },
+          "__type": "SpellDataResourceClient"
+        },
+        "__type": "SpellDataResource"
+      },
+      "rawMissileSpell": {
+        "flags": 4194304,
+        "mAffectsTypeFlags": 6154,
+        "mSpellTags": [
+          "Trait_DamageAbility",
+          "Trait_Ranged_Piercing",
+          "Trait_AoE"
+        ],
+        "mEffectAmount": [
+          {
+            "__type": "SpellEffectAmount"
+          },
+          {
+            "__type": "SpellEffectAmount"
+          },
+          {
+            "value": [
+              50.0,
+              50.0,
+              50.0,
+              50.0,
+              50.0,
+              50.0,
+              50.0
+            ],
+            "__type": "SpellEffectAmount"
+          },
+          {
+            "value": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "__type": "SpellEffectAmount"
+          },
+          {
+            "value": [
+              1.2999999523162842,
+              1.2999999523162842,
+              1.4500000476837158,
+              1.600000023841858,
+              1.75,
+              1.899999976158142,
+              2.049999952316284
+            ],
+            "__type": "SpellEffectAmount"
+          },
+          {
+            "__type": "SpellEffectAmount"
+          },
+          {
+            "__type": "SpellEffectAmount"
+          },
+          {
+            "__type": "SpellEffectAmount"
+          },
+          {
+            "__type": "SpellEffectAmount"
+          },
+          {
+            "__type": "SpellEffectAmount"
+          }
+        ],
+        "DataValues": [
+          {
+            "name": "BaseDamage",
+            "values": [
+              5.0,
+              50.0,
+              95.0,
+              140.0,
+              185.0,
+              230.0,
+              275.0
+            ],
+            "__type": "SpellDataValue"
+          },
+          {
+            "name": "SecondaryMult",
+            "values": [
+              0.6000000238418579,
+              0.6000000238418579,
+              0.6000000238418579,
+              0.6000000238418579,
+              0.6000000238418579,
+              0.6000000238418579,
+              0.6000000238418579
+            ],
+            "__type": "SpellDataValue"
+          },
+          {
+            "name": "tADRatio",
+            "values": [
+              1.0499999523162842,
+              1.25,
+              1.4500000476837158,
+              1.649999976158142,
+              1.850000023841858,
+              2.049999952316284,
+              2.25
+            ],
+            "__type": "SpellDataValue"
+          }
+        ],
+        "DataValuesModeOverride": {
+          "ARAM": {
+            "SpellDataValues": [
+              {
+                "name": "tADRatio",
+                "values": [
+                  1.100000023841858,
+                  1.25,
+                  1.399999976158142,
+                  1.5499999523162842,
+                  1.7000000476837158,
+                  1.850000023841858,
+                  2.0
+                ],
+                "__type": "SpellDataValue"
+              }
+            ],
+            "__type": "SpellDataValueVector"
+          },
+          "Kiwi": {
+            "SpellDataValues": [
+              {
+                "name": "tADRatio",
+                "values": [
+                  1.100000023841858,
+                  1.25,
+                  1.399999976158142,
+                  1.5499999523162842,
+                  1.7000000476837158,
+                  1.850000023841858,
+                  2.0
+                ],
+                "__type": "SpellDataValue"
+              }
+            ],
+            "__type": "SpellDataValueVector"
+          }
+        },
+        "mSpellCalculations": {
+          "InitialDamage": {
+            "mFormulaParts": [
+              {
+                "mDataValue": "BaseDamage",
+                "__type": "NamedDataValueCalculationPart"
+              },
+              {
+                "mStat": 2,
+                "mSubpart": {
+                  "mDataValue": "tADRatio",
+                  "__type": "NamedDataValueCalculationPart"
+                },
+                "__type": "StatBySubPartCalculationPart"
+              }
+            ],
+            "__type": "GameCalculation"
+          },
+          "SecondaryDamage": {
+            "mMultiplier": {
+              "mDataValue": "SecondaryMult",
+              "__type": "NamedDataValueCalculationPart"
+            },
+            "mModifiedGameCalculation": "InitialDamage",
+            "__type": "GameCalculationModified"
+          }
+        },
+        "mAnimationName": "Spell1",
+        "mImgIconName": [
+          "ASSETS/Characters/Caitlyn/HUD/Icons2D/CaitlynQ.dds",
+          ""
+        ],
+        "spellCastTime": 0.625,
+        "spellTotalTime": 1.0,
+        "cooldownTime": [
+          11.0,
+          10.0,
+          9.0,
+          8.0,
+          7.0,
+          6.0,
+          6.0
+        ],
+        "Cooldown": {
+          "values": [
+            11.0,
+            10.0,
+            9.0,
+            8.0,
+            7.0,
+            6.0,
+            6.0
+          ],
+          "__type": "{0a0eddc9}"
+        },
+        "mCantCancelWhileWindingUp": true,
+        "mSpellRevealsChampion": false,
+        "alwaysSnapFacing": true,
+        "castRange": [
+          1300.0,
+          1300.0,
+          1300.0,
+          1300.0,
+          1300.0,
+          1300.0,
+          1300.0
+        ],
+        "castRangeValues": {
+          "values": [
+            1300.0,
+            1300.0,
+            1300.0,
+            1300.0,
+            1300.0,
+            1300.0,
+            1300.0
+          ],
+          "{0a3e0478}": 1300.0,
+          "__type": "{0a0eddc9}"
+        },
+        "castRangeDisplayOverride": [
+          1250.0,
+          1250.0,
+          1250.0,
+          1250.0,
+          1250.0,
+          1250.0,
+          1250.0
+        ],
+        "castRadius": [
+          90.0,
+          90.0,
+          90.0,
+          90.0,
+          90.0,
+          90.0,
+          90.0
+        ],
+        "castConeDistance": 100.0,
+        "luaOnMissileUpdateDistanceInterval": 51.0,
+        "mMissileSpec": {
+          "mMissileWidth": 60.0,
+          "movementComponent": {
+            "mUseHeightOffsetAtEnd": true,
+            "mTracksTarget": false,
+            "mStartBoneName": "",
+            "mProjectTargetToCastRange": true,
+            "mSpeed": 2200.0,
+            "__type": "FixedSpeedMovement"
+          },
+          "heightSolver": {
+            "__type": "BlendedLinearHeightSolver"
+          },
+          "verticalFacing": {
+            "__type": "VerticalFacingFaceTarget"
+          },
+          "behaviors": [
+            {
+              "__type": "CastOnHit"
+            },
+            {
+              "__type": "DestroyOnMovementComplete"
+            }
+          ],
+          "__type": "MissileSpecification"
+        },
+        "mCastType": 3,
+        "castFrame": 30.0,
+        "missileSpeed": 2200.0,
+        "mMissileEffectKey": "Caitlyn_Q_mis",
+        "mLineWidth": 60.0,
+        "mFloatVarsDecimals": [
+          0,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "mana": [
+          55.0,
+          60.0,
+          65.0,
+          70.0,
+          75.0,
+          80.0
+        ],
+        "manaValues": {
+          "values": [
+            55.0,
+            60.0,
+            65.0,
+            70.0,
+            75.0,
+            80.0
+          ],
+          "{0a3e0478}": 55.0,
+          "__type": "{630af303}"
+        },
+        "selectionPriority": 1,
+        "mTargetingTypeData": {
+          "__type": "Direction"
+        },
+        "mCastingBreaksStealth": true,
+        "mClientData": {
+          "mTooltipData": {
+            "mObjectName": "CaitlynQ",
+            "mFormat": "{d7c27163}",
+            "mLocKeys": {
+              "keyName": "Spell_CaitlynPiltoverPeacemaker_Name",
+              "keySummary": "Spell_CaitlynPiltoverPeacemaker_Summary",
+              "keyTooltip": "Spell_CaitlynPiltoverPeacemaker_Tooltip"
+            },
+            "mLists": {
+              "LevelUp": {
+                "levelCount": 5,
+                "Elements": [
+                  {
+                    "type": "BaseDamage",
+                    "typeIndex": 1,
+                    "nameOverride": "Spell_ListType_Damage",
+                    "__type": "TooltipInstanceListElement"
+                  },
+                  {
+                    "type": "tADRatio",
+                    "typeIndex": 5,
+                    "multiplier": 100.0,
+                    "nameOverride": "Spell_ListType_TotalADRatio",
+                    "Style": 1,
+                    "__type": "TooltipInstanceListElement"
+                  },
+                  {
+                    "type": "Cooldown",
+                    "__type": "TooltipInstanceListElement"
+                  },
+                  {
+                    "type": "Cost",
+                    "__type": "TooltipInstanceListElement"
+                  }
+                ],
+                "__type": "TooltipInstanceList"
+              }
+            },
+            "__type": "TooltipInstanceSpell"
+          },
+          "__type": "SpellDataResourceClient"
+        },
+        "__type": "SpellDataResource"
+      },
+      "integrationNotes": [
+        "Q rank3 cooldown8s; range1300 and speed2200. Width field changes from60 to90 in CaitlynQ2 after penetration. Display range1250 is distinct from projectile range1300."
+      ],
+      "sourceBinPathHash64": "7d0336a4b002f010",
+      "sourceBinSha256": "e4051f6f9ee8556f3700c285807561e8420f94f577878e350e8eeb619fc56638"
+    },
+    {
+      "id": 2,
+      "champion": "Jayce",
+      "slot": "Q",
+      "rank": 3,
+      "cooldownSeconds": 8.0,
+      "cooldownTimeRawIndex0To6": [
+        8.0,
+        8.0,
+        8.0,
+        8.0,
+        8.0,
+        8.0,
+        8.0
+      ],
+      "cooldownRank1Onwards": [
+        8.0,
+        8.0,
+        8.0,
+        8.0,
+        8.0,
+        8.0
+      ],
+      "castSpellObject": "Characters/Jayce/Spells/JayceShockBlastAbility/JayceShockBlast",
+      "missileSpellObject": "Characters/Jayce/Spells/JayceShockBlastAbility/JayceShockBlastMis",
+      "sourceBin": "data/characters/jayce/jayce.bin",
+      "sourceWad": "C:\\Riot Games\\League of Legends\\Game\\DATA\\FINAL\\Champions\\Jayce.wad.client",
+      "parsedSourceSha256": "0ff2b2ecc07d4c266283510ed5972108de6f36be4c8f4378dfaa35d1bccbfbbd",
+      "rangeClientUnits": 1300.0,
+      "missileSpeedClientUnitsPerSecond": 1450.0,
+      "missileWidthFieldClientUnits": 70.0,
+      "castRangeDisplayOverride": [
+        1050.0,
+        1050.0,
+        1050.0,
+        1050.0,
+        1050.0,
+        1050.0,
+        1050.0
+      ],
+      "castTimingFields": {
+        "mCastTime": 0.2143000066280365,
+        "spellCastTime": 0.25,
+        "spellTotalTime": 1.0,
+        "castFrame": 7.5,
+        "useAnimatorFramerate": true
+      },
+      "animation": "ranged_spell1",
+      "rawCastSpell": {
+        "mAffectsTypeFlags": 6154,
+        "mRequiredUnitTags": {
+          "mObjectTagList": [
+            "{ea595ca6}"
+          ],
+          "__type": "ObjectTags"
+        },
+        "mAlternateName": "JayceShockBlast",
+        "mSpellTags": [
+          "Trait_DamageAbility",
+          "Trait_SignatureSpell",
+          "Trait_Ranged_StopsFirstHit",
+          "Trait_AoE"
+        ],
+        "mEffectAmount": [
+          {
+            "value": [
+              10.0,
+              25.0,
+              40.0,
+              55.0,
+              70.0,
+              85.0,
+              100.0
+            ],
+            "__type": "SpellEffectAmount"
+          },
+          {
+            "__type": "SpellEffectAmount"
+          },
+          {
+            "__type": "SpellEffectAmount"
+          },
+          {
+            "__type": "SpellEffectAmount"
+          },
+          {
+            "__type": "SpellEffectAmount"
+          },
+          {
+            "__type": "SpellEffectAmount"
+          },
+          {
+            "__type": "SpellEffectAmount"
+          },
+          {
+            "__type": "SpellEffectAmount"
+          },
+          {
+            "__type": "SpellEffectAmount"
+          },
+          {
+            "__type": "SpellEffectAmount"
+          }
+        ],
+        "DataValues": [
+          {
+            "name": "BaseDamage",
+            "values": [
+              39.0,
+              80.0,
+              121.0,
+              162.0,
+              203.0,
+              244.0,
+              285.0
+            ],
+            "__type": "SpellDataValue"
+          },
+          {
+            "name": "ADRatio",
+            "values": [
+              1.2999999523162842,
+              1.2999999523162842,
+              1.2999999523162842,
+              1.2999999523162842,
+              1.2999999523162842,
+              1.2999999523162842,
+              1.2999999523162842
+            ],
+            "__type": "SpellDataValue"
+          },
+          {
+            "name": "EmpowerMultiplier",
+            "values": [
+              1.399999976158142,
+              1.399999976158142,
+              1.399999976158142,
+              1.399999976158142,
+              1.399999976158142,
+              1.399999976158142,
+              1.399999976158142
+            ],
+            "__type": "SpellDataValue"
+          },
+          {
+            "name": "MonsterBonusDamage",
+            "values": [
+              10.0,
+              10.0,
+              10.0,
+              10.0,
+              10.0,
+              10.0,
+              10.0
+            ],
+            "__type": "SpellDataValue"
+          }
+        ],
+        "DataValuesModeOverride": {
+          "cherry": {
+            "__type": "SpellDataValueVector"
+          }
+        },
+        "mSpellCalculations": {
+          "Damage": {
+            "mFormulaParts": [
+              {
+                "mDataValue": "BaseDamage",
+                "__type": "NamedDataValueCalculationPart"
+              },
+              {
+                "mStat": 2,
+                "mStatFormula": 2,
+                "mDataValue": "ADRatio",
+                "__type": "StatByNamedDataValueCalculationPart"
+              }
+            ],
+            "__type": "GameCalculation"
+          },
+          "EmpoweredDamage": {
+            "mMultiplier": {
+              "mDataValue": "EmpowerMultiplier",
+              "__type": "NamedDataValueCalculationPart"
+            },
+            "tooltipOnly": true,
+            "mModifiedGameCalculation": "Damage",
+            "__type": "GameCalculationModified"
+          }
+        },
+        "mCoefficient": 1.2000000476837158,
+        "mAnimationName": "ranged_spell1",
+        "mImgIconName": [
+          "ASSETS/Characters/Jayce/HUD/Icons2D/JayceQ_Ranged.dds"
+        ],
+        "mCastTime": 0.2143000066280365,
+        "spellCastTime": 0.25,
+        "spellTotalTime": 1.0,
+        "cooldownTime": [
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0
+        ],
+        "Cooldown": {
+          "values": [
+            8.0,
+            8.0,
+            8.0,
+            8.0,
+            8.0,
+            8.0,
+            8.0
+          ],
+          "{0a3e0478}": 8.0,
+          "__type": "{0a0eddc9}"
+        },
+        "mCantCancelWhileWindingUp": true,
+        "useAnimatorFramerate": true,
+        "castRange": [
+          25000.0,
+          25000.0,
+          25000.0,
+          25000.0,
+          25000.0,
+          25000.0,
+          25000.0
+        ],
+        "castRangeValues": {
+          "values": [
+            25000.0,
+            25000.0,
+            25000.0,
+            25000.0,
+            25000.0,
+            25000.0,
+            25000.0
+          ],
+          "{0a3e0478}": 25000.0,
+          "__type": "{0a0eddc9}"
+        },
+        "castRangeDisplayOverride": [
+          1050.0,
+          1050.0,
+          1050.0,
+          1050.0,
+          1050.0,
+          1050.0,
+          1050.0
+        ],
+        "castRadius": [
+          275.0,
+          275.0,
+          275.0,
+          275.0,
+          275.0,
+          275.0,
+          275.0
+        ],
+        "castConeDistance": 100.0,
+        "castFrame": 7.5,
+        "missileSpeed": 1200.0,
+        "mLineWidth": 80.0,
+        "bHaveHitBone": true,
+        "mana": [
+          55.0,
+          60.0,
+          65.0,
+          70.0,
+          75.0,
+          80.0
+        ],
+        "manaValues": {
+          "values": [
+            55.0,
+            60.0,
+            65.0,
+            70.0,
+            75.0,
+            80.0
+          ],
+          "{0a3e0478}": 55.0,
+          "__type": "{630af303}"
+        },
+        "selectionPriority": 2,
+        "mTargetingTypeData": {
+          "__type": "Direction"
+        },
+        "mCastingBreaksStealth": true,
+        "mClientData": {
+          "mTooltipData": {
+            "mObjectName": "JayceShockBlast",
+            "mFormat": "{d7c27163}",
+            "mLocKeys": {
+              "keyName": "Spell_JayceShockBlast_Name",
+              "keySummary": "Spell_JayceShockBlast_Summary",
+              "keyTooltip": "Spell_JayceShockBlast_Tooltip",
+              "keyTooltipExtended": "Spell_JayceShockBlast_TooltipExtended",
+              "keyTooltipExtendedBelowLine": "Spell_JayceShockBlast_TooltipExtendedBelowLine"
+            },
+            "mLists": {
+              "LevelUp": {
+                "levelCount": 6,
+                "Elements": [
+                  {
+                    "type": "BaseDamage",
+                    "typeIndex": 2,
+                    "nameOverride": "Spell_ListType_Damage",
+                    "__type": "TooltipInstanceListElement"
+                  },
+                  {
+                    "type": "Cost",
+                    "__type": "TooltipInstanceListElement"
+                  }
+                ],
+                "__type": "TooltipInstanceList"
+              }
+            },
+            "__type": "TooltipInstanceSpell"
+          },
+          "mTargeterDefinitions": [
+            {
+              "hideWithLineIndicator": true,
+              "useCasterBoundingBox": false,
+              "__type": "TargeterDefinitionRange"
+            },
+            {
+              "endLocator": {
+                "basePosition": 3,
+                "__type": "DrawablePositionLocator"
+              },
+              "lineStopsAtEndPosition": false,
+              "lineWidth": {
+                "mPerLevelValues": [
+                  80.0,
+                  80.0,
+                  80.0,
+                  80.0,
+                  80.0,
+                  80.0
+                ],
+                "mValueType": 2,
+                "__type": "FloatPerSpellLevel"
+              },
+              "__type": "TargeterDefinitionLine"
+            }
+          ],
+          "__type": "SpellDataResourceClient"
+        },
+        "__type": "SpellDataResource"
+      },
+      "rawMissileSpell": {
+        "mAffectsTypeFlags": 6154,
+        "mAlternateName": "JayceShockBlast",
+        "mEffectAmount": [
+          {
+            "value": [
+              25.0,
+              80.0,
+              135.0,
+              190.0,
+              245.0,
+              300.0,
+              0.0
+            ],
+            "__type": "SpellEffectAmount"
+          },
+          {
+            "value": [
+              1.75,
+              2.0,
+              2.25,
+              2.5,
+              2.75,
+              3.0,
+              0.0
+            ],
+            "__type": "SpellEffectAmount"
+          },
+          {
+            "__type": "SpellEffectAmount"
+          },
+          {
+            "__type": "SpellEffectAmount"
+          },
+          {
+            "__type": "SpellEffectAmount"
+          },
+          {
+            "__type": "SpellEffectAmount"
+          },
+          {
+            "__type": "SpellEffectAmount"
+          },
+          {
+            "__type": "SpellEffectAmount"
+          },
+          {
+            "__type": "SpellEffectAmount"
+          },
+          {
+            "__type": "SpellEffectAmount"
+          }
+        ],
+        "mCoefficient": 0.8999999761581421,
+        "mAnimationName": "Spell1",
+        "mCastTime": 0.25,
+        "spellCastTime": 0.25,
+        "spellTotalTime": 1.0,
+        "cooldownTime": [
+          11.0,
+          11.0,
+          11.0,
+          11.0,
+          11.0,
+          11.0,
+          11.0
+        ],
+        "Cooldown": {
+          "values": [
+            11.0,
+            11.0,
+            11.0,
+            11.0,
+            11.0,
+            11.0,
+            11.0
+          ],
+          "{0a3e0478}": 11.0,
+          "__type": "{0a0eddc9}"
+        },
+        "mCantCancelWhileWindingUp": true,
+        "mProjectTargetToCastRange": true,
+        "useAnimatorFramerate": true,
+        "castRange": [
+          1300.0,
+          1300.0,
+          1300.0,
+          1300.0,
+          1300.0,
+          1300.0,
+          1300.0
+        ],
+        "castRangeValues": {
+          "values": [
+            1300.0,
+            1300.0,
+            1300.0,
+            1300.0,
+            1300.0,
+            1300.0,
+            1300.0
+          ],
+          "{0a3e0478}": 1300.0,
+          "__type": "{0a0eddc9}"
+        },
+        "castRangeDisplayOverride": [
+          1175.0,
+          1175.0,
+          1175.0,
+          1175.0,
+          1175.0,
+          1175.0,
+          1175.0
+        ],
+        "castRadius": [
+          210.0,
+          210.0,
+          210.0,
+          210.0,
+          210.0,
+          210.0,
+          210.0
+        ],
+        "castConeDistance": 100.0,
+        "mMissileSpec": {
+          "mMissileWidth": 70.0,
+          "movementComponent": {
+            "mUseHeightOffsetAtEnd": true,
+            "mTracksTarget": false,
+            "mOffsetInitialTargetHeight": 100.0,
+            "mStartBoneName": "BUFFBONE_CSTM_WEAPON_GAP_10",
+            "mSpeed": 1450.0,
+            "__type": "FixedSpeedMovement"
+          },
+          "heightSolver": {
+            "__type": "BlendedLinearHeightSolver"
+          },
+          "verticalFacing": {
+            "__type": "VerticalFacingFaceTarget"
+          },
+          "behaviors": [
+            {
+              "__type": "CastOnHit"
+            },
+            {
+              "__type": "DestroyOnMovementComplete"
+            },
+            {
+              "__type": "DestroyOnHit"
+            }
+          ],
+          "__type": "MissileSpecification"
+        },
+        "mCastType": 3,
+        "castFrame": 7.5,
+        "missileSpeed": 1450.0,
+        "mMissileEffectKey": "Jayce_OrbLightning",
+        "mLineWidth": 70.0,
+        "bHaveHitBone": true,
+        "selectionPriority": 2,
+        "mTargetingTypeData": {
+          "__type": "Location"
+        },
+        "mClientData": {
+          "mTargeterDefinitions": [
+            {
+              "hideWithLineIndicator": true,
+              "useCasterBoundingBox": false,
+              "__type": "TargeterDefinitionRange"
+            },
+            {
+              "endLocator": {
+                "basePosition": 3,
+                "__type": "DrawablePositionLocator"
+              },
+              "lineStopsAtEndPosition": true,
+              "lineWidth": {
+                "mPerLevelValues": [
+                  70.0,
+                  70.0,
+                  70.0,
+                  70.0,
+                  70.0,
+                  70.0
+                ],
+                "mValueType": 2,
+                "__type": "FloatPerSpellLevel"
+              },
+              "__type": "TargeterDefinitionLine"
+            }
+          ],
+          "__type": "SpellDataResourceClient"
+        },
+        "__type": "SpellDataResource"
+      },
+      "integrationNotes": [
+        "Cannon Q rank3 cooldown8s. Use normal JayceShockBlastMis range1300/speed1450/width70. Empowered gate version is a different branch: range2000/speed2350/width70.",
+        "Wrapper mCastTime0.2143 and spellCastTime0.25 differ; useAnimatorFramerate=true. Final timing requires original cast animation/script interpretation."
+      ],
+      "sourceBinPathHash64": "771fc6cf3b830c62",
+      "sourceBinSha256": "4499e65f03ecbdc4ae5ce93b8b230a0bbc3ed6baffc90a05ff9739bc820ae7ae"
+    },
+    {
+      "id": 3,
+      "champion": "Jinx",
+      "slot": "R",
+      "rank": 1,
+      "cooldownSeconds": 85.0,
+      "cooldownTimeRawIndex0To6": [
+        85.0,
+        85.0,
+        65.0,
+        45.0,
+        45.0,
+        45.0,
+        45.0
+      ],
+      "cooldownRank1Onwards": [
+        85.0,
+        65.0,
+        45.0,
+        45.0,
+        45.0,
+        45.0
+      ],
+      "castSpellObject": "Characters/Jinx/Spells/JinxRAbility/JinxR",
+      "missileSpellObject": "Characters/Jinx/Spells/JinxRAbility/JinxR",
+      "sourceBin": "data/characters/jinx/jinx.bin",
+      "sourceWad": "C:\\Riot Games\\League of Legends\\Game\\DATA\\FINAL\\Champions\\Jinx.wad.client",
+      "parsedSourceSha256": "6beb39e458b9aee83f990b861fa843600f9682712f4cbb25b00044295fff7036",
+      "rangeClientUnits": 25000.0,
+      "missileSpeedClientUnitsPerSecond": 1700.0,
+      "missileWidthFieldClientUnits": 140.0,
+      "castRangeDisplayOverride": null,
+      "castTimingFields": {
+        "mCastTime": 0.6000000238418579,
+        "spellCastTime": 0.25,
+        "spellTotalTime": 1.0,
+        "castFrame": 7.5,
+        "useAnimatorFramerate": true
+      },
+      "animation": "Spell4",
+      "rawCastSpell": {
+        "mAffectsTypeFlags": 4106,
+        "mRequiredUnitTags": {
+          "mObjectTagList": [
+            "{ea595ca6}"
+          ],
+          "__type": "ObjectTags"
+        },
+        "mAlternateName": "JinxR",
+        "mSpellTags": [
+          "Trait_Ultimate",
+          "Trait_DamageAbility",
+          "Trait_RecastOrReplaceSpell",
+          "Trait_AoE"
+        ],
+        "DataValues": [
+          {
+            "name": "BaseDamage",
+            "values": [
+              5.0,
+              20.0,
+              35.0,
+              50.0,
+              65.0,
+              80.0,
+              95.0
+            ],
+            "__type": "SpellDataValue"
+          },
+          {
+            "name": "MaxDamage",
+            "values": [
+              50.0,
+              200.0,
+              350.0,
+              500.0,
+              650.0,
+              800.0,
+              950.0
+            ],
+            "__type": "SpellDataValue"
+          },
+          {
+            "name": "PercentDamage",
+            "values": [
+              20.0,
+              25.0,
+              30.0,
+              35.0,
+              40.0,
+              45.0,
+              50.0
+            ],
+            "__type": "SpellDataValue"
+          },
+          {
+            "name": "AoEDamageMult",
+            "values": [
+              0.800000011920929,
+              0.800000011920929,
+              0.800000011920929,
+              0.800000011920929,
+              0.800000011920929,
+              0.800000011920929,
+              0.800000011920929
+            ],
+            "__type": "SpellDataValue"
+          },
+          {
+            "name": "MonsterExecuteMax",
+            "values": [
+              1200.0,
+              1200.0,
+              1200.0,
+              1200.0,
+              1200.0,
+              1200.0,
+              1200.0
+            ],
+            "__type": "SpellDataValue"
+          },
+          {
+            "name": "AoERadius",
+            "values": [
+              400.0,
+              400.0,
+              400.0,
+              400.0,
+              400.0,
+              400.0,
+              400.0
+            ],
+            "__type": "SpellDataValue"
+          }
+        ],
+        "{f9c2333e}": {
+          "cherry": {
+            "value": [
+              60.0,
+              50.0,
+              40.0,
+              30.0,
+              20.0,
+              10.0,
+              10.0
+            ],
+            "__type": "SpellEffectAmount"
+          }
+        },
+        "mSpellCalculations": {
+          "DamageFloor": {
+            "mFormulaParts": [
+              {
+                "mDataValue": "BaseDamage",
+                "__type": "NamedDataValueCalculationPart"
+              },
+              {
+                "mStat": 2,
+                "mStatFormula": 2,
+                "mCoefficient": 0.11999999731779099,
+                "__type": "StatByCoefficientCalculationPart"
+              }
+            ],
+            "__type": "GameCalculation"
+          },
+          "DamageMax": {
+            "mFormulaParts": [
+              {
+                "mDataValue": "MaxDamage",
+                "__type": "NamedDataValueCalculationPart"
+              },
+              {
+                "mStat": 2,
+                "mStatFormula": 2,
+                "mCoefficient": 1.2000000476837158,
+                "__type": "StatByCoefficientCalculationPart"
+              }
+            ],
+            "__type": "GameCalculation"
+          }
+        },
+        "mAnimationName": "Spell4",
+        "mImgIconName": [
+          "ASSETS/Characters/Jinx/HUD/Icons2D/Jinx_R.dds"
+        ],
+        "mMinimapIconName": "assets/characters/jinx/hud/textures/icon_jinx_main_ability_r1_minimap1.tex",
+        "mCastTime": 0.6000000238418579,
+        "spellCastTime": 0.25,
+        "spellTotalTime": 1.0,
+        "cooldownTime": [
+          85.0,
+          85.0,
+          65.0,
+          45.0,
+          45.0,
+          45.0,
+          45.0
+        ],
+        "Cooldown": {
+          "values": [
+            85.0,
+            85.0,
+            65.0,
+            45.0,
+            45.0,
+            45.0,
+            45.0
+          ],
+          "__type": "{0a0eddc9}"
+        },
+        "mCantCancelWhileWindingUp": true,
+        "mSpellRevealsChampion": false,
+        "mUseMinimapTargeting": true,
+        "mMinimapIconRotation": true,
+        "alwaysSnapFacing": true,
+        "useAnimatorFramerate": true,
+        "castRange": [
+          25000.0,
+          25000.0,
+          25000.0,
+          25000.0,
+          25000.0,
+          25000.0,
+          25000.0
+        ],
+        "castRangeValues": {
+          "values": [
+            25000.0,
+            25000.0,
+            25000.0,
+            25000.0,
+            25000.0,
+            25000.0,
+            25000.0
+          ],
+          "{0a3e0478}": 25000.0,
+          "__type": "{0a0eddc9}"
+        },
+        "castRadius": [
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0
+        ],
+        "castConeDistance": 100.0,
+        "luaOnMissileUpdateDistanceInterval": 1350.0,
+        "mMissileSpec": {
+          "mMissileWidth": 140.0,
+          "movementComponent": {
+            "mUseHeightOffsetAtEnd": true,
+            "mTracksTarget": false,
+            "mStartBoneName": "Rocket_Launcher_Mouth_Top",
+            "mProjectTargetToCastRange": true,
+            "mSpeed": 1700.0,
+            "__type": "FixedSpeedMovement"
+          },
+          "visibilityComponent": {
+            "mPerceptionBubbleRadius": 1000.0,
+            "__type": "Defaultvisibility"
+          },
+          "heightSolver": {
+            "__type": "FollowTerrainHeightSolver"
+          },
+          "verticalFacing": {
+            "__type": "VerticalFacingFaceTarget"
+          },
+          "behaviors": [
+            {
+              "__type": "CastOnHit"
+            },
+            {
+              "__type": "DestroyOnMovementComplete"
+            }
+          ],
+          "__type": "MissileSpecification"
+        },
+        "mCastType": 3,
+        "castFrame": 7.5,
+        "missileSpeed": 1700.0,
+        "mMissileEffectKey": "Jinx_R_Mis",
+        "mLineWidth": 140.0,
+        "mFloatVarsDecimals": [
+          0,
+          0,
+          0,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "mana": [
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0
+        ],
+        "manaValues": {
+          "values": [
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0
+          ],
+          "{0a3e0478}": 100.0,
+          "__type": "{630af303}"
+        },
+        "mTargetingTypeData": {
+          "__type": "Location"
+        },
+        "mCastingBreaksStealth": true,
+        "mClientData": {
+          "mTooltipData": {
+            "mObjectName": "JinxR",
+            "mFormat": "{d7c27163}",
+            "mLocKeys": {
+              "keyName": "Spell_JinxR_Name",
+              "keySummary": "Spell_JinxR_Summary",
+              "keyTooltip": "Spell_JinxR_Tooltip"
+            },
+            "mLists": {
+              "LevelUp": {
+                "levelCount": 3,
+                "Elements": [
+                  {
+                    "type": "BaseDamage",
+                    "typeIndex": 1,
+                    "nameOverride": "Spell_ListType_MinimumDamage",
+                    "__type": "TooltipInstanceListElement"
+                  },
+                  {
+                    "type": "MaxDamage",
+                    "typeIndex": 2,
+                    "nameOverride": "Spell_ListType_MaximumDamage",
+                    "__type": "TooltipInstanceListElement"
+                  },
+                  {
+                    "type": "PercentDamage",
+                    "typeIndex": 3,
+                    "nameOverride": "Spell_ListType_PercentMissingHealthDamage",
+                    "Style": 1,
+                    "__type": "TooltipInstanceListElement"
+                  },
+                  {
+                    "type": "Cooldown",
+                    "__type": "TooltipInstanceListElement"
+                  }
+                ],
+                "__type": "TooltipInstanceList"
+              }
+            },
+            "__type": "TooltipInstanceSpell"
+          },
+          "mTargeterDefinitions": [
+            {
+              "startLocator": {
+                "orientationType": 1,
+                "__type": "DrawablePositionLocator"
+              },
+              "endLocator": {
+                "basePosition": 3,
+                "__type": "DrawablePositionLocator"
+              },
+              "fallbackDirection": 3,
+              "useGlobalLineIndicator": true,
+              "lineWidth": {
+                "mPerLevelValues": [
+                  140.0,
+                  140.0,
+                  140.0,
+                  140.0,
+                  140.0,
+                  140.0
+                ],
+                "mValueType": 2,
+                "__type": "FloatPerSpellLevel"
+              },
+              "textureBaseOverrideName": "assets/characters/jinx/hud/textures/skillshot_jinx_base_02.tex",
+              "textureTargetOverrideName": "assets/characters/jinx/hud/textures/skillshot_jinx_arrow_02.tex",
+              "__type": "TargeterDefinitionLine"
+            }
+          ],
+          "__type": "SpellDataResourceClient"
+        },
+        "__type": "SpellDataResource"
+      },
+      "rawMissileSpell": {
+        "mAffectsTypeFlags": 4106,
+        "mRequiredUnitTags": {
+          "mObjectTagList": [
+            "{ea595ca6}"
+          ],
+          "__type": "ObjectTags"
+        },
+        "mAlternateName": "JinxR",
+        "mSpellTags": [
+          "Trait_Ultimate",
+          "Trait_DamageAbility",
+          "Trait_RecastOrReplaceSpell",
+          "Trait_AoE"
+        ],
+        "DataValues": [
+          {
+            "name": "BaseDamage",
+            "values": [
+              5.0,
+              20.0,
+              35.0,
+              50.0,
+              65.0,
+              80.0,
+              95.0
+            ],
+            "__type": "SpellDataValue"
+          },
+          {
+            "name": "MaxDamage",
+            "values": [
+              50.0,
+              200.0,
+              350.0,
+              500.0,
+              650.0,
+              800.0,
+              950.0
+            ],
+            "__type": "SpellDataValue"
+          },
+          {
+            "name": "PercentDamage",
+            "values": [
+              20.0,
+              25.0,
+              30.0,
+              35.0,
+              40.0,
+              45.0,
+              50.0
+            ],
+            "__type": "SpellDataValue"
+          },
+          {
+            "name": "AoEDamageMult",
+            "values": [
+              0.800000011920929,
+              0.800000011920929,
+              0.800000011920929,
+              0.800000011920929,
+              0.800000011920929,
+              0.800000011920929,
+              0.800000011920929
+            ],
+            "__type": "SpellDataValue"
+          },
+          {
+            "name": "MonsterExecuteMax",
+            "values": [
+              1200.0,
+              1200.0,
+              1200.0,
+              1200.0,
+              1200.0,
+              1200.0,
+              1200.0
+            ],
+            "__type": "SpellDataValue"
+          },
+          {
+            "name": "AoERadius",
+            "values": [
+              400.0,
+              400.0,
+              400.0,
+              400.0,
+              400.0,
+              400.0,
+              400.0
+            ],
+            "__type": "SpellDataValue"
+          }
+        ],
+        "{f9c2333e}": {
+          "cherry": {
+            "value": [
+              60.0,
+              50.0,
+              40.0,
+              30.0,
+              20.0,
+              10.0,
+              10.0
+            ],
+            "__type": "SpellEffectAmount"
+          }
+        },
+        "mSpellCalculations": {
+          "DamageFloor": {
+            "mFormulaParts": [
+              {
+                "mDataValue": "BaseDamage",
+                "__type": "NamedDataValueCalculationPart"
+              },
+              {
+                "mStat": 2,
+                "mStatFormula": 2,
+                "mCoefficient": 0.11999999731779099,
+                "__type": "StatByCoefficientCalculationPart"
+              }
+            ],
+            "__type": "GameCalculation"
+          },
+          "DamageMax": {
+            "mFormulaParts": [
+              {
+                "mDataValue": "MaxDamage",
+                "__type": "NamedDataValueCalculationPart"
+              },
+              {
+                "mStat": 2,
+                "mStatFormula": 2,
+                "mCoefficient": 1.2000000476837158,
+                "__type": "StatByCoefficientCalculationPart"
+              }
+            ],
+            "__type": "GameCalculation"
+          }
+        },
+        "mAnimationName": "Spell4",
+        "mImgIconName": [
+          "ASSETS/Characters/Jinx/HUD/Icons2D/Jinx_R.dds"
+        ],
+        "mMinimapIconName": "assets/characters/jinx/hud/textures/icon_jinx_main_ability_r1_minimap1.tex",
+        "mCastTime": 0.6000000238418579,
+        "spellCastTime": 0.25,
+        "spellTotalTime": 1.0,
+        "cooldownTime": [
+          85.0,
+          85.0,
+          65.0,
+          45.0,
+          45.0,
+          45.0,
+          45.0
+        ],
+        "Cooldown": {
+          "values": [
+            85.0,
+            85.0,
+            65.0,
+            45.0,
+            45.0,
+            45.0,
+            45.0
+          ],
+          "__type": "{0a0eddc9}"
+        },
+        "mCantCancelWhileWindingUp": true,
+        "mSpellRevealsChampion": false,
+        "mUseMinimapTargeting": true,
+        "mMinimapIconRotation": true,
+        "alwaysSnapFacing": true,
+        "useAnimatorFramerate": true,
+        "castRange": [
+          25000.0,
+          25000.0,
+          25000.0,
+          25000.0,
+          25000.0,
+          25000.0,
+          25000.0
+        ],
+        "castRangeValues": {
+          "values": [
+            25000.0,
+            25000.0,
+            25000.0,
+            25000.0,
+            25000.0,
+            25000.0,
+            25000.0
+          ],
+          "{0a3e0478}": 25000.0,
+          "__type": "{0a0eddc9}"
+        },
+        "castRadius": [
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0
+        ],
+        "castConeDistance": 100.0,
+        "luaOnMissileUpdateDistanceInterval": 1350.0,
+        "mMissileSpec": {
+          "mMissileWidth": 140.0,
+          "movementComponent": {
+            "mUseHeightOffsetAtEnd": true,
+            "mTracksTarget": false,
+            "mStartBoneName": "Rocket_Launcher_Mouth_Top",
+            "mProjectTargetToCastRange": true,
+            "mSpeed": 1700.0,
+            "__type": "FixedSpeedMovement"
+          },
+          "visibilityComponent": {
+            "mPerceptionBubbleRadius": 1000.0,
+            "__type": "Defaultvisibility"
+          },
+          "heightSolver": {
+            "__type": "FollowTerrainHeightSolver"
+          },
+          "verticalFacing": {
+            "__type": "VerticalFacingFaceTarget"
+          },
+          "behaviors": [
+            {
+              "__type": "CastOnHit"
+            },
+            {
+              "__type": "DestroyOnMovementComplete"
+            }
+          ],
+          "__type": "MissileSpecification"
+        },
+        "mCastType": 3,
+        "castFrame": 7.5,
+        "missileSpeed": 1700.0,
+        "mMissileEffectKey": "Jinx_R_Mis",
+        "mLineWidth": 140.0,
+        "mFloatVarsDecimals": [
+          0,
+          0,
+          0,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "mana": [
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0
+        ],
+        "manaValues": {
+          "values": [
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0
+          ],
+          "{0a3e0478}": 100.0,
+          "__type": "{630af303}"
+        },
+        "mTargetingTypeData": {
+          "__type": "Location"
+        },
+        "mCastingBreaksStealth": true,
+        "mClientData": {
+          "mTooltipData": {
+            "mObjectName": "JinxR",
+            "mFormat": "{d7c27163}",
+            "mLocKeys": {
+              "keyName": "Spell_JinxR_Name",
+              "keySummary": "Spell_JinxR_Summary",
+              "keyTooltip": "Spell_JinxR_Tooltip"
+            },
+            "mLists": {
+              "LevelUp": {
+                "levelCount": 3,
+                "Elements": [
+                  {
+                    "type": "BaseDamage",
+                    "typeIndex": 1,
+                    "nameOverride": "Spell_ListType_MinimumDamage",
+                    "__type": "TooltipInstanceListElement"
+                  },
+                  {
+                    "type": "MaxDamage",
+                    "typeIndex": 2,
+                    "nameOverride": "Spell_ListType_MaximumDamage",
+                    "__type": "TooltipInstanceListElement"
+                  },
+                  {
+                    "type": "PercentDamage",
+                    "typeIndex": 3,
+                    "nameOverride": "Spell_ListType_PercentMissingHealthDamage",
+                    "Style": 1,
+                    "__type": "TooltipInstanceListElement"
+                  },
+                  {
+                    "type": "Cooldown",
+                    "__type": "TooltipInstanceListElement"
+                  }
+                ],
+                "__type": "TooltipInstanceList"
+              }
+            },
+            "__type": "TooltipInstanceSpell"
+          },
+          "mTargeterDefinitions": [
+            {
+              "startLocator": {
+                "orientationType": 1,
+                "__type": "DrawablePositionLocator"
+              },
+              "endLocator": {
+                "basePosition": 3,
+                "__type": "DrawablePositionLocator"
+              },
+              "fallbackDirection": 3,
+              "useGlobalLineIndicator": true,
+              "lineWidth": {
+                "mPerLevelValues": [
+                  140.0,
+                  140.0,
+                  140.0,
+                  140.0,
+                  140.0,
+                  140.0
+                ],
+                "mValueType": 2,
+                "__type": "FloatPerSpellLevel"
+              },
+              "textureBaseOverrideName": "assets/characters/jinx/hud/textures/skillshot_jinx_base_02.tex",
+              "textureTargetOverrideName": "assets/characters/jinx/hud/textures/skillshot_jinx_arrow_02.tex",
+              "__type": "TargeterDefinitionLine"
+            }
+          ],
+          "__type": "SpellDataResourceClient"
+        },
+        "__type": "SpellDataResource"
+      },
+      "integrationNotes": [
+        "R rank1 cooldown85s; range25000. Initial missile speed1700. luaOnMissileUpdateDistanceInterval1350 indicates script-adjusted behavior; constant1700 across full range is not established as exact.",
+        "Wrapper mCastTime0.6 and spellCastTime0.25 differ. Final release timing requires original animation/script interpretation."
+      ],
+      "sourceBinPathHash64": "4ab560656bc8f338",
+      "sourceBinSha256": "ad41277460a0e23746242f0ce6c55806e17fe0091aa42ff9fab9cf575035aaab"
+    }
+  ],
+  "limitations": [
+    "Rank0 is index0; learned spell ranks are indices1..N in original BIN arrays.",
+    "Cooldown scaling from haste/runes/items and mode overrides not applied in this zero-haste preset.",
+    "mMissileWidth is preserved as authored field; collision-radius interpretation must be validated separately.",
+    "Installed data verifies authored values, not a live-client timing/collision equivalence test."
+  ]
+}

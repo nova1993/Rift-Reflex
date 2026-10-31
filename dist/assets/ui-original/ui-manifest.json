@@ -1,0 +1,4139 @@
+{
+  "schema": 1,
+  "installedBuild": "16.21.829.8620",
+  "patch": "16.21.1",
+  "locale": "en_US",
+  "installRoot": "C:/Riot Games/League of Legends",
+  "attribution": "League of Legends and its original artwork are Riot Games assets. Extracted from the user-authorized installed client for the prototype.",
+  "roster": "roster.json",
+  "ranks": [
+    {
+      "id": "iron",
+      "label": "Iron",
+      "file": "ranks/iron.png"
+    },
+    {
+      "id": "bronze",
+      "label": "Bronze",
+      "file": "ranks/bronze.png"
+    },
+    {
+      "id": "silver",
+      "label": "Silver",
+      "file": "ranks/silver.png"
+    },
+    {
+      "id": "gold",
+      "label": "Gold",
+      "file": "ranks/gold.png"
+    },
+    {
+      "id": "platinum",
+      "label": "Platinum",
+      "file": "ranks/platinum.png"
+    },
+    {
+      "id": "emerald",
+      "label": "Emerald",
+      "file": "ranks/emerald.png"
+    },
+    {
+      "id": "diamond",
+      "label": "Diamond",
+      "file": "ranks/diamond.png"
+    },
+    {
+      "id": "master",
+      "label": "Master",
+      "file": "ranks/master.png"
+    },
+    {
+      "id": "grandmaster",
+      "label": "Grandmaster",
+      "file": "ranks/grandmaster.png"
+    },
+    {
+      "id": "challenger",
+      "label": "Challenger",
+      "file": "ranks/challenger.png"
+    }
+  ],
+  "camera": {
+    "sourceConfig": "clientstates/gameplay/ux/lol/lolminimap/uibase",
+    "sourceEntry": "ClientStates/Gameplay/UX/LoL/LoLMinimap/UIBase/Minimap/CameraLockButton",
+    "hitSize": [
+      32,
+      32
+    ],
+    "states": {
+      "unlocked-default": {
+        "file": "camera/unlocked-default.png",
+        "atlasRect": [
+          820,
+          537,
+          852,
+          569
+        ]
+      },
+      "unlocked-hover": {
+        "file": "camera/unlocked-hover.png",
+        "atlasRect": [
+          835,
+          269,
+          867,
+          301
+        ]
+      },
+      "unlocked-pressed": {
+        "file": "camera/unlocked-pressed.png",
+        "atlasRect": [
+          835,
+          306,
+          867,
+          338
+        ]
+      },
+      "locked-default": {
+        "file": "camera/locked-default.png",
+        "atlasRect": [
+          854,
+          537,
+          886,
+          569
+        ]
+      },
+      "locked-hover": {
+        "file": "camera/locked-hover.png",
+        "atlasRect": [
+          801,
+          269,
+          833,
+          301
+        ]
+      },
+      "locked-pressed": {
+        "file": "camera/locked-pressed.png",
+        "atlasRect": [
+          801,
+          306,
+          833,
+          338
+        ]
+      }
+    }
+  },
+  "bosses": [
+    {
+      "id": "baron",
+      "circle": "bosses/baron-circle.png",
+      "square": "bosses/baron-square.png"
+    },
+    {
+      "id": "dragon",
+      "circle": "bosses/dragon-circle.png",
+      "square": "bosses/dragon-square.png"
+    },
+    {
+      "id": "air",
+      "circle": "bosses/air-circle.png",
+      "square": "bosses/air-square.png"
+    },
+    {
+      "id": "earth",
+      "circle": "bosses/earth-circle.png",
+      "square": "bosses/earth-square.png"
+    },
+    {
+      "id": "fire",
+      "circle": "bosses/fire-circle.png",
+      "square": "bosses/fire-square.png"
+    },
+    {
+      "id": "water",
+      "circle": "bosses/water-circle.png",
+      "square": "bosses/water-square.png"
+    },
+    {
+      "id": "elder",
+      "circle": "bosses/elder-circle.png",
+      "square": "bosses/elder-square.png"
+    },
+    {
+      "id": "chemtech",
+      "circle": "bosses/chemtech-circle.png",
+      "square": "bosses/chemtech-square.png"
+    },
+    {
+      "id": "hextech",
+      "circle": "bosses/hextech-circle.png",
+      "square": "bosses/hextech-square.png"
+    }
+  ],
+  "cursors": "cursor-config.json",
+  "clickEffect": "click-effect.json",
+  "assets": [
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/266.png",
+      "wadHash": "f8c1d94a23b46789",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 25193,
+      "sha256Source": "f98cd03417884b2374dbb352f0feb6c278e7c144c19c78ebaad89f6089ba4fd9",
+      "file": "portraits/266.png",
+      "sha256": "f98cd03417884b2374dbb352f0feb6c278e7c144c19c78ebaad89f6089ba4fd9",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/103.png",
+      "wadHash": "3f11cf54230c5cf7",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 28251,
+      "sha256Source": "784071013dc6ee5ed7752c6106a9af27f88a78c7a849ce6af9dcc9602378b80b",
+      "file": "portraits/103.png",
+      "sha256": "784071013dc6ee5ed7752c6106a9af27f88a78c7a849ce6af9dcc9602378b80b",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/84.png",
+      "wadHash": "4877d108f9351152",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 26671,
+      "sha256Source": "0331603737adc0d1644b622d9c1dbc33a4a67fc3a24a9f1d5fef450b8cd370e4",
+      "file": "portraits/84.png",
+      "sha256": "0331603737adc0d1644b622d9c1dbc33a4a67fc3a24a9f1d5fef450b8cd370e4",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/166.png",
+      "wadHash": "7eecbbeca03a3fc9",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 25388,
+      "sha256Source": "17ec9aa443e30e14002695ab7e7160dfbe1757f239b895f6b01c88d50de449a2",
+      "file": "portraits/166.png",
+      "sha256": "17ec9aa443e30e14002695ab7e7160dfbe1757f239b895f6b01c88d50de449a2",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/12.png",
+      "wadHash": "8ca297a5f89502d6",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 27924,
+      "sha256Source": "ccaee6caffd626ab376b62e9bf73e439f0127c911d543a9c8af10a315a3e31d9",
+      "file": "portraits/12.png",
+      "sha256": "ccaee6caffd626ab376b62e9bf73e439f0127c911d543a9c8af10a315a3e31d9",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/799.png",
+      "wadHash": "81eae36478fd4b26",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 21685,
+      "sha256Source": "229d76717f43e36f9840b9c3ed3f9d96c405deb670b2bc2222165f9e99250f82",
+      "file": "portraits/799.png",
+      "sha256": "229d76717f43e36f9840b9c3ed3f9d96c405deb670b2bc2222165f9e99250f82",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/32.png",
+      "wadHash": "b3bd28245a2d9357",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 24547,
+      "sha256Source": "5b4fddb14974f108a658d7ab3b68f659bbe16f23b43c75f38a1a360f9709ce7e",
+      "file": "portraits/32.png",
+      "sha256": "5b4fddb14974f108a658d7ab3b68f659bbe16f23b43c75f38a1a360f9709ce7e",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/34.png",
+      "wadHash": "80f3595ede93a513",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 26690,
+      "sha256Source": "fb2347a138cbb8c03e1c8b4dc8482c96d27d7e8aa3bd166e88e991b7a3a37ac4",
+      "file": "portraits/34.png",
+      "sha256": "fb2347a138cbb8c03e1c8b4dc8482c96d27d7e8aa3bd166e88e991b7a3a37ac4",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/1.png",
+      "wadHash": "54a9e8d0cf4da8b9",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 30025,
+      "sha256Source": "229a9806040838e4d41f21d6551daeb85fae1f18fc8970af7c4d6f2de4b544f1",
+      "file": "portraits/1.png",
+      "sha256": "229a9806040838e4d41f21d6551daeb85fae1f18fc8970af7c4d6f2de4b544f1",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/523.png",
+      "wadHash": "a57b1797c4fe7ed5",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 27945,
+      "sha256Source": "9648383c365aed2bf2246909337ee8f1cc7be9dccc6b91cc7ed2587aa875eedc",
+      "file": "portraits/523.png",
+      "sha256": "9648383c365aed2bf2246909337ee8f1cc7be9dccc6b91cc7ed2587aa875eedc",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/22.png",
+      "wadHash": "7917a872feb5e69a",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 32160,
+      "sha256Source": "61053efeb4624757e9f4c71d20b83f9f37241541c0c12419bee79acb1ea0f511",
+      "file": "portraits/22.png",
+      "sha256": "61053efeb4624757e9f4c71d20b83f9f37241541c0c12419bee79acb1ea0f511",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/136.png",
+      "wadHash": "704b26fed668352f",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 26851,
+      "sha256Source": "05f192750e31cc34e9618f1fa58813656ac5dc60781d2bbfbf46474d35768fc4",
+      "file": "portraits/136.png",
+      "sha256": "05f192750e31cc34e9618f1fa58813656ac5dc60781d2bbfbf46474d35768fc4",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/893.png",
+      "wadHash": "a2086d0bb45beade",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 30684,
+      "sha256Source": "951a8b16c6f2ec8f2a5f694bc59612ce5af11ba6321f41490aeb966b5e34fb59",
+      "file": "portraits/893.png",
+      "sha256": "951a8b16c6f2ec8f2a5f694bc59612ce5af11ba6321f41490aeb966b5e34fb59",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/268.png",
+      "wadHash": "cec2cf1107bfa575",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 25690,
+      "sha256Source": "5cf3c476b4779aa29533bd096584e033319520b3c3eb23c0958134c6978664e2",
+      "file": "portraits/268.png",
+      "sha256": "5cf3c476b4779aa29533bd096584e033319520b3c3eb23c0958134c6978664e2",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/432.png",
+      "wadHash": "c1f65737d427e85d",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 31366,
+      "sha256Source": "def837fa5bd4f059004de1d5c3b2515bcdec0815998fbff93afdc65b7137928e",
+      "file": "portraits/432.png",
+      "sha256": "def837fa5bd4f059004de1d5c3b2515bcdec0815998fbff93afdc65b7137928e",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/200.png",
+      "wadHash": "7af81f7ead33f813",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 25011,
+      "sha256Source": "b852980c392d3970ffaa9559c5e9d193c2bf162727953710b06cd114273aead3",
+      "file": "portraits/200.png",
+      "sha256": "b852980c392d3970ffaa9559c5e9d193c2bf162727953710b06cd114273aead3",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/53.png",
+      "wadHash": "8ecbed1b3d26a9ed",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 29700,
+      "sha256Source": "e63c6f3201c87d0727ab195ad11ed82202964a65d76b0b5afa77e5c9094abf5b",
+      "file": "portraits/53.png",
+      "sha256": "e63c6f3201c87d0727ab195ad11ed82202964a65d76b0b5afa77e5c9094abf5b",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/63.png",
+      "wadHash": "b58a05e27179312c",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 30424,
+      "sha256Source": "362b7159e74f6fa11ab6f8b6a978938a1fc3597f9474fd2c23bc69522bfb86f5",
+      "file": "portraits/63.png",
+      "sha256": "362b7159e74f6fa11ab6f8b6a978938a1fc3597f9474fd2c23bc69522bfb86f5",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/201.png",
+      "wadHash": "952e9127f0137427",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 23496,
+      "sha256Source": "6d3eadc35e27286921b51097d988a756e4fe40e2c8a3fa8268209c65bee23030",
+      "file": "portraits/201.png",
+      "sha256": "6d3eadc35e27286921b51097d988a756e4fe40e2c8a3fa8268209c65bee23030",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/233.png",
+      "wadHash": "fa213c514d9c0395",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 30955,
+      "sha256Source": "5f4eba3cd53ef11419d17874967769c222cb99bae22f30483c4899f94dcfcc1d",
+      "file": "portraits/233.png",
+      "sha256": "5f4eba3cd53ef11419d17874967769c222cb99bae22f30483c4899f94dcfcc1d",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/51.png",
+      "wadHash": "2628790901c71334",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 25966,
+      "sha256Source": "c31a6b704035b2f7a86ecdcc6f385cac15122565a959f5379ae607af46758e2f",
+      "file": "portraits/51.png",
+      "sha256": "c31a6b704035b2f7a86ecdcc6f385cac15122565a959f5379ae607af46758e2f",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/164.png",
+      "wadHash": "bbcc50c40cfe7c72",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 26696,
+      "sha256Source": "120cfb8351529fc59316446315f085459b44b279706588c6f871be89556d81c5",
+      "file": "portraits/164.png",
+      "sha256": "120cfb8351529fc59316446315f085459b44b279706588c6f871be89556d81c5",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/69.png",
+      "wadHash": "da5554932768d7cf",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 25886,
+      "sha256Source": "9afc8ec89b51ce81c2b21359a4d9fdb51e09c94f9b3ba7c26742cddf3f190945",
+      "file": "portraits/69.png",
+      "sha256": "9afc8ec89b51ce81c2b21359a4d9fdb51e09c94f9b3ba7c26742cddf3f190945",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/31.png",
+      "wadHash": "d9e5d91a9902ee7c",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 31861,
+      "sha256Source": "c3f5f0a95b3057a094dadb83f2c302853595406059cc3867f9d34e77b52e0457",
+      "file": "portraits/31.png",
+      "sha256": "c3f5f0a95b3057a094dadb83f2c302853595406059cc3867f9d34e77b52e0457",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/42.png",
+      "wadHash": "0c0d2d288bbbf3e7",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 28296,
+      "sha256Source": "e2e0678b42bd2d414c5e8e446ffd67644ca17017acd5b652c4cbafdf747ed3b9",
+      "file": "portraits/42.png",
+      "sha256": "e2e0678b42bd2d414c5e8e446ffd67644ca17017acd5b652c4cbafdf747ed3b9",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/122.png",
+      "wadHash": "172d32754aa8ac9d",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 27614,
+      "sha256Source": "ce245dbc99aa7abdf43b798a63f6380249bdcace66a190579bb14741516c4b5a",
+      "file": "portraits/122.png",
+      "sha256": "ce245dbc99aa7abdf43b798a63f6380249bdcace66a190579bb14741516c4b5a",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/131.png",
+      "wadHash": "6f7c1ca67395a585",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 24389,
+      "sha256Source": "d78613e637625539a7797a46594c98626359f004e0f0f7492e80a06a1c08cffa",
+      "file": "portraits/131.png",
+      "sha256": "d78613e637625539a7797a46594c98626359f004e0f0f7492e80a06a1c08cffa",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/36.png",
+      "wadHash": "aa98fadc5f0b24c5",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 30453,
+      "sha256Source": "a3ef63d6b9ee8ba8ed9820aa658ea99c779e529d4ec2e5eed943f57afb829e65",
+      "file": "portraits/36.png",
+      "sha256": "a3ef63d6b9ee8ba8ed9820aa658ea99c779e529d4ec2e5eed943f57afb829e65",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/119.png",
+      "wadHash": "d3f2745f926f6d41",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 29546,
+      "sha256Source": "d38d9b9d9c1260727367240dc3fc3b2481743ed5c4cbdc5be9f70ea019ffbefd",
+      "file": "portraits/119.png",
+      "sha256": "d38d9b9d9c1260727367240dc3fc3b2481743ed5c4cbdc5be9f70ea019ffbefd",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/245.png",
+      "wadHash": "d97575d486bbd82a",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 26475,
+      "sha256Source": "5af6ef5b7222f62c5107f15b5e093a19af5ab3f5d486ebb2913ab3bdcdf7193b",
+      "file": "portraits/245.png",
+      "sha256": "5af6ef5b7222f62c5107f15b5e093a19af5ab3f5d486ebb2913ab3bdcdf7193b",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60.png",
+      "wadHash": "b27959b03520f042",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 27192,
+      "sha256Source": "7d67be0bbcf2335e0f772dcbc1101a093fb0725e2cb0b22bd22949191d0c37e6",
+      "file": "portraits/60.png",
+      "sha256": "7d67be0bbcf2335e0f772dcbc1101a093fb0725e2cb0b22bd22949191d0c37e6",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/28.png",
+      "wadHash": "75d73430b58a1566",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 26748,
+      "sha256Source": "90ab3ee2e17e44774d451d21061cb572e95728a59e25773cdb8e6247e83bab85",
+      "file": "portraits/28.png",
+      "sha256": "90ab3ee2e17e44774d451d21061cb572e95728a59e25773cdb8e6247e83bab85",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/81.png",
+      "wadHash": "6b030a2aff20fff1",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 30776,
+      "sha256Source": "aebe1d9e5326073f3d54afbd8c04de4d8f6c4efd23fb2c3a4bc8f4f90bc5c02a",
+      "file": "portraits/81.png",
+      "sha256": "aebe1d9e5326073f3d54afbd8c04de4d8f6c4efd23fb2c3a4bc8f4f90bc5c02a",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/9.png",
+      "wadHash": "50d1d3473f19cbaa",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 31051,
+      "sha256Source": "56c0c5637a9359162cb6bec54459e32019a6d55e07941f8dadd6f6154ee10a7b",
+      "file": "portraits/9.png",
+      "sha256": "56c0c5637a9359162cb6bec54459e32019a6d55e07941f8dadd6f6154ee10a7b",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/114.png",
+      "wadHash": "81bd6b46e6efe4d8",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 28019,
+      "sha256Source": "5abeaf5d163af5beb6dde7a2acf21e82cb6688791e94cf81199a13e363445ce6",
+      "file": "portraits/114.png",
+      "sha256": "5abeaf5d163af5beb6dde7a2acf21e82cb6688791e94cf81199a13e363445ce6",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/105.png",
+      "wadHash": "d574059380adbd7b",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 27716,
+      "sha256Source": "47a1d84912d030044d4a2e335a0c80f0119bfbc5d63f42c981932869bf28e69b",
+      "file": "portraits/105.png",
+      "sha256": "47a1d84912d030044d4a2e335a0c80f0119bfbc5d63f42c981932869bf28e69b",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/3.png",
+      "wadHash": "e8011aaed90f0331",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 24321,
+      "sha256Source": "62198177a579b8b377c5f7c2d4de225c86a821f731ed382b43a533e7d419fb4b",
+      "file": "portraits/3.png",
+      "sha256": "62198177a579b8b377c5f7c2d4de225c86a821f731ed382b43a533e7d419fb4b",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/41.png",
+      "wadHash": "5743d1b7bbfb06f3",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 28528,
+      "sha256Source": "6837a69d1bc6bb9aa6c4677a9ccda5738240bcbe9c356df689a5ebfe321bb984",
+      "file": "portraits/41.png",
+      "sha256": "6837a69d1bc6bb9aa6c4677a9ccda5738240bcbe9c356df689a5ebfe321bb984",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/86.png",
+      "wadHash": "1a353414faa039f6",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 30429,
+      "sha256Source": "d948df069f23eb9c8b3c085c304d27706fbaaf9bbfedd02a6c75b0bf7399503b",
+      "file": "portraits/86.png",
+      "sha256": "d948df069f23eb9c8b3c085c304d27706fbaaf9bbfedd02a6c75b0bf7399503b",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/150.png",
+      "wadHash": "139491b1b5528915",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 25701,
+      "sha256Source": "26633519a3ba609c3fc317c66530b7e5a250c735698c7b9c24ec4adcc228df04",
+      "file": "portraits/150.png",
+      "sha256": "26633519a3ba609c3fc317c66530b7e5a250c735698c7b9c24ec4adcc228df04",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/79.png",
+      "wadHash": "149d7826bcce6f95",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 28478,
+      "sha256Source": "80a48cec4f3cbb9ee7c7c44c33e855eb694887ce79455bff291ce1ae6d9c5abd",
+      "file": "portraits/79.png",
+      "sha256": "80a48cec4f3cbb9ee7c7c44c33e855eb694887ce79455bff291ce1ae6d9c5abd",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/104.png",
+      "wadHash": "d1f7b47750de7329",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 28039,
+      "sha256Source": "fea3afc05bb8dfd4ae4aee51c682bf0932fb98fe19f84015fac316532e73c9e6",
+      "file": "portraits/104.png",
+      "sha256": "fea3afc05bb8dfd4ae4aee51c682bf0932fb98fe19f84015fac316532e73c9e6",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/887.png",
+      "wadHash": "8173c7e09a1b35ca",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 31003,
+      "sha256Source": "6c9ccd7242d7d4241aaa726c1028c8928a9861b5ddaaef1da45b6267812e77b6",
+      "file": "portraits/887.png",
+      "sha256": "6c9ccd7242d7d4241aaa726c1028c8928a9861b5ddaaef1da45b6267812e77b6",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/120.png",
+      "wadHash": "1332233bf093fb83",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 28889,
+      "sha256Source": "5a95161927c79f52657db6e64763704a58868b708e233299a77dcc384f5141fd",
+      "file": "portraits/120.png",
+      "sha256": "5a95161927c79f52657db6e64763704a58868b708e233299a77dcc384f5141fd",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/74.png",
+      "wadHash": "4b9fe3e1a3d08425",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 32578,
+      "sha256Source": "597fb16ce23f16bffed5222ee3cce409284acc5678c155f952beeb52e5a34b44",
+      "file": "portraits/74.png",
+      "sha256": "597fb16ce23f16bffed5222ee3cce409284acc5678c155f952beeb52e5a34b44",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/910.png",
+      "wadHash": "5280723cdafc1719",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 24526,
+      "sha256Source": "f6c5fb2e907370ae51944f0a73aa8aa7e9b212dbde0dbdbec3c85718b619efe0",
+      "file": "portraits/910.png",
+      "sha256": "f6c5fb2e907370ae51944f0a73aa8aa7e9b212dbde0dbdbec3c85718b619efe0",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/420.png",
+      "wadHash": "58d7add60f2f7de6",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 25224,
+      "sha256Source": "906bfcabff3da4dad1859c0e935884ae1f019fad0578f6c65ddff5d1ff81703e",
+      "file": "portraits/420.png",
+      "sha256": "906bfcabff3da4dad1859c0e935884ae1f019fad0578f6c65ddff5d1ff81703e",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/39.png",
+      "wadHash": "9ae72e6803116702",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 28830,
+      "sha256Source": "8920233b305b8b64cfd8c757165d43d57a8b0c7fea93f4b7a091012938ac7da3",
+      "file": "portraits/39.png",
+      "sha256": "8920233b305b8b64cfd8c757165d43d57a8b0c7fea93f4b7a091012938ac7da3",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/427.png",
+      "wadHash": "f7a468fe62f8a2c3",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 25789,
+      "sha256Source": "bcdd1a529a28d48217a0f537caa8739271907f86795f659e259d893d75d5de79",
+      "file": "portraits/427.png",
+      "sha256": "bcdd1a529a28d48217a0f537caa8739271907f86795f659e259d893d75d5de79",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/40.png",
+      "wadHash": "45cd535a1a62a58a",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 27888,
+      "sha256Source": "30d47730785665b46ab9fbec62ef931fe0f8ce637d477ffe8a57ad487f89d772",
+      "file": "portraits/40.png",
+      "sha256": "30d47730785665b46ab9fbec62ef931fe0f8ce637d477ffe8a57ad487f89d772",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/59.png",
+      "wadHash": "1646aedd7445870f",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 28372,
+      "sha256Source": "c993478636bdeba2aa441ac194534ea716ef0fabb91df4f2df9eef3bfafe7cd3",
+      "file": "portraits/59.png",
+      "sha256": "c993478636bdeba2aa441ac194534ea716ef0fabb91df4f2df9eef3bfafe7cd3",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/24.png",
+      "wadHash": "b35b448f5a9c469a",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 27075,
+      "sha256Source": "318c7658b81795f5d792ac58ca9985bb8bb53c6a514a29c32095ff2c9098c304",
+      "file": "portraits/24.png",
+      "sha256": "318c7658b81795f5d792ac58ca9985bb8bb53c6a514a29c32095ff2c9098c304",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/126.png",
+      "wadHash": "f84f9b259fbf977a",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 23362,
+      "sha256Source": "0060edf5ed2ef60415b8302fc5639d254943fd6446d00f56657ea3bdabc41fa0",
+      "file": "portraits/126.png",
+      "sha256": "0060edf5ed2ef60415b8302fc5639d254943fd6446d00f56657ea3bdabc41fa0",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/202.png",
+      "wadHash": "3f5249da77ae7d67",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 28225,
+      "sha256Source": "2a93ca9c74b5f7f2c1c905644491b21c53cda60a8973c872ffed8e4324648ca7",
+      "file": "portraits/202.png",
+      "sha256": "2a93ca9c74b5f7f2c1c905644491b21c53cda60a8973c872ffed8e4324648ca7",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/222.png",
+      "wadHash": "e337009e5278a6f2",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 27702,
+      "sha256Source": "aa96df4d26e591dd4b45ea09224c97755095dc76b33bb04a23357fa120e5309f",
+      "file": "portraits/222.png",
+      "sha256": "aa96df4d26e591dd4b45ea09224c97755095dc76b33bb04a23357fa120e5309f",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/897.png",
+      "wadHash": "165c3c04a9161f67",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 25629,
+      "sha256Source": "f297a6dbf2ab450eb18092a7b853c1332892b619923cff01841e5acd40752984",
+      "file": "portraits/897.png",
+      "sha256": "f297a6dbf2ab450eb18092a7b853c1332892b619923cff01841e5acd40752984",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/145.png",
+      "wadHash": "22aebde25e3a98aa",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 26662,
+      "sha256Source": "527af9aba6db11d7bfe3fc3c43ebf705db2411eedc15a26341a4a59ba214570b",
+      "file": "portraits/145.png",
+      "sha256": "527af9aba6db11d7bfe3fc3c43ebf705db2411eedc15a26341a4a59ba214570b",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/429.png",
+      "wadHash": "e72fe319a7b73cda",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 28209,
+      "sha256Source": "8d2d25d0cade0d0d999e3e5dcca4a2d66405c7ed1a46697d2fd4cf52a300ac01",
+      "file": "portraits/429.png",
+      "sha256": "8d2d25d0cade0d0d999e3e5dcca4a2d66405c7ed1a46697d2fd4cf52a300ac01",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/43.png",
+      "wadHash": "1f72e0caf01b42e4",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 29839,
+      "sha256Source": "bb0490b2e7f704b4034a5001a9670b7e70dc4b68eecf73ac099b25e2a3bfa8ce",
+      "file": "portraits/43.png",
+      "sha256": "bb0490b2e7f704b4034a5001a9670b7e70dc4b68eecf73ac099b25e2a3bfa8ce",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/30.png",
+      "wadHash": "c10971364bdfeb31",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 28094,
+      "sha256Source": "d27cc924ae1a2ee126bc4d6722e8c92ba6b2b3dc81d2959dbf590184c9af9fc0",
+      "file": "portraits/30.png",
+      "sha256": "d27cc924ae1a2ee126bc4d6722e8c92ba6b2b3dc81d2959dbf590184c9af9fc0",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/38.png",
+      "wadHash": "27d4572946ea28b4",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 29757,
+      "sha256Source": "a540d8738585359c28fdf66dcd1e284922185c21b7d0f5e5cb33c66f81c1d276",
+      "file": "portraits/38.png",
+      "sha256": "a540d8738585359c28fdf66dcd1e284922185c21b7d0f5e5cb33c66f81c1d276",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/55.png",
+      "wadHash": "1dd774eaed5a233b",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 26504,
+      "sha256Source": "d823f1d45b8de129ca8032cec1dd45e47a758458b1f6394380e8de65b0546b90",
+      "file": "portraits/55.png",
+      "sha256": "d823f1d45b8de129ca8032cec1dd45e47a758458b1f6394380e8de65b0546b90",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/10.png",
+      "wadHash": "9786e85206f20ed0",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 26621,
+      "sha256Source": "7c8c42f2cdf85c390b4bdb461c80dd0c8402c6971d25911af038784401cf458f",
+      "file": "portraits/10.png",
+      "sha256": "7c8c42f2cdf85c390b4bdb461c80dd0c8402c6971d25911af038784401cf458f",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/141.png",
+      "wadHash": "e0084d844caa96b4",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 25297,
+      "sha256Source": "8de128b0418eccc19ccad4caf6ef04b4541f5b965eac2e1841f2e5608b95ea00",
+      "file": "portraits/141.png",
+      "sha256": "8de128b0418eccc19ccad4caf6ef04b4541f5b965eac2e1841f2e5608b95ea00",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/85.png",
+      "wadHash": "b661b4ecd83ba750",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 25836,
+      "sha256Source": "30fe5c2ff8f98add6d23a31357a12caca83dc3c191d563476d7a46c8d5ef9d7c",
+      "file": "portraits/85.png",
+      "sha256": "30fe5c2ff8f98add6d23a31357a12caca83dc3c191d563476d7a46c8d5ef9d7c",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/121.png",
+      "wadHash": "55088df04f18ee20",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 23146,
+      "sha256Source": "85a4f1b0310fab310bad6f00e1a743cb32130d7a0895fd3e75d9869d39142508",
+      "file": "portraits/121.png",
+      "sha256": "85a4f1b0310fab310bad6f00e1a743cb32130d7a0895fd3e75d9869d39142508",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/203.png",
+      "wadHash": "c40e9bed8ab2dfa2",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 28814,
+      "sha256Source": "7661c36da96f0412e3410d808e6c9ad76d5799cdc43acb496012756bda3c66c4",
+      "file": "portraits/203.png",
+      "sha256": "7661c36da96f0412e3410d808e6c9ad76d5799cdc43acb496012756bda3c66c4",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/240.png",
+      "wadHash": "7aa306970e464470",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 31614,
+      "sha256Source": "bfcb65afb0f844bd0817da950258f082406eb9f3324a2093630f38f3580a1190",
+      "file": "portraits/240.png",
+      "sha256": "bfcb65afb0f844bd0817da950258f082406eb9f3324a2093630f38f3580a1190",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/96.png",
+      "wadHash": "3691d201a21ddfbe",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 28949,
+      "sha256Source": "91503256082331de8f85985b594bc958b0742e2f5e51ef29b8931a5b4818fe61",
+      "file": "portraits/96.png",
+      "sha256": "91503256082331de8f85985b594bc958b0742e2f5e51ef29b8931a5b4818fe61",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/7.png",
+      "wadHash": "18b1b7a04d0d9b36",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 27735,
+      "sha256Source": "5785d9558a2ab6c6847e019ac347d0ed88f227ebb69f5fc0bd3d8944921dda42",
+      "file": "portraits/7.png",
+      "sha256": "5785d9558a2ab6c6847e019ac347d0ed88f227ebb69f5fc0bd3d8944921dda42",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/64.png",
+      "wadHash": "0eaf25989c06474d",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 24613,
+      "sha256Source": "61c82248cb455bc27929e65ae988a9b98d6f0149369d169206149d61d10c8698",
+      "file": "portraits/64.png",
+      "sha256": "61c82248cb455bc27929e65ae988a9b98d6f0149369d169206149d61d10c8698",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/89.png",
+      "wadHash": "da16819d67e68aec",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 31295,
+      "sha256Source": "0441a32cdd545023ffe31b6ea8eebb65d7310c04df71379da3a921976e4c45c4",
+      "file": "portraits/89.png",
+      "sha256": "0441a32cdd545023ffe31b6ea8eebb65d7310c04df71379da3a921976e4c45c4",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/876.png",
+      "wadHash": "6a5ffad871a9929d",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 32309,
+      "sha256Source": "e8d8f55ed62a47369496d4845efee997fb37627d5d867637876fe9456e2f3316",
+      "file": "portraits/876.png",
+      "sha256": "e8d8f55ed62a47369496d4845efee997fb37627d5d867637876fe9456e2f3316",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/127.png",
+      "wadHash": "d086340856eab7be",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 28459,
+      "sha256Source": "ee9d2058dbb8e910cc7a794cca25cc1c282b9a40fd68cc684825255318274566",
+      "file": "portraits/127.png",
+      "sha256": "ee9d2058dbb8e910cc7a794cca25cc1c282b9a40fd68cc684825255318274566",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/805.png",
+      "wadHash": "08392108ab93e229",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 29341,
+      "sha256Source": "e622a618ac158e6f1ceb614f7262c2387ac5d7a7d3af76555b86b3a27c4b03c7",
+      "file": "portraits/805.png",
+      "sha256": "e622a618ac158e6f1ceb614f7262c2387ac5d7a7d3af76555b86b3a27c4b03c7",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/236.png",
+      "wadHash": "eb2cd5ef5717dbf5",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 27588,
+      "sha256Source": "1913caf428b7a816d6699c7d35d6d033c7d56351b8c494c6e711a3f3dbec44b4",
+      "file": "portraits/236.png",
+      "sha256": "1913caf428b7a816d6699c7d35d6d033c7d56351b8c494c6e711a3f3dbec44b4",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/117.png",
+      "wadHash": "c61c791dd5c3901b",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 29274,
+      "sha256Source": "d606d56fcb17368a052acafb0fb0383cdea533d44c7fcd099fe50e983791a5d4",
+      "file": "portraits/117.png",
+      "sha256": "d606d56fcb17368a052acafb0fb0383cdea533d44c7fcd099fe50e983791a5d4",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/99.png",
+      "wadHash": "3ecb42cb59312290",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 28838,
+      "sha256Source": "8d74ac7ae76f09ca1687eb1d2d7789af47c60f38fbe4921e8b2aa1b6d9b4af36",
+      "file": "portraits/99.png",
+      "sha256": "8d74ac7ae76f09ca1687eb1d2d7789af47c60f38fbe4921e8b2aa1b6d9b4af36",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/54.png",
+      "wadHash": "6a108bc4c6c2d7a4",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 25539,
+      "sha256Source": "34768fa430ee5278d6a6c53df59f6fc79a4ee6ff5ee05fe7ead4b0b0271152b7",
+      "file": "portraits/54.png",
+      "sha256": "34768fa430ee5278d6a6c53df59f6fc79a4ee6ff5ee05fe7ead4b0b0271152b7",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/90.png",
+      "wadHash": "7d79abee78135263",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 30579,
+      "sha256Source": "659122b08c3ed6c8917bf1e5563a42003eba330998fb79fd6e11ad2cba3e59f1",
+      "file": "portraits/90.png",
+      "sha256": "659122b08c3ed6c8917bf1e5563a42003eba330998fb79fd6e11ad2cba3e59f1",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/57.png",
+      "wadHash": "8009cf7adff3a27c",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 27422,
+      "sha256Source": "9c5aa71688db7e852a1a6e7a2abda4c09f8247948c2b493e48398015f55d4b7b",
+      "file": "portraits/57.png",
+      "sha256": "9c5aa71688db7e852a1a6e7a2abda4c09f8247948c2b493e48398015f55d4b7b",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/11.png",
+      "wadHash": "a2e4266e9277c5ff",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 29099,
+      "sha256Source": "dd4282f459e06e698afb49ef5dab6e8c2f5e22c668fc5037eef841752e35468e",
+      "file": "portraits/11.png",
+      "sha256": "dd4282f459e06e698afb49ef5dab6e8c2f5e22c668fc5037eef841752e35468e",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/800.png",
+      "wadHash": "afe253ef70f84b32",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 26098,
+      "sha256Source": "622222fde1219fa482f7de465c96836fe5ce763a251c350256831832d0a175a4",
+      "file": "portraits/800.png",
+      "sha256": "622222fde1219fa482f7de465c96836fe5ce763a251c350256831832d0a175a4",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/902.png",
+      "wadHash": "5d01525b6b255994",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 27075,
+      "sha256Source": "2c247d24436a1d603a0079c484cc0665883e91fa7b7773881fb7c413386a0e45",
+      "file": "portraits/902.png",
+      "sha256": "2c247d24436a1d603a0079c484cc0665883e91fa7b7773881fb7c413386a0e45",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/21.png",
+      "wadHash": "7a54c35e4ea00b7a",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 25723,
+      "sha256Source": "a8fa132d22d3bf1300ee0017a63c53354dd200c29798000c010be14c52494aed",
+      "file": "portraits/21.png",
+      "sha256": "a8fa132d22d3bf1300ee0017a63c53354dd200c29798000c010be14c52494aed",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/82.png",
+      "wadHash": "a031e1f1215796dc",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 29045,
+      "sha256Source": "b99cd30cc29beec1fa3b621dd1846d7e9d46ca7e7ff7ae7398c9d405d2061c40",
+      "file": "portraits/82.png",
+      "sha256": "b99cd30cc29beec1fa3b621dd1846d7e9d46ca7e7ff7ae7398c9d405d2061c40",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/25.png",
+      "wadHash": "99b003869993ef81",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 29036,
+      "sha256Source": "1d670753755d2a26ecfbb6f9bbace21003ea63b86be5f8ffd8f699adfbc6f74a",
+      "file": "portraits/25.png",
+      "sha256": "1d670753755d2a26ecfbb6f9bbace21003ea63b86be5f8ffd8f699adfbc6f74a",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/950.png",
+      "wadHash": "e2725cd837f63cb3",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 23585,
+      "sha256Source": "2ea23ae89446db020f0278bce8494f418fbe2557a0f862a496a4877aa4b1541c",
+      "file": "portraits/950.png",
+      "sha256": "2ea23ae89446db020f0278bce8494f418fbe2557a0f862a496a4877aa4b1541c",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/267.png",
+      "wadHash": "12b1283de3b98989",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 27908,
+      "sha256Source": "55f64296202e9aed92c8bc4b9dba51665d6109f69eb35e3580a77ba04530c2a6",
+      "file": "portraits/267.png",
+      "sha256": "55f64296202e9aed92c8bc4b9dba51665d6109f69eb35e3580a77ba04530c2a6",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/75.png",
+      "wadHash": "d2a476ad8143378e",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 29489,
+      "sha256Source": "4f80a6c445146d3547f5c6d94b4ae3a91d3833d0e0ce95b4b874a410c944e1d8",
+      "file": "portraits/75.png",
+      "sha256": "4f80a6c445146d3547f5c6d94b4ae3a91d3833d0e0ce95b4b874a410c944e1d8",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/111.png",
+      "wadHash": "dab268a9400d330e",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 28056,
+      "sha256Source": "6bd952a615bbac531abd75cebc0045c7e89202f9f0bf8f8a43e556b085658cfa",
+      "file": "portraits/111.png",
+      "sha256": "6bd952a615bbac531abd75cebc0045c7e89202f9f0bf8f8a43e556b085658cfa",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/518.png",
+      "wadHash": "87a647cee1f22f24",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 32116,
+      "sha256Source": "9ddfbe7bc986f1fa4daab97474b855be6d785a8b27f7ed3781c3a6752a984fe1",
+      "file": "portraits/518.png",
+      "sha256": "9ddfbe7bc986f1fa4daab97474b855be6d785a8b27f7ed3781c3a6752a984fe1",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/76.png",
+      "wadHash": "a301940a71bb3d00",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 29060,
+      "sha256Source": "c163061d210b57282ee072bcb79d132ed441e96d7d1fa930779efe8a766d7b99",
+      "file": "portraits/76.png",
+      "sha256": "c163061d210b57282ee072bcb79d132ed441e96d7d1fa930779efe8a766d7b99",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/895.png",
+      "wadHash": "0a21c0769803a116",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 28034,
+      "sha256Source": "09bb6780f30337cb016f696621d51bcd58f0b6847bc28307cc6624285c6fa1f0",
+      "file": "portraits/895.png",
+      "sha256": "09bb6780f30337cb016f696621d51bcd58f0b6847bc28307cc6624285c6fa1f0",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/56.png",
+      "wadHash": "21965e522b8b4e03",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 27119,
+      "sha256Source": "3ae748b8232ca342831eeb69b439668b7b98713da15f2597a5bdd0bea8344b93",
+      "file": "portraits/56.png",
+      "sha256": "3ae748b8232ca342831eeb69b439668b7b98713da15f2597a5bdd0bea8344b93",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/20.png",
+      "wadHash": "c94401b1574a3bf9",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 30776,
+      "sha256Source": "9a5c0fa0e0099dd7cf9118a2893d9e6adfa93abbd38f711072c872267d24dbc6",
+      "file": "portraits/20.png",
+      "sha256": "9a5c0fa0e0099dd7cf9118a2893d9e6adfa93abbd38f711072c872267d24dbc6",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/2.png",
+      "wadHash": "bb4beb740c74f15b",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 30395,
+      "sha256Source": "0dc79d5b83d5fa7a3f5fee179c1e5e0adad5c218c91dd171aaa7f981ee6aaa6d",
+      "file": "portraits/2.png",
+      "sha256": "0dc79d5b83d5fa7a3f5fee179c1e5e0adad5c218c91dd171aaa7f981ee6aaa6d",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/61.png",
+      "wadHash": "a15e56359ef4a6c9",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 21704,
+      "sha256Source": "f1db0a0521ac145553faad25befb33ba555032c2873847a332c467bc7bd29073",
+      "file": "portraits/61.png",
+      "sha256": "f1db0a0521ac145553faad25befb33ba555032c2873847a332c467bc7bd29073",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/516.png",
+      "wadHash": "00fe9a50ae40fb5a",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 24842,
+      "sha256Source": "5e56f843c8a7071904c46e432878f41b89f85512ce748c26de56f64831a1df1c",
+      "file": "portraits/516.png",
+      "sha256": "5e56f843c8a7071904c46e432878f41b89f85512ce748c26de56f64831a1df1c",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/80.png",
+      "wadHash": "e3a21daffe51686d",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 31802,
+      "sha256Source": "6c3cb0238f4d13e2d75edb4df4b39ee7b8333c308f18e03ac07770a2b8b2235a",
+      "file": "portraits/80.png",
+      "sha256": "6c3cb0238f4d13e2d75edb4df4b39ee7b8333c308f18e03ac07770a2b8b2235a",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/78.png",
+      "wadHash": "5805986bc88a4957",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 31222,
+      "sha256Source": "ffa3ef9f71e0be34c7d6bace1b48b3d3ff4e678d3f94162bb5e0b10aeee9b2d6",
+      "file": "portraits/78.png",
+      "sha256": "ffa3ef9f71e0be34c7d6bace1b48b3d3ff4e678d3f94162bb5e0b10aeee9b2d6",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/555.png",
+      "wadHash": "d3910a69e65303d9",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 32331,
+      "sha256Source": "2d3c303118307f4e10e971634e40a0ab219076d4f3457d16b56472f45fbeb788",
+      "file": "portraits/555.png",
+      "sha256": "2d3c303118307f4e10e971634e40a0ab219076d4f3457d16b56472f45fbeb788",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/246.png",
+      "wadHash": "ac4638bdb68fb5ab",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 34253,
+      "sha256Source": "42c2e12ac3dd2e4e371be4c2bf5e86a9122bbb17ba7588e57dea1b86b6836dd3",
+      "file": "portraits/246.png",
+      "sha256": "42c2e12ac3dd2e4e371be4c2bf5e86a9122bbb17ba7588e57dea1b86b6836dd3",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/133.png",
+      "wadHash": "ced76e157adc01b0",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 29693,
+      "sha256Source": "1c2810af26e53ca37dc2627e44633f066eff34f876df324949437b6730dbe35f",
+      "file": "portraits/133.png",
+      "sha256": "1c2810af26e53ca37dc2627e44633f066eff34f876df324949437b6730dbe35f",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/497.png",
+      "wadHash": "7ec88a40dd33b1f3",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 31639,
+      "sha256Source": "8d6a8de0f6e40443a965919124b858090fd6eb9fd3d094fa47fcd8c9dcde01b7",
+      "file": "portraits/497.png",
+      "sha256": "8d6a8de0f6e40443a965919124b858090fd6eb9fd3d094fa47fcd8c9dcde01b7",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/33.png",
+      "wadHash": "67be72c9cea18aab",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 30674,
+      "sha256Source": "e68605d2d0bbea6685a0fcb726670b2a991f4b69ed116bf424236edb2dc39350",
+      "file": "portraits/33.png",
+      "sha256": "e68605d2d0bbea6685a0fcb726670b2a991f4b69ed116bf424236edb2dc39350",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/421.png",
+      "wadHash": "ab2576e282c49ccd",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 27487,
+      "sha256Source": "6ad90dfae3f4fdece0560ef2bffc3ad32bd772831ff33ba40e275c23133de5c6",
+      "file": "portraits/421.png",
+      "sha256": "6ad90dfae3f4fdece0560ef2bffc3ad32bd772831ff33ba40e275c23133de5c6",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/526.png",
+      "wadHash": "b97b8e6c58939eb7",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 33528,
+      "sha256Source": "36e917965de84105b77bf2a8d5644b9cefd5eb436a20216cc156d35948f3ccda",
+      "file": "portraits/526.png",
+      "sha256": "36e917965de84105b77bf2a8d5644b9cefd5eb436a20216cc156d35948f3ccda",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/888.png",
+      "wadHash": "a266a822753b2758",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 27495,
+      "sha256Source": "0b6d9ff09da4497a576a62a5e8795d2de6fc0131fa0295d1454ad4f7784f8c1b",
+      "file": "portraits/888.png",
+      "sha256": "0b6d9ff09da4497a576a62a5e8795d2de6fc0131fa0295d1454ad4f7784f8c1b",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/58.png",
+      "wadHash": "3227d7db04ae9605",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 29185,
+      "sha256Source": "d5be046bda784bb01a570b2aebfe8d2628062ffdaa12c1a710e2953aa367d3ce",
+      "file": "portraits/58.png",
+      "sha256": "d5be046bda784bb01a570b2aebfe8d2628062ffdaa12c1a710e2953aa367d3ce",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/107.png",
+      "wadHash": "c923ae1a8ae1a3c6",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 30783,
+      "sha256Source": "d42984d53498baa6ede0861482c658de97862086a470a572054b520b3192802c",
+      "file": "portraits/107.png",
+      "sha256": "d42984d53498baa6ede0861482c658de97862086a470a572054b520b3192802c",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/92.png",
+      "wadHash": "86d8508e8b251f8d",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 27783,
+      "sha256Source": "fb5d1fcc1bfd5f2d8b15e2d73456ad5e2edf4825e1b8ed85c179c02028e15d67",
+      "file": "portraits/92.png",
+      "sha256": "fb5d1fcc1bfd5f2d8b15e2d73456ad5e2edf4825e1b8ed85c179c02028e15d67",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/68.png",
+      "wadHash": "db058360aafe5c5c",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 29422,
+      "sha256Source": "05c30136b3c3bef4992373a3125d17100dfceecba55e6bbeeaa1f5490063f885",
+      "file": "portraits/68.png",
+      "sha256": "05c30136b3c3bef4992373a3125d17100dfceecba55e6bbeeaa1f5490063f885",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/13.png",
+      "wadHash": "0d2db2b40ee6679f",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 28108,
+      "sha256Source": "162dbb64866c44ab7ee301f4eff41e5258769047c9009e974e0115a1fd1e6d3e",
+      "file": "portraits/13.png",
+      "sha256": "162dbb64866c44ab7ee301f4eff41e5258769047c9009e974e0115a1fd1e6d3e",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/360.png",
+      "wadHash": "43572897621ea6c0",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 27360,
+      "sha256Source": "6be4aa5c0c320b15504c5eb634f1d89a129d50f3e8431878942efc20c11b8220",
+      "file": "portraits/360.png",
+      "sha256": "6be4aa5c0c320b15504c5eb634f1d89a129d50f3e8431878942efc20c11b8220",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/113.png",
+      "wadHash": "8d382b7830f445b5",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 31473,
+      "sha256Source": "e7ca5b93f2fae730a93b2154366ef2d7fa972d1fad1cc1e8e9d5abdd7a3d1ea9",
+      "file": "portraits/113.png",
+      "sha256": "e7ca5b93f2fae730a93b2154366ef2d7fa972d1fad1cc1e8e9d5abdd7a3d1ea9",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/235.png",
+      "wadHash": "98eed57a8e13dca1",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 26464,
+      "sha256Source": "5b3fc705ebd73717514bcf7e01f5698596ab779389f8ceb92f0f86fbd6c97a9b",
+      "file": "portraits/235.png",
+      "sha256": "5b3fc705ebd73717514bcf7e01f5698596ab779389f8ceb92f0f86fbd6c97a9b",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/147.png",
+      "wadHash": "8ce75eca5029d37d",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 30867,
+      "sha256Source": "33bc5956f5fddfe556928b4358af3d473c961eb7b76237d92c028121a667b819",
+      "file": "portraits/147.png",
+      "sha256": "33bc5956f5fddfe556928b4358af3d473c961eb7b76237d92c028121a667b819",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/875.png",
+      "wadHash": "ea01c838c501357b",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 29558,
+      "sha256Source": "58bb540d8a3cd0eacc3ddcebd5d90a8fac8d713c99b4025b17b4d9a913a17271",
+      "file": "portraits/875.png",
+      "sha256": "58bb540d8a3cd0eacc3ddcebd5d90a8fac8d713c99b4025b17b4d9a913a17271",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/35.png",
+      "wadHash": "1a1dfae4352ef126",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 28592,
+      "sha256Source": "593619148c117754e08c10ae34abedd2fc356e6791b3fa6065e7dbb5a23f3afe",
+      "file": "portraits/35.png",
+      "sha256": "593619148c117754e08c10ae34abedd2fc356e6791b3fa6065e7dbb5a23f3afe",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/98.png",
+      "wadHash": "8c4b3edd27a3a08e",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 25020,
+      "sha256Source": "165cd7c29ed989b7a84c8a6c99b2663dd4265a815b40053d21bca926af2f28d6",
+      "file": "portraits/98.png",
+      "sha256": "165cd7c29ed989b7a84c8a6c99b2663dd4265a815b40053d21bca926af2f28d6",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/102.png",
+      "wadHash": "1cfd8d01946f42e4",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 32595,
+      "sha256Source": "66398ce143d9cff4072c01b9a9d633065078f5cce1174742333046acf8a79785",
+      "file": "portraits/102.png",
+      "sha256": "66398ce143d9cff4072c01b9a9d633065078f5cce1174742333046acf8a79785",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/27.png",
+      "wadHash": "a4e0df5f13821d82",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 30653,
+      "sha256Source": "5b3fdaef783e4ec8554a5d94f1ce4cb7c77a06666ec74bd95842f02090de6621",
+      "file": "portraits/27.png",
+      "sha256": "5b3fdaef783e4ec8554a5d94f1ce4cb7c77a06666ec74bd95842f02090de6621",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/14.png",
+      "wadHash": "504f8891d8677a07",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 25883,
+      "sha256Source": "1b697bf1ee917ed146b58d4e757b032a532c3b89fab17a4379aa679dd1bba091",
+      "file": "portraits/14.png",
+      "sha256": "1b697bf1ee917ed146b58d4e757b032a532c3b89fab17a4379aa679dd1bba091",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/15.png",
+      "wadHash": "8147b18e3346eb2c",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 28097,
+      "sha256Source": "2e0f077c52f70f37bc91979718aef4e1f823ee7abef9b4199c4dcf39ad8daa52",
+      "file": "portraits/15.png",
+      "sha256": "2e0f077c52f70f37bc91979718aef4e1f823ee7abef9b4199c4dcf39ad8daa52",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/72.png",
+      "wadHash": "f72fa0bb65bc030b",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 29208,
+      "sha256Source": "4bb3a9f3faf695018ba4b2a0f9886b9d8283a3c14cb967ef2b5671ad02e080eb",
+      "file": "portraits/72.png",
+      "sha256": "4bb3a9f3faf695018ba4b2a0f9886b9d8283a3c14cb967ef2b5671ad02e080eb",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/901.png",
+      "wadHash": "99e150bcd03de210",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 33123,
+      "sha256Source": "a9eea380ec3ac235e34565a063e1b2899582874790e02f1f10b59d23bb79dbb7",
+      "file": "portraits/901.png",
+      "sha256": "a9eea380ec3ac235e34565a063e1b2899582874790e02f1f10b59d23bb79dbb7",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/37.png",
+      "wadHash": "e4005bfba0f66db2",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 26084,
+      "sha256Source": "1191cb5788b656dec3bac2375cb33726cce328a06b75e103860474c4643c22fd",
+      "file": "portraits/37.png",
+      "sha256": "1191cb5788b656dec3bac2375cb33726cce328a06b75e103860474c4643c22fd",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/16.png",
+      "wadHash": "733b6f543881c3db",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 31293,
+      "sha256Source": "8ea8902dfc99e5f61144b16ce79de111098ae60fe089c34139d7d8cc9ba186b2",
+      "file": "portraits/16.png",
+      "sha256": "8ea8902dfc99e5f61144b16ce79de111098ae60fe089c34139d7d8cc9ba186b2",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/50.png",
+      "wadHash": "8897042a988313ee",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 23957,
+      "sha256Source": "10a134b0f48ebe42866c1b6994cccb85bda1fee56b8a565f4f0af1bc50d61765",
+      "file": "portraits/50.png",
+      "sha256": "10a134b0f48ebe42866c1b6994cccb85bda1fee56b8a565f4f0af1bc50d61765",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/517.png",
+      "wadHash": "79d3f98a5e67c7ac",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 30564,
+      "sha256Source": "52d573c7ddc807dc86e060d86c7298502c55b7a06fde0f4ada673059cfc7850c",
+      "file": "portraits/517.png",
+      "sha256": "52d573c7ddc807dc86e060d86c7298502c55b7a06fde0f4ada673059cfc7850c",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/134.png",
+      "wadHash": "bc6b77bb5f0056a2",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 34110,
+      "sha256Source": "45ed10113c80c15864d174027eab806a842d2704272a68d14b5730fc56491072",
+      "file": "portraits/134.png",
+      "sha256": "45ed10113c80c15864d174027eab806a842d2704272a68d14b5730fc56491072",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/223.png",
+      "wadHash": "2c0c7e3abbdd4b99",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 27485,
+      "sha256Source": "cd04d59b17a7331706af4aa748cbe147c1743739061a776ac22cd0dd8e6aa6d8",
+      "file": "portraits/223.png",
+      "sha256": "cd04d59b17a7331706af4aa748cbe147c1743739061a776ac22cd0dd8e6aa6d8",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/163.png",
+      "wadHash": "8a6eb3b3639ea425",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 26961,
+      "sha256Source": "fad2888d6b3d12b18880e6558d26ffc4639bda6dffe22d223ba884cb30767238",
+      "file": "portraits/163.png",
+      "sha256": "fad2888d6b3d12b18880e6558d26ffc4639bda6dffe22d223ba884cb30767238",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/91.png",
+      "wadHash": "4bb89025f88f93e5",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 26893,
+      "sha256Source": "ff0dfbd5382571c2ac93c4c6c479be2c46839fdc57c7d79c9c58c50f5b8e4d5c",
+      "file": "portraits/91.png",
+      "sha256": "ff0dfbd5382571c2ac93c4c6c479be2c46839fdc57c7d79c9c58c50f5b8e4d5c",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/44.png",
+      "wadHash": "bf96d5ae66b9ba83",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 30951,
+      "sha256Source": "246c62d5f3efce522a1feb9bab9861b28566d07b36ac31452393a031db439bdc",
+      "file": "portraits/44.png",
+      "sha256": "246c62d5f3efce522a1feb9bab9861b28566d07b36ac31452393a031db439bdc",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/17.png",
+      "wadHash": "3ddab4e86e77064e",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 21748,
+      "sha256Source": "95ea3c46d8b1c45e3ee664fca449a071ef16d556cfc17e229308d79d5ec24478",
+      "file": "portraits/17.png",
+      "sha256": "95ea3c46d8b1c45e3ee664fca449a071ef16d556cfc17e229308d79d5ec24478",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/412.png",
+      "wadHash": "5ce2816518dce93c",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 26461,
+      "sha256Source": "d13165bf3a15e4f5a787624d53bd613ce5c0e478f686330ed8e5f8eadb03ad94",
+      "file": "portraits/412.png",
+      "sha256": "d13165bf3a15e4f5a787624d53bd613ce5c0e478f686330ed8e5f8eadb03ad94",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/18.png",
+      "wadHash": "d4ae24c02c4b8d3a",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 30044,
+      "sha256Source": "13bf7d5c065f01dd4ed67551834804c856e915e21251b851a1932b0d3228e5de",
+      "file": "portraits/18.png",
+      "sha256": "13bf7d5c065f01dd4ed67551834804c856e915e21251b851a1932b0d3228e5de",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/48.png",
+      "wadHash": "1b07a705de4b7198",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 27931,
+      "sha256Source": "b3aa9425ec4db8a75c536cc453ef6f07211822e336253c31df6dc6ea6d0b0784",
+      "file": "portraits/48.png",
+      "sha256": "b3aa9425ec4db8a75c536cc453ef6f07211822e336253c31df6dc6ea6d0b0784",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/23.png",
+      "wadHash": "a5894f06566232cd",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 31722,
+      "sha256Source": "a793672e9dda47ae1b19d3aefd477ceb3be6db88e7d7ec5c820de78c205e314a",
+      "file": "portraits/23.png",
+      "sha256": "a793672e9dda47ae1b19d3aefd477ceb3be6db88e7d7ec5c820de78c205e314a",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/4.png",
+      "wadHash": "30ab46be7dfcff91",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 24607,
+      "sha256Source": "41815439a8bfe025d53a74d26cf9f49d558456b9287bfdc4a08742d7f6530dbf",
+      "file": "portraits/4.png",
+      "sha256": "41815439a8bfe025d53a74d26cf9f49d558456b9287bfdc4a08742d7f6530dbf",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/29.png",
+      "wadHash": "b133f2f1a74a8c16",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 28208,
+      "sha256Source": "3118a08c2ad1b48feafcdf7e8b057ed6eb1c9088e8dfd28c382a4f692de123e9",
+      "file": "portraits/29.png",
+      "sha256": "3118a08c2ad1b48feafcdf7e8b057ed6eb1c9088e8dfd28c382a4f692de123e9",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/77.png",
+      "wadHash": "0ad183c2508ff4ce",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 28939,
+      "sha256Source": "9e84a2674ed71ca62c61d040789586f4b1af26952ef812e588f82d97ca78c7de",
+      "file": "portraits/77.png",
+      "sha256": "9e84a2674ed71ca62c61d040789586f4b1af26952ef812e588f82d97ca78c7de",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/6.png",
+      "wadHash": "6c6c91b34dc21a25",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 28533,
+      "sha256Source": "27f43f4766b76b45746daf58c0e0f1657fdb19d512d2330e43c457113babbae1",
+      "file": "portraits/6.png",
+      "sha256": "27f43f4766b76b45746daf58c0e0f1657fdb19d512d2330e43c457113babbae1",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/110.png",
+      "wadHash": "b6327920544d95c2",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 31233,
+      "sha256Source": "49a60fad2495f35ac15a47a77cb0dfddda4e89e919a1679e0dd7a01c268573af",
+      "file": "portraits/110.png",
+      "sha256": "49a60fad2495f35ac15a47a77cb0dfddda4e89e919a1679e0dd7a01c268573af",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/67.png",
+      "wadHash": "0abceb6e3939c110",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 28106,
+      "sha256Source": "e3a010dd8ab0436f2575623a98dcf661d5bd7de98cbe61000f749991ccfea6b7",
+      "file": "portraits/67.png",
+      "sha256": "e3a010dd8ab0436f2575623a98dcf661d5bd7de98cbe61000f749991ccfea6b7",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/45.png",
+      "wadHash": "c177e85e8403e628",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 26741,
+      "sha256Source": "26f82ac3a118b3c3281bf029b29072502b68eef74f5723afa1738b16dc52ab2c",
+      "file": "portraits/45.png",
+      "sha256": "26f82ac3a118b3c3281bf029b29072502b68eef74f5723afa1738b16dc52ab2c",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/161.png",
+      "wadHash": "6296b1cdeeb5e731",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 29091,
+      "sha256Source": "56218f4402e51bac26e1f4ec4afc50ef1b037d555df29eb468c45bfb48d420f0",
+      "file": "portraits/161.png",
+      "sha256": "56218f4402e51bac26e1f4ec4afc50ef1b037d555df29eb468c45bfb48d420f0",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/711.png",
+      "wadHash": "314e5cb71d853e7f",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 29268,
+      "sha256Source": "f65fdce845e42dac2fbe59f78d88f1612ede2e9854d56c14c7b730afab6c14a8",
+      "file": "portraits/711.png",
+      "sha256": "f65fdce845e42dac2fbe59f78d88f1612ede2e9854d56c14c7b730afab6c14a8",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/254.png",
+      "wadHash": "4774e33f41542938",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 33069,
+      "sha256Source": "30e1560fb43da4ac00104f871cf402c52c345ce17a871c1ad91b07b675cb8160",
+      "file": "portraits/254.png",
+      "sha256": "30e1560fb43da4ac00104f871cf402c52c345ce17a871c1ad91b07b675cb8160",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/234.png",
+      "wadHash": "5a551e499a3d72f4",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 31891,
+      "sha256Source": "2133d4dffecf0d48d3c594e918fa4febeeccd5f7bfa67329c2a72d862886dda8",
+      "file": "portraits/234.png",
+      "sha256": "2133d4dffecf0d48d3c594e918fa4febeeccd5f7bfa67329c2a72d862886dda8",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/112.png",
+      "wadHash": "540a3db198c34a6a",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 26415,
+      "sha256Source": "576c46d2e050aedb33f189770d0e53cfabdd00350231c21acadf5e676c9e2d97",
+      "file": "portraits/112.png",
+      "sha256": "576c46d2e050aedb33f189770d0e53cfabdd00350231c21acadf5e676c9e2d97",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/8.png",
+      "wadHash": "cb5d6343babc632c",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 24394,
+      "sha256Source": "6ba8eb844114274fbdb17ca828d2bf3806ef4d09f953b8b27547f57ade2e4163",
+      "file": "portraits/8.png",
+      "sha256": "6ba8eb844114274fbdb17ca828d2bf3806ef4d09f953b8b27547f57ade2e4163",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/106.png",
+      "wadHash": "c3d06427ccf12fe0",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 32517,
+      "sha256Source": "b4bfb03b55806937694fb9676bea4f85200a109cf3cd4b6959272515301b464e",
+      "file": "portraits/106.png",
+      "sha256": "b4bfb03b55806937694fb9676bea4f85200a109cf3cd4b6959272515301b464e",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/19.png",
+      "wadHash": "b529a4cb2cfb72b9",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 27763,
+      "sha256Source": "b521e48a4f65d571520e7935df9c05bc57ea255322c26e04e16c3b676f01b7b8",
+      "file": "portraits/19.png",
+      "sha256": "b521e48a4f65d571520e7935df9c05bc57ea255322c26e04e16c3b676f01b7b8",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/62.png",
+      "wadHash": "3d740272c4ac7b3e",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 28955,
+      "sha256Source": "67dc039c8d90d864375261e6145b1bb365ab4f6df590326a8b4238d1de1e4e9b",
+      "file": "portraits/62.png",
+      "sha256": "67dc039c8d90d864375261e6145b1bb365ab4f6df590326a8b4238d1de1e4e9b",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/498.png",
+      "wadHash": "cf64c4bedeb86088",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 30118,
+      "sha256Source": "d0c38486489a1a3c4b352893afa9a1eda55dcb3523360db510a971c8a03f6c19",
+      "file": "portraits/498.png",
+      "sha256": "d0c38486489a1a3c4b352893afa9a1eda55dcb3523360db510a971c8a03f6c19",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/101.png",
+      "wadHash": "ce9b1248c8a5e49a",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 24388,
+      "sha256Source": "a7f19359fc6f4af0056b47f74c54da24d9d030d9a39617979e8b5412438d60e6",
+      "file": "portraits/101.png",
+      "sha256": "a7f19359fc6f4af0056b47f74c54da24d9d030d9a39617979e8b5412438d60e6",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/5.png",
+      "wadHash": "feb6343678a1eccc",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 27448,
+      "sha256Source": "84f065196d0b44708b75534b472feba49bce18bc1b6d35da482ff05fe3024f55",
+      "file": "portraits/5.png",
+      "sha256": "84f065196d0b44708b75534b472feba49bce18bc1b6d35da482ff05fe3024f55",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/157.png",
+      "wadHash": "4084cab188178273",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 28002,
+      "sha256Source": "b73d278afdf88bd89cc95568c73a69d7e93a56e49043c4a4884533fba4ca7e82",
+      "file": "portraits/157.png",
+      "sha256": "b73d278afdf88bd89cc95568c73a69d7e93a56e49043c4a4884533fba4ca7e82",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/777.png",
+      "wadHash": "c332cfb7223c2172",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 30187,
+      "sha256Source": "68d541d5be2d249c4ad08a3429887b91b67cc75134c0bcbb39bb9cf9eb1efd4e",
+      "file": "portraits/777.png",
+      "sha256": "68d541d5be2d249c4ad08a3429887b91b67cc75134c0bcbb39bb9cf9eb1efd4e",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/83.png",
+      "wadHash": "f093b572d083f2eb",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 29380,
+      "sha256Source": "6c4b9c55c6c41cfe98ddcbd84607a3036749c3fe57ed3cd2df117402ba36f3da",
+      "file": "portraits/83.png",
+      "sha256": "6c4b9c55c6c41cfe98ddcbd84607a3036749c3fe57ed3cd2df117402ba36f3da",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/804.png",
+      "wadHash": "caa3d590921d7904",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 31050,
+      "sha256Source": "ebea4883f99a44a94adc4ab75dd3d245c40c8a788ef6f88a858f9a8ab77d0fa7",
+      "file": "portraits/804.png",
+      "sha256": "ebea4883f99a44a94adc4ab75dd3d245c40c8a788ef6f88a858f9a8ab77d0fa7",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/350.png",
+      "wadHash": "02517fbf3ad606a0",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 31865,
+      "sha256Source": "ca992b4f5e478a7c97c9ed69ecb6eb89dbdeb6ec6c6b2c1c4cbac867ab39e34d",
+      "file": "portraits/350.png",
+      "sha256": "ca992b4f5e478a7c97c9ed69ecb6eb89dbdeb6ec6c6b2c1c4cbac867ab39e34d",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/904.png",
+      "wadHash": "2e046c0adc8c7f2c",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 33246,
+      "sha256Source": "f63944aea9c1c8f2e7d3abc5f95c07692634ff28b1b71f226613ec17b8cf5ab2",
+      "file": "portraits/904.png",
+      "sha256": "f63944aea9c1c8f2e7d3abc5f95c07692634ff28b1b71f226613ec17b8cf5ab2",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/154.png",
+      "wadHash": "0a56912356651b87",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 25502,
+      "sha256Source": "f6623bc8b538774ee0895ff2587fd5b7a1537ad38a284bf5133f5e7d0dba6d0f",
+      "file": "portraits/154.png",
+      "sha256": "f6623bc8b538774ee0895ff2587fd5b7a1537ad38a284bf5133f5e7d0dba6d0f",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/238.png",
+      "wadHash": "82d459dd9f033829",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 28359,
+      "sha256Source": "7834f0944016e31ba756c1ca10722a79a74fc4c0da959a0b80bf1c9f6b675b85",
+      "file": "portraits/238.png",
+      "sha256": "7834f0944016e31ba756c1ca10722a79a74fc4c0da959a0b80bf1c9f6b675b85",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/221.png",
+      "wadHash": "18c37292eb927059",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 28233,
+      "sha256Source": "b1685f2998092b9ea26ab2fcd4caafab396868854119cc4cd679d4bf9c7c8fb2",
+      "file": "portraits/221.png",
+      "sha256": "b1685f2998092b9ea26ab2fcd4caafab396868854119cc4cd679d4bf9c7c8fb2",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/115.png",
+      "wadHash": "942770e1539f5798",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 28237,
+      "sha256Source": "1350c81b352113d3dd3233a5da1d5a6d5dc958fd396d7419ce911c2e312a4c18",
+      "file": "portraits/115.png",
+      "sha256": "1350c81b352113d3dd3233a5da1d5a6d5dc958fd396d7419ce911c2e312a4c18",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/26.png",
+      "wadHash": "e994ccaa582eaa50",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 32441,
+      "sha256Source": "5eeaf07ade8284204d966212d55d668f374c790fa213f34f6e3d4c478eb6d940",
+      "file": "portraits/26.png",
+      "sha256": "5eeaf07ade8284204d966212d55d668f374c790fa213f34f6e3d4c478eb6d940",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/142.png",
+      "wadHash": "d7fb80dbd5444370",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 27733,
+      "sha256Source": "3812c56948f9a01e26b559636a7c3686d4c6b7bca66769f4bb3c2ebd19b29de2",
+      "file": "portraits/142.png",
+      "sha256": "3812c56948f9a01e26b559636a7c3686d4c6b7bca66769f4bb3c2ebd19b29de2",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/143.png",
+      "wadHash": "22f3ead7e5a828af",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 26155,
+      "sha256Source": "de8c71a4c1e3ffff94156b0c47f43bd1115883bdd4750c6c52015328e8aa7a6a",
+      "file": "portraits/143.png",
+      "sha256": "de8c71a4c1e3ffff94156b0c47f43bd1115883bdd4750c6c52015328e8aa7a6a",
+      "operation": "Byte-identical original PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-fe-lol-shared-components/global/default/iron.png",
+      "wadHash": "66c9fa275553e8f3",
+      "archive": "Plugins/rcp-fe-lol-shared-components/assets.wad",
+      "bytes": 61691,
+      "sha256Source": "48e91bf9df4e00ebadf7ea5ce97952eadf4cb41ef2164cec07d28c230ef62206",
+      "file": "ranks/iron.png",
+      "sha256": "48e91bf9df4e00ebadf7ea5ce97952eadf4cb41ef2164cec07d28c230ef62206",
+      "operation": "Byte-identical original PNG",
+      "width": 500,
+      "height": 500,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-fe-lol-shared-components/global/default/bronze.png",
+      "wadHash": "98eacb68dffee804",
+      "archive": "Plugins/rcp-fe-lol-shared-components/assets.wad",
+      "bytes": 106008,
+      "sha256Source": "ce2d07b87a8265e97510d74e3a8953c5b92f4ddf4d7350fa29c63f6f14d36c87",
+      "file": "ranks/bronze.png",
+      "sha256": "ce2d07b87a8265e97510d74e3a8953c5b92f4ddf4d7350fa29c63f6f14d36c87",
+      "operation": "Byte-identical original PNG",
+      "width": 500,
+      "height": 500,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-fe-lol-shared-components/global/default/silver.png",
+      "wadHash": "4469254e9e39c21a",
+      "archive": "Plugins/rcp-fe-lol-shared-components/assets.wad",
+      "bytes": 148358,
+      "sha256Source": "056f7fa3ce1afce1e442d056466c5c849cecd43bcf603a1fba4ed6a37fc3654d",
+      "file": "ranks/silver.png",
+      "sha256": "056f7fa3ce1afce1e442d056466c5c849cecd43bcf603a1fba4ed6a37fc3654d",
+      "operation": "Byte-identical original PNG",
+      "width": 500,
+      "height": 500,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-fe-lol-shared-components/global/default/gold.png",
+      "wadHash": "d65f5efe6e45fc2a",
+      "archive": "Plugins/rcp-fe-lol-shared-components/assets.wad",
+      "bytes": 172004,
+      "sha256Source": "12b172e8a4e6ba09824c51ec6a3c5fdf16b22fc45e9c4d379d7b9f991eb295a9",
+      "file": "ranks/gold.png",
+      "sha256": "12b172e8a4e6ba09824c51ec6a3c5fdf16b22fc45e9c4d379d7b9f991eb295a9",
+      "operation": "Byte-identical original PNG",
+      "width": 500,
+      "height": 500,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-fe-lol-shared-components/global/default/platinum.png",
+      "wadHash": "3c78fb9b6c958c93",
+      "archive": "Plugins/rcp-fe-lol-shared-components/assets.wad",
+      "bytes": 153332,
+      "sha256Source": "e1924788d5f026f6837e1fd72ecce8dddf2049a42255263f1f0d22f4b78b3124",
+      "file": "ranks/platinum.png",
+      "sha256": "e1924788d5f026f6837e1fd72ecce8dddf2049a42255263f1f0d22f4b78b3124",
+      "operation": "Byte-identical original PNG",
+      "width": 500,
+      "height": 500,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-fe-lol-shared-components/global/default/emerald.png",
+      "wadHash": "7e5ace12396d98a4",
+      "archive": "Plugins/rcp-fe-lol-shared-components/assets.wad",
+      "bytes": 156214,
+      "sha256Source": "071c4ff6742e38a7da4684f57335771e7c5cd0019a7b1c60defb03ae61c2ce19",
+      "file": "ranks/emerald.png",
+      "sha256": "071c4ff6742e38a7da4684f57335771e7c5cd0019a7b1c60defb03ae61c2ce19",
+      "operation": "Byte-identical original PNG",
+      "width": 500,
+      "height": 500,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-fe-lol-shared-components/global/default/diamond.png",
+      "wadHash": "03d7f4f9187f2414",
+      "archive": "Plugins/rcp-fe-lol-shared-components/assets.wad",
+      "bytes": 186456,
+      "sha256Source": "701bc1a46e38d635865ba8990be59743f528b6a33f65bf8051b63efee2c62f93",
+      "file": "ranks/diamond.png",
+      "sha256": "701bc1a46e38d635865ba8990be59743f528b6a33f65bf8051b63efee2c62f93",
+      "operation": "Byte-identical original PNG",
+      "width": 500,
+      "height": 500,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-fe-lol-shared-components/global/default/master.png",
+      "wadHash": "7a5032500402f90d",
+      "archive": "Plugins/rcp-fe-lol-shared-components/assets.wad",
+      "bytes": 182246,
+      "sha256Source": "cb5c25e35a0c9489bdbc476350ad4c007efbbd2af6d0b37061ce3cd09c32a770",
+      "file": "ranks/master.png",
+      "sha256": "cb5c25e35a0c9489bdbc476350ad4c007efbbd2af6d0b37061ce3cd09c32a770",
+      "operation": "Byte-identical original PNG",
+      "width": 500,
+      "height": 500,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-fe-lol-shared-components/global/default/grandmaster.png",
+      "wadHash": "5c07d42ec6671ced",
+      "archive": "Plugins/rcp-fe-lol-shared-components/assets.wad",
+      "bytes": 212234,
+      "sha256Source": "7ef3a23f7d6ff6b92434c921bbf86c5178975f18bb38341038f24b5efff23a92",
+      "file": "ranks/grandmaster.png",
+      "sha256": "7ef3a23f7d6ff6b92434c921bbf86c5178975f18bb38341038f24b5efff23a92",
+      "operation": "Byte-identical original PNG",
+      "width": 500,
+      "height": 500,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "source": "plugins/rcp-fe-lol-shared-components/global/default/challenger.png",
+      "wadHash": "c22e29ba6a9de667",
+      "archive": "Plugins/rcp-fe-lol-shared-components/assets.wad",
+      "bytes": 229502,
+      "sha256Source": "22c8f73c4621a5c1181bde75310c485f0245c36dce6603314e818a4592e89897",
+      "file": "ranks/challenger.png",
+      "sha256": "22c8f73c4621a5c1181bde75310c485f0245c36dce6603314e818a4592e89897",
+      "operation": "Byte-identical original PNG",
+      "width": 500,
+      "height": 500,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "source": "assets/ux/lol/clarity_hudatlas.tex",
+      "wadHash": "c5260c955e52ca6f",
+      "archive": "Game/DATA/FINAL/UI.wad.client",
+      "bytes": 429,
+      "sha256Source": "101e5abf06772d9ff48b29b5127af38b2c40f2ee28b73d58824ac4e259268c7c",
+      "file": "camera/unlocked-default.png",
+      "sha256": "1d452a9f36d6e8f850cbdeb15b885788c53b821d97fe5cb5290a023298a0584f",
+      "operation": "Original pixels decoded to RGBA PNG; exact source atlas crop",
+      "atlasRect": [
+        820,
+        537,
+        852,
+        569
+      ],
+      "width": 32,
+      "height": 32,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "assets/ux/lol/clarity_hudatlas.tex",
+      "wadHash": "c5260c955e52ca6f",
+      "archive": "Game/DATA/FINAL/UI.wad.client",
+      "bytes": 441,
+      "sha256Source": "101e5abf06772d9ff48b29b5127af38b2c40f2ee28b73d58824ac4e259268c7c",
+      "file": "camera/unlocked-hover.png",
+      "sha256": "db21d722417fe73685f09f145d834f2279017b3fef55817c50d25cad6eb202b9",
+      "operation": "Original pixels decoded to RGBA PNG; exact source atlas crop",
+      "atlasRect": [
+        835,
+        269,
+        867,
+        301
+      ],
+      "width": 32,
+      "height": 32,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "assets/ux/lol/clarity_hudatlas.tex",
+      "wadHash": "c5260c955e52ca6f",
+      "archive": "Game/DATA/FINAL/UI.wad.client",
+      "bytes": 365,
+      "sha256Source": "101e5abf06772d9ff48b29b5127af38b2c40f2ee28b73d58824ac4e259268c7c",
+      "file": "camera/unlocked-pressed.png",
+      "sha256": "c2e2eaf632f881a2a3fd0214d9cafc59b14f677c6720645c95aea9770d59b61b",
+      "operation": "Original pixels decoded to RGBA PNG; exact source atlas crop",
+      "atlasRect": [
+        835,
+        306,
+        867,
+        338
+      ],
+      "width": 32,
+      "height": 32,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "assets/ux/lol/clarity_hudatlas.tex",
+      "wadHash": "c5260c955e52ca6f",
+      "archive": "Game/DATA/FINAL/UI.wad.client",
+      "bytes": 696,
+      "sha256Source": "101e5abf06772d9ff48b29b5127af38b2c40f2ee28b73d58824ac4e259268c7c",
+      "file": "camera/locked-default.png",
+      "sha256": "436c1553526c1a1284500c5129a6c6ed63ffc00cfdd628879e05c614ca36347c",
+      "operation": "Original pixels decoded to RGBA PNG; exact source atlas crop",
+      "atlasRect": [
+        854,
+        537,
+        886,
+        569
+      ],
+      "width": 32,
+      "height": 32,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "assets/ux/lol/clarity_hudatlas.tex",
+      "wadHash": "c5260c955e52ca6f",
+      "archive": "Game/DATA/FINAL/UI.wad.client",
+      "bytes": 768,
+      "sha256Source": "101e5abf06772d9ff48b29b5127af38b2c40f2ee28b73d58824ac4e259268c7c",
+      "file": "camera/locked-hover.png",
+      "sha256": "53706dce935d552b8fd58954bd0ae7136ad28eed65823a41002bac3a50cab4c5",
+      "operation": "Original pixels decoded to RGBA PNG; exact source atlas crop",
+      "atlasRect": [
+        801,
+        269,
+        833,
+        301
+      ],
+      "width": 32,
+      "height": 32,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "assets/ux/lol/clarity_hudatlas.tex",
+      "wadHash": "c5260c955e52ca6f",
+      "archive": "Game/DATA/FINAL/UI.wad.client",
+      "bytes": 619,
+      "sha256Source": "101e5abf06772d9ff48b29b5127af38b2c40f2ee28b73d58824ac4e259268c7c",
+      "file": "camera/locked-pressed.png",
+      "sha256": "ed1c1953d4f0b806f60d4d83d7d3ca0c2a533091df82435d1b1ab710f29fa36f",
+      "operation": "Original pixels decoded to RGBA PNG; exact source atlas crop",
+      "atlasRect": [
+        801,
+        306,
+        833,
+        338
+      ],
+      "width": 32,
+      "height": 32,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "assets/characters/sru_baron/hud/baron_circle.tex",
+      "wadHash": "5a10814a7c9ccef4",
+      "archive": "Game/DATA/FINAL/Maps/Shipping/Map11.wad.client",
+      "bytes": 26045,
+      "sha256Source": "57e9415ddac4475a8c4f094833f0ad53dec1255954659ad469d03094243f6fc3",
+      "file": "bosses/baron-circle.png",
+      "sha256": "7bfdcd82362c6efb806c7e4e9de6cac69695abc5272c8bb41c70ea836f146b8d",
+      "operation": "Original pixels decoded to RGBA PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "source": "assets/characters/sru_baron/hud/baron_square.tex",
+      "wadHash": "ea0952cfb5fee6ad",
+      "archive": "Game/DATA/FINAL/Maps/Shipping/Map11.wad.client",
+      "bytes": 28063,
+      "sha256Source": "ae39ce10f9ebaf0db0eabc11e73259ee296c4cbc246b8dfe762d72b306141145",
+      "file": "bosses/baron-square.png",
+      "sha256": "0e74ff7d9a7417ed72ee247c1fcd602d628ee25821aee72d1977cd1174f3fe88",
+      "operation": "Original pixels decoded to RGBA PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "assets/characters/sru_dragon/hud/dragon_circle.tex",
+      "wadHash": "3c614660c61f0afb",
+      "archive": "Game/DATA/FINAL/Maps/Shipping/Map11.wad.client",
+      "bytes": 21401,
+      "sha256Source": "8591af4ef374413b05c2ff12d583706f1c117ee48c1d0956b39fc1bd7947b968",
+      "file": "bosses/dragon-circle.png",
+      "sha256": "69b1a4feff5bd339762da0cd8cdcb16b0d0ca109b132bff3a514fa5b51d341ab",
+      "operation": "Original pixels decoded to RGBA PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "source": "assets/characters/sru_dragon/hud/dragon_square.tex",
+      "wadHash": "6a9a8261676b9b68",
+      "archive": "Game/DATA/FINAL/Maps/Shipping/Map11.wad.client",
+      "bytes": 24121,
+      "sha256Source": "ca63ef45fb0bd826a501f8df4e0d5bcd58da37ab5a94f2f10c7391dfaaafb8da",
+      "file": "bosses/dragon-square.png",
+      "sha256": "bb2efbeeb4f9f13e7ff535722bfb4e7f5f272a1afc6a0158e001b3562e306219",
+      "operation": "Original pixels decoded to RGBA PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "assets/characters/sru_dragon_air/hud/dragon_air_circle.tex",
+      "wadHash": "987a669708f91924",
+      "archive": "Game/DATA/FINAL/Maps/Shipping/Map11.wad.client",
+      "bytes": 22223,
+      "sha256Source": "c03af12964983526d221b84813588007da33b62d6177ad708a57d5b81c904cf4",
+      "file": "bosses/air-circle.png",
+      "sha256": "8a02d8a1ad725f4e6c26afd9d6ba5885d244fdd6f8e3daa478306e5bfd621c48",
+      "operation": "Original pixels decoded to RGBA PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "source": "assets/characters/sru_dragon_air/hud/dragon_air_square.tex",
+      "wadHash": "2e47830fbf924098",
+      "archive": "Game/DATA/FINAL/Maps/Shipping/Map11.wad.client",
+      "bytes": 27851,
+      "sha256Source": "bbe123d9dc4106ef44a04a0073387cd258cebb8cb5d59d219820f6a4e90c9761",
+      "file": "bosses/air-square.png",
+      "sha256": "d2f6881a9e4cd687d3a4141e57d745a191b654ea0dcdb289e6bed26ab6176020",
+      "operation": "Original pixels decoded to RGBA PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "assets/characters/sru_dragon_earth/hud/dragon_circle_earth.tex",
+      "wadHash": "e0b96ef81eb5a218",
+      "archive": "Game/DATA/FINAL/Maps/Shipping/Map11.wad.client",
+      "bytes": 21495,
+      "sha256Source": "572c615d3797c23b8a1c1897abb4de4a5ece805b3b6fc6246e6d707cd7595309",
+      "file": "bosses/earth-circle.png",
+      "sha256": "3de278ffa4c1cb4996f242da961dbb933860e5e5591e75b4f1bae03f5d852b60",
+      "operation": "Original pixels decoded to RGBA PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "source": "assets/characters/sru_dragon_earth/hud/dragon_square_earth.tex",
+      "wadHash": "1f737372be75212a",
+      "archive": "Game/DATA/FINAL/Maps/Shipping/Map11.wad.client",
+      "bytes": 23319,
+      "sha256Source": "f2fea319736a2990867641c6ce61b1c1b7b66511a2d725724fdc8058fc68758f",
+      "file": "bosses/earth-square.png",
+      "sha256": "399961b5dfccfa61cc8d1dd4d61d3b15086ff2b1468d62e29639e099fa213ce1",
+      "operation": "Original pixels decoded to RGBA PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "assets/characters/sru_dragon_fire/hud/dragon_circle_fire.tex",
+      "wadHash": "b9bc53e45906757d",
+      "archive": "Game/DATA/FINAL/Maps/Shipping/Map11.wad.client",
+      "bytes": 21926,
+      "sha256Source": "de64c9181e2899f94c13666815ad4376189fe7e24d5a6e24082d73022cdea8ad",
+      "file": "bosses/fire-circle.png",
+      "sha256": "f79d0ea8b92851461dac15235ee5e829840d5afb1f8d47130caa82031745a9fc",
+      "operation": "Original pixels decoded to RGBA PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "source": "assets/characters/sru_dragon_fire/hud/dragon_square_fire.tex",
+      "wadHash": "93d635e953ec60fb",
+      "archive": "Game/DATA/FINAL/Maps/Shipping/Map11.wad.client",
+      "bytes": 24452,
+      "sha256Source": "c29fb94f669adc5c23e9e02a3cff9c34c17b46a3a118fcbccba9d055ab1065cc",
+      "file": "bosses/fire-square.png",
+      "sha256": "8a0d6fab17becb7a9030dcb71b21408d97fe33c0cf3f2ed2892322f6c408c149",
+      "operation": "Original pixels decoded to RGBA PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "assets/characters/sru_dragon_water/hud/dragon_circle_water.tex",
+      "wadHash": "d1dae949983bc6fa",
+      "archive": "Game/DATA/FINAL/Maps/Shipping/Map11.wad.client",
+      "bytes": 21790,
+      "sha256Source": "41a40ec2e590551298cd10ae8b475a2b30728b839d8f959c7eae646a5f7fc93d",
+      "file": "bosses/water-circle.png",
+      "sha256": "315946c706930dee851623031b99adeb232b434095563468c6ecc754c2a097c2",
+      "operation": "Original pixels decoded to RGBA PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "source": "assets/characters/sru_dragon_water/hud/dragon_square_water.tex",
+      "wadHash": "38a839e88eb3d008",
+      "archive": "Game/DATA/FINAL/Maps/Shipping/Map11.wad.client",
+      "bytes": 24970,
+      "sha256Source": "5428d393593d47d3c09435f60db1bafb7a149395a434758ecbbe6d3891943e78",
+      "file": "bosses/water-square.png",
+      "sha256": "24c29f55ab4ebe862678f562cbbd162f5a79155317b420380800a81c8216bfb6",
+      "operation": "Original pixels decoded to RGBA PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "assets/characters/sru_dragon_elder/hud/dragon_circle_elder.tex",
+      "wadHash": "d01ff3834808f656",
+      "archive": "Game/DATA/FINAL/Maps/Shipping/Map11.wad.client",
+      "bytes": 23750,
+      "sha256Source": "8ee4dbb8dd76557184c1c24c406a3419ba8ff3f365d44cacd9043269ca513eee",
+      "file": "bosses/elder-circle.png",
+      "sha256": "c95ea1e0fa04e546fd3e37473fac3c50eae689d2c725648e257b543502247ab3",
+      "operation": "Original pixels decoded to RGBA PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "source": "assets/characters/sru_dragon_elder/hud/dragon_square_elder.tex",
+      "wadHash": "d29826451b651701",
+      "archive": "Game/DATA/FINAL/Maps/Shipping/Map11.wad.client",
+      "bytes": 28639,
+      "sha256Source": "2b00186c94421a6e89f460f8fed01a586002cf6d6505f8940b563ab3b67bcefc",
+      "file": "bosses/elder-square.png",
+      "sha256": "0016b13bd105070ace257c763eef248b51c5e276d78133871a7303ad22b713bf",
+      "operation": "Original pixels decoded to RGBA PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "assets/characters/sru_dragon_chemtech/hud/icons2d/dragon_circle_chemtech.tex",
+      "wadHash": "9fbfe8b4377d3e76",
+      "archive": "Game/DATA/FINAL/Maps/Shipping/Map11.wad.client",
+      "bytes": 18524,
+      "sha256Source": "77db592baa8a4e97dd61f1688dbff3d7b0e5e2920ed850e37c74eeb9e9a82754",
+      "file": "bosses/chemtech-circle.png",
+      "sha256": "96fdebf19cfcd895fc204feb3dad34b9c276584c6ce52b7ead8873310fd310ca",
+      "operation": "Original pixels decoded to RGBA PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "source": "assets/characters/sru_dragon_chemtech/hud/icons2d/dragon_square_chemtech.tex",
+      "wadHash": "982ca21c3a9771c3",
+      "archive": "Game/DATA/FINAL/Maps/Shipping/Map11.wad.client",
+      "bytes": 19483,
+      "sha256Source": "7096a4220ba94ea8a8237633fabe8b7f4617323ed08090be83f87f3370ad3476",
+      "file": "bosses/chemtech-square.png",
+      "sha256": "7e9fc897cd2b0de03e10dcecf963bf25cde5d6bd73ccbb682075146278d68ac4",
+      "operation": "Original pixels decoded to RGBA PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "assets/characters/sru_dragon_hextech/hud/icons2d/dragon_circle_hextech.tex",
+      "wadHash": "3bcbf800b3c87933",
+      "archive": "Game/DATA/FINAL/Maps/Shipping/Map11.wad.client",
+      "bytes": 22303,
+      "sha256Source": "1b4b2d0748aeb672863b78638cf0fd02fbc650aff31d10fb549bf7262140ef56",
+      "file": "bosses/hextech-circle.png",
+      "sha256": "3377fe9e0ee96865112d70e33dea5b5bc745d6bc69ec40ae2955ba8ebf5e0d22",
+      "operation": "Original pixels decoded to RGBA PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "source": "assets/characters/sru_dragon_hextech/hud/icons2d/dragon_square_hextech.tex",
+      "wadHash": "b91aeb88f0b4575a",
+      "archive": "Game/DATA/FINAL/Maps/Shipping/Map11.wad.client",
+      "bytes": 22589,
+      "sha256Source": "bab03f4d4cd39e8fdd5d8cfb0a6a546eba23dc1b95bea58a2b67613fa98f2400",
+      "file": "bosses/hextech-square.png",
+      "sha256": "5a51a314aa4acd237f0a068d84488fac126e590e9c53700952cbd1c5331cfabc",
+      "operation": "Original pixels decoded to RGBA PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "assets/ux/cursors/upscaled/hover_precise.tga",
+      "wadHash": "9c2720e330980809",
+      "archive": "Game/DATA/FINAL/UI.wad.client",
+      "bytes": 12479,
+      "sha256Source": "4ab3281d26733b15beaf9130b1e52e8e9e3610c36729e512a8f1a6458a2bc02a",
+      "file": "cursors/hover_precise.png",
+      "sha256": "622906151d5c4345a55108b9e4dd6f17a95c16548ca35bd183736d07c4ee226f",
+      "operation": "Original pixels decoded to RGBA PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "source": "assets/ux/cursors/upscaled/hover_enemychamponly_precise.tga",
+      "wadHash": "e1fb5e6c16ba9183",
+      "archive": "Game/DATA/FINAL/UI.wad.client",
+      "bytes": 11178,
+      "sha256Source": "f75170cfe285f018a81ef3efad129d746b6967e5f5e1697aff4dd0c845cb8c6e",
+      "file": "cursors/hover_enemychamponly_precise.png",
+      "sha256": "258c64a158da675b7dfa67d050b395b5ce50d983b988a431ac84017a98b1c07f",
+      "operation": "Original pixels decoded to RGBA PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "source": "assets/ux/cursors/upscaled/hover_ally_precise.tga",
+      "wadHash": "21302d944d52861a",
+      "archive": "Game/DATA/FINAL/UI.wad.client",
+      "bytes": 12960,
+      "sha256Source": "880e3b5d786aa6fde5126115cb628174d0350cc32a19cfc8960e7060365679ab",
+      "file": "cursors/hover_ally_precise.png",
+      "sha256": "e0c4425a71aeb1f291c0074af4bc207368f5b857212a078d43f37f6bd9f47cf6",
+      "operation": "Original pixels decoded to RGBA PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "source": "assets/ux/cursors/upscaled/hover_enemycannotattack_precise.tga",
+      "wadHash": "25710ca56413be0b",
+      "archive": "Game/DATA/FINAL/UI.wad.client",
+      "bytes": 15414,
+      "sha256Source": "064c07767aca423e1222c9bba161635700320a4bd7e0dafc25a9151ab0133489",
+      "file": "cursors/hover_enemycannotattack_precise.png",
+      "sha256": "93fafd70b4a8db6e381844cb2b53627f1880cd9d29332f1d981ab1f732101c1a",
+      "operation": "Original pixels decoded to RGBA PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "source": "assets/ux/cursors/upscaled/hover_shop_precise.tga",
+      "wadHash": "771097122e2686e4",
+      "archive": "Game/DATA/FINAL/UI.wad.client",
+      "bytes": 14246,
+      "sha256Source": "18f91fec755267a44e815b6797441843dff7b31a1b65806bae9a6e2a931c691e",
+      "file": "cursors/hover_shop_precise.png",
+      "sha256": "9e88821fe64de592b0b95acbbce7fbfb32496d1b65cb6e84bb56a7f98f0180e1",
+      "operation": "Original pixels decoded to RGBA PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "source": "assets/ux/cursors/upscaled/hover_scaling_precise.tga",
+      "wadHash": "1acfe7704ab96c02",
+      "archive": "Game/DATA/FINAL/UI.wad.client",
+      "bytes": 8566,
+      "sha256Source": "a1db8cf6ac4155e6a45e1eecf72d9a4ee603fbc27c149707fc36e4a916be6754",
+      "file": "cursors/hover_scaling_precise.png",
+      "sha256": "7884eb40eefaab321aa4dc400a47820173b9e14330744cf846473000e728b86a",
+      "operation": "Original pixels decoded to RGBA PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "source": "assets/ux/cursors/upscaled/usehover_precise.tga",
+      "wadHash": "c60aca1319d23a93",
+      "archive": "Game/DATA/FINAL/UI.wad.client",
+      "bytes": 12534,
+      "sha256Source": "2409270adc1725837bc204b82470fbbe6d5e26cab387c726cbe3f3db1c0fde5c",
+      "file": "cursors/usehover_precise.png",
+      "sha256": "d33c5993e4b6c34ab6772879f215a70c2b18111cfb986976efceed675fcd6247",
+      "operation": "Original pixels decoded to RGBA PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "source": "assets/ux/cursors/upscaled/usehover_precise_colorblind.tga",
+      "wadHash": "df49a44494151de0",
+      "archive": "Game/DATA/FINAL/UI.wad.client",
+      "bytes": 12296,
+      "sha256Source": "cab1c334f7ab71ef4e1a59b7d1c8eeb974c629ec564a8c497aed425b63e43d5d",
+      "file": "cursors/usehover_precise_colorblind.png",
+      "sha256": "d583db8f95ae7ca58796685821a07cb1c1ed858cdb830143a4d3ceece098fe3e",
+      "operation": "Original pixels decoded to RGBA PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "source": "assets/ux/cursors/upscaled/usehoveractive_precise.tga",
+      "wadHash": "1935f4f7d7a9bad1",
+      "archive": "Game/DATA/FINAL/UI.wad.client",
+      "bytes": 12358,
+      "sha256Source": "a109a9ea67e7df503fc15da82bd03c850d96f95f734a74df3d3a1f4f77e32ef9",
+      "file": "cursors/usehoveractive_precise.png",
+      "sha256": "83c3f2b17b86ea3e72b93cc9b6536fa90cba17e289fd4f22c0f0139f5343ded0",
+      "operation": "Original pixels decoded to RGBA PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "source": "assets/ux/cursors/upscaled/usehoveractive_precise_colorblind.tga",
+      "wadHash": "76f8926e49b990b6",
+      "archive": "Game/DATA/FINAL/UI.wad.client",
+      "bytes": 12265,
+      "sha256Source": "c6d6e0d017b8ef48b713aecc5fce3120a64fdbd0adb014d6b41d61340773a389",
+      "file": "cursors/usehoveractive_precise_colorblind.png",
+      "sha256": "5e2b18f92a3da02ec9563a6e7ff005e5ec23d36a44a588f7d8eeadd60bb68793",
+      "operation": "Original pixels decoded to RGBA PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "source": "assets/ux/cursors/upscaled/hover_emotes_precise.tga",
+      "wadHash": "b72c1ec725d21ea5",
+      "archive": "Game/DATA/FINAL/UI.wad.client",
+      "bytes": 16585,
+      "sha256Source": "9ba31eea034697305b67963b4d7f6a39a2f5fa03682b6c17363ecfc5ddb59f6d",
+      "file": "cursors/hover_emotes_precise.png",
+      "sha256": "28d27eaa5a2b9ce0316777ae8d3c7b9b6cabd854ae2d0b370901eb92275da475",
+      "operation": "Original pixels decoded to RGBA PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "source": "assets/ux/cursors/upscaled/hover_ping_precise.tga",
+      "wadHash": "ef081c95f2a84580",
+      "archive": "Game/DATA/FINAL/UI.wad.client",
+      "bytes": 14959,
+      "sha256Source": "3a3287578a649b6a925f74b0c6ce90f834bf6bd32d81292760ba0842d04022fa",
+      "file": "cursors/hover_ping_precise.png",
+      "sha256": "e2aa5e18b812a30f466ddb71ccd84ef8be0f1ef7f87160b429fb5ef979e0e4a8",
+      "operation": "Original pixels decoded to RGBA PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "source": "assets/ux/cursors/upscaled/hover_enemy_precise.tga",
+      "wadHash": "6e58890014d6ac61",
+      "archive": "Game/DATA/FINAL/UI.wad.client",
+      "bytes": 10236,
+      "sha256Source": "24a6b4d70781334cbc37949dc1389da70de1cc3f0255e15b4558209c38a3e7e9",
+      "file": "cursors/hover_enemy_precise.png",
+      "sha256": "ad64919887553e86eecfd6881ea572faddcbeccd3b6be71c39ec2c3333cf873f",
+      "operation": "Original pixels decoded to RGBA PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "source": "assets/ux/cursors/upscaled/hover_enemy_precise_colorblind.tga",
+      "wadHash": "63deaec06704c32f",
+      "archive": "Game/DATA/FINAL/UI.wad.client",
+      "bytes": 9705,
+      "sha256Source": "ce29879030c80c49028ca92578b332cdf3677049023906ad4b48bae0060a8832",
+      "file": "cursors/hover_enemy_precise_colorblind.png",
+      "sha256": "f3ff963559bf1ee42b53d281b517f1ba9ee36c49ecb4ea19e33a58461de39f97",
+      "operation": "Original pixels decoded to RGBA PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "source": "assets/ux/cursors/upscaled/hover_enemychamponly_attack_precise.tga",
+      "wadHash": "a4b37b279c92d3ce",
+      "archive": "Game/DATA/FINAL/UI.wad.client",
+      "bytes": 14688,
+      "sha256Source": "084801b7d98ca13c1c0baa79e2e66340b06e6e5a847e624197a064f0101ba8da",
+      "file": "cursors/hover_enemychamponly_attack_precise.png",
+      "sha256": "195d1c1a25736df7705c5589bd212924384ac908b092ef67e828725bc077bc2d",
+      "operation": "Original pixels decoded to RGBA PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "source": "assets/ux/cursors/upscaled/target_precise.tga",
+      "wadHash": "1cf0db36eacdb772",
+      "archive": "Game/DATA/FINAL/UI.wad.client",
+      "bytes": 14444,
+      "sha256Source": "6fb14c5c7073f1b027bd70920dfe4a7ab75d59d59d0e1f3d633bf47a38e3f855",
+      "file": "cursors/target_precise.png",
+      "sha256": "0f4d28839d500246a96ea833fae2496462ba0510d92185a48b171ade7136332b",
+      "operation": "Original pixels decoded to RGBA PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "source": "assets/ux/cursors/upscaled/target_precise_colorblind.tga",
+      "wadHash": "f0c51e78b79b74d2",
+      "archive": "Game/DATA/FINAL/UI.wad.client",
+      "bytes": 14444,
+      "sha256Source": "6fb14c5c7073f1b027bd70920dfe4a7ab75d59d59d0e1f3d633bf47a38e3f855",
+      "file": "cursors/target_precise_colorblind.png",
+      "sha256": "0f4d28839d500246a96ea833fae2496462ba0510d92185a48b171ade7136332b",
+      "operation": "Original pixels decoded to RGBA PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "source": "assets/ux/cursors/upscaled/target_enemy_precise.tga",
+      "wadHash": "5b467f7f3455c986",
+      "archive": "Game/DATA/FINAL/UI.wad.client",
+      "bytes": 20738,
+      "sha256Source": "e6d04a8aae901a833b6bfc21d6a3fca9fd1266278b30727bf7f05b723a0d6525",
+      "file": "cursors/target_enemy_precise.png",
+      "sha256": "f9a1e46fdedc30acffc6e09e72fe1b5888205f6818fe3c042b2b46bd7f5d38a6",
+      "operation": "Original pixels decoded to RGBA PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "source": "assets/ux/cursors/upscaled/target_enemy_precise_colorblind.tga",
+      "wadHash": "4c2aa421b8e043e2",
+      "archive": "Game/DATA/FINAL/UI.wad.client",
+      "bytes": 21400,
+      "sha256Source": "dc99380304219ab0a48d050a090cdabf3cca292a1d89d573215496209dffa810",
+      "file": "cursors/target_enemy_precise_colorblind.png",
+      "sha256": "79e65b3b99a540abe81d40e976a613be14b9dafa2b257a0e79f66f15452c2b6e",
+      "operation": "Original pixels decoded to RGBA PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "source": "assets/ux/cursors/upscaled/target_ally_precise.tga",
+      "wadHash": "acc359f9b7d0da08",
+      "archive": "Game/DATA/FINAL/UI.wad.client",
+      "bytes": 18062,
+      "sha256Source": "6e98a83aaa0f601be1cf54151d537a1f2a911926695a54c4925279ca6a3418f9",
+      "file": "cursors/target_ally_precise.png",
+      "sha256": "39bde998ab915bb3a961b6989a22373a91d871a79da29f0a526ce85d1d13bfcc",
+      "operation": "Original pixels decoded to RGBA PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "source": "assets/ux/cursors/upscaled/usehovercooldown0_precise.tga",
+      "wadHash": "9cffb98300d4826e",
+      "archive": "Game/DATA/FINAL/UI.wad.client",
+      "bytes": 10162,
+      "sha256Source": "42dc94d678b77322192f010db03bcf9c3505ece40bceffe86d2010725918460e",
+      "file": "cursors/usehovercooldown0_precise.png",
+      "sha256": "a914a253d1c9d3f4211ba8a86a9004dd6a5643043b7f72decb64aa42ac68e2cc",
+      "operation": "Original pixels decoded to RGBA PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "source": "assets/ux/cursors/upscaled/usehovercooldown1_precise.tga",
+      "wadHash": "320e8eed54281cd2",
+      "archive": "Game/DATA/FINAL/UI.wad.client",
+      "bytes": 10508,
+      "sha256Source": "30323abcc57b4e6c4b76b4469c0adaefb835fb882bdb215fd1430211540d7778",
+      "file": "cursors/usehovercooldown1_precise.png",
+      "sha256": "cdfd6c9151280967d0ffae19cd05fb5351575c5863c532ff8343dd1c4bbe80d2",
+      "operation": "Original pixels decoded to RGBA PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "source": "assets/ux/cursors/upscaled/usehovercooldown2_precise.tga",
+      "wadHash": "21212fa575abf234",
+      "archive": "Game/DATA/FINAL/UI.wad.client",
+      "bytes": 10818,
+      "sha256Source": "b804e661841f927428ca60789e9ba3ca045dad84e68c9679dfdf79d3364fc0e9",
+      "file": "cursors/usehovercooldown2_precise.png",
+      "sha256": "7c4894fda1dc6baffa102ea7b60b7a7b8b7417de8ef3e041390535e8a0777731",
+      "operation": "Original pixels decoded to RGBA PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "source": "assets/ux/cursors/upscaled/usehovercooldown3_precise.tga",
+      "wadHash": "9ba3ea7edec75f63",
+      "archive": "Game/DATA/FINAL/UI.wad.client",
+      "bytes": 11047,
+      "sha256Source": "10e003a00dc0c35a85219b3684e6128305964feca183ea43842a5e4a9981e04c",
+      "file": "cursors/usehovercooldown3_precise.png",
+      "sha256": "12154ac2a03fbeb71a6ce03bd91fe4848d115a5172c2fac3d1baa248c131b0c1",
+      "operation": "Original pixels decoded to RGBA PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "source": "assets/ux/cursors/upscaled/usehovercooldown4_precise.tga",
+      "wadHash": "7d58d85cc2a54d91",
+      "archive": "Game/DATA/FINAL/UI.wad.client",
+      "bytes": 11313,
+      "sha256Source": "f114d13540dc055dea5981b58dc38fe9755dbd0182dd5e7e511894d3a1e9d40d",
+      "file": "cursors/usehovercooldown4_precise.png",
+      "sha256": "37f72583ffe8873862ebfdabcf496fab2e47299303436753e2410f75899b45aa",
+      "operation": "Original pixels decoded to RGBA PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "source": "assets/ux/cursors/upscaled/usehovercooldown5_precise.tga",
+      "wadHash": "d2559f61d5e06575",
+      "archive": "Game/DATA/FINAL/UI.wad.client",
+      "bytes": 11629,
+      "sha256Source": "6847526aa96a84362174886ffd9f82dd54d8bbe8c6eff198bd34f42fdff4a15d",
+      "file": "cursors/usehovercooldown5_precise.png",
+      "sha256": "101633504b7d18271903d1897d3740614f97fd948d8d0de5157505314a45c6a5",
+      "operation": "Original pixels decoded to RGBA PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "source": "assets/ux/cursors/upscaled/usehovercooldown6_precise.tga",
+      "wadHash": "265b02e32347e394",
+      "archive": "Game/DATA/FINAL/UI.wad.client",
+      "bytes": 12018,
+      "sha256Source": "6c60b67c65744a974ef2cbee0d908def40439244ca8b4d8cc3996cc1db879e9a",
+      "file": "cursors/usehovercooldown6_precise.png",
+      "sha256": "d777fb6bd67ac31b923afa7169434e88dfe878afa75a8f0b164b5facfa8baf87",
+      "operation": "Original pixels decoded to RGBA PNG",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "source": "data/shared/particles/movement_indicator4.scb",
+      "wadHash": "00f1e7cdf0680474",
+      "archive": "Game/DATA/FINAL/DATA.wad.client",
+      "sha256Source": "8007cde645927b238db4f320ba2fd5adaed7c63a026a30867196f84a9647b0ae",
+      "bytes": 93176,
+      "file": "click/movement_indicator4.glb",
+      "sha256": "ae28afa177dca5274cfaf0dcc615fcbd79b06449bcba4aaf881a073f4dc61be3",
+      "operation": "Original SCB triangle positions, UVs, vertex colors; generated flat normals; no recentering"
+    },
+    {
+      "source": "data/shared/particles/cursor_moveto.scb",
+      "wadHash": "4250c1ae77ddb6e2",
+      "archive": "Game/DATA/FINAL/DATA.wad.client",
+      "sha256Source": "78e5680ec533fb4bf252037b957660960d0886565d71ad12742b8900d8ead3dc",
+      "bytes": 11948,
+      "file": "click/cursor_moveto.glb",
+      "sha256": "0ed9e854a1deec7eb0eaf35e7765ac7eb8410472f6f856a457749015ab24cb2e",
+      "operation": "Original SCB triangle positions, UVs, vertex colors; generated flat normals; no recentering"
+    },
+    {
+      "source": "data/shared/particles/shockwavetrail.scb",
+      "wadHash": "ee9b2ef859b5805a",
+      "archive": "Game/DATA/FINAL/DATA.wad.client",
+      "sha256Source": "fe2b577ab1db5b3fa5e398bfb395c371326a5714ebda7c4cf38d0bbb2054caf4",
+      "bytes": 12436,
+      "file": "click/shockwavetrail.glb",
+      "sha256": "b8744658621bb3c73af91f9d0e5b39dbd9e3c5259c0c77112cbf280af104d12c",
+      "operation": "Original SCB triangle positions, UVs, vertex colors; generated flat normals; no recentering"
+    },
+    {
+      "source": "data/shared/particles/movement_indicator.dds",
+      "wadHash": "b1d7393dd8e58a93",
+      "archive": "Game/DATA/FINAL/DATA.wad.client",
+      "sha256Source": "646ebabccb89dd9312acb03df330aa466436d10c6dbf55964418b75eeb703c5a",
+      "bytes": 33511,
+      "file": "click/movement_indicator.png",
+      "sha256": "60c62d1e9d1d3ba14afdb4f8a98f47ea6189c53a5c3da23b298fe5e32c93c880",
+      "operation": "Original pixels decoded to RGBA PNG",
+      "width": 512,
+      "height": 512,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "source": "data/shared/particles/black.dds",
+      "wadHash": "0035abcb43fc9ca5",
+      "archive": "Game/DATA/FINAL/DATA.wad.client",
+      "sha256Source": "d1bc123e77bfb7e72f62388095a44fb8ae9f9f79fca5e0b54c00b7aaa16acffb",
+      "bytes": 70,
+      "file": "click/black.png",
+      "sha256": "dc5687b50f70cb95379bfced5a0eae768dd4382cd6b393ee77d65bbdd6373fbf",
+      "operation": "Original pixels decoded to RGBA PNG",
+      "width": 1,
+      "height": 1,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "data/shared/particles/line03.dds",
+      "wadHash": "06747c3709f2f92f",
+      "archive": "Game/DATA/FINAL/DATA.wad.client",
+      "sha256Source": "81c5783710771857db6cafa61b9ba6520772f1b211cc27a234307bfa40853604",
+      "bytes": 104,
+      "file": "click/line03.png",
+      "sha256": "73c4dbd365e0c46c5700113816f7bf7103ea90ecab58081765dce092a328f744",
+      "operation": "Original pixels decoded to RGBA PNG",
+      "width": 1,
+      "height": 128,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "data/shared/particles/color-movetogreen.dds",
+      "wadHash": "f5ad49d841dd3711",
+      "archive": "Game/DATA/FINAL/DATA.wad.client",
+      "sha256Source": "0bd445926a8b7efeadc239793bc966aa2ed360a6744a3c48e8bc0b7ca5474904",
+      "bytes": 172,
+      "file": "click/color-movetogreen.png",
+      "sha256": "e4e8396661c74d76e397e97ce817b2f874ad81aabda8f9ff55d2da0b319bb640",
+      "operation": "Original pixels decoded to RGBA PNG",
+      "width": 64,
+      "height": 4,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "data/particles/color-hold.dds",
+      "wadHash": "bcc08df0674ee05d",
+      "archive": "Game/DATA/FINAL/DATA.wad.client",
+      "sha256Source": "3860afa00c25245d4a8dd0893089b7ba67d2bb16b8ca83cb96103617932abdef",
+      "bytes": 79,
+      "file": "click/color-hold.png",
+      "sha256": "84595179392c2754adbac6c6f6e53be180854cea518afc2485d66a8942b5e37c",
+      "operation": "Original pixels decoded to RGBA PNG",
+      "width": 4,
+      "height": 4,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "source": "data/particles/movement_indicator_colorblind.dds",
+      "wadHash": "17a2acc442101bb9",
+      "archive": "Game/DATA/FINAL/DATA.wad.client",
+      "sha256Source": "273731f379813c63f085c3aadebfc4dd474ed6c954d6a499c8507ade358145d4",
+      "bytes": 40767,
+      "file": "click/movement_indicator_colorblind.png",
+      "sha256": "61d8d46157e68d4aefb54d5365d8503ae66e34c7820bcaae207a022e73d88001",
+      "operation": "Original pixels decoded to RGBA PNG",
+      "width": 512,
+      "height": 512,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "source": "data/particles/movement_indicator_red.dds",
+      "wadHash": "3c7ae3ebf99e7026",
+      "archive": "Game/DATA/FINAL/DATA.wad.client",
+      "sha256Source": "cd5c0fa98a097cfdc4defdb1a70c0749e41d356c5013669790560860dafc06e1",
+      "bytes": 35463,
+      "file": "click/movement_indicator_red.png",
+      "sha256": "ecd7f4f1fccd6d86d92bc088c20f526a7c51f6e0c8e28983c6d53e8d93a54256",
+      "operation": "Original pixels decoded to RGBA PNG",
+      "width": 512,
+      "height": 512,
+      "alphaRange": [
+        0,
+        255
+      ]
+    }
+  ],
+  "metadataSources": [
+    {
+      "source": "plugins/rcp-be-lol-game-data/global/default/v1/champion-summary.json",
+      "wadHash": "09364e80b15967d0",
+      "archive": "Plugins/rcp-be-lol-game-data/default-assets2.wad",
+      "bytes": 58347,
+      "sha256Source": "f0391cfa591951e727d254459f31167189a79159db0af9003584c267f2cb18e0"
+    },
+    {
+      "source": "clientstates/gameplay/ux/lol/lolminimap/uibase",
+      "wadHash": "0594b1f0033194a1",
+      "archive": "Game/DATA/FINAL/UI.wad.client",
+      "sha256Source": "f8a7d8317784f8c88c42afc5f989264dee86398a83a00e3fd526bd033a289a5e",
+      "bytes": 17334
+    },
+    {
+      "source": "ux/hud/globals",
+      "wadHash": "aba32b154dd30ab2",
+      "archive": "Game/DATA/FINAL/UI.wad.client",
+      "sha256Source": "af6512e90ea8152005eba13bb57dfcc9fb81302844242a2ec344131745b8b608",
+      "bytes": 43548
+    },
+    {
+      "source": "data/shared/particles/cursor_moveto.troybin",
+      "wadHash": "ecd46a23b15738c6",
+      "archive": "Game/DATA/FINAL/DATA.wad.client",
+      "bytes": 1655,
+      "sha256Source": "11b51ab1864266bcafab3a6468701588346ae1545cc565ee201d76595ab9e23e"
+    }
+  ],
+  "rosterReference": {
+    "url": "https://ddragon.leagueoflegends.com/cdn/16.21.1/data/en_US/champion.json",
+    "sha256": "7798228cb92447d19270f5d106559ba4f7f47a6ae3c37c9bdf6c2eda226a3306"
+  },
+  "originalOnly": true,
+  "championModelsIncluded": 0,
+  "limitations": [
+    "This pack does not mark unimplemented champions playable or include/download their models.",
+    "No original Beginner rank exists; no substitute emblem is supplied.",
+    "Original source pixels are retained. No recoloring, upscaling, generated artwork, or portrait masking applied."
+  ]
+}

@@ -25,7 +25,7 @@ for(const [logical,entry] of Object.entries(packs)){
   }
   for(const node of j.nodes??[])if(node.mesh!==undefined)assert(node.mesh<j.meshes.length,`Invalid mesh in ${logical}`);
 }
-const recipes=JSON.parse(fs.readFileSync(path.join(dist,'assets/vfx-original/runtime-recipes.json')));
+const recipes=JSON.parse(fs.readFileSync(path.resolve('source-assets/runtime-recipes.json')));
 for(const champ of Object.values(recipes.champions))for(const spell of Object.values(champ))for(const phase of Object.values(spell))for(const recipe of phase){
   emitters++;for(const p of [recipe.texture,recipe.mesh,...Object.values(recipe.shader??{}).map(s=>s?.texture)].filter(Boolean))assert(exists('assets/'+p),`Missing VFX asset: ${p}`);
 }

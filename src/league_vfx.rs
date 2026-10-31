@@ -162,7 +162,7 @@ fn rand(w: &mut World) -> f32 {
 }
 pub fn setup(w: &mut World) {
     let manifest: Manifest = serde_json::from_str(include_str!(
-        "../dist/assets/vfx-original/runtime-recipes.json"
+        "../source-assets/runtime-recipes.json"
     ))
     .expect("validated League recipes");
     let quad = w.resource_mut::<Assets<Mesh>>().add(Rectangle::new(1., 1.));
@@ -172,7 +172,7 @@ pub fn setup(w: &mut World) {
         materials: HashMap::new(),
         seed: 789131,
     };
-    for (champ, name) in ["Jinx", "Vi", "Ekko", "Caitlyn", "Jayce", "Viktor", "Yasuo", "Riven", "Ahri", "Nidalee", "Sylas", "Summoner"]
+    for (champ, name) in ["Jinx", "Vi", "Ekko", "Caitlyn", "Jayce", "Viktor", "Yasuo", "Riven", "Ahri", "Nidalee", "Sylas", "Summoner", "Lux", "Morgana", "Ashe"]
         .iter()
         .enumerate()
     {
@@ -426,7 +426,7 @@ pub fn stop_phase(w:&mut World,champ:usize,slot:usize,phase:&str,parent:Entity){
 }
 pub fn update(w: &mut World) {
     let g = w.resource::<crate::Game>();
-    if !matches!(g.mode, 0 | 1) {
+    if !matches!(g.mode, 0 | 1) || g.resume_remaining>0. {
         return;
     }
     let camera = g

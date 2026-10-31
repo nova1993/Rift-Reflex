@@ -1,0 +1,15 @@
+{
+  "checks": "JSON parsed; cooldowns match official snapshot; all referencedassets exist; Xerath multiply and Ahri overlays classified; no runtime/browser equivalence test",
+  "files": [
+    {
+      "file": "gameplay-gap-evidence.json",
+      "bytes": 21927,
+      "sha256": "7dbdecedb30efc45b768aa8894ec0fdd0fc47ade79c6fe488e0707e5736ceecc"
+    },
+    {
+      "file": "emitter-material-gap-evidence.json",
+      "bytes": 48392,
+      "sha256": "844827a535e7efb69ac9a03855e9ba1335878056119d6bd80e1a157fedce95b8"
+    }
+  ]
+}

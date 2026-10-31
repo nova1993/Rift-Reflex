@@ -1,6 +1,7 @@
 mod art;
 mod dodge;
 mod dodge_rules;
+mod challenge_rules;
 mod training;
 mod training_rules;
 mod environment;
@@ -54,6 +55,15 @@ struct Input {
     progression: bool,
     arena: usize,
     review_speed: Option<f32>,
+    camera_locked: bool,
+    camera_hold: bool,
+    camera_pan: [f32;2],
+    camera_point: Option<[f32;2]>,
+    run_mode: String,
+    tier: usize,
+    challenge_stage: usize,
+    earned_rank: usize,
+    seed: u32,
 }
 #[derive(Default, Deserialize)]
 #[serde(default)]
@@ -141,6 +151,8 @@ struct Game {
     stage: Option<Entity>,
     hero: Option<Model>,
     camera: Option<Entity>,
+    camera_focus: Vec3,
+    resume_remaining: f32,
     pos: Vec3,
     dir: Vec3,
     target: Option<Vec3>,
@@ -219,6 +231,8 @@ impl Default for Game {
             stage: None,
             hero: None,
             camera: None,
+            camera_focus: Vec3::ZERO,
+            resume_remaining: 0.,
             pos: Vec3::ZERO,
             dir: Vec3::NEG_Z,
             target: None,
@@ -335,7 +349,7 @@ fn main() {
                 })
                 .set(WindowPlugin {
                     primary_window: Some(Window {
-                        title: "Arcane Survivors".into(),
+                        title: "Rift Reflex".into(),
                         canvas: Some("#game".into()),
                         fit_canvas_to_parent: true,
                         prevent_default_event_handling: true,
@@ -345,12 +359,14 @@ fn main() {
                 }),
         )
         .add_plugins(MaterialPlugin::<vfx_material::VfxMaterial>::default())
+        .insert_resource(Time::<Fixed>::from_hz(60.))
+        .insert_resource(Time::<Virtual>::from_max_delta(std::time::Duration::from_millis(100)))
         .init_resource::<Game>()
         .add_systems(Startup, setup)
+        .add_systems(FixedUpdate, tick)
         .add_systems(
             Update,
             (
-                tick,
                 update_models,
                 vfx::update,
                 league_vfx::update,
@@ -455,7 +471,7 @@ fn reset(
     g.clock = clock;
     g.champ = champ.min(5);
     g.player = champ.min(10);
-    g.arena=arena.min(2);
+    g.arena=arena.min(1);
     rift::select(w,g.arena);
     training::preview(g);
     g.zone = zone.min(5);
@@ -486,6 +502,7 @@ fn reset(
     } else {
         art::arena(w, &a, g.zone)
     };
+    g.camera_focus=g.pos;
     g.stage = Some(stage);
     g.obstacles = obs;
     g.hero = Some(art::person(w, &a, g.champ, false, 0));
@@ -523,7 +540,7 @@ fn reset(
     }
 }
 fn tick(w: &mut World) {
-    let dt = w.resource::<Time>().delta_secs().min(0.05);
+    let dt = w.resource::<Time<Fixed>>().delta_secs();
     let a = w.resource::<Art>().clone();
     let mut g = w.remove_resource::<Game>().unwrap();
     g.clock += dt;
@@ -624,8 +641,10 @@ fn tick(w: &mut World) {
             if g.mobility.vi_charging {training::release_charge(w,&mut g,true);}
             if g.mode == 1 {
                 g.mode = 3;
+                g.target=None;g.path.clear();g.velocity=Vec3::ZERO;g.moving=false;
             } else if g.mode == 3 {
                 g.mode = 1;
+                g.resume_remaining=3.;
             }
         }
         "stop" => {
@@ -677,6 +696,7 @@ fn tick(w: &mut World) {
             w.insert_resource(g);
             return;
         }
+        if g.resume_remaining>0. {g.resume_remaining=(g.resume_remaining-dt).max(0.);update_camera(w,&mut g,&inp,dt);publish(w,&mut g);w.insert_resource(g);return;}
         g.time += dt;
         g.spawn -= dt;
         g.attack -= dt;
@@ -764,7 +784,7 @@ fn tick(w: &mut World) {
                 }
             }
         }
-        let locked = g.mobility.motion.is_some() || g.attack_windup.is_some() || (g.cast_timer > 0.18 && !g.cast_basic);
+        let locked = g.mobility.motion.is_some() || g.attack_windup.is_some() || (g.cast_timer > 0.18 && !g.cast_basic && !g.mobility.vi_charging);
         if locked {
             mv = Vec3::ZERO;
         }

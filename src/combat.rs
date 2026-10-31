@@ -824,7 +824,17 @@ fn update_camera(w: &mut World, g: &mut Game, inp: &Input, dt: f32) {
         let menu = g.mode == 0;
         let zoom = inp.zoom.clamp(5., 30.);
         let yaw = if g.drill.is_some() { dodge::CAMERA_YAW } else if menu { inp.yaw + 0.25 } else { inp.yaw };
-        let target = if g.drill.is_some() { dodge::center(g) + Vec3::Y*0.6 } else { g.pos + Vec3::Y * if menu { 1.2 } else { 0.7 } };
+        if g.drill.is_some(){
+            if inp.camera_locked || inp.camera_hold {g.camera_focus=g.pos;}
+            else {
+                if let Some(p)=inp.camera_point {g.camera_focus.x=p[0].clamp(-74.,73.);g.camera_focus.z=p[1].clamp(-74.,73.);}
+                let right=Vec3::new(yaw.cos(),0.,-yaw.sin());let up=Vec3::new(-yaw.sin(),0.,-yaw.cos());
+                g.camera_focus+=(right*inp.camera_pan[0]+up*inp.camera_pan[1])*dt;
+                g.camera_focus.x=g.camera_focus.x.clamp(-74.,73.);g.camera_focus.z=g.camera_focus.z.clamp(-74.,73.);
+                if let Some(nav)=&g.nav{g.camera_focus.y=nav.height(g.camera_focus);}
+            }
+        }
+        let target=if g.drill.is_some(){g.camera_focus+Vec3::Y*0.6}else{g.pos+Vec3::Y*1.2};
         let pitch = if menu {
             (inp.pitch - 0.36).clamp(0.08, 1.1)
         } else {
@@ -906,6 +916,6 @@ fn publish(w: &World, g: &mut Game) {
         .find(|e| e.boss)
         .map(|e| json!({"hp":e.hp.max(0.),"max":e.max}));
     let s = g.stats;
-    send_state(&json!({"drill":dodge::state(g),"mobility":training::state(g),"expedition":g.expedition,"explored":g.explored,"bonuses":g.bonuses,"mode":(["menu","play","upgrade","paused","dead","win"][g.mode as usize]),"champ":g.player,"zone":g.zone,"build":g.build,"time":g.time,"duration":g.duration,"hp":g.hp,"maxhp":s.hp,"mana":g.mana,"shield":g.shield,"level":g.level,"xp":g.xp,"need":g.need(),"kills":g.kills,"gold":g.gold,"ranks":g.rank,"cooldowns":g.cd,"items":g.inventory,"choices":g.choices,"stats":{"ad":s.ad,"ap":s.ap,"armor":s.armor,"mr":s.mr,"haste":s.haste,"crit":s.crit,"lethality":s.lethality,"speed":s.speed},"pos":[g.pos.x,g.pos.z],"enemies":enemies,"bars":bars,"numbers":nums,"boss":boss,"rocket":g.rocket,"hammer":g.hammer,"message":g.message,"events":g.events,"modelReady":g.model_ready && training::effects_ready(w,g) && (g.zone!=5 || rift::ready(w))}).to_string());
+    send_state(&json!({"moveTarget":g.target.map(|t|[t.x,t.z]),"camera":[g.camera_focus.x,g.camera_focus.z],"resume":g.resume_remaining,"drill":dodge::state(g),"mobility":training::state(g),"expedition":g.expedition,"explored":g.explored,"bonuses":g.bonuses,"mode":(["menu","play","upgrade","paused","dead","win"][g.mode as usize]),"champ":g.player,"zone":g.zone,"build":g.build,"time":g.time,"duration":g.duration,"hp":g.hp,"maxhp":s.hp,"mana":g.mana,"shield":g.shield,"level":g.level,"xp":g.xp,"need":g.need(),"kills":g.kills,"gold":g.gold,"ranks":g.rank,"cooldowns":g.cd,"items":g.inventory,"choices":g.choices,"stats":{"ad":s.ad,"ap":s.ap,"armor":s.armor,"mr":s.mr,"haste":s.haste,"crit":s.crit,"lethality":s.lethality,"speed":s.speed},"pos":[g.pos.x,g.pos.z],"enemies":enemies,"bars":bars,"numbers":nums,"boss":boss,"rocket":g.rocket,"hammer":g.hammer,"message":g.message,"events":g.events,"trainingReady":g.model_ready&&training::effects_ready(w,g)&&dodge::ready(w)&&rift::ready(w),"modelReady":g.model_ready && training::effects_ready(w,g) && (g.zone!=5 || rift::ready(w))}).to_string());
     g.events.clear();
 }

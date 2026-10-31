@@ -1,0 +1,342 @@
+{
+  "source": "data/shared/particles/cursor_moveto.troybin",
+  "sourceType": "Original installed legacy Troy effect",
+  "durationSeconds": 0.4,
+  "ringDurationSeconds": 0.2,
+  "meshes": [
+    {
+      "file": "click/movement_indicator4.glb",
+      "source": "data/shared/particles/movement_indicator4.scb",
+      "meshLabel": "Mesh0/Primitive0",
+      "vertices": 1920,
+      "triangles": 640,
+      "originalVersion": [
+        2,
+        2
+      ],
+      "bounds": {
+        "min": [
+          -23.606300354003906,
+          -1.257699966430664,
+          -23.606300354003906
+        ],
+        "max": [
+          23.606300354003906,
+          27.73780059814453,
+          23.606300354003906
+        ]
+      },
+      "sourceName": "movement_indicator4",
+      "hasVertexColors": true,
+      "note": "Original positions/UVs/colors and triangle geometry, generated flat normals. Use the emitter texture/material and scale. No coordinate recentering."
+    },
+    {
+      "file": "click/cursor_moveto.glb",
+      "source": "data/shared/particles/cursor_moveto.scb",
+      "meshLabel": "Mesh0/Primitive0",
+      "vertices": 228,
+      "triangles": 76,
+      "originalVersion": [
+        3,
+        2
+      ],
+      "bounds": {
+        "min": [
+          -11.394399642944336,
+          -1.257699966430664,
+          2.2314999103546143
+        ],
+        "max": [
+          11.394399642944336,
+          27.73780059814453,
+          23.606300354003906
+        ]
+      },
+      "sourceName": "",
+      "hasVertexColors": true,
+      "note": "Original positions/UVs/colors and triangle geometry, generated flat normals. Use the emitter texture/material and scale. No coordinate recentering."
+    },
+    {
+      "file": "click/shockwavetrail.glb",
+      "source": "data/shared/particles/shockwavetrail.scb",
+      "meshLabel": "Mesh0/Primitive0",
+      "vertices": 240,
+      "triangles": 80,
+      "originalVersion": [
+        2,
+        2
+      ],
+      "bounds": {
+        "min": [
+          -8.0,
+          0.0,
+          -8.0
+        ],
+        "max": [
+          8.0,
+          0.0,
+          8.0
+        ]
+      },
+      "sourceName": "shockwavetrail",
+      "hasVertexColors": true,
+      "note": "Original positions/UVs/colors and triangle geometry, generated flat normals. Use the emitter texture/material and scale. No coordinate recentering."
+    }
+  ],
+  "textures": {
+    "data/shared/particles/movement_indicator.dds": "click/movement_indicator.png",
+    "data/shared/particles/black.dds": "click/black.png",
+    "data/shared/particles/line03.dds": "click/line03.png",
+    "data/shared/particles/color-movetogreen.dds": "click/color-movetogreen.png",
+    "data/particles/color-hold.dds": "click/color-hold.png",
+    "data/particles/movement_indicator_colorblind.dds": "click/movement_indicator_colorblind.png",
+    "data/particles/movement_indicator_red.dds": "click/movement_indicator_red.png"
+  },
+  "primary": {
+    "mesh": "click/movement_indicator4.glb",
+    "texture": "click/movement_indicator.png",
+    "scale": [
+      2,
+      2,
+      2
+    ],
+    "uvOffset": [
+      0,
+      -0.5
+    ],
+    "uvScroll": [
+      0,
+      -2
+    ],
+    "durationSeconds": 0.4,
+    "blend": "alpha"
+  },
+  "circle": {
+    "mesh": "click/shockwavetrail.glb",
+    "texture": "click/line03.png",
+    "colorLookup": "click/color-movetogreen.png",
+    "scale": [
+      15,
+      15,
+      15
+    ],
+    "durationSeconds": 0.2,
+    "blend": "additive"
+  },
+  "units": "Original League coordinates. Apply the same .01 world conversion as maps. Mesh birth scale is dimensionless. Time is seconds.",
+  "parameters": {
+    "System": {
+      "GroupPart5": "cursor_shadow4",
+      "assetmap1": "colorblind, DATA/Shared/Particles/movement_indicator.DDS, DATA/Particles/movement_indicator_colorblind.DDS",
+      "GroupPart4": "cursor_shadow3",
+      "GroupPart1": "cursor",
+      "GroupPart2": "cursor_shadow1",
+      "GroupPart1Type": "Simple",
+      "GroupPart6": "circle",
+      "SimulateEveryFrame": true,
+      "GroupPart3": "cursor_shadow2"
+    },
+    "cursor": {
+      "p-frameRate": false,
+      "e-rgba": "255 255 255 255",
+      "p-bindtoemitter": false,
+      "p-offset": "0 0 0",
+      "p-type": 3,
+      "single-particle": true,
+      "p-numframes": true,
+      "e-life": true,
+      "p-quadrot": "0 0 0",
+      "p-scale": "2 2 2",
+      "e-uvoffset": "0 -0.5",
+      "p-shadow": false,
+      "rendermode": true,
+      "p-simpleorient": true,
+      "p-framerate": false,
+      "p-meshtex": "DATA/Shared/Particles/movement_indicator.DDS",
+      "e-linger": false,
+      "p-mesh": "DATA/Shared/Particles/movement_indicator4.SCB",
+      "e-local-orient": false,
+      "p-texture": "DATA/Shared/Particles/movement_indicator.DDS",
+      "p-texdiv": "1 1",
+      "e-rate": true,
+      "p-startframe": false,
+      "p-uvscroll-rgb": "0 -2",
+      "p-life": 0.4,
+      "p-rgba": "DATA/Particles/color-hold.dds"
+    },
+    "cursor_shadow1": {
+      "p-frameRate": false,
+      "p-xscale2": "1 0.7 0 0",
+      "e-rgba": "255 255 255 255",
+      "p-bindtoemitter": false,
+      "p-offset": "50 0 0",
+      "p-type": 3,
+      "single-particle": true,
+      "p-numframes": true,
+      "e-life": true,
+      "p-quadrot": "50 90 0",
+      "p-scale": "1.5 1 2",
+      "e-uvoffset": "0 -0.5",
+      "p-shadow": true,
+      "p-xscale1": "0 1 1 1",
+      "rendermode": false,
+      "p-framerate": false,
+      "p-drag": "3.5 0 3.5",
+      "p-meshtex": "DATA/Shared/Particles/Black.DDS",
+      "e-linger": false,
+      "p-mesh": "DATA/Shared/Particles/cursor_moveto.scb",
+      "e-local-orient": false,
+      "p-texdiv": "1 1",
+      "p-rotvel": "-180 0 0",
+      "e-rate": true,
+      "p-startframe": false,
+      "p-vel": "-200 0 0",
+      "p-life": 0.4,
+      "p-rgba": "DATA/Particles/color-hold.dds",
+      "p-postoffset": "-25 50 0"
+    },
+    "cursor_shadow2": {
+      "p-frameRate": false,
+      "p-xscale2": "1 0.7 0 0",
+      "e-rgba": "255 255 255 255",
+      "p-bindtoemitter": false,
+      "p-offset": "50 0 0",
+      "p-type": 3,
+      "single-particle": true,
+      "p-numframes": true,
+      "e-life": true,
+      "p-quadrot": "50 180 0",
+      "p-scale": "1.5 1 2",
+      "e-uvoffset": "0 -0.5",
+      "p-shadow": true,
+      "p-xscale1": "0 1 1 1",
+      "rendermode": false,
+      "p-framerate": false,
+      "p-drag": "3.5 0 3.5",
+      "p-meshtex": "DATA/Shared/Particles/Black.DDS",
+      "e-linger": false,
+      "p-mesh": "DATA/Shared/Particles/cursor_moveto.scb",
+      "e-local-orient": false,
+      "p-texdiv": "1 1",
+      "p-rotvel": "-180 0 0",
+      "e-rate": true,
+      "p-startframe": false,
+      "p-vel": "-200 0 0",
+      "p-life": 0.4,
+      "e-rotation1": 90,
+      "p-rgba": "DATA/Particles/color-hold.dds",
+      "p-postoffset": "-25 50 0"
+    },
+    "cursor_shadow3": {
+      "p-frameRate": false,
+      "p-xscale2": "1 0.7 0 0",
+      "e-rgba": "255 255 255 255",
+      "p-bindtoemitter": false,
+      "p-offset": "50 0 0",
+      "p-type": 3,
+      "single-particle": true,
+      "p-numframes": true,
+      "e-life": true,
+      "p-quadrot": "50 -90 0",
+      "p-scale": "1.5 1 2",
+      "e-uvoffset": "0 -0.5",
+      "p-shadow": true,
+      "p-xscale1": "0 1 1 1",
+      "rendermode": false,
+      "p-framerate": false,
+      "p-drag": "3.5 0 3.5",
+      "p-meshtex": "DATA/Shared/Particles/Black.DDS",
+      "e-linger": false,
+      "p-mesh": "DATA/Shared/Particles/cursor_moveto.scb",
+      "e-local-orient": false,
+      "p-texdiv": "1 1",
+      "p-rotvel": "-180 0 0",
+      "e-rate": true,
+      "p-startframe": false,
+      "p-vel": "-200 0 0",
+      "p-life": 0.4,
+      "e-rotation1": 180,
+      "p-rgba": "DATA/Particles/color-hold.dds",
+      "p-postoffset": "-25 50 0"
+    },
+    "cursor_shadow4": {
+      "p-frameRate": false,
+      "p-xscale2": "1 0.7 0 0",
+      "e-rgba": "255 255 255 255",
+      "p-bindtoemitter": false,
+      "p-offset": "50 0 0",
+      "p-type": 3,
+      "single-particle": true,
+      "p-numframes": true,
+      "e-life": true,
+      "p-quadrot": "50 0 0",
+      "p-scale": "1.5 1 2",
+      "e-uvoffset": "0 -0.5",
+      "p-shadow": true,
+      "p-xscale1": "0 1 1 1",
+      "rendermode": false,
+      "p-framerate": false,
+      "p-drag": "3.5 0 3.5",
+      "p-meshtex": "DATA/Shared/Particles/Black.DDS",
+      "e-linger": false,
+      "p-mesh": "DATA/Shared/Particles/cursor_moveto.scb",
+      "e-local-orient": false,
+      "p-texdiv": "1 1",
+      "p-rotvel": "-200 0 0",
+      "e-rate": true,
+      "p-startframe": false,
+      "p-vel": "-180 0 0",
+      "p-life": 0.4,
+      "e-rotation1": 270,
+      "p-rgba": "DATA/Particles/color-hold.dds",
+      "p-postoffset": "-25 50 0"
+    },
+    "circle": {
+      "p-frameRate": false,
+      "p-bindtoemitter": false,
+      "p-offset": "0 0 0",
+      "p-type": 3,
+      "single-particle": true,
+      "p-numframes": true,
+      "e-life": true,
+      "p-quadrot": "0 1 0",
+      "p-scale": "15 15 15",
+      "e-uvoffset": "1 0",
+      "uniformscale": true,
+      "rendermode": false,
+      "p-simpleorient": true,
+      "p-framerate": false,
+      "p-meshtex": "DATA/Shared/Particles/line03.dds",
+      "e-linger": false,
+      "p-rotvelYP1": "0 -60",
+      "p-rotvelYP2": "1 60",
+      "p-mesh": "DATA/Shared/Particles/shockwavetrail.SCB",
+      "e-local-orient": false,
+      "p-texdiv": "1 1",
+      "p-rotvel": "0 1 0",
+      "e-rate": true,
+      "p-startframe": false,
+      "p-colortype": "1 0",
+      "p-uvscroll-rgb": "0 -4",
+      "p-life": 0.2,
+      "e-uvoffsetXP1": "0 0",
+      "teamcolor-correction": true,
+      "p-rgba": "DATA/Shared/Particles/color-movetogreen.dds",
+      "e-uvoffsetXP2": "1 0.4",
+      "p-colorscale": "1 1"
+    },
+    "__unresolved": {
+      "382690901": true,
+      "2818750467": true,
+      "3038661314": true,
+      "3258572161": true,
+      "3478483008": true
+    }
+  },
+  "limitations": [
+    "Original legacy effect assets and decoded parameters; in-game render parity has not been verified.",
+    "Five unresolved legacy Troy field hashes remain preserved in parameters.__unresolved.",
+    "The raw GLBs are mesh-only; assign emitter texture and blend mode. Primary uses scrolling UVs, not a sprite atlas.",
+    "Four original shadow emitters and the circle are defined in parameters; do not replace with a generated green cross."
+  ]
+}

@@ -1,0 +1,361 @@
+{
+  "missingAssetReferences": [],
+  "models": {
+    "Ezreal": {
+      "gzipBytes": 753081,
+      "clips": 3
+    },
+    "Xerath": {
+      "gzipBytes": 1384539,
+      "clips": 3
+    },
+    "Ahri": {
+      "gzipBytes": 3679249,
+      "clips": 9
+    },
+    "Blitzcrank": {
+      "gzipBytes": 395467,
+      "clips": 3
+    },
+    "Thresh": {
+      "gzipBytes": 1178472,
+      "clips": 8
+    },
+    "Velkoz": {
+      "gzipBytes": 1116225,
+      "clips": 3
+    }
+  },
+  "modelGzipBytes": 8507033,
+  "audioEvents": 35,
+  "audioBytes": 5418000,
+  "audioMissing": [],
+  "audioDecodeFailures": [],
+  "primitiveRequirements": [
+    {
+      "champion": "Ezreal",
+      "slot": "Q",
+      "phase": "impact",
+      "emitter": "Ray_Longer_AoE_lines",
+      "requires": [
+        "requiresRayEndpoints"
+      ]
+    },
+    {
+      "champion": "Blitzcrank",
+      "slot": "Q",
+      "phase": "missile",
+      "emitter": "cable",
+      "requires": [
+        "requiresBeamEndpoints"
+      ]
+    },
+    {
+      "champion": "Blitzcrank",
+      "slot": "Q",
+      "phase": "return",
+      "emitter": "cable",
+      "requires": [
+        "requiresBeamEndpoints"
+      ]
+    },
+    {
+      "champion": "Blitzcrank",
+      "slot": "Q",
+      "phase": "return",
+      "emitter": "SolidBeams",
+      "requires": [
+        "requiresRayEndpoints"
+      ]
+    },
+    {
+      "champion": "Blitzcrank",
+      "slot": "Q",
+      "phase": "hand",
+      "emitter": "cable",
+      "requires": [
+        "requiresBeamEndpoints"
+      ]
+    },
+    {
+      "champion": "Thresh",
+      "slot": "Q",
+      "phase": "missile",
+      "emitter": "chain",
+      "requires": [
+        "requiresBeamEndpoints"
+      ]
+    },
+    {
+      "champion": "Thresh",
+      "slot": "Q",
+      "phase": "missile",
+      "emitter": "chain_beam",
+      "requires": [
+        "requiresBeamEndpoints"
+      ]
+    },
+    {
+      "champion": "Thresh",
+      "slot": "Q",
+      "phase": "pull",
+      "emitter": "chain_beam",
+      "requires": [
+        "requiresBeamEndpoints"
+      ]
+    },
+    {
+      "champion": "Thresh",
+      "slot": "Q",
+      "phase": "pull",
+      "emitter": "chain_beam_pull",
+      "requires": [
+        "requiresBeamEndpoints"
+      ]
+    },
+    {
+      "champion": "Thresh",
+      "slot": "Q",
+      "phase": "pull",
+      "emitter": "chain1",
+      "requires": [
+        "requiresBeamEndpoints"
+      ]
+    },
+    {
+      "champion": "Thresh",
+      "slot": "Q",
+      "phase": "pull",
+      "emitter": "meshbeam",
+      "requires": [
+        "requiresBeamEndpoints"
+      ]
+    },
+    {
+      "champion": "Thresh",
+      "slot": "Q",
+      "phase": "pull",
+      "emitter": "flash",
+      "requires": [
+        "requiresBeamEndpoints"
+      ]
+    },
+    {
+      "champion": "Thresh",
+      "slot": "Q",
+      "phase": "pull",
+      "emitter": "meshbeam2",
+      "requires": [
+        "requiresBeamEndpoints"
+      ]
+    },
+    {
+      "champion": "Thresh",
+      "slot": "Q",
+      "phase": "pull",
+      "emitter": "meshbeam3",
+      "requires": [
+        "requiresBeamEndpoints"
+      ]
+    },
+    {
+      "champion": "Thresh",
+      "slot": "Q",
+      "phase": "break",
+      "emitter": "OuterBeamHalf_",
+      "requires": [
+        "requiresBeamEndpoints"
+      ]
+    },
+    {
+      "champion": "Thresh",
+      "slot": "Q",
+      "phase": "break",
+      "emitter": "OuterBeamHalf_1",
+      "requires": [
+        "requiresBeamEndpoints"
+      ]
+    },
+    {
+      "champion": "Thresh",
+      "slot": "Q",
+      "phase": "break",
+      "emitter": "OuterBeamHalf_2",
+      "requires": [
+        "requiresBeamEndpoints"
+      ]
+    },
+    {
+      "champion": "Thresh",
+      "slot": "Q",
+      "phase": "break",
+      "emitter": "OuterBeamHalf_3",
+      "requires": [
+        "requiresBeamEndpoints"
+      ]
+    },
+    {
+      "champion": "Thresh",
+      "slot": "Q",
+      "phase": "break",
+      "emitter": "warning_beam",
+      "requires": [
+        "requiresBeamEndpoints"
+      ]
+    },
+    {
+      "champion": "Thresh",
+      "slot": "Q",
+      "phase": "break",
+      "emitter": "flash",
+      "requires": [
+        "requiresBeamEndpoints"
+      ]
+    },
+    {
+      "champion": "Thresh",
+      "slot": "Q",
+      "phase": "break",
+      "emitter": "flash1",
+      "requires": [
+        "requiresBeamEndpoints"
+      ]
+    },
+    {
+      "champion": "Thresh",
+      "slot": "Q",
+      "phase": "break",
+      "emitter": "flash2",
+      "requires": [
+        "requiresBeamEndpoints"
+      ]
+    },
+    {
+      "champion": "Thresh",
+      "slot": "Q",
+      "phase": "impact",
+      "emitter": "Avatar",
+      "requires": [
+        "requiresOwnerSkinnedMesh"
+      ]
+    },
+    {
+      "champion": "Thresh",
+      "slot": "Q",
+      "phase": "impact",
+      "emitter": "Avatar1",
+      "requires": [
+        "requiresOwnerSkinnedMesh"
+      ]
+    },
+    {
+      "champion": "Ahri",
+      "slot": "E",
+      "phase": "cast",
+      "emitter": "Avatar1",
+      "requires": [
+        "requiresOwnerSkinnedMesh"
+      ]
+    },
+    {
+      "champion": "Ahri",
+      "slot": "E",
+      "phase": "field",
+      "emitter": "Avatar",
+      "requires": [
+        "requiresOwnerSkinnedMesh"
+      ]
+    },
+    {
+      "champion": "Xerath",
+      "slot": "E",
+      "phase": "impact",
+      "emitter": "LightningLinger",
+      "requires": [
+        "requiresRayEndpoints"
+      ]
+    },
+    {
+      "champion": "Xerath",
+      "slot": "E",
+      "phase": "explosion",
+      "emitter": "Lightning",
+      "requires": [
+        "requiresRayEndpoints"
+      ]
+    },
+    {
+      "champion": "Xerath",
+      "slot": "E",
+      "phase": "explosion",
+      "emitter": "LightningLinger",
+      "requires": [
+        "requiresRayEndpoints"
+      ]
+    },
+    {
+      "champion": "Velkoz",
+      "slot": "Q",
+      "phase": "missile",
+      "emitter": "Orbit_purple",
+      "requires": [
+        "childSystems"
+      ]
+    },
+    {
+      "champion": "Velkoz",
+      "slot": "Q",
+      "phase": "missile",
+      "emitter": "Orbit_blue",
+      "requires": [
+        "childSystems"
+      ]
+    },
+    {
+      "champion": "Velkoz",
+      "slot": "Q",
+      "phase": "missile",
+      "emitter": "Distort_PINCH",
+      "requires": [
+        "requiresDistortion"
+      ]
+    },
+    {
+      "champion": "Velkoz",
+      "slot": "Q",
+      "phase": "impact",
+      "emitter": "clone",
+      "requires": [
+        "requiresOwnerSkinnedMesh"
+      ]
+    },
+    {
+      "champion": "Velkoz",
+      "slot": "Q",
+      "phase": "split",
+      "emitter": "Light",
+      "requires": [
+        "requiresPlanarProjection"
+      ]
+    },
+    {
+      "champion": "Velkoz",
+      "slot": "Q",
+      "phase": "splitImplosion",
+      "emitter": "implode",
+      "requires": [
+        "requiresRayEndpoints"
+      ]
+    },
+    {
+      "champion": "Velkoz",
+      "slot": "Q",
+      "phase": "splitImplosion",
+      "emitter": "distort",
+      "requires": [
+        "requiresDistortion"
+      ]
+    }
+  ],
+  "browserAndLiveClientComparisonVerified": false
+}

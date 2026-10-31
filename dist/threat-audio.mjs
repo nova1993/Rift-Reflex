@@ -1,0 +1,20 @@
+const SPELLS=['jinx-w','caitlyn-q','jayce-q','jinx-r','lux-q','morgana-q','ashe-r'];
+export class OriginalAudio {
+ constructor(){this.context=null;this.buffers=new Map();this.voices=new Map();this.volume={};this.loading=null;this.serial=0;}
+ async unlock(){
+  this.context ||= new AudioContext();await this.context.resume();
+  if(this.buffers.size===23)return;
+  this.loading ||= Promise.all([...SPELLS.flatMap(n=>['cast','travel','impact'].map(p=>n+'-'+p)),'sion-r-warning','briar-r-warning'].map(async name=>{const r=await fetch('assets/threat-audio/'+name+'.wav');if(!r.ok)throw Error('Original sound unavailable: '+name);const audio=await this.context.decodeAudioData(await r.arrayBuffer());this.buffers.set(name,audio);})).catch(e=>{this.loading=null;throw e;});
+  await this.loading;
+ }
+ play(name,id){
+  if(!this.context||this.context.state!=='running'||!this.buffers.has(name))return;
+  const key=id??'one-'+this.serial++;this.stop(key);
+  if(this.voices.size>=12)this.stop(this.voices.keys().next().value);
+  const source=this.context.createBufferSource(),gain=this.context.createGain();source.buffer=this.buffers.get(name);source.loop=name==='jinx-r-travel';if(source.loop){source.loopStart=0;source.loopEnd=source.buffer.duration;}
+  gain.gain.value=(this.volume.master??0.75)*(name.includes('warning')?(this.volume.voices??0.8):(this.volume.effects??0.7));source.connect(gain);gain.connect(this.context.destination);this.voices.set(key,{source,gain});source.onended=()=>{if(this.voices.get(key)?.source===source)this.voices.delete(key);source.disconnect();gain.disconnect();};source.start();
+ }
+ stop(id){const v=this.voices.get(id);if(v){this.voices.delete(id);try{v.source.stop();}catch{}v.source.disconnect();v.gain.disconnect();}}
+ stopAll(){for(const id of [...this.voices.keys()])this.stop(id);}
+ event(event){let m;if((m=/^spell([0-6])$/.exec(event)))this.play(SPELLS[+m[1]]+'-cast');else if((m=/^travel([0-6]):(\d+)$/.exec(event)))this.play(SPELLS[+m[1]]+'-travel',m[2]);else if((m=/^impact([0-6]):(\d+)$/.exec(event))){this.stop(m[2]);this.play(SPELLS[+m[1]]+'-impact');}else if((m=/^stop:(\d+)$/.exec(event)))this.stop(m[1]);}
+}

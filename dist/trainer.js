@@ -1,3 +1,7 @@
+import {createDiagnostics} from './diagnostics.mjs';
+const diagnostics=createDiagnostics();
+import { mountTrainer } from "./trainer-shell.mjs";
+import { OriginalAudio } from "./threat-audio.mjs";
 import { installAssetPacks } from "./asset-packs.mjs";
 import { cleanTrainingSave } from "./trainer-save.mjs";
 const $ = (s) => document.querySelector(s),
@@ -45,9 +49,9 @@ const PATTERNS = [
   },
   {
     name: "Mixed skillshots",
-    sub: "JINX · CAITLYN · JAYCE",
+    sub: "JINX · CAITLYN · JAYCE · LUX · MORGANA · ASHE",
     icon: "◇",
-    text: "React to four different missiles, widths and windups.",
+    text: "Read seven original spell families with committed aim.",
   },
   {
     name: "Crossfire",
@@ -69,6 +73,8 @@ try {
 } catch {
   saved = cleanTrainingSave({});
 }
+let features;
+const originalAudio=new OriginalAudio();
 let champions = {},
   state = null,
   ready = false,
@@ -139,7 +145,7 @@ window.arcaneInput = () => {
     rightHeld &&
     state?.mode === "play" &&
     !modalType &&
-    performance.now() - lastSteer > 75
+    performance.now() - lastSteer > (features?.profile.settings.steerMs||75)
   ) {
     target = aim;
     lastSteer = performance.now();
@@ -175,10 +181,11 @@ window.arcaneInput = () => {
     auto: false,
     quality: saved.quality,
     aspect: innerWidth / innerHeight,
+    ...(features?.input(keys)||{}),
     ...command,
   };
   target = null;
-  return JSON.stringify(value);
+  diagnostics.input(value,state?.time||0);return JSON.stringify(value);
 };
 function renderMenu() {
   if (!champions.Jinx) return;
@@ -216,7 +223,7 @@ function renderMenu() {
     "Red guides · spaced casts",
     "No guides · cast animation + sound",
     "No guides · crossfire + predictive aim",
-    "No guides · fake casts + maximum pressure",
+    "No guides · maximum pressure",
   ][saved.difficulty];
   $("#builds").innerHTML = DIFFICULTIES.map(
     (n, i) =>
@@ -229,7 +236,7 @@ function renderMenu() {
   $("#zoneIntel").innerHTML =
     `<div class="intel"><b>THE DRILL</b><p>${PATTERNS[saved.pattern].text}</p><b>${esc(MAPS[saved.arena])}</b><p>Stages become harder every 10 seconds. Five hits end the round. ${saved.champ === 10 ? "Build Q on minions, chain E through fresh targets, block missiles with W." : "Aim your mobility spells with the cursor."}</p></div>`;
   $("#startBtn").innerHTML = "START TRAINING <span>→</span>";
-  $("#startBtn").disabled = !ready || !state?.modelReady;
+  $("#startBtn").disabled = !ready || !state?.trainingReady;
   $("#duration").value = String(saved.duration);
   $("#arena").value = String(saved.arena);
   $("#championLevel").innerHTML = Array.from(
@@ -239,6 +246,7 @@ function renderMenu() {
   ).join("");
   $("#progression").checked = saved.progression;
   save();
+  features?.render();
 }
 function prepareHUD() {
   const c = champions[NAMES[state.champ]];
@@ -272,7 +280,7 @@ function prepareHUD() {
           '">' +
           img(i === 4 ? "SummonerHaste.png" : "SummonerFlash.png") +
           '<div class="cooldown" hidden></div><kbd>' +
-          "DF"[i - 4] +
+          (features?.profile.settings.swap ? "FD" : "DF")[i - 4] +
           "</kbd></button>",
       )
       .join("");
@@ -288,19 +296,15 @@ function updateHUD() {
   const d = state.drill;
   if (!d) return;
   $("#kills").textContent = d.score;
-  $("#timer").textContent = time(Math.max(0, state.duration - state.time));
-  $("#hpText").textContent = `${5 - d.hits} / 5 HITS REMAINING`;
-  $("#hpFill").style.width = `${(5 - d.hits) * 20}%`;
+  $("#timer").textContent = time(Math.max(0,d.remaining));
+  $("#hpText").textContent = `${d.hits} / ${d.hitLimit} HITS · FAIL ON ${d.hitLimit+1}`;
+  $("#hpFill").style.width = `${Math.max(0,100-d.hits/d.hitLimit*100)}%`;
   $("#manaText").textContent = `${accuracy(d)}% DODGE RATE`;
   $("#manaFill").style.width = accuracy(d) + "%";
   $("#xpFill").style.width =
     Math.min(100, (state.time / state.duration) * 100) + "%";
   $("#bossCountdown").textContent =
-    "STAGE " +
-    d.stage +
-    " / 18 · " +
-    DIFFICULTIES[d.difficulty] +
-    (d.guides ? " · GUIDES ON" : " · NO GUIDES");
+    (d.runMode==="practice" ? "ASSISTED PRACTICE" : d.tierName.toUpperCase()+" · STAGE "+(d.challengeStage+1)+" / 3") + (d.guides?" · GUIDES ON":"");
   $("#champStats").innerHTML =
     `<span>MOVE SPEED <b>${Math.round(state.stats.speed * 100)}</b></span><span>DODGED <b>${d.dodged}</b></span><span>STREAK <b>${d.streak}</b></span><span>BEST <b>${d.best}</b></span>`;
   $("#questTracker").innerHTML =
@@ -321,9 +325,10 @@ function updateHUD() {
         m.window > 0) ||
       (state.champ === 9 && i === 2 && m.sylasRecast && m.window > 0);
     if (recast) remaining = m.recast;
+    if(state.champ===1&&i===0&&m.viCharging)remaining=0;
     const c = b.querySelector(".cooldown");
-    c.hidden = learned && remaining < 0.05;
-    c.textContent = !learned
+    c.hidden = learned && remaining < 0.05 && !(state.champ===1&&i===0&&m.viCharging);
+    c.textContent = state.champ===1&&i===0&&m.viCharging ? Math.round(m.viChargeFraction*100)+"%" : !learned
       ? i === 3 && state.level < 6
         ? "LV6"
         : "—"
@@ -338,15 +343,17 @@ function updateHUD() {
   if (state.message) $("#notification").textContent = state.message;
   document.body.classList.toggle(
     "low-health",
-    d.hits === 4 && state.mode === "play",
+    d.hits === d.hitLimit && state.mode === "play",
   );
   drawMap();
 }
 window.arcaneState = (raw) => {
   try {
-    state = JSON.parse(raw);
+    const previousMode=state?.mode;
+    state = JSON.parse(raw);diagnostics.state(state);
     document.body.dataset.mode = state.mode;
-    if (state.mode === "menu") $("#startBtn").disabled = !state.modelReady;
+    $("#startBtn").title=state.trainingReady?"":"Loading original training assets…";
+    if (state.mode === "menu") $("#startBtn").disabled = !state.trainingReady;
     if (state.modelReady && !ready) {
       ready = true;
       $("#boot").hidden = true;
@@ -361,7 +368,7 @@ window.arcaneState = (raw) => {
     if (lastMode !== state.mode) {
       if (state.mode === "play") {
         if (["menu", "win", "dead", ""].includes(lastMode)) {
-          recorded = false;
+          recorded = false;$("#notification").textContent="";
           prepareHUD();
         }
         if (["pause", "settings"].includes(modalType)) closeModal();
@@ -394,15 +401,11 @@ window.arcaneState = (raw) => {
       lastMode = state.mode;
     }
     if (state.drill) updateHUD();
-    for (const event of state.events || [])
-      if (/^spell[0-3]$/.test(event) && saved.sound) {
-        const clip = spellSounds[+event.slice(-1)].cloneNode();
-        clip.volume = 0.55;
-        clip.play().catch(() => {});
-      } else if (
-        ["hurt", "dodge", "start", "cast5", "cast4", "mobility"].includes(event)
-      )
-        cue(event);
+    features?.onState(state);
+    originalAudio.volume=features?.profile.settings||{};
+    if(previousMode==="play" && (state.mode!=="play" || state.resume>0)) originalAudio.stopAll();
+    if(saved.sound) for(const event of state.events||[])originalAudio.event(event);
+
   } catch (error) {
     console.error("Trainer UI:", error);
   }
@@ -426,12 +429,14 @@ function drawMap() {
   ctx.strokeStyle = "#42e3cf";
   ctx.lineWidth = 1;
   ctx.beginPath();
-  ctx.arc(saved.arena ? 67 : 91, saved.arena ? 113 : 89, 10, 0, Math.PI * 2);
+  ctx.rect(((state.camera[0]+75)/148)*180-12,(1-(state.camera[1]+75)/148)*180-8,24,16);
   ctx.stroke();
+  ctx.fillStyle='#e15e62';for(const p of state.drill?.casters||[]){ctx.beginPath();ctx.arc((p[0]+75)/148*180,(1-(p[1]+75)/148)*180,2,0,Math.PI*2);ctx.fill();}
   ctx.fillStyle = "#fff4b6";
   ctx.beginPath();
   ctx.arc(x, y, 3, 0, Math.PI * 2);
   ctx.fill();
+  if(state.drill?.objective&&state.drill.runMode!=="practice"){const p=state.drill.objective;ctx.strokeStyle="#f9c758";ctx.lineWidth=2;ctx.beginPath();ctx.arc((p[0]+75)/148*180,(1-(p[1]+75)/148)*180,5,0,Math.PI*2);ctx.stroke();}
 }
 function modal(type, title, body) {
   resetInput();
@@ -459,8 +464,8 @@ function showResult() {
   const d = state.drill;
   modal(
     "result",
-    state.mode === "win" ? "DRILL COMPLETE" : "FIVE HITS. GO AGAIN.",
-    `<p class="dialog-intro">${NAMES[state.champ]} · ${PATTERNS[d.pattern].name} · ${DIFFICULTIES[d.difficulty]} · ${time(state.time)}</p><div class="score-grid"><div><b>${d.score}</b><span>SCORE</span></div><div><b>${accuracy(d)}%</b><span>DODGE RATE</span></div><div><b>${d.best}</b><span>BEST STREAK</span></div><div><b>${d.hits}</b><span>HITS TAKEN</span></div></div><p class="dialog-intro">${d.dodged} skillshots avoided · ${d.flashUses} Flashes used</p><div class="dialog-actions"><button class="primary" data-action="retry">TRY AGAIN</button><button data-action="menu">CHANGE DRILL</button></div>`,
+    state.mode === "win" ? "STAGE COMPLETE" : "STAGE NOT PASSED",
+    `<p class="dialog-intro">${NAMES[state.champ]} · ${PATTERNS[d.pattern].name} · ${DIFFICULTIES[d.difficulty]} · ${time(state.time)}</p><div class="score-grid"><div><b>${d.score}</b><span>SCORE</span></div><div><b>${accuracy(d)}%</b><span>DODGE RATE</span></div><div><b>${d.best}</b><span>BEST STREAK</span></div><div><b>${d.hits}</b><span>HITS TAKEN</span></div></div><p class="dialog-intro">${d.dodged} qualified threats avoided · ${d.flashUses} Flashes used</p><p>${esc(d.reason || (d.hits>0?"Review your path before the hit. Try a shorter sidestep across the projectile direction.":"Keep using short clicks and vary your escape route."))}</p><div class="dialog-actions"><button class="primary" data-action="retry">TRY AGAIN</button><button data-action="menu">CHANGE DRILL</button></div>`,
   );
 }
 function showSettings() {
@@ -468,10 +473,11 @@ function showSettings() {
   modal(
     "settings",
     "TRAINING OPTIONS",
-    `<label class="setting"><span>Graphics<small>Lower anti-aliasing for faster response.</small></span><select id="quality"><option value="1" ${saved.quality ? "selected" : ""}>High</option><option value="0" ${!saved.quality ? "selected" : ""}>Performance</option></select></label><label class="setting"><span>Sound cues</span><input id="sound" type="checkbox" ${saved.sound ? "checked" : ""}></label><p class="dialog-intro">Right-click issues a move immediately. Hold it to steer. S stops movement. F flashes toward your cursor (300-second cooldown). The camera stays fixed during the drill; scroll to zoom.</p><div class="dialog-actions"><button class="primary" data-action="close">DONE</button></div>`,
+    `<label class="setting"><span>Graphics<small>Lower anti-aliasing for faster response.</small></span><select id="quality"><option value="1" ${saved.quality ? "selected" : ""}>High</option><option value="0" ${!saved.quality ? "selected" : ""}>Performance</option></select></label><label class="setting"><span>Sound cues</span><input id="sound" type="checkbox" ${saved.sound ? "checked" : ""}></label><p class="dialog-intro">Right-click issues a move immediately. Hold it to steer. S stops movement. F flashes toward your cursor (300-second cooldown). Use Y or the minimap camera button to toggle lock. Space temporarily follows. Scroll to zoom.</p>${features?.settingsHtml()||""}<div class="dialog-actions"><button class="primary" data-action="close">DONE</button></div>`,
   );
 }
 function showRecords() {
+  if(features){features.records();return;}
   modal(
     "records",
     "PERSONAL RECORDS",
@@ -482,7 +488,7 @@ function showHelp() {
   modal(
     "help",
     "READ. SIDESTEP. REPEAT.",
-    '<p class="dialog-intro">Choose your champion, drill and difficulty. Enemy champions cast toward your position. Only Newbie displays red direction guides. Standard, Expert and Master use original cast animation and sound. Master also includes fake casts. Stay inside the training circle.</p><div class="setting"><span>Move / steer</span><b>Right-click / hold right mouse</b></div><div class="setting"><span>Stop / Flash</span><b>S / F</b></div><div class="setting"><span>Pause / zoom</span><b>Esc / mouse wheel</b></div><p class="dialog-intro">Five hits end the drill. Every avoided skillshot earns 100 points, with a streak bonus. Flash has a 300-second cooldown and does not grant invulnerability. There are no automatic attacks, item purchases or survivor waves.</p><div class="dialog-actions"><button class="primary" data-action="close">START PRACTICING</button></div>',
+    '<p class="dialog-intro">Choose your champion, drill and difficulty. Enemy champions cast toward your position. Only Newbie displays red direction guides. Standard, Expert and Master use original cast animation and sound. Incoming spells commit their aim before launch. Explore the navigable map. Follow the minimap marker during challenges.</p><div class="setting"><span>Move / steer</span><b>Right-click / hold right mouse</b></div><div class="setting"><span>Stop / Flash</span><b>S / F</b></div><div class="setting"><span>Pause / zoom</span><b>Esc / mouse wheel</b></div><p class="dialog-intro">The stage ends if hits exceed its allowance. Only qualified threatening shots count as dodges. Flash has a 300-second cooldown and does not grant invulnerability. There are no automatic attacks, item purchases or survivor waves.</p><div class="dialog-actions"><button class="primary" data-action="close">START PRACTICING</button></div>',
   );
 }
 function action(a) {
@@ -531,10 +537,11 @@ $("#duration").onchange = (e) => {
   saved.duration = +e.target.value;
   renderMenu();
 };
-$("#startBtn").onclick = () => {
-  cue("start");
-  closeModal();
-  send("start");
+$("#startBtn").onclick = async () => {
+  $("#startBtn").disabled=true;
+  try{if(saved.sound)await originalAudio.unlock();closeModal();send("start");}
+  catch(error){modal("audio","SOUND COULD NOT LOAD",'<p>'+esc(error.message)+'</p><button data-action="close">RETRY FROM MENU</button>');}
+  finally{$("#startBtn").disabled=false;}
 };
 $("#pauseBtn").onclick = () => send("pause");
 $("#settingsBtn").onclick = showSettings;
@@ -546,7 +553,7 @@ $("#creditsBtn").onclick = () =>
   modal(
     "credits",
     "A LEAGUE FAN TRAINER",
-    '<p class="dialog-intro">An unofficial, noncommercial browser prototype. League of Legends, champion models, animations, fonts, map and spell assets belong to Riot Games. Not affiliated with or endorsed by Riot Games.</p><p class="dialog-intro">Original assets with an adapted training simulation: speeds, hitboxes and cooldowns are not a substitute for the live League client. Eleven player models, with mobility kits for Riven, Ahri, Nidalee, Sylas, Ekko and Yasuo. Yasuo Q/E/W include target dummies. Non-mobility combat spells are not enabled. Four incoming skillshots. Some script-only dash timings are approximations.</p>',
+    '<p class="dialog-intro">An unofficial, noncommercial browser prototype. League of Legends, champion models, animations, fonts, map and spell assets belong to Riot Games. Not affiliated with or endorsed by Riot Games.</p><p class="dialog-intro">Original assets with an adapted training simulation: speeds, hitboxes and cooldowns are not a substitute for the live League client. Eleven player models, with mobility kits for Vi, Caitlyn, Riven, Ahri, Nidalee, Sylas, Ekko and Yasuo. Yasuo Q/E/W include target dummies. Non-mobility combat spells are not enabled. Seven incoming spell variants from six enemy champions. Some script-only dash timings are approximations.</p>',
   );
 $("#fullscreenBtn").onclick = () =>
   document.fullscreenElement
@@ -581,23 +588,21 @@ document.addEventListener("keydown", (e) => {
   );
   if (spellKey >= 0) {
     e.preventDefault();
-    send("cast", spellKey);
+    send("cast", features?.keySlot(spellKey)??spellKey);
   }
   if (e.code === "KeyS") {
     rightHeld = false;
     target = null;
     send("stop");
   }
-  if (e.code === "Space") {
-    saved.zoom = 23;
-    save();
-  }
+
 });
 document.addEventListener("keyup", (e) => {
   const held=keys.has(e.code);keys.delete(e.code);
   if(held && e.code==='KeyQ' && state?.champ===1 && state?.mode==='play') send('release_charge');
 });
 window.addEventListener("blur", () => {
+  originalAudio.stopAll();
   resetInput();
   if (state?.mode === "play") send("pause");
 });
@@ -662,7 +667,13 @@ document.addEventListener(
   { passive: false },
 );
 $("#touchFlash").onclick = () => send("cast", 5);
+async function showAudioLibrary(){try{await originalAudio.unlock();const families=['jinx-w','caitlyn-q','jayce-q','jinx-r','lux-q','morgana-q','ashe-r'];modal('audio-test','ORIGINAL SPELL AUDIO','<p>Cast, travel and impact cues from the pinned client. Full Sion/Briar encounters remain unavailable.</p>'+families.map(n=>'<div class="record"><b>'+n.toUpperCase().replace('-',' ')+'</b>'+['cast','travel','impact'].map(p=>'<button data-sound="'+n+'-'+p+'">'+p+'</button>').join('')+'</div>').join('')+'<button data-sound="sion-r-warning">SION R WARNING</button><button data-sound="briar-r-warning">BRIAR R WARNING</button>');document.querySelectorAll('[data-sound]').forEach(b=>b.onclick=()=>{originalAudio.stopAll();originalAudio.play(b.dataset.sound);});}catch(e){modal('audio','AUDIO UNAVAILABLE','<p>'+esc(e.message)+'</p>');}}
+features=mountTrainer({saved,names:NAMES,kits:KITS,send,renderMenu,modal,closeModal,mapSource,getState:()=>state,records:showRecords,settings:showSettings,audioTest:showAudioLibrary,diagnostics:()=>{const d=diagnostics.snapshot();modal("diagnostics","LOCAL PERFORMANCE",'<pre id="performanceReport">'+esc(JSON.stringify({...d,inputEvents:d.inputEvents.length},null,2))+'</pre><p>Visible-page render timings, including effects. Not a live League parity benchmark.</p>');}});
+if(matchMedia('(pointer:coarse)').matches&&!matchMedia('(any-pointer:fine)').matches){const notice=document.createElement('div');notice.className='compatibility';notice.textContent='Rift Reflex needs a keyboard and mouse for play. You can browse champions here; open this page on a desktop to train.';document.body.append(notice);$("#startBtn").style.display='none';}
 async function boot() {
+  window.addEventListener('asset-progress',e=>{if(!ready)$('#bootText').textContent=`Preparing originals · ${e.detail.loaded} files decoded · ${Math.round(e.detail.decodedBytes/1048576)} MB`;});
+  window.addEventListener('asset-error',e=>{$('#boot').hidden=false;$('#bootText').textContent='An original asset could not load: '+e.detail.file;$('#retryBoot').hidden=false;});
+  setTimeout(()=>{if(!ready){$('#bootText').textContent='Loading is taking longer than expected. Check your connection, then retry.';$('#retryBoot').hidden=false;}},90000);
   try {
     if (!navigator.gpu)
       throw Error(

@@ -1,0 +1,23 @@
+{
+  "wanted": [
+    "data/characters/jayce/spells/jayceshockblast.lua",
+    "data/characters/jayce/spells/jayceshockblast.luabin64",
+    "data/characters/jayce/spells/jayceshockblast.preload",
+    "data/characters/jinx/spells/jinxr.lua",
+    "data/characters/jinx/spells/jinxr.luabin64",
+    "data/characters/jinx/spells/jinxr.preload",
+    "data/characters/jinx/spells/jinxw.lua",
+    "data/characters/jinx/spells/jinxw.luabin64",
+    "data/characters/jinx/spells/jinxw.preload",
+    "data/characters/jinx/spells/jinxwmissile.lua",
+    "data/characters/jinx/spells/jinxwmissile.luabin64",
+    "data/characters/jinx/spells/jinxwmissile.preload",
+    "data/characters/lux/spells/luxlightbinding.lua",
+    "data/characters/lux/spells/luxlightbinding.luabin64",
+    "data/characters/lux/spells/luxlightbinding.preload",
+    "data/characters/morgana/spells/morganaq.lua",
+    "data/characters/morgana/spells/morganaq.luabin64",
+    "data/characters/morgana/spells/morganaq.preload"
+  ],
+  "found": {}
+}

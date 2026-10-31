@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "installedContentMetadata": {
+    "version": "16.21.8298620+branch.releases-16-21.content.release"
+  },
+  "patch": "16.21",
+  "build": "8298620",
+  "stagingRoot": "C:\\Users\\EM\\Documents\\Codex\\2026-10-30\\i-x20\\work\\model-conversion\\vi-charge",
+  "changes": [
+    {
+      "source": "models/Vi.glb.gz",
+      "destination": "assets/models/Vi.glb.gz",
+      "action": "replace one compressed model and update asset-packs metadata using reported byte count/hash",
+      "gzipBytes": 824619,
+      "gzipDeltaBytes": 108449,
+      "sha256": "382a622df7ca5c840f36c7a195fc0cd055437c285fe269676c368155b39bc71b"
+    },
+    {
+      "source": "assets/vfx-vi-charge/",
+      "destination": "assets/vfx-vi-charge/",
+      "action": "copy new original decoded textures; existing referenced vfx-original textures stay reused",
+      "textureBytes": 58762
+    },
+    {
+      "source": "vi-charge-recipes.json",
+      "destination": "runtime VFX recipe input",
+      "action": "merge champions.Vi.Q.charge,chargeRays,expire into existing runtime recipes, keeping existing cast/missile/impact"
+    }
+  ],
+  "Vi": {
+    "id": "Vi",
+    "modelPath": "assets/models/Vi.glb",
+    "compressedModelPath": "assets/models/Vi.glb.gz",
+    "clipIndices": {
+      "chargeStart": 7,
+      "chargeIdle": 8,
+      "chargeMove": 9,
+      "release": 3,
+      "idle": 1,
+      "run": 2
+    },
+    "oldIndices0Through6Unchanged": true,
+    "chargeAnimationNotes": "chargeStart7 is a 1.9333s authored clip including recovery. Do not equate clip length with full charge duration. Blend into idle8 or moving9 while held and release3 on key-up.",
+    "Q": {
+      "slot": "Q",
+      "kind": "charged_dash",
+      "cooldowns": [
+        12.0,
+        10.5,
+        9.0,
+        7.5,
+        6.0
+      ],
+      "minimumRange": 250.0,
+      "maximumRange": 725.0,
+      "extraRangeAtMaximumCharge": 475.0,
+      "fullChargeSeconds": 1.25,
+      "maximumHoldSeconds": 6.0,
+      "visualChargeDuration": 5.0,
+      "selfSlowPercent": 15.0,
+      "cancelRefundSeconds": 3.0,
+      "cancelManaRefundFraction": 0.5,
+      "sourceMissileSpeed": 1500.0,
+      "dashSpeed": null,
+      "onMaximumHold": null,
+      "sourceSpell": "Characters/Vi/Spells/ViQAbility/ViQ",
+      "sourceBin": "data/characters/vi/vi.bin",
+      "evidence": {
+        "cooldowns": "cooldownTime[1..5]",
+        "range": "DataValues.MinDashRange + ExtraDashRangeAtMaxCharge",
+        "fullChargeSeconds": "mCastRangeGrowthDuration and mChannelDuration both1.25",
+        "maximumHoldSeconds": "DataValues.ChargeDuration6; VFXChargeDuration is separately5",
+        "selfSlowPercent": "DataValues.SelfSlow15",
+        "cancelRefundSeconds": "DataValues.CanceledRefundTime3; value verified, state-machine rule cannot be recovered from this field alone",
+        "sourceMissileSpeed": "missileSpeed1500 belongs to spell record; cannot prove it is the champion dash velocity",
+        "onMaximumHold": "No timeout action or cancel/release branch is encoded in readable BIN. Leave explicit unverified."
+      },
+      "uiRangeGrowthMaximum": 715.0,
+      "notes": [
+        "UI indicator maximum715 differs from gameplay DataValues sum725.",
+        "Champion dash speed1500 is a provisional training implementation, not independently verified server movement logic.",
+        "Timeout cancellation vs automatic release is unverified. CanceledRefundTime3 supports a short cancellation lockout value but does not encode when it applies.",
+        "Holding allows movement with selfSlow15percent. release/cancel must stop the charge phase."
+      ]
+    },
+    "vfx": {
+      "chargePhase": "Vi.Q.charge",
+      "chargeOptionalAlternate": "Vi.Q.chargeRays",
+      "expirePhase": "Vi.Q.expire",
+      "existingCastEmitterCount": 1,
+      "existingMissileEmitterCount": 6,
+      "requiresOwnerSkinnedMesh": false,
+      "recommendedBone": "L_Buffbone_Glb_Hand_Loc",
+      "boneAttachmentStatus": "Bone exists in original rig; original gameplay binding not recovered, visual verification required.",
+      "unsupportedEmitters": [
+        {
+          "phase": "charge",
+          "name": "steam",
+          "reason": "No texture or material resolved in original source; engine default unknown."
+        },
+        {
+          "phase": "expire",
+          "name": "steam",
+          "reason": "No texture or material resolved in original source; engine default unknown."
+        }
+      ]
+    }
+  },
+  "Caitlyn": {
+    "id": "Caitlyn",
+    "modelPath": "assets/models/Caitlyn.glb",
+    "noModelReplacementNeeded": true,
+    "E": {
+      "slot": "E",
+      "kind": "backward_recoil",
+      "animationIndex": 5,
+      "animationName": "spell3",
+      "sourceAnimationName": "Spell3",
+      "verifiedAnimationMapping": true,
+      "cooldowns": [
+        16.0,
+        14.0,
+        12.0,
+        10.0,
+        8.0
+      ],
+      "castTime": 0.15000000596046448,
+      "netMissileSpeed": 1600.0,
+      "netMissileRange": 800.0,
+      "recoilDistance": null,
+      "recoilSpeed": null,
+      "recoilDuration": null,
+      "sourceSpell": "Characters/Caitlyn/Spells/CaitlynEAbility/CaitlynE",
+      "sourceMissileSpell": "Characters/Caitlyn/Spells/CaitlynEAbility/CaitlynEMissile",
+      "sourceBin": "data/characters/caitlyn/caitlyn.bin",
+      "provisionalTrainingValues": {
+        "recoilDistance": 390,
+        "recoilDuration": 0.26,
+        "status": "Supplied by main implementation; not recovered from readable client BIN. Do not present as exactly verified."
+      },
+      "notes": [
+        "Face and fire net toward cursor; move champion backward.",
+        "Netmissile1600 speed is not evidence for champion recoil speed.",
+        "SpellCastTime0.15 is verified and not the recoil duration."
+      ]
+    }
+  }
+}

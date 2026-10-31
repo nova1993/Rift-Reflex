@@ -1,0 +1,22 @@
+import json,struct,os,sys,subprocess,hashlib,copy
+from pathlib import Path
+R=Path(__file__).resolve().parent;sys.path.insert(0,str(R/'pydeps'));os.environ['DOTNET_ROOT']=str(R/'dotnet')
+from PIL import Image
+O=R.parent.parent/'outputs/arcane-survivors/dist/assets/vfx-original';base=R/'particle-data/jinxmine/assets/characters/jinxmine/skins/base';texsrc=R/'extracted/assets/characters/jinx/skins/base/jinx_base_tx_cm.dds';dst=O/'meshes/jinx-base-chomper.glb'
+def read(p):
+ b=p.read_bytes();n=struct.unpack_from('<I',b,12)[0];j=json.loads(b[20:20+n]);off=20+n;bl=struct.unpack_from('<I',b,off)[0];return j,b[off+8:off+8+bl]
+def write(p,j,b):
+ js=json.dumps(j,separators=(',',':')).encode();js+=b' '*((-len(js))%4);b+=b'\0'*((-len(b))%4);p.write_bytes(struct.pack('<III',0x46546c67,2,28+len(js)+len(b))+struct.pack('<II',len(js),0x4e4f534a)+js+struct.pack('<II',len(b),0x004e4942)+b)
+args=[str(R/'lol2gltf.exe'),'skn2gltf','--skn',str(base/'jinxmine.skn'),'--skl',str(base/'jinxmine.skl'),'-g',str(dst),'-a',str(base/'animations')];subprocess.run(args,check=True,capture_output=True);g,b=read(dst);mats=[m['name'] for m in g.get('materials',[])];args+=['--materials',*mats,'--textures',*[str(texsrc) for _ in mats]];subprocess.run(args,check=True,capture_output=True);g,b=read(dst)
+order=['jinxmine_idle','jinxmine_attack','jinxmine_idle2','jinxmine_idle3','jinxmine_idle4','jinxmine_attack2','jinxmine_attack3'];by={a['name']:a for a in g['animations']};g['animations']=[by[n] for n in order]
+write(dst,g,b)
+texturePath='textures/jinx-chomper-original-diffuse.png';Image.open(texsrc).convert('RGBA').save(O/texturePath,optimize=True)
+animations=[{'index':i,'name':a['name'],'duration':max(g['accessors'][s['input']]['max'][0] for s in a['samplers'])} for i,a in enumerate(g['animations'])]
+acc=[g['accessors'][p['attributes']['POSITION']] for mesh in g['meshes'] for p in mesh['primitives']];bounds={'min':[min(a['min'][i] for a in acc) for i in range(3)],'max':[max(a['max'][i] for a in acc) for i in range(3)]}
+report={'sourceWad':'Game/DATA/FINAL/Champions/Jinx.wad.client','sourceSkinDefinition':'data/characters/jinxmine/skins/skin0.bin','sourceMesh':'assets/characters/jinxmine/skins/base/jinxmine.skn','sourceTexture':'assets/characters/jinx/skins/base/jinx_base_tx_cm.tex','glb':'vfx-original/meshes/jinx-base-chomper.glb','texture':'vfx-original/'+texturePath,'skinScale':1.1,'recommendedWorldScale':0.011,'bounds':bounds,'animations':animations,'animationRoles':{'idle':0,'triggerAttack':1},'embeddedTextures':len(g.get('images',[])),'meshCount':len(g['meshes']),'materialNames':mats,'note':'Persistent chompers are original JinxMine character objects, not the empty E_Mine_Idle_Green particle sound system. Spawn one object per trap; gameplay positions/duration control the effect.'}
+(O/'jinx-chomper-object.json').write_text(json.dumps(report,indent=2)+'\n')
+rpath=O/'runtime-recipes.json';r=json.loads(rpath.read_text());sample=copy.deepcopy(r['champions']['Jinx']['Q']['missile'][0]);sample.update(system='JinxMine_Base_Object',name='Original_Chomper_Object',texture=report['texture'],primitive='mesh',sourcePrimitive='SkinCharacterDataProperties',mesh=report['glb'],meshAnimated=True,sourceBlendMode=3,rate=1,lifetime=30,emitterDuration=None,delay=0,single=True,size=[1.1,1.1,1.1],scale=[1,1,1],color=[1,1,1,1],birthColor=[1,1,1,1],velocity=[0,0,0],acceleration=[0,0,0],rotation=[0,0,0],angularVelocity=[0,0,0],offset=[0,0,0],shapeOffset=[0,0,0],atlas=[1,1],frames=1,fps=None,startFrame=0,randomFrame=False,ground=True,uniformScale=True,local=True,binding=1,uvScroll=[0,0],textureSize=[1024,1024],textureAlpha=[255,255],paletteTexture=None,randomRanges={},continuous=False,burstCount=1,boundToPhase=True,alignToTravel=False,travelAxis='y',emissionMode='single',objectAnimation=0,objectAnimationLoop=True,standaloneObject=True)
+im=Image.open(O/texturePath);sample['textureSize']=list(im.size);sample['textureAlpha']=list(im.getextrema()[3])
+for key in ['rate','life','size','scale','color','birthColor','velocity','rotation','binding']:sample[key+'Times']=[];sample[key+'Values']=[]
+r['champions']['Jinx']['E']['field']=[sample];r['notes'].append('Jinx E field now contains the original persistent JinxMine object (skinScale1.1), not an invented VFX mesh. Spawn one per gameplay trap and remove with its field parent. Scene0 includes embedded original skin texture and seven clips; Animation0 loops idle, Animation1 triggers bite.')
+rpath.write_text(json.dumps(r,separators=(',',':'))+'\n');print(json.dumps(report,indent=2))

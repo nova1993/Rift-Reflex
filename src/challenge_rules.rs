@@ -1,0 +1,25 @@
+//! Trainer design rules, not League gameplay facts. Shared immutable run preset.
+pub const TIERS: [&str;11] = ["Beginner","Iron","Bronze","Silver","Gold","Platinum","Emerald","Diamond","Master","Grandmaster","Challenger"];
+pub const TIMES: [f32;11] = [60.,60.,60.,75.,75.,90.,90.,90.,105.,105.,120.];
+pub const HITS: [u32;11] = [8,7,6,6,5,5,4,4,3,3,2];
+pub const RATES: [u32;11] = [60,65,70,75,80,82,85,88,90,92,95];
+pub const CONCURRENT: [usize;11] = [1,1,2,2,2,3,3,3,4,4,4];
+pub fn tier(v:usize)->usize {v.min(10)}
+pub fn allowed(mode:&str, selected:usize, earned:usize)->bool {mode=="testing" || selected<=earned.min(10)}
+pub fn minimum_threats(tier:usize)->u32 {8 + (tier.min(10)/2) as u32}
+pub fn pass(t:usize,hits:u32,avoided:u32,objective:bool,completed:bool)->bool {
+ let t=tier(t);let total=hits+avoided;
+ objective&&completed&&hits<=HITS[t]&&total>=minimum_threats(t)&&avoided*100>=RATES[t]*total
+}
+pub fn qualified(origin:[f32;2],direction:[f32;2],point:[f32;2],range:f32,radius:f32)->bool {
+ let d=[point[0]-origin[0],point[1]-origin[1]];
+ let along=d[0]*direction[0]+d[1]*direction[1];
+ along>=0.&&along<=range&&(-d[0]*direction[1]+d[1]*direction[0]).abs()<=radius
+}
+#[cfg(test)] mod tests {
+ use super::*;
+ #[test] fn hit_allowance_is_inclusive(){assert!(pass(0,8,20,true,true));assert!(!pass(0,9,30,true,true));}
+ #[test] fn no_empty_or_unfinished_pass(){assert!(!pass(0,0,0,true,true));assert!(!pass(0,0,20,false,true));assert!(!pass(0,0,20,true,false));}
+ #[test] fn harmless_shots_do_not_qualify(){assert!(qualified([0.,0.],[1.,0.],[4.,0.],10.,0.5));assert!(!qualified([0.,0.],[1.,0.],[4.,3.],10.,0.5));assert!(!qualified([0.,0.],[1.,0.],[-4.,0.],10.,0.5));}
+ #[test] fn release_does_not_unlock_by_selection(){assert!(allowed("testing",10,0));assert!(!allowed("release",10,0));assert!(allowed("release",0,0));}
+}

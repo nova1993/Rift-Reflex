@@ -1,0 +1,36 @@
+export const PATCH='16.21';
+export const TIERS=['Beginner','Iron','Bronze','Silver','Gold','Platinum','Emerald','Diamond','Master','Grandmaster','Challenger'];
+export const TIMES=[60,60,60,75,75,90,90,90,105,105,120];
+export const LIMITS=[8,7,6,6,5,5,4,4,3,3,2];
+export const RATES=[60,65,70,75,80,82,85,88,90,92,95];
+export const BUILD_MODE='testing'; // Switch to 'release' only after the release checklist passes.
+export const MODES=['testing','release','release-preview'];
+const integer=(v,min,max,d=0)=>Number.isInteger(v)?Math.max(min,Math.min(max,v)):d;
+export function cleanProfile(v={},mode=BUILD_MODE){
+ if(!MODES.includes(mode))throw Error('Unknown save profile');
+ v=v&&typeof v==='object'&&!Array.isArray(v)?v:{};
+ const completed=Array.from({length:11},(_,i)=>integer(v.completed?.[i],0,7));
+ let rank=0;while(rank<10&&completed[rank]===7)rank++;
+ if(mode==='testing'){completed.fill(0);rank=0;}
+ const records=Array.isArray(v.records)?v.records.filter(r=>r&&r.patch===PATCH&&typeof r.champion==='string'&&Number.isFinite(r.hits)&&Number.isFinite(r.dodged)&&r.profile===mode).slice(0,80).map(r=>({id:String(r.id||'').slice(0,60),patch:PATCH,profile:mode,champion:r.champion.slice(0,40),tier:integer(r.tier,0,10),stage:integer(r.stage,0,2),hits:integer(r.hits,0,1000),dodged:integer(r.dodged,0,10000),best:integer(r.best,0,10000),seconds:Math.max(0,Math.min(360,Number(r.seconds)||0)),passed:r.passed===true,practice:r.practice===true,date:String(r.date||'').slice(0,30),preset:String(r.preset||'').slice(0,80)})):[];
+ const settings=v.settings&&typeof v.settings==='object'?v.settings:{};
+ const bounded=(k,lo,hi,d)=>Number.isFinite(settings[k])?Math.max(lo,Math.min(hi,settings[k])):d;
+ return {schema:4,profile:mode,patch:PATCH,name:typeof v.name==='string'?v.name.trim().slice(0,24)||'Summoner':'Summoner',avatar:typeof v.avatar==='string'&&v.avatar.length<180000&&/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(v.avatar)?v.avatar:'',rank,completed,mastered:mode!=='testing'&&rank===10&&completed[10]===7,records,settings:{locked:settings.locked!==false,edgeSpeed:bounded('edgeSpeed',5,45,20),cameraSensitivity:bounded('cameraSensitivity',0.5,2,1),steerMs:bounded('steerMs',35,150,75),cursorSize:bounded('cursorSize',0.75,1.75,1),hudScale:bounded('hudScale',0.75,1.3,1),master:bounded('master',0,1,0.75),effects:bounded('effects',0,1,0.7),voices:bounded('voices',0,1,0.8),music:bounded('music',0,1,0.3),swap:settings.swap===true,lockKey:/^Key[A-Z]$/.test(settings.lockKey)?settings.lockKey:'KeyY',followKey:/^(Space|Key[A-Z])$/.test(settings.followKey)?settings.followKey:'Space'}};
+}
+export function applyResult(profile,result){
+ const p=cleanProfile(profile,profile.profile);
+ if(!result||result.profile!==p.profile||result.patch!==PATCH)return p;
+ const r=cleanProfile({...p,records:[result,...p.records]},p.profile).records[0];
+ if(!r||r.id!==result.id||p.records.some(x=>x.id===r.id))return p;
+ p.records.unshift(r);p.records=p.records.slice(0,80);
+ if(p.profile!=='testing'&&!r.practice&&r.passed&&r.tier<=p.rank&&r.seconds>=TIMES[r.tier]&&r.hits<=LIMITS[r.tier]&&r.dodged+r.hits>=8+Math.floor(r.tier/2)&&r.dodged*100>=RATES[r.tier]*(r.dodged+r.hits)&&result.objective===true&&result.preset==='level6-normal')p.completed[r.tier]|=1<<r.stage;
+ return cleanProfile(p,p.profile);
+}
+export function readProfile(storage,mode){try{return cleanProfile(JSON.parse(storage.getItem('rift-reflex-v4-'+mode)||'{}'),mode);}catch{return cleanProfile({},mode);}}
+export function exportProfile(p){return JSON.stringify({format:'RiftReflexSave',version:4,profile:p.profile,data:cleanProfile(p,p.profile)},null,2);}
+export function importProfile(text,mode){
+ if(typeof text!=='string'||text.length>2000000)throw Error('Save file is too large');
+ const file=JSON.parse(text);
+ if(file.format!=='RiftReflexSave'||file.version!==4||file.profile!==mode||file.data?.profile!==mode)throw Error('Choose a version 4 save from this same profile. Testing saves cannot become release achievements.');
+ return cleanProfile(file.data,mode);
+}

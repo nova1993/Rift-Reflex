@@ -1,0 +1,18 @@
+{
+  "build": "testing",
+  "renderSamples": 2821,
+  "windowSamples": 1800,
+  "frameMs": {
+    "p50": 13.3,
+    "p95": 13.4,
+    "p99": 26.6
+  },
+  "startupReadyMs": 13121,
+  "simHz": 60,
+  "viewport": [
+    858,
+    851
+  ],
+  "dpr": 1,
+  "inputEvents": 14
+}

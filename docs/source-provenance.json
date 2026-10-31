@@ -1,0 +1,219 @@
+{
+  "patch": "16.21.829.8620",
+  "patchEvidence": "League of Legends.exe ProductVersion/FileVersion read2026-10-31",
+  "banks": {
+    "assets/sounds/wwise2016/sfx/characters/sion/skins/base/sion_base_sfx_events.bnk": {
+      "wad": "Champions\\Sion.wad.client",
+      "file": "banks\\sion_base_sfx_events.bnk",
+      "sha256": "02eadd38ec54c3dd5749a8d76c13309da255dc6d04f94a99d45ac92e5c3a457a",
+      "bytes": 25283
+    },
+    "assets/sounds/wwise2016/sfx/characters/sion/skins/base/sion_base_sfx_audio.bnk": {
+      "wad": "Champions\\Sion.wad.client",
+      "file": "banks\\sion_base_sfx_audio.bnk",
+      "sha256": "7b0a0cce267287f39ffd69d27a614545320ffd3cfc2a787c74b3c4027883934c",
+      "bytes": 2546634
+    },
+    "assets/sounds/wwise2016/sfx/characters/sion/skins/base/sion_base_globalult_sfx_audio.bnk": {
+      "wad": "Champions\\Sion.wad.client",
+      "file": "banks\\sion_base_globalult_sfx_audio.bnk",
+      "sha256": "0741b53692bc4941cff1dd65d8ebbfc469d94477dfdcdd41ffda0c4a10adf3c2",
+      "bytes": 163573
+    },
+    "assets/sounds/wwise2016/sfx/characters/sion/skins/base/sion_base_globalult_sfx_events.bnk": {
+      "wad": "Champions\\Sion.wad.client",
+      "file": "banks\\sion_base_globalult_sfx_events.bnk",
+      "sha256": "1cc4412d2e0ec081faf4c14b8f47b080f1ad7002987f44114c22ccc1ec12794c",
+      "bytes": 869
+    },
+    "assets/sounds/wwise2016/sfx/characters/briar/skins/base/briar_base_globalult_sfx_events.bnk": {
+      "wad": "Champions\\Briar.wad.client",
+      "file": "banks\\briar_base_globalult_sfx_events.bnk",
+      "sha256": "97e090ac88535f4efe409fe5f0847e9c9bfb3b857bad8ced77c68f6b7aa19b39",
+      "bytes": 661
+    },
+    "assets/sounds/wwise2016/sfx/characters/briar/skins/base/briar_base_sfx_audio.bnk": {
+      "wad": "Champions\\Briar.wad.client",
+      "file": "banks\\briar_base_sfx_audio.bnk",
+      "sha256": "f5dafd23a430dfefb8be9b3d948f95e23641b0e7833ffec10bd8a2e8728984a4",
+      "bytes": 1855525
+    },
+    "assets/sounds/wwise2016/sfx/characters/briar/skins/base/briar_base_sfx_events.bnk": {
+      "wad": "Champions\\Briar.wad.client",
+      "file": "banks\\briar_base_sfx_events.bnk",
+      "sha256": "2cb605b4d0ad660f3d68e7abeba6516b5bc103d0642d6a5b5d0a726c1cf12662",
+      "bytes": 23475
+    },
+    "assets/sounds/wwise2016/sfx/characters/briar/skins/base/briar_base_globalult_sfx_audio.bnk": {
+      "wad": "Champions\\Briar.wad.client",
+      "file": "banks\\briar_base_globalult_sfx_audio.bnk",
+      "sha256": "57dc07d1962cdebb2bef169bb32f67ebf1bbf722cee2d087ee355fad108a7631",
+      "bytes": 94766
+    },
+    "assets/sounds/wwise2016/sfx/characters/lux/skins/base/lux_base_sfx_events.bnk": {
+      "wad": "Champions\\Lux.wad.client",
+      "file": "banks\\lux_base_sfx_events.bnk",
+      "sha256": "7900814f0bc600cf7f4679b9c3d8e24552c12421645ebeb31435f7b6cb4edf31",
+      "bytes": 9474
+    },
+    "assets/sounds/wwise2016/sfx/characters/lux/skins/base/lux_base_sfx_audio.bnk": {
+      "wad": "Champions\\Lux.wad.client",
+      "file": "banks\\lux_base_sfx_audio.bnk",
+      "sha256": "4b4be98aab1626f51a4ad03d6181269842c95f47ed20893041ee466c9fed02e3",
+      "bytes": 920269
+    },
+    "assets/sounds/wwise2016/sfx/characters/morgana/skins/base/morgana_base_sfx_audio.bnk": {
+      "wad": "Champions\\Morgana.wad.client",
+      "file": "banks\\morgana_base_sfx_audio.bnk",
+      "sha256": "b824abc5318691dd2204e1c0786ccfeac761bc8ba448a830a7bfa19fa24641a8",
+      "bytes": 974506
+    },
+    "assets/sounds/wwise2016/sfx/characters/morgana/skins/base/morgana_base_sfx_events.bnk": {
+      "wad": "Champions\\Morgana.wad.client",
+      "file": "banks\\morgana_base_sfx_events.bnk",
+      "sha256": "8881f5631be9d31d9ac21ce7384be7908dde6d245edd0abcc5630297dfe0fade",
+      "bytes": 6676
+    },
+    "assets/sounds/wwise2016/sfx/characters/ashe/skins/base/ashe_base_sfx_events.bnk": {
+      "wad": "Champions\\Ashe.wad.client",
+      "file": "banks\\ashe_base_sfx_events.bnk",
+      "sha256": "cba47fd503e7bd628bb654807c8780c057c255a7e439709da3cd778b5e489a3d",
+      "bytes": 8052
+    },
+    "assets/sounds/wwise2016/sfx/characters/ashe/skins/base/ashe_base_sfx_audio.bnk": {
+      "wad": "Champions\\Ashe.wad.client",
+      "file": "banks\\ashe_base_sfx_audio.bnk",
+      "sha256": "6b2c24680caf16b79b29d8175d222fcea083f92e4f0426e8a5718538159c0fde",
+      "bytes": 614312
+    },
+    "assets/sounds/wwise2016/sfx/characters/ezreal/skins/base/ezreal_base_sfx_events.bnk": {
+      "wad": "Champions\\Ezreal.wad.client",
+      "file": "banks\\ezreal_base_sfx_events.bnk",
+      "sha256": "4cc3d339a0745470a3d1753ee3ae69f6a002c5ca87d86899b59edafb3ac4bd20",
+      "bytes": 9993
+    },
+    "assets/sounds/wwise2016/sfx/characters/ezreal/skins/base/ezreal_base_sfx_audio.bnk": {
+      "wad": "Champions\\Ezreal.wad.client",
+      "file": "banks\\ezreal_base_sfx_audio.bnk",
+      "sha256": "f426c3848e899e46aa51a756da5d0ac821ae9f28802a1ec77c36bf4d3caafd24",
+      "bytes": 937063
+    },
+    "assets/sounds/wwise2016/sfx/characters/blitzcrank/skins/base/blitzcrank_base_sfx_events.bnk": {
+      "wad": "Champions\\Blitzcrank.wad.client",
+      "file": "banks\\blitzcrank_base_sfx_events.bnk",
+      "sha256": "0eb551153e3ed490ce15428c1cd78f2cedbc17cb2ae5ccde0fa819367a71c9aa",
+      "bytes": 8546
+    },
+    "assets/sounds/wwise2016/sfx/characters/blitzcrank/skins/base/blitzcrank_base_sfx_audio.bnk": {
+      "wad": "Champions\\Blitzcrank.wad.client",
+      "file": "banks\\blitzcrank_base_sfx_audio.bnk",
+      "sha256": "9f7dccba0cd82abe620a9deb9d4e8b75b7e54c1fd7bae413b053ed1d0b5340da",
+      "bytes": 499122
+    },
+    "assets/sounds/wwise2016/sfx/characters/thresh/skins/base/thresh_base_sfx_audio.bnk": {
+      "wad": "Champions\\Thresh.wad.client",
+      "file": "banks\\thresh_base_sfx_audio.bnk",
+      "sha256": "66f4e5cfb62e3ca3e04636d1cba310c5c3543ff1830a5afa05536a1f5688d59f",
+      "bytes": 1862383
+    },
+    "assets/sounds/wwise2016/sfx/characters/thresh/skins/base/thresh_base_sfx_events.bnk": {
+      "wad": "Champions\\Thresh.wad.client",
+      "file": "banks\\thresh_base_sfx_events.bnk",
+      "sha256": "9539e4cac1bc68cc259eb12d1316ae6b811904f4eaa4bb05037faa0f886542f7",
+      "bytes": 22666
+    },
+    "assets/sounds/wwise2016/sfx/characters/ahri/skins/base/ahri_base_sfx_audio.bnk": {
+      "wad": "Champions\\Ahri.wad.client",
+      "file": "banks\\ahri_base_sfx_audio.bnk",
+      "sha256": "70b17056c5a4e435e383b876ffe41c58cfff4a4d29936f1033032c594959a621",
+      "bytes": 1321240
+    },
+    "assets/sounds/wwise2016/sfx/characters/ahri/skins/base/ahri_base_sfx_events.bnk": {
+      "wad": "Champions\\Ahri.wad.client",
+      "file": "banks\\ahri_base_sfx_events.bnk",
+      "sha256": "fb6a27914ee050a85afdd7243ff328d0b237f7443c813a21a731d78f7961caf8",
+      "bytes": 12950
+    },
+    "assets/sounds/wwise2016/sfx/characters/xerath/skins/base/xerath_base_sfx_audio.bnk": {
+      "wad": "Champions\\Xerath.wad.client",
+      "file": "banks\\xerath_base_sfx_audio.bnk",
+      "sha256": "47427671ce40ec0897eff71703a6a5e7ba7f167e8b7ca280c663b11c2b1213e2",
+      "bytes": 1200283
+    },
+    "assets/sounds/wwise2016/sfx/characters/xerath/skins/base/xerath_base_sfx_events.bnk": {
+      "wad": "Champions\\Xerath.wad.client",
+      "file": "banks\\xerath_base_sfx_events.bnk",
+      "sha256": "976290025a2e747d3a5c80460c92b3d5595ca1ad31dbb71eecad17b7690cc942",
+      "bytes": 13606
+    },
+    "assets/sounds/wwise2016/sfx/characters/velkoz/skins/base/velkoz_base_sfx_audio.bnk": {
+      "wad": "Champions\\Velkoz.wad.client",
+      "file": "banks\\velkoz_base_sfx_audio.bnk",
+      "sha256": "56c56c988629ed0b993aa909663c28e01c6a8f8520f71e455efd171f7938b36b",
+      "bytes": 1516477
+    },
+    "assets/sounds/wwise2016/sfx/characters/velkoz/skins/base/velkoz_base_sfx_events.bnk": {
+      "wad": "Champions\\Velkoz.wad.client",
+      "file": "banks\\velkoz_base_sfx_events.bnk",
+      "sha256": "3b3e51638c7b82767b1533b9b2bf6f49395325fffd3a587f998d4e9baa2039d0",
+      "bytes": 12293
+    }
+  },
+  "champions": {
+    "Sion": {
+      "parsedBins": 14,
+      "vfxSystems": 61,
+      "spells": 55
+    },
+    "Briar": {
+      "parsedBins": 7,
+      "vfxSystems": 68,
+      "spells": 31
+    },
+    "Lux": {
+      "parsedBins": 15,
+      "vfxSystems": 37,
+      "spells": 24
+    },
+    "Morgana": {
+      "parsedBins": 10,
+      "vfxSystems": 43,
+      "spells": 21
+    },
+    "Ashe": {
+      "parsedBins": 14,
+      "vfxSystems": 19,
+      "spells": 32
+    },
+    "Ezreal": {
+      "parsedBins": 17,
+      "vfxSystems": 39,
+      "spells": 14
+    },
+    "Blitzcrank": {
+      "parsedBins": 16,
+      "vfxSystems": 35,
+      "spells": 13
+    },
+    "Thresh": {
+      "parsedBins": 39,
+      "vfxSystems": 84,
+      "spells": 36
+    },
+    "Ahri": {
+      "parsedBins": 23,
+      "vfxSystems": 50,
+      "spells": 24
+    },
+    "Xerath": {
+      "parsedBins": 13,
+      "vfxSystems": 40,
+      "spells": 21
+    },
+    "Velkoz": {
+      "parsedBins": 14,
+      "vfxSystems": 64,
+      "spells": 19
+    }
+  }
+}

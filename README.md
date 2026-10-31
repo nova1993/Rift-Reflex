@@ -1,47 +1,33 @@
-# Rift Reflex — League Dodge Trainer
+# Rift Reflex
 
-Browser trainer built from the existing Arcane Survivors project. Entry point: `dist/trainer.js`. The older expedition code and saves remain separate.
+**Testing checkpoint - the final brief is not complete.** The existing live version stays unchanged until acceptance checks pass.
 
-Play: https://arcane-survivors-em.magicboxdz.chatgpt.site/
+Private source: https://github.com/nova1993/Rift-Reflex
 
-## Play
+## Run/build
+Run `node serve.mjs` and visit http://127.0.0.1:4173/. Runtime needs desktop WebGPU, keyboard and mouse, with no League installation, credentials, backend or paid API.
 
-Right-click moves; hold to steer. S stops. Aim Q/W/E/R with the cursor. D activates Ghost (240-second cooldown); F Flashes (300 seconds). Esc pauses. Wheel zooms; Space resets zoom. The drill camera is fixed; menu preview rotation uses left drag.
+Rebuild with Rust wasm32-unknown-unknown, Node, and wasm-bindgen-cli 0.2.108 using `./build.ps1`. Bevy 0.18.1 and dependencies are pinned in Cargo.lock. CARGO_TARGET_DIR may point to another drive. `node pack-assets.mjs` packages new GLBs losslessly.
 
-Six mobility kits are playable using original rigs and animations:
+Only dist/ is hosted. source-assets/runtime-recipes.json is compiled into WASM. Unsupported enemy batches and unreleased maps are preserved outside the visitor bundle. See tools/extraction/README.md for preserved extraction scripts and reproduction limits.
 
-- Yasuo: Q stacks on minion hits, third-Q tornado, E through fresh minions with per-target lockouts, W blocks missiles. EQ has a circular hit check.
-- Riven: three Q casts and E dash.
-- Sylas: E1 dash, aimed E2 chain requiring a minion hit, W requiring a nearby target.
-- Ekko: E dash and targeted blink, R rewinds to the position four seconds ago.
-- Ahri: three Spirit Rush casts; R unlocks at level 6.
-- Nidalee: cougar W Pounce and R form change.
+## Controls/content
+Right-click/hold moves; S stops. QWER aim at the cursor. D/Ghost and F/Flash can swap. Y or the minimap camera button toggles lock. Space temporarily follows; release preserves the chosen mode. Left-click minimap pans; edges scroll when unlocked; wheel zooms. Losing focus pauses, with a three-second safe resume.
 
-Jinx, Vi, Caitlyn, Jayce and Viktor remain footwork-only choices. Offensive slots not implemented in this drill are disabled. This is not the full League roster or a full combat simulator.
+Eleven selectable champions: Yasuo, Riven, Sylas, Ekko, Ahri, Nidalee, Vi, Caitlyn, Jayce, Jinx, Viktor. The first eight have mobility kits; the last three are footwork-only. The 173-portrait catalogue disables 162 unfinished champions. Spell ranks respect levels 1-18, but some script-controlled dash durations/distances remain provisional. Targeted mobility requires original minion targets.
 
-Select a starting champion level 1–18; skill ranks follow level gates, and optional progression adds a level per stage. Cooldowns use the installed 16.21 data where available. Script-only timings and some mobility distances are approximations; Yasuo Q currently uses its 4-second base cooldown without attack-speed scaling.
+Incoming testing spells: Jinx W/R, Caitlyn Q, Jayce cannon Q, Lux Q, Morgana Q, Ashe R with original cast/travel/impact audio. Sion/Briar warning sounds are inspectable; their full encounters are disabled. Ezreal, Ahri Charm, Xerath, Blitz, Thresh and Vel'Koz are staged, not enabled. Maps: original Summoner's Rift and Howling Abyss. Custom Magma Bridge is Coming Soon.
 
-## Difficulty and arenas
+## Progress and saves
+Eleven tiers, three objective stages each. Testing unlocks tiers without awards; separate release-preview starts Beginner-only. Three passed stages promote. Every stage has travel/survival phases; Rift finales use original pit coordinates. Only Beginner/Newbie has red guides. Practice repeats casts and never promotes. Fake casts remain disabled until authentic cancellation is implemented.
 
-- Newbie: red direction guides, more space between casts.
-- Standard: no guides; read cast animations and original cast audio.
-- Expert: no guides, predictive aiming and increasing crossfire.
-- Master: no guides, maximum pressure and fake casts that cancel before launching.
+Hit allowances are inclusive; only pre-qualified threats earn dodges. Bounded replay stores 30 seconds of position/target/event/hitbox samples at 10Hz, not a deterministic full replay. Local name/avatar/settings and validated import/export/reset are implemented. Legacy saves remain separate; migration is unfinished. Local progress is editable, not a trusted leaderboard.
 
-Stages advance every ten seconds, increasing cast frequency without artificially accelerating original missiles. Five hits end the round. Precision uses Jinx W; Mixed and Crossfire use Jinx W/R, Caitlyn Q and Jayce Q. Wind Wall blocks count separately from dodges.
+## Original assets and gates
+Installed patch 16.21.829.8620; Data Dragon 16.21.1. Installation is read-only. Original meshes, textures, rigs, clips, fonts and particle resources are preserved. The user states they are a League developer and authorize asset use; this is not independently verified. Riot assets remain Riot's property; no endorsement or guaranteed rank improvement is claimed.
 
-Arenas: original Summoner’s Rift, original Howling Abyss, and a custom Magma Bridge built from Butcher’s Bridge with an original League lava texture. The magma variant is not an official League map. Only the selected terrain is loaded.
+This adapter is not an exact League renderer/server recreation. See docs/IMPLEMENTATION_CHECKLIST.md and docs/VERIFICATION.md for shader, phase, motion and release blockers. Do not claim 100% parity.
 
-## Assets and limits
+Checks: node tests/progression.test.mjs; node tests/trainer-save.test.mjs; node tests/assets.test.mjs; rustc --test for src/challenge_rules.rs, src/training_rules.rs and tests/fixed_step.rs; WASM build and browser tests. The cadence harness tests primitives at 30/60/120/144, not full browser/client equivalence.
 
-Original client files remain untouched. Converted copies contain original maps, textures, champion rigs, animation clips, spell meshes, cast audio and Beaufort/Spiegel fonts. Provenance is retained with the asset packs. GLB transport uses lossless gzip and Rift map textures use full-resolution lossless WebP.
-
-Spell visuals use original meshes, animated rigs, texture atlases and emitter recipes. The particle material handles distinct additive/alpha blends, scrolling multiply masks, palette replacement and erosion. Riven Q/E, Ahri R, Nidalee W, Sylas E/W, Ekko E/R, Yasuo Q/W/E and Flash/Ghost are connected to their cast phases; the four incoming skillshots use expanded original emitter sets. Mesh RGB no longer cancels out the authored particle colour; mesh alpha remains active.
-
-These visuals are not a 100% match to the League client. Palette packing/defaults, lookup-coordinate enums, some emission behavior and erosion remain adapter approximations. Scene distortion and effects requiring the owner's current skinned pose are not implemented. Four incoming skillshots and six mobility kits are implemented; the larger extracted mobility catalog is not a playable roster. Single-player only. Desktop WebGPU required; mobile gameplay is unvalidated. Browser-local records can be lost when site data is cleared. Source evidence and conversion provenance are retained in `docs/vfx-source`.
-
-## Build and validation
-
-Rust / Bevy 0.18.1, wasm-bindgen 0.2.108. Use `build.ps1` with Rust and wasm32-unknown-unknown installed. Package engine with `node pack-engine.mjs`; remaining raw GLBs with `node pack-assets.mjs`. Preview: `node serve.mjs`.
-
-Checks: native `src/dodge_rules.rs` and `src/training_rules.rs` tests, `node tests/trainer-save.test.mjs`, `node tests/assets.test.mjs`, release WASM build, and browser smoke checks. Preserve `AssetMetaCheck::Never` for the host's HTML fallback. Static hosting has a 256 MiB expanded archive limit and a 25 MiB per-file limit.
+Runtime approximately 253.41 MiB, against 256 MiB packaging limit; largest file approximately 8.18 MiB. Recheck before adding assets. GitHub pushes do not deploy the public site.

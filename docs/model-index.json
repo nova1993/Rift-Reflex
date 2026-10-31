@@ -1,0 +1,280 @@
+{
+  "Lux": {
+    "status": "exported",
+    "file": "Lux.glb.gz",
+    "bytes": 1706384,
+    "gzipBytes": 556163,
+    "scale": 0.01,
+    "animations": [
+      {
+        "index": 0,
+        "name": "lux_idle1",
+        "duration": 1.0666667222976685
+      },
+      {
+        "index": 1,
+        "name": "lux_run",
+        "duration": 4.766666889190674
+      },
+      {
+        "index": 2,
+        "name": "lux_spell1",
+        "duration": 0.9677419066429138
+      }
+    ],
+    "materials": {
+      "lux_base_MD_v10_MAT_Lux1": "lux_base_cm_tx.dds",
+      "pasted__lambert4": "lux_base_cm_tx.dds"
+    },
+    "skinCount": 1,
+    "meshBounds": {
+      "min": [
+        -53.70372009277344,
+        -0.3315892219543457,
+        -13.786269187927246
+      ],
+      "max": [
+        42.63950729370117,
+        134.34750366210938,
+        12.617559432983398
+      ]
+    },
+    "sourceWad": "C:\\Riot Games\\League of Legends\\Game\\DATA\\FINAL\\Champions\\Lux.wad.client",
+    "sourceMesh": "assets\\characters\\lux\\skins\\base\\lux.skn",
+    "hiddenMaterials": [],
+    "skinScale": 1.5,
+    "sha256": "b98196b7e7f48004a22a87148f9c7eed7b267ca146b3de578731614439df0f58",
+    "sourceFiles": [
+      {
+        "path": "assets/characters/lux/skins/base/lux.skl",
+        "bytes": 9968,
+        "sha256": "4454e3c46c6c6c666710984c5f3e521a25d9021352431a8280882953fe2ad2ea"
+      },
+      {
+        "path": "assets/characters/lux/skins/base/lux.skn",
+        "bytes": 200204,
+        "sha256": "55e77591fa0ccba0a924672b012384bb8379ce4dd200b7f222ccf9373236dca1"
+      },
+      {
+        "path": "assets/characters/lux/skins/base/lux_base_cm_tx.tex",
+        "bytes": 174788,
+        "sha256": "b3e948d3c4d7822136913304b8b0917620197df2f6696dac31ba3ded637b43d3"
+      },
+      {
+        "path": "assets/characters/lux/skins/base/animations/lux_idle1.anm",
+        "bytes": 75868,
+        "sha256": "e24fe3b38a01c24efdad46353fa8b11184e1ec461bc9cdb3358a54c93a647647"
+      },
+      {
+        "path": "assets/characters/lux/skins/base/animations/lux_run.anm",
+        "bytes": 82236,
+        "sha256": "81354cf853801d763b4415d8aa7ed226d1dbfe07d4ff1a9a63e174e600c9bc8e"
+      },
+      {
+        "path": "assets/characters/lux/skins/base/animations/lux_spell1.anm",
+        "bytes": 71444,
+        "sha256": "6eaf1c22542e9071911ca6b492f6433adb917af7405b2a838277948231bba6ea"
+      }
+    ],
+    "recommendedClipIndices": {
+      "idle": 0,
+      "run": 1,
+      "Q": 2
+    },
+    "animationSourceNotes": "Spell1 maps directly to lux_spell1. Cast VFX bone BuffBone_Cstm_Weapon_6."
+  },
+  "Morgana": {
+    "status": "exported",
+    "file": "Morgana.glb.gz",
+    "bytes": 3786840,
+    "gzipBytes": 1148702,
+    "scale": 0.01,
+    "animations": [
+      {
+        "index": 0,
+        "name": "morgana_idle1",
+        "duration": 1.8666667938232422
+      },
+      {
+        "index": 1,
+        "name": "morgana_run",
+        "duration": 1.3333333730697632
+      },
+      {
+        "index": 2,
+        "name": "morgana_spell1_0",
+        "duration": 0.7666667103767395
+      },
+      {
+        "index": 3,
+        "name": "morgana_spell1_to_idle",
+        "duration": 0.9333333969116211
+      }
+    ],
+    "materials": {
+      "Morgana_Base_Body_Mat": "morgana_base_tx_cm.dds",
+      "wings_closed": "morgana_base_wings_tx_cm.dds",
+      "wings_mid_open": "morgana_base_wings_tx_cm.dds",
+      "wings_open": "morgana_base_wings_tx_cm.dds",
+      "flower": "morgana_base_flower_tx_cm.dds"
+    },
+    "skinCount": 1,
+    "meshBounds": {
+      "min": [
+        -128.83070373535156,
+        -0.5373215079307556,
+        -119.04839324951172
+      ],
+      "max": [
+        128.83070373535156,
+        181.15521240234375,
+        19.031579971313477
+      ]
+    },
+    "sourceWad": "C:\\Riot Games\\League of Legends\\Game\\DATA\\FINAL\\Champions\\Morgana.wad.client",
+    "sourceMesh": "assets\\characters\\morgana\\skins\\base\\morgana.skn",
+    "hiddenMaterials": [
+      "wings_open",
+      "flower"
+    ],
+    "skinScale": 1.3200000524520874,
+    "sha256": "7f25304a0c02dc2c280ac70d6fda10f9d08270cab195431f5e905c59832feedf",
+    "sourceFiles": [
+      {
+        "path": "assets/characters/morgana/skins/base/morgana.skl",
+        "bytes": 23032,
+        "sha256": "e03a377b4c94074a300557661849cead0f5ace3d7b6e33c2624cd3164dad27fb"
+      },
+      {
+        "path": "assets/characters/morgana/skins/base/morgana.skn",
+        "bytes": 800932,
+        "sha256": "530b604da2ac7f000d6ee4dc63e2bdd794232cf4c63dec0499347641f0304ccb"
+      },
+      {
+        "path": "assets/characters/morgana/skins/base/morgana_base_flower_tx_cm.tex",
+        "bytes": 10948,
+        "sha256": "f056e8912f78a947ad01e34b1f97baaf5484f8e940d832e26b05373497bfc962"
+      },
+      {
+        "path": "assets/characters/morgana/skins/base/morgana_base_tx_cm.tex",
+        "bytes": 174788,
+        "sha256": "563597604da7a3ef586d1fd4a5f70af774af5b8c9078db5783f4d206489c9230"
+      },
+      {
+        "path": "assets/characters/morgana/skins/base/morgana_base_wings_tx_cm.tex",
+        "bytes": 174788,
+        "sha256": "98b0f275256122db4c8726454c9fdb37adc566c11738aa1e9bf2049ff0f15b46"
+      },
+      {
+        "path": "assets/characters/morgana/skins/base/animations/morgana_idle1.anm",
+        "bytes": 122128,
+        "sha256": "df45894df79c28fa43bec2d4a1a3b64a7c5cdd10edac35bb59320d0bfbbb4468"
+      },
+      {
+        "path": "assets/characters/morgana/skins/base/animations/morgana_run.anm",
+        "bytes": 84676,
+        "sha256": "45b233c1195c5aeb3b3a79e6f052760da5b4ef78c40e02ac8f8fcbaa66e788a4"
+      },
+      {
+        "path": "assets/characters/morgana/skins/base/animations/morgana_spell1_0.anm",
+        "bytes": 52424,
+        "sha256": "eecc1cb841b8c5a4aae6ef8960881ecaa962f10b56589ef00ea138248238830f"
+      },
+      {
+        "path": "assets/characters/morgana/skins/base/animations/morgana_spell1_to_idle.anm",
+        "bytes": 69116,
+        "sha256": "cbc51cb814b3816b3f5b933a71777f1257f888366f6c622a9e83a3f023a1abac"
+      }
+    ],
+    "recommendedClipIndices": {
+      "idle": 0,
+      "run": 1,
+      "Q": 2,
+      "Qwinddown": 3
+    },
+    "animationSourceNotes": "Spell1 is direction-parametric; staged Spell1_0 is correct only when facing cast target. Original also has +/-45,+/-90,+/-135,+/-179 variants. Original cast VFX on l_hand and ground loc. Wings diffuse restored using normalized StaticMaterialDef source. Dynamic wing gradient/bloom/path modifiers not reconstructed."
+  },
+  "Ashe": {
+    "status": "exported",
+    "file": "Ashe.glb.gz",
+    "bytes": 3435408,
+    "gzipBytes": 893749,
+    "scale": 0.01,
+    "animations": [
+      {
+        "index": 0,
+        "name": "ashe_crit1",
+        "duration": 2.1000001430511475
+      },
+      {
+        "index": 1,
+        "name": "ashe_idle1",
+        "duration": 9.300000190734863
+      },
+      {
+        "index": 2,
+        "name": "ashe_run_walk",
+        "duration": 7.1666669845581055
+      }
+    ],
+    "materials": {
+      "ashe_base_2011_MD_lambert2SG1": "ashe_base_2011_tx_cm.dds"
+    },
+    "skinCount": 1,
+    "meshBounds": {
+      "min": [
+        -79.08354187011719,
+        -0.21359869837760925,
+        -30.084453582763672
+      ],
+      "max": [
+        64.17333221435547,
+        180.02255249023438,
+        92.50843811035156
+      ]
+    },
+    "sourceWad": "C:\\Riot Games\\League of Legends\\Game\\DATA\\FINAL\\Champions\\Ashe.wad.client",
+    "sourceMesh": "assets\\characters\\ashe\\skins\\base\\ashe.skn",
+    "hiddenMaterials": [],
+    "skinScale": 1.100000023841858,
+    "sha256": "f1f2d323b80a82a3bb7b6a378b2c44cefa874c6799e3ca74e7a827c2fa660b58",
+    "sourceFiles": [
+      {
+        "path": "assets/characters/ashe/skins/base/ashe.skl",
+        "bytes": 10800,
+        "sha256": "ad2412be9d55523aa64caa94046563f4600e3ecc72870df0446fb97d3faec6a2"
+      },
+      {
+        "path": "assets/characters/ashe/skins/base/ashe.skn",
+        "bytes": 299452,
+        "sha256": "efb66404c5b8893838d336f361f5a57a6c836a58163b421ec2b01cbb03f9634a"
+      },
+      {
+        "path": "assets/characters/ashe/skins/base/ashe_base_2011_tx_cm.tex",
+        "bytes": 174788,
+        "sha256": "8ff17727c4ec3c3984ed6abf5ac11339bf3fb53248af926af20aa4fce6ae135f"
+      },
+      {
+        "path": "assets/characters/ashe/skins/base/animations/ashe_crit1.anm",
+        "bytes": 27358,
+        "sha256": "3f4a4d0773c9863cee7873755aa233af3aab156514cff07f9ec73a7d18f71bec"
+      },
+      {
+        "path": "assets/characters/ashe/skins/base/animations/ashe_idle1.anm",
+        "bytes": 24628,
+        "sha256": "de7f3ebc6444d005b4553a6f234c48386d572c89f53909f5832a4c273b38c87a"
+      },
+      {
+        "path": "assets/characters/ashe/skins/base/animations/ashe_run_walk.anm",
+        "bytes": 59158,
+        "sha256": "25c5416aeedf6b09dcffa91e0f65285a56b434dd05ae5affcedd3b4f605e0ee9"
+      }
+    ],
+    "recommendedClipIndices": {
+      "idle": 1,
+      "run": 2,
+      "R": 0
+    },
+    "animationSourceNotes": "Original animation graph Spell4 maps to ashe_crit1, not ashe_spell1. Run maps to ashe_run_walk."
+  }
+}

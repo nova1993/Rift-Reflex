@@ -1,0 +1,453 @@
+{
+  "patch": "16.21.829.8620",
+  "dataDragonVersion": "16.21.1",
+  "units": {
+    "distance": "original client units; world conversion0.01 applied once",
+    "timing": "seconds"
+  },
+  "cooldowns": {
+    "LuxQ": {
+      "rank1To5Seconds": [
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "recommendedSeconds": 10.0,
+      "verification": "current official Riot Data Dragon",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.21.1/data/en_US/champion/Lux.json",
+      "snapshot": "gap-research\\Lux-ddragon16.21.1.json",
+      "snapshotSha256": "6a9f146c0ace25fdab822f890e992cd3e3f6757d49a51ee8c7771605797d8c29",
+      "binObject": "Characters/Lux/Spells/LuxLightBindingAbility/LuxLightBinding",
+      "binCooldownFieldPresent": false,
+      "binCalculationKeys": [
+        "TotalDamageTT"
+      ],
+      "binProvenance": {
+        "parsedFile": "source\\Lux-spells.json",
+        "parsedSha256": "ff20cdcecc71ac07143deea00015612e29b852bd25c55af03308a0d5cdcab46b",
+        "sourceBin": "data/characters/lux/lux.bin"
+      },
+      "inheritanceConclusion": "No cooldown parent or cooldown calculation is present in the parsed root spell. Omitted default10 is a plausible serialization explanation, not a verified engine-default declaration.",
+      "modeCaveat": "Use standard Summoners Rift base. Morgana cherry/Arena cooldown14 override is not the base cooldown."
+    },
+    "MorganaQ": {
+      "rank1To5Seconds": [
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "recommendedSeconds": 10.0,
+      "verification": "current official Riot Data Dragon",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.21.1/data/en_US/champion/Morgana.json",
+      "snapshot": "gap-research\\Morgana-ddragon16.21.1.json",
+      "snapshotSha256": "2e3929a4e2430140d0436472d7301f03135d160a876891413f7791cacff3a604",
+      "binObject": "Characters/Morgana/Spells/MorganaQAbility/MorganaQ",
+      "binCooldownFieldPresent": false,
+      "binCalculationKeys": [
+        "TotalDamage"
+      ],
+      "binProvenance": {
+        "parsedFile": "source\\Morgana-spells.json",
+        "parsedSha256": "5a1d492a897d9a96566668a6bb9df66be7c7c9566e7647e069d1a9194f8be856",
+        "sourceBin": "data/characters/morgana/morgana.bin"
+      },
+      "inheritanceConclusion": "No cooldown parent or cooldown calculation is present in the parsed root spell. Omitted default10 is a plausible serialization explanation, not a verified engine-default declaration.",
+      "modeCaveat": "Use standard Summoners Rift base. Morgana cherry/Arena cooldown14 override is not the base cooldown."
+    }
+  },
+  "hostileWindups": {
+    "JinxW": {
+      "sourceObject": "Characters/Jinx/Spells/JinxWAbility/JinxWMissile",
+      "source": {
+        "parsedFile": "model-conversion\\vfx-expansion\\inputs\\Jinx-gameplay.json",
+        "parsedSha256": "6beb39e458b9aee83f990b861fa843600f9682712f4cbb25b00044295fff7036",
+        "sourceBin": "data/characters/jinx/jinx.bin",
+        "sourceWad": "C:\\Riot Games\\League of Legends\\Game\\DATA\\FINAL\\Champions\\Jinx.wad.client"
+      },
+      "fields": {
+        "mCastTime": 0.6000000238418579,
+        "spellCastTime": 0.25,
+        "spellTotalTime": 1.0,
+        "castFrame": 7.53000020980835,
+        "useAnimatorFramerate": true,
+        "mAnimationName": "Spell2"
+      },
+      "recommendedReleaseSeconds": null,
+      "recommendationBasis": "Explicit mCastTime when present, otherwise spellCastTime. Authored value; engine precedence and live tick rounding not independently verified.",
+      "doNotUse": "ANM clip total duration, spellTotalTime recovery duration, or castFrame divided by an assumed30fps.",
+      "minimumSeconds": 0.4,
+      "zeroBonusAttackSpeedSeconds": 0.6,
+      "sourceWrapperObject": "Characters/Jinx/Spells/JinxWAbility/JinxW",
+      "sourceWrapper": {
+        "parsedFile": "model-conversion\\vfx-expansion\\inputs\\Jinx-gameplay.json",
+        "parsedSha256": "6beb39e458b9aee83f990b861fa843600f9682712f4cbb25b00044295fff7036",
+        "sourceBin": "data/characters/jinx/jinx.bin",
+        "sourceWad": "C:\\Riot Games\\League of Legends\\Game\\DATA\\FINAL\\Champions\\Jinx.wad.client"
+      },
+      "wrapperTimingFields": {
+        "mCastTime": 0.25,
+        "spellCastTime": 0.25,
+        "castFrame": 1.9800000190734863
+      },
+      "sourceDataValues": {
+        "JinxLowEndWCastTime": [
+          0.4000000059604645,
+          0.4000000059604645,
+          0.4000000059604645,
+          0.4000000059604645,
+          0.4000000059604645,
+          0.4000000059604645,
+          0.4000000059604645
+        ],
+        "JinxWASpeedCastTimeScalarPerHundrethSecond": [
+          0.07999999821186066,
+          0.07999999821186066,
+          0.07999999821186066,
+          0.07999999821186066,
+          0.07999999821186066,
+          0.07999999821186066,
+          0.07999999821186066
+        ]
+      },
+      "formulaAdapter": "max(0.4, 0.6 - 0.08 * bonusAttackSpeedFraction)",
+      "formulaStatus": "Continuous adapter inferred from original constants and official0.6-to0.4 range/cap at250% bonusAS; script quantization not recovered.",
+      "officialSource": "https://www.leagueoflegends.com/en-us/news/game-updates/patch-9-1-notes/",
+      "level6Caveat": "Zero item/rune attack speed does not imply zero total bonusAS. Installed Jinx and current DDragon both have1% AS growth; level6 growth and Switcheroo stacks must be accounted for. Do not label fixed0.6s as exact level6 windup."
+    },
+    "CaitlynQ": {
+      "sourceObject": "Characters/Caitlyn/Spells/CaitlynQAbility/CaitlynQ",
+      "source": {
+        "parsedFile": "model-conversion\\vfx-expansion\\inputs\\Caitlyn-gameplay.json",
+        "parsedSha256": "089e2a91a0e88a4b1bb6d4b6800a18241187632ad9b52cb9ef9fc7a887a88d00",
+        "sourceBin": "data/characters/caitlyn/caitlyn.bin",
+        "sourceWad": "C:\\Riot Games\\League of Legends\\Game\\DATA\\FINAL\\Champions\\Caitlyn.wad.client"
+      },
+      "fields": {
+        "spellCastTime": 0.625,
+        "spellTotalTime": 1.0,
+        "castFrame": 30.0,
+        "mAnimationName": "Spell1"
+      },
+      "recommendedReleaseSeconds": 0.625,
+      "recommendationBasis": "Explicit mCastTime when present, otherwise spellCastTime. Authored value; engine precedence and live tick rounding not independently verified.",
+      "doNotUse": "ANM clip total duration, spellTotalTime recovery duration, or castFrame divided by an assumed30fps."
+    },
+    "JayceQ": {
+      "sourceObject": "Characters/Jayce/Spells/JayceShockBlastAbility/JayceShockBlast",
+      "source": {
+        "parsedFile": "model-conversion\\vfx-expansion\\inputs\\Jayce-gameplay.json",
+        "parsedSha256": "0ff2b2ecc07d4c266283510ed5972108de6f36be4c8f4378dfaa35d1bccbfbbd",
+        "sourceBin": "data/characters/jayce/jayce.bin",
+        "sourceWad": "C:\\Riot Games\\League of Legends\\Game\\DATA\\FINAL\\Champions\\Jayce.wad.client"
+      },
+      "fields": {
+        "mCastTime": 0.2143000066280365,
+        "spellCastTime": 0.25,
+        "spellTotalTime": 1.0,
+        "castFrame": 7.5,
+        "useAnimatorFramerate": true,
+        "mAnimationName": "ranged_spell1"
+      },
+      "recommendedReleaseSeconds": 0.2143000066280365,
+      "recommendationBasis": "Explicit mCastTime when present, otherwise spellCastTime. Authored value; engine precedence and live tick rounding not independently verified.",
+      "doNotUse": "ANM clip total duration, spellTotalTime recovery duration, or castFrame divided by an assumed30fps."
+    },
+    "JinxR": {
+      "sourceObject": "Characters/Jinx/Spells/JinxRAbility/JinxR",
+      "source": {
+        "parsedFile": "model-conversion\\vfx-expansion\\inputs\\Jinx-gameplay.json",
+        "parsedSha256": "6beb39e458b9aee83f990b861fa843600f9682712f4cbb25b00044295fff7036",
+        "sourceBin": "data/characters/jinx/jinx.bin",
+        "sourceWad": "C:\\Riot Games\\League of Legends\\Game\\DATA\\FINAL\\Champions\\Jinx.wad.client"
+      },
+      "fields": {
+        "mCastTime": 0.6000000238418579,
+        "spellCastTime": 0.25,
+        "spellTotalTime": 1.0,
+        "castFrame": 7.5,
+        "useAnimatorFramerate": true,
+        "mAnimationName": "Spell4"
+      },
+      "recommendedReleaseSeconds": 0.6000000238418579,
+      "recommendationBasis": "Explicit mCastTime when present, otherwise spellCastTime. Authored value; engine precedence and live tick rounding not independently verified.",
+      "doNotUse": "ANM clip total duration, spellTotalTime recovery duration, or castFrame divided by an assumed30fps."
+    },
+    "LuxQ": {
+      "sourceObject": "Characters/Lux/Spells/LuxLightBindingAbility/LuxLightBinding",
+      "source": {
+        "parsedFile": "source\\Lux-spells.json",
+        "parsedSha256": "ff20cdcecc71ac07143deea00015612e29b852bd25c55af03308a0d5cdcab46b",
+        "sourceBin": "data/characters/lux/lux.bin"
+      },
+      "fields": {
+        "spellCastTime": 0.25,
+        "spellTotalTime": 1.0,
+        "castFrame": 7.5,
+        "mAnimationName": "Spell1"
+      },
+      "recommendedReleaseSeconds": 0.25,
+      "recommendationBasis": "Explicit mCastTime when present, otherwise spellCastTime. Authored value; engine precedence and live tick rounding not independently verified.",
+      "doNotUse": "ANM clip total duration, spellTotalTime recovery duration, or castFrame divided by an assumed30fps."
+    },
+    "MorganaQ": {
+      "sourceObject": "Characters/Morgana/Spells/MorganaQAbility/MorganaQ",
+      "source": {
+        "parsedFile": "source\\Morgana-spells.json",
+        "parsedSha256": "5a1d492a897d9a96566668a6bb9df66be7c7c9566e7647e069d1a9194f8be856",
+        "sourceBin": "data/characters/morgana/morgana.bin"
+      },
+      "fields": {
+        "mCastTime": 0.25,
+        "spellCastTime": 0.0,
+        "spellTotalTime": 0.0,
+        "castFrame": 4.545000076293945,
+        "useAnimatorFramerate": true,
+        "mAnimationName": "Spell1"
+      },
+      "recommendedReleaseSeconds": 0.25,
+      "recommendationBasis": "Explicit mCastTime when present, otherwise spellCastTime. Authored value; engine precedence and live tick rounding not independently verified.",
+      "doNotUse": "ANM clip total duration, spellTotalTime recovery duration, or castFrame divided by an assumed30fps."
+    },
+    "AsheR": {
+      "sourceObject": "Characters/Ashe/Spells/EnchantedCrystalArrowAbility/EnchantedCrystalArrow",
+      "source": {
+        "parsedFile": "source\\Ashe-spells.json",
+        "parsedSha256": "b18b710799e03613365332b0acd20dc128dee3f896c9225d409a1389882fab71",
+        "sourceBin": "data/characters/ashe/ashe.bin"
+      },
+      "fields": {
+        "spellCastTime": 0.25,
+        "spellTotalTime": 1.0,
+        "castFrame": 7.5,
+        "useAnimatorFramerate": true,
+        "mAnimationName": "Spell4"
+      },
+      "recommendedReleaseSeconds": 0.25,
+      "recommendationBasis": "Explicit mCastTime when present, otherwise spellCastTime. Authored value; engine precedence and live tick rounding not independently verified.",
+      "doNotUse": "ANM clip total duration, spellTotalTime recovery duration, or castFrame divided by an assumed30fps."
+    },
+    "EzrealQ": {
+      "sourceObject": "Characters/Ezreal/Spells/EzrealQAbility/EzrealQ",
+      "source": {
+        "parsedFile": "source\\Ezreal-spells.json",
+        "parsedSha256": "66609ad6a6f5eb1195ef7046e3d74f65f2172889c8bf1f3f20351978fecc0995",
+        "sourceBin": "data/characters/ezreal/ezreal.bin"
+      },
+      "fields": {
+        "spellCastTime": 0.25,
+        "spellTotalTime": 1.0,
+        "castFrame": 1.9800000190734863,
+        "useAnimatorFramerate": true,
+        "mAnimationName": "Spell1"
+      },
+      "recommendedReleaseSeconds": 0.25,
+      "recommendationBasis": "Explicit mCastTime when present, otherwise spellCastTime. Authored value; engine precedence and live tick rounding not independently verified.",
+      "doNotUse": "ANM clip total duration, spellTotalTime recovery duration, or castFrame divided by an assumed30fps."
+    },
+    "BlitzcrankQ": {
+      "sourceObject": "Characters/Blitzcrank/Spells/RocketGrabAbility/RocketGrab",
+      "source": {
+        "parsedFile": "source\\Blitzcrank-spells.json",
+        "parsedSha256": "275bb226fbe360c952876b1805eb68585b9f5f51ff4df68c7ca35d681c33d88c",
+        "sourceBin": "data/characters/blitzcrank/blitzcrank.bin"
+      },
+      "fields": {
+        "spellCastTime": 0.25,
+        "spellTotalTime": 1.0,
+        "useAnimatorFramerate": true,
+        "mAnimationName": "Spell1"
+      },
+      "recommendedReleaseSeconds": 0.25,
+      "recommendationBasis": "Explicit mCastTime when present, otherwise spellCastTime. Authored value; engine precedence and live tick rounding not independently verified.",
+      "doNotUse": "ANM clip total duration, spellTotalTime recovery duration, or castFrame divided by an assumed30fps."
+    },
+    "ThreshQ": {
+      "sourceObject": "Characters/Thresh/Spells/ThreshQAbility/ThreshQInternal",
+      "source": {
+        "parsedFile": "source\\Thresh-spells.json",
+        "parsedSha256": "0e03688564fd5fd303bf528675c42ede6d8656df0a54693216e9e3b2820ef4b3",
+        "sourceBin": "data/characters/thresh/thresh.bin"
+      },
+      "fields": {
+        "mCastTime": 0.5,
+        "spellCastTime": 0.25,
+        "spellTotalTime": 1.0,
+        "castFrame": 10.5,
+        "useAnimatorFramerate": true,
+        "mAnimationName": "Spell1_IN"
+      },
+      "recommendedReleaseSeconds": 0.5,
+      "recommendationBasis": "Explicit mCastTime when present, otherwise spellCastTime. Authored value; engine precedence and live tick rounding not independently verified.",
+      "doNotUse": "ANM clip total duration, spellTotalTime recovery duration, or castFrame divided by an assumed30fps."
+    },
+    "AhriE": {
+      "sourceObject": "Characters/Ahri/Spells/AhriEAbility/AhriE",
+      "source": {
+        "parsedFile": "source\\Ahri-spells.json",
+        "parsedSha256": "a5c4c4e630d23798c14082f3fd47f640604965735de9ef091bac279282be81f1",
+        "sourceBin": "data/characters/ahri/ahri.bin"
+      },
+      "fields": {
+        "mCastTime": 0.25,
+        "spellCastTime": 0.25,
+        "spellTotalTime": 1.0,
+        "useAnimatorFramerate": true,
+        "mAnimationName": "Spell3"
+      },
+      "recommendedReleaseSeconds": 0.25,
+      "recommendationBasis": "Explicit mCastTime when present, otherwise spellCastTime. Authored value; engine precedence and live tick rounding not independently verified.",
+      "doNotUse": "ANM clip total duration, spellTotalTime recovery duration, or castFrame divided by an assumed30fps."
+    },
+    "XerathE": {
+      "sourceObject": "Characters/Xerath/Spells/XerathMageSpearAbility/XerathMageSpear",
+      "source": {
+        "parsedFile": "source\\Xerath-spells.json",
+        "parsedSha256": "b7f3d5193b96d8071c997534bbda1bcc3c24a9df35f00823c87e4812dfcff30a",
+        "sourceBin": "data/characters/xerath/xerath.bin"
+      },
+      "fields": {
+        "mCastTime": 0.25,
+        "spellCastTime": 0.25,
+        "spellTotalTime": 1.0,
+        "castFrame": 8.0,
+        "mAnimationName": "Spell3"
+      },
+      "recommendedReleaseSeconds": 0.25,
+      "recommendationBasis": "Explicit mCastTime when present, otherwise spellCastTime. Authored value; engine precedence and live tick rounding not independently verified.",
+      "doNotUse": "ANM clip total duration, spellTotalTime recovery duration, or castFrame divided by an assumed30fps."
+    },
+    "VelkozQ": {
+      "sourceObject": "Characters/Velkoz/Spells/VelkozQAbility/VelkozQ",
+      "source": {
+        "parsedFile": "source\\Velkoz-spells.json",
+        "parsedSha256": "d4d32a2a594def31d05a5a4240f603f9964282e6489063dcee9311fb7f324459",
+        "sourceBin": "data/characters/velkoz/velkoz.bin"
+      },
+      "fields": {
+        "mCastTime": 0.25099998712539673,
+        "spellCastTime": 0.25,
+        "spellTotalTime": 1.0,
+        "castFrame": 7.53000020980835,
+        "mAnimationName": "Spell1"
+      },
+      "recommendedReleaseSeconds": 0.25099998712539673,
+      "recommendationBasis": "Explicit mCastTime when present, otherwise spellCastTime. Authored value; engine precedence and live tick rounding not independently verified.",
+      "doNotUse": "ANM clip total duration, spellTotalTime recovery duration, or castFrame divided by an assumed30fps."
+    }
+  },
+  "scope": "Original authored data and explicit adapter recommendations. No live-client release-frame/collision equivalence test.",
+  "jinxRMovement": {
+    "sourceObject": "Characters/Jinx/Spells/JinxRAbility/JinxR",
+    "source": {
+      "parsedFile": "model-conversion\\vfx-expansion\\inputs\\Jinx-gameplay.json",
+      "parsedSha256": "6beb39e458b9aee83f990b861fa843600f9682712f4cbb25b00044295fff7036",
+      "sourceBin": "data/characters/jinx/jinx.bin",
+      "sourceWad": "C:\\Riot Games\\League of Legends\\Game\\DATA\\FINAL\\Champions\\Jinx.wad.client"
+    },
+    "originalMovement": {
+      "mUseHeightOffsetAtEnd": true,
+      "mTracksTarget": false,
+      "mStartBoneName": "Rocket_Launcher_Mouth_Top",
+      "mProjectTargetToCastRange": true,
+      "mSpeed": 1700.0,
+      "__type": "FixedSpeedMovement"
+    },
+    "luaOnMissileUpdateDistanceInterval": 1350.0,
+    "verifiedInitialSpeed": 1700,
+    "verifiedAcceleration": null,
+    "verifiedMaximumSpeed": null,
+    "verifiedChangeDistance": null,
+    "status": "Incomplete script-driven movement. Interval1350 is an update-callback field, not sufficient proof of a speed-transition threshold. FixedSpeedMovement1700 alone is not proof of constant whole-flight speed.",
+    "scriptProbe": "gap-research/script-availability.json",
+    "recommendation": "Keep acceleration/cap explicitly unverified; do not invent2200/2500 as source-extracted values. A direct original-script or frame-measured live-client verification is needed."
+  },
+  "widthSemantics": {
+    "verifiedRawFields": {
+      "JinxW": {
+        "sourceObject": "Characters/Jinx/Spells/JinxWAbility/JinxWMissile",
+        "mMissileWidth": 60.0,
+        "mLineWidth": 60.0
+      },
+      "JinxR": {
+        "sourceObject": "Characters/Jinx/Spells/JinxRAbility/JinxR",
+        "mMissileWidth": 140.0,
+        "mLineWidth": 140.0
+      },
+      "CaitlynQ": {
+        "sourceObject": "Characters/Caitlyn/Spells/CaitlynQAbility/CaitlynQ",
+        "mMissileWidth": 60.0,
+        "mLineWidth": 60.0
+      },
+      "JayceQ": {
+        "sourceObject": "Characters/Jayce/Spells/JayceShockBlastAbility/JayceShockBlastMis",
+        "mMissileWidth": 70.0,
+        "mLineWidth": 70.0
+      },
+      "LuxQ": {
+        "sourceObject": "Characters/Lux/Spells/LuxLightBindingAbility/LuxLightBindingMis",
+        "mMissileWidth": 70.0,
+        "mLineWidth": 70.0
+      },
+      "MorganaQ": {
+        "sourceObject": "Characters/Morgana/Spells/MorganaQAbility/MorganaQ",
+        "mMissileWidth": 70.0,
+        "mLineWidth": 70.0
+      },
+      "AsheR": {
+        "sourceObject": "Characters/Ashe/Spells/EnchantedCrystalArrowAbility/EnchantedCrystalArrow",
+        "mMissileWidth": 130.0,
+        "mLineWidth": 130.0
+      },
+      "EzrealQ": {
+        "sourceObject": "Characters/Ezreal/Spells/EzrealQAbility/EzrealQ",
+        "mMissileWidth": 60.0,
+        "mLineWidth": 60.0
+      },
+      "BlitzcrankQ": {
+        "sourceObject": "Characters/Blitzcrank/Spells/RocketGrabAbility/RocketGrabMissile",
+        "mMissileWidth": 70.0,
+        "mLineWidth": 70.0
+      },
+      "ThreshQ": {
+        "sourceObject": "Characters/Thresh/Spells/ThreshQAbility/ThreshQMissile",
+        "mMissileWidth": 70.0,
+        "mLineWidth": 70.0
+      },
+      "AhriE": {
+        "sourceObject": "Characters/Ahri/Spells/AhriEAbility/AhriEMissile",
+        "mMissileWidth": 60.0,
+        "mLineWidth": 60.0
+      },
+      "XerathE": {
+        "sourceObject": "Characters/Xerath/Spells/XerathMageSpearAbility/XerathMageSpearMissile",
+        "mMissileWidth": 60.0,
+        "mLineWidth": 60.0
+      },
+      "VelkozQ": {
+        "sourceObject": "Characters/Velkoz/Spells/VelkozQAbility/VelkozQMissile",
+        "mMissileWidth": 50.0,
+        "mLineWidth": 50.0
+      }
+    },
+    "collisionRadiusSemanticsVerified": false,
+    "reason": "Client BIN stores mMissileWidth, usually identical mLineWidth/targeter lineWidth. These names and values alone do not expose server collision math or prove diameter versus radius. No original collision implementation recovered.",
+    "integrationRecommendation": "Keep raw field separate from visual full width and player radius. Radius=raw field is an explicit adapter assumption until verified, not an extracted engine equation. Do not silently divide raw width by2 or claim exact collision.",
+    "visualNote": "Authored particle extents are independent of gameplay hitbox and cannot be used to infer it."
+  },
+  "rangeCaveat": {
+    "JayceQ": {
+      "castObject": "Characters/Jayce/Spells/JayceShockBlastAbility/JayceShockBlast",
+      "castDisplayRange": 1050.0,
+      "normalMissileObject": "Characters/Jayce/Spells/JayceShockBlastAbility/JayceShockBlastMis",
+      "normalMissileCastRange": 1300.0,
+      "normalMissileDisplayRange": 1175.0,
+      "empoweredMissileObject": "Characters/Jayce/Spells/JayceShockBlastAbility/JayceShockBlastWallMis",
+      "empoweredMissileCastRange": 2000.0,
+      "status": "These are distinct authored fields. Actual script travel endpoint not recovered; missile castRange1300/2000 must not be presented as live-verified range1050/1600. Data Dragon exposes hammerQ only and does not settle cannonQ."
+    }
+  }
+}

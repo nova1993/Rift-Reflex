@@ -37,7 +37,6 @@ fn attach_model(w: &mut World, owner: Entity, model: LoadedModel, scale: f32) {
     w.entity_mut(owner).add_child(child).insert(OriginalModel);
 }
 fn update_models(w: &mut World) {
-    if !w.contains_resource::<ModelBank>() {
         let names = [
             "Jinx",
             "Vi",
@@ -50,19 +49,22 @@ fn update_models(w: &mut World) {
             "enemy-warwick",
             "enemy-melee-minion",
             "enemy-caster-minion",
-            "Riven", "Ahri", "NidaleeCougar", "Sylas", "Nidalee", "Yasuo",
+            "Riven", "Ahri", "NidaleeCougar", "Sylas", "Nidalee", "Yasuo", "Lux", "Morgana", "Ashe",
         ];
-        let server = w.resource::<AssetServer>();
-        let handles = names
-            .iter()
-            .map(|n| server.load(format!("models/{n}.glb")))
-            .collect();
+    if !w.contains_resource::<ModelBank>() {
         w.insert_resource(ModelBank {
-            handles,
-            loaded: vec![None; 17],
+            handles:vec![Handle::default();names.len()],
+            loaded: vec![None; 20],
         });
     }
     let mut bank = w.remove_resource::<ModelBank>().unwrap();
+    let g=w.resource::<Game>();
+    let mut needed=vec![training::visual(g),0,3,4,17,18,19];
+    if [2,9,10].contains(&g.player){needed.push(9);}
+    if g.player==8{needed.extend([13,15]);}
+    if g.expedition{needed.extend(0..names.len());}
+    let server=w.resource::<AssetServer>();
+    for i in needed {if bank.handles[i]==Handle::default(){bank.handles[i]=server.load(format!("models/{}.glb",names[i]));}}
     for i in 0..bank.handles.len() {
         if bank.loaded[i].is_some() {
             continue;
@@ -184,6 +186,7 @@ fn update_models(w: &mut World) {
                 if let Some(mut player) = w.get_mut::<AnimationPlayer>(id) {
                     let animation = transitions.play(&mut player, a.model.nodes[desired], std::time::Duration::from_millis(if hero && g.cast_timer > 0. { 65 } else { 140 }));
                     if hero && g.cast_timer > 0. {
+                        if g.mobility.vi_charging&&desired>=8{animation.repeat();}
                         animation.set_speed(if g.cast_basic { g.stats.attack_speed.min(2.2) } else { 1. });
                     } else {
                         if trainer.is_some_and(|c|c.2) { animation.set_speed(1.); }else{animation.repeat().set_speed(if (hero && g.moving) || (!hero && desired == 2) { (g.stats.speed / 3.4).clamp(0.7, 1.8) } else { 1. });}

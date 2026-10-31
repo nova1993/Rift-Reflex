@@ -1,0 +1,697 @@
+{
+  "Ezreal": {
+    "status": "exported",
+    "file": "Ezreal.glb.gz",
+    "bytes": 2293056,
+    "gzipBytes": 753081,
+    "scale": 0.01,
+    "animations": [
+      {
+        "index": 0,
+        "name": "ezreal_idle",
+        "duration": 2.633333444595337
+      },
+      {
+        "index": 1,
+        "name": "ezreal_run",
+        "duration": 1
+      },
+      {
+        "index": 2,
+        "name": "ezreal_spell1",
+        "duration": 0.40000003576278687
+      }
+    ],
+    "materials": {
+      "Ezreal_Base_Mat": "ezreal_base_tx_cm.dds",
+      "ez_body_exp_Ezreal_Base_Mat": "ezreal_base_tx_cm.dds",
+      "Ezreal_Base_Gauntlet_Mat": "ezreal_base_tx_cm.dds"
+    },
+    "skinCount": 1,
+    "meshBounds": {
+      "min": [
+        -58.248348236083984,
+        0.000548599986359477,
+        -26.7119197845459
+      ],
+      "max": [
+        57.828041076660156,
+        185.0681915283203,
+        16.4608097076416
+      ]
+    },
+    "sourceWad": "C:\\Riot Games\\League of Legends\\Game\\DATA\\FINAL\\Champions\\Ezreal.wad.client",
+    "sourceMesh": "assets\\characters\\ezreal\\skins\\base\\ezreal_base.skn",
+    "hiddenMaterials": [],
+    "skinScale": 1.100000023841858,
+    "sha256": "a8a69ae01044430c8c075bf09f216321d708b9904fb02283101fa326d13be9ca",
+    "sourceFiles": [
+      {
+        "path": "assets/characters/ezreal/skins/base/ezreal_base.skl",
+        "bytes": 18584,
+        "sha256": "3fc606bc99eac63704b486ae352f64a444548dca2393dbbfa5087610c3967a43"
+      },
+      {
+        "path": "assets/characters/ezreal/skins/base/ezreal_base.skn",
+        "bytes": 326750,
+        "sha256": "fd228b71aff4d9f1f29d9d1589aa47cac8fca4db18616b2531430c1c99c2f789"
+      },
+      {
+        "path": "assets/characters/ezreal/skins/base/ezreal_base_tx_cm.tex",
+        "bytes": 174788,
+        "sha256": "7173a673b2fe3c22451131444c2ef0b2e409ebe611558a2eb0d162accf7d6c6e"
+      },
+      {
+        "path": "assets/characters/ezreal/skins/base/animations/ezreal_idle.anm",
+        "bytes": 43546,
+        "sha256": "e548367cd1c5ce7c3da9c801302124d0bad6c29e9c543e52dd8811e97f1ebf5d"
+      },
+      {
+        "path": "assets/characters/ezreal/skins/base/animations/ezreal_run.anm",
+        "bytes": 64730,
+        "sha256": "d409696bc7748246085a07b2814c8b60e5ca931ef1c3bd808d7b836ea11ea119"
+      },
+      {
+        "path": "assets/characters/ezreal/skins/base/animations/ezreal_spell1.anm",
+        "bytes": 30782,
+        "sha256": "d97fa18e628a44e6dc2ab1bc935b77411a3dea4d0be2a048b3e242f07415fffe"
+      }
+    ],
+    "recommendedClipIndices": {
+      "idle": 0,
+      "run": 1,
+      "Q": 2
+    },
+    "runtimeGates": [
+      "Original cast/hand attachment and source VFX shader compatibility must be validated in runtime."
+    ]
+  },
+  "Xerath": {
+    "status": "exported",
+    "file": "Xerath.glb.gz",
+    "bytes": 3116404,
+    "gzipBytes": 1384539,
+    "scale": 0.01,
+    "animations": [
+      {
+        "index": 0,
+        "name": "xerath_idle1",
+        "duration": 6.633333683013916
+      },
+      {
+        "index": 1,
+        "name": "xerath_run",
+        "duration": 0.9677419066429138
+      },
+      {
+        "index": 2,
+        "name": "xerath_spell3",
+        "duration": 0.9677419066429138
+      }
+    ],
+    "materials": {
+      "xarin_base_MD_v05_lambert2": "xerath_base_tx_cm.dds"
+    },
+    "skinCount": 1,
+    "meshBounds": {
+      "min": [
+        -42.16759490966797,
+        -5.79766321182251,
+        -19.010520935058594
+      ],
+      "max": [
+        44.06476593017578,
+        135.34487915039062,
+        19.678869247436523
+      ]
+    },
+    "sourceWad": "C:\\Riot Games\\League of Legends\\Game\\DATA\\FINAL\\Champions\\Xerath.wad.client",
+    "sourceMesh": "assets\\characters\\xerath\\skins\\base\\xerath.skn",
+    "hiddenMaterials": [],
+    "skinScale": 1.7000000476837158,
+    "sha256": "de307a2b65471b3971f6ea4e2546acf7fc0962a846ed99ea2a09081ff098634a",
+    "sourceFiles": [
+      {
+        "path": "assets/characters/xerath/skins/base/xerath.skl",
+        "bytes": 12228,
+        "sha256": "92a9ab3ca384a5117e9897c141905374abc9777764749772143fc7a609577b37"
+      },
+      {
+        "path": "assets/characters/xerath/skins/base/xerath.skn",
+        "bytes": 345960,
+        "sha256": "9e8c873fc567d9576ac0149330c860fdfe6e0fe91694cc9a11037a2ef1575c8e"
+      },
+      {
+        "path": "assets/characters/xerath/skins/base/xerath_base_tx_cm.tex",
+        "bytes": 699076,
+        "sha256": "f2e6ab26e267b34569b9a598954d723c2cb79b70689d6a3e9e7b4176f46e3c51"
+      },
+      {
+        "path": "assets/characters/xerath/skins/base/animations/xerath_idle1.anm",
+        "bytes": 432952,
+        "sha256": "ecff55e2b5fb168def546f23d953c7c3a79039d8d2984cbbcaf61077a0e42cf2"
+      },
+      {
+        "path": "assets/characters/xerath/skins/base/animations/xerath_run.anm",
+        "bytes": 58560,
+        "sha256": "306b3012de1b6b74e2a823af77b935baa576bc77d248bd0837bde0ae877af3da"
+      },
+      {
+        "path": "assets/characters/xerath/skins/base/animations/xerath_spell3.anm",
+        "bytes": 89524,
+        "sha256": "05f8932e08e70c807ad65ae7aec5fe2bcbf73fac407a25a147d7d2d9f96c69cb"
+      }
+    ],
+    "recommendedClipIndices": {
+      "idle": 0,
+      "run": 1,
+      "E": 2
+    },
+    "runtimeGates": [
+      "Use root E cast Spell3 clip2; actual DataValue range1125, not wrapper25000."
+    ]
+  },
+  "Ahri": {
+    "status": "exported",
+    "file": "Ahri.glb.gz",
+    "bytes": 11292700,
+    "gzipBytes": 3679249,
+    "scale": 0.01,
+    "animations": [
+      {
+        "index": 0,
+        "name": "idle1",
+        "duration": 3.9333336353302
+      },
+      {
+        "index": 1,
+        "name": "run",
+        "duration": 1
+      },
+      {
+        "index": 2,
+        "name": "spell4",
+        "duration": 0.40000003576278687
+      },
+      {
+        "index": 3,
+        "name": "spell4_idle",
+        "duration": 1.7666667699813843
+      },
+      {
+        "index": 4,
+        "name": "spell4_run",
+        "duration": 0.9333333969116211
+      },
+      {
+        "index": 5,
+        "name": "spell3_east",
+        "duration": 2.7333335876464844
+      },
+      {
+        "index": 6,
+        "name": "spell3_north",
+        "duration": 2.7333335876464844
+      },
+      {
+        "index": 7,
+        "name": "spell3_south",
+        "duration": 2.7333335876464844
+      },
+      {
+        "index": 8,
+        "name": "spell3_west",
+        "duration": 2.7333335876464844
+      }
+    ],
+    "materials": {
+      "Body": "ahri_base_tx_cm.dds",
+      "Eyes": "ahri_base_tx_cm.dds",
+      "Tails": "ahri_base_tails_tx_cm.dds",
+      "Tail_Large": "ahri_base_tails_tx_cm.dds"
+    },
+    "skinCount": 1,
+    "meshBounds": {
+      "min": [
+        -157.48289489746094,
+        0.04528920352458954,
+        -196.42388916015625
+      ],
+      "max": [
+        157.48289489746094,
+        205.94338989257812,
+        18.25912857055664
+      ]
+    },
+    "sourceWad": "C:\\Riot Games\\League of Legends\\Game\\DATA\\FINAL\\Champions\\Ahri.wad.client",
+    "sourceMesh": "assets\\characters\\ahri\\skins\\base\\ahri_base.skn",
+    "hiddenMaterials": [
+      "Tail_Large",
+      "Body_Proxy"
+    ],
+    "skinScale": 1,
+    "sha256": "7fa57361eeb1d9d261156005e9a66d906d605b21ea7828f25c68bc96fc2c36a0",
+    "sourceFiles": [
+      {
+        "path": "assets/characters/ahri/skins/base/ahri_base.skl",
+        "bytes": 25908,
+        "sha256": "5aa609195ddaecbb8ce15ff3d31d789401ff21b27df734e57f82e9709c2e5e26"
+      },
+      {
+        "path": "assets/characters/ahri/skins/base/ahri_base.skn",
+        "bytes": 847032,
+        "sha256": "22179a3e0e95b94845fe5a3d3c35ba5f21dec6e2fee34de371ad0e4a3e2a3ae3"
+      },
+      {
+        "path": "assets/characters/ahri/skins/base/ahri_base_tails_tx_cm.tex",
+        "bytes": 1398140,
+        "sha256": "9eb512a47fdf47f4d354c1c09ddf13fb6b73201c3055fb1e62f7b08d7899a5de"
+      },
+      {
+        "path": "assets/characters/ahri/skins/base/ahri_base_tx_cm.tex",
+        "bytes": 1398140,
+        "sha256": "8d40ce3c62eb5e6794e9bcdc737973b89507442b08661906af0351e4a2617a58"
+      },
+      {
+        "path": "assets/characters/ahri/skins/base/animations/spell3_east.anm",
+        "bytes": 138008,
+        "sha256": "99e9d7e3f272c228ed8afff69b2a7ad5d33ffbfc90d87022bda98cbe7a514640"
+      },
+      {
+        "path": "assets/characters/ahri/skins/base/animations/spell3_north.anm",
+        "bytes": 127730,
+        "sha256": "9424c92fd2477705ed5ed26b92f87b21258202f087c4f2b843d11246c50b927b"
+      },
+      {
+        "path": "assets/characters/ahri/skins/base/animations/spell3_south.anm",
+        "bytes": 124490,
+        "sha256": "d647fb0c75cc843da4ec110d740194edbff5287d3a4e2fe18a549d488d09e860"
+      },
+      {
+        "path": "assets/characters/ahri/skins/base/animations/spell3_west.anm",
+        "bytes": 136638,
+        "sha256": "7a2b0888f4e8f6301a78e5279c6fcb6e9736983634045dd68cddb22c6e21fea8"
+      }
+    ],
+    "recommendedClipIndices": {
+      "idle": 0,
+      "run": 1,
+      "R": 2,
+      "Eeast": 5,
+      "Enorth": 6,
+      "Esouth": 7,
+      "Ewest": 8
+    },
+    "runtimeGates": [
+      "Existing clips0..4, original geometry/rig/materials/textures and binary prefix preserved. E facing variant selection and owner overlay require runtime support."
+    ],
+    "appendPreservation": {
+      "capturedFrom": "C:\\Users\\EM\\Documents\\Codex\\2026-10-30\\i-x20\\outputs\\arcane-survivors\\dist\\assets\\models\\Ahri.glb.gz",
+      "capturedCompressedSha256": "7531112098f5fe6827afbaecaf800d38d5bf5be41d2856568a28ca15808945cf",
+      "preservedAnimationIndices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "preservedOriginalBinBytes": 4592844,
+      "preserved": [
+        "nodes",
+        "skins",
+        "meshes",
+        "materials",
+        "images",
+        "textures",
+        "samplers",
+        "scenes",
+        "original animations",
+        "all original buffer bytes"
+      ],
+      "appended": [
+        {
+          "index": 5,
+          "name": "spell3_east",
+          "duration": 2.7333335876464844
+        },
+        {
+          "index": 6,
+          "name": "spell3_north",
+          "duration": 2.7333335876464844
+        },
+        {
+          "index": 7,
+          "name": "spell3_south",
+          "duration": 2.7333335876464844
+        },
+        {
+          "index": 8,
+          "name": "spell3_west",
+          "duration": 2.7333335876464844
+        }
+      ],
+      "output": "Ahri.glb.gz",
+      "sha256": "7fa57361eeb1d9d261156005e9a66d906d605b21ea7828f25c68bc96fc2c36a0",
+      "bytes": 11292700,
+      "gzipBytes": 3679249,
+      "sourceAnimationGraph": "source/Ahri-animation.json",
+      "directionSelection": {
+        "sourceUpdater": "FacingParametricUpdater",
+        "note": "Original graph includes East at both0 and360. Condition threshold interpretation and coordinate-to-facing-angle adapter remain to be verified.",
+        "inferredThresholdIntervalsDegrees": [
+          [
+            "East",
+            0,
+            100
+          ],
+          [
+            "South",
+            100,
+            210
+          ],
+          [
+            "West",
+            210,
+            260
+          ],
+          [
+            "North",
+            260,
+            360
+          ]
+        ]
+      }
+    },
+    "materialProvenance": "Current captured dist GLB materials/images retained exactly, not replaced by donor model export."
+  },
+  "Blitzcrank": {
+    "status": "exported",
+    "file": "Blitzcrank.glb.gz",
+    "bytes": 862292,
+    "gzipBytes": 395467,
+    "scale": 0.01,
+    "animations": [
+      {
+        "index": 0,
+        "name": "blitzcrank_idle1",
+        "duration": 0.9677419066429138
+      },
+      {
+        "index": 1,
+        "name": "blitzcrank_run",
+        "duration": 0.9677419066429138
+      },
+      {
+        "index": 2,
+        "name": "blitzcrank_spell1",
+        "duration": 0.8709677457809448
+      }
+    ],
+    "materials": {
+      "riotRig:MAT_blitzcrank": "steamgolem.dds"
+    },
+    "skinCount": 1,
+    "meshBounds": {
+      "min": [
+        -89.19249725341797,
+        -0.47464340925216675,
+        -37.279510498046875
+      ],
+      "max": [
+        87.3799819946289,
+        131.74020385742188,
+        115.38059997558594
+      ]
+    },
+    "sourceWad": "C:\\Riot Games\\League of Legends\\Game\\DATA\\FINAL\\Champions\\Blitzcrank.wad.client",
+    "sourceMesh": "assets\\characters\\blitzcrank\\skins\\base\\blitzcrank.skn",
+    "hiddenMaterials": [],
+    "skinScale": 1.350000023841858,
+    "sha256": "ae6eec186b2aacbd779536bdbf7c62dbf2c5ba9736bcd73067a0935ca047018c",
+    "sourceFiles": [
+      {
+        "path": "assets/characters/blitzcrank/skins/base/blitzcrank.skl",
+        "bytes": 5756,
+        "sha256": "973aaf1eeeee5ec1fc2603be88af67750881e6ff088ca720f7efe33c508b82f0"
+      },
+      {
+        "path": "assets/characters/blitzcrank/skins/base/blitzcrank.skn",
+        "bytes": 149292,
+        "sha256": "67c3953ca7c8ed2134ab3d25a1a90ff40ae799b9dceff40e07706dfcf477aae2"
+      },
+      {
+        "path": "assets/characters/blitzcrank/skins/base/steamgolem.tex",
+        "bytes": 174788,
+        "sha256": "50e5b731175ef55c66ea5f2041e9d6107c472afdef89b4d68401cc539add2611"
+      },
+      {
+        "path": "assets/characters/blitzcrank/skins/base/animations/blitzcrank_idle1.anm",
+        "bytes": 41612,
+        "sha256": "542f0608f10ffe8c7e69b12e5c3b29f76bce71944e18516a8298f9b7d2961d21"
+      },
+      {
+        "path": "assets/characters/blitzcrank/skins/base/animations/blitzcrank_run.anm",
+        "bytes": 41612,
+        "sha256": "a93ed5232277eb66ef59790f8274a43d1bb316c1a260935a52dc826df7f0f789"
+      },
+      {
+        "path": "assets/characters/blitzcrank/skins/base/animations/blitzcrank_spell1.anm",
+        "bytes": 37748,
+        "sha256": "d230edf53056e49c63c8fdd26170b469f94789a3a5b8e0839c3a25fdc25b4cfa"
+      }
+    ],
+    "recommendedClipIndices": {
+      "idle": 0,
+      "run": 1,
+      "Q": 2
+    },
+    "runtimeGates": [
+      "Owner-hand beam endpoints, hand-return and target pull states required. Original gloss/cubemap reflection not included in diffuse-only GLB material."
+    ]
+  },
+  "Thresh": {
+    "status": "exported",
+    "file": "Thresh.glb.gz",
+    "bytes": 4352120,
+    "gzipBytes": 1178472,
+    "scale": 0.01,
+    "animations": [
+      {
+        "index": 0,
+        "name": "thresh_idle1",
+        "duration": 3.3000001907348633
+      },
+      {
+        "index": 1,
+        "name": "thresh_run",
+        "duration": 1.9666668176651
+      },
+      {
+        "index": 2,
+        "name": "thresh_spell1_dash",
+        "duration": 1.9666668176651
+      },
+      {
+        "index": 3,
+        "name": "thresh_spell1_grab",
+        "duration": 1.133333444595337
+      },
+      {
+        "index": 4,
+        "name": "thresh_spell1_in",
+        "duration": 1.633333444595337
+      },
+      {
+        "index": 5,
+        "name": "thresh_spell1_out",
+        "duration": 0.7000000476837158
+      },
+      {
+        "index": 6,
+        "name": "thresh_spell1_pull1",
+        "duration": 0.5666667222976685
+      },
+      {
+        "index": 7,
+        "name": "thresh_spell1_pull2",
+        "duration": 0.9333333969116211
+      }
+    ],
+    "materials": {
+      "ChainWarden_Base_Mesh_Material10": "thresh_base_tx_cm.dds"
+    },
+    "skinCount": 1,
+    "meshBounds": {
+      "min": [
+        -136.6251983642578,
+        -39.181419372558594,
+        -117.45499420166016
+      ],
+      "max": [
+        158.28309631347656,
+        389.22747802734375,
+        51.383480072021484
+      ]
+    },
+    "sourceWad": "C:\\Riot Games\\League of Legends\\Game\\DATA\\FINAL\\Champions\\Thresh.wad.client",
+    "sourceMesh": "assets\\characters\\thresh\\skins\\base\\thresh.skn",
+    "hiddenMaterials": [],
+    "skinScale": 0.949999988079071,
+    "sha256": "17b59b2b3a31e61fd997f7f1a1d6697b2c2b80a89f7bd6c6bf96288830551671",
+    "sourceFiles": [
+      {
+        "path": "assets/characters/thresh/skins/base/thresh.skl",
+        "bytes": 14100,
+        "sha256": "9f68ac55c8face53406c9b2d64646aa364a774e3e126ccaa22f1860c4b355757"
+      },
+      {
+        "path": "assets/characters/thresh/skins/base/thresh.skn",
+        "bytes": 277452,
+        "sha256": "62fbb47c06cbb20b8ef8ee9f5112dda5f21b7d49989262ba02b4052c2afed45a"
+      },
+      {
+        "path": "assets/characters/thresh/skins/base/thresh_base_tx_cm.tex",
+        "bytes": 349564,
+        "sha256": "5fb591d0c3ffcc52479e261bc646a5333f4663beb44ae18257d91fd2f35d72ca"
+      },
+      {
+        "path": "assets/characters/thresh/skins/base/animations/thresh_idle1.anm",
+        "bytes": 26118,
+        "sha256": "22a843d2e8553ee83f00e2739b409d33e0d77a8a3b14bdf118be8c5fed2a695c"
+      },
+      {
+        "path": "assets/characters/thresh/skins/base/animations/thresh_run.anm",
+        "bytes": 44688,
+        "sha256": "d5d6c5a21630748b6e722af04c2f528554e72c9ac3cce9e867f1824506d71aa7"
+      },
+      {
+        "path": "assets/characters/thresh/skins/base/animations/thresh_spell1_dash.anm",
+        "bytes": 38658,
+        "sha256": "52c7f044786925cf5581e50d1a2b59b429767d536b98f93e3ed9290010564fbe"
+      },
+      {
+        "path": "assets/characters/thresh/skins/base/animations/thresh_spell1_grab.anm",
+        "bytes": 37448,
+        "sha256": "896975fde1e01b863cade42c466fd58571715b6c5cb1387738090c6487543be0"
+      },
+      {
+        "path": "assets/characters/thresh/skins/base/animations/thresh_spell1_in.anm",
+        "bytes": 70318,
+        "sha256": "34cc355325223aba7221078dd67677dfeb836f9b46d38c812efd15e4a97b2988"
+      },
+      {
+        "path": "assets/characters/thresh/skins/base/animations/thresh_spell1_out.anm",
+        "bytes": 33748,
+        "sha256": "089c71fae828aeae9594c55a6d1bf6368ccea238ed5e374993856bf62587e802"
+      },
+      {
+        "path": "assets/characters/thresh/skins/base/animations/thresh_spell1_pull1.anm",
+        "bytes": 27452,
+        "sha256": "7a55842c96e7c83746f57fbe1c06f8185501cb6b4d25e9e05ee4e29e9a0c6f91"
+      },
+      {
+        "path": "assets/characters/thresh/skins/base/animations/thresh_spell1_pull2.anm",
+        "bytes": 34828,
+        "sha256": "9d011fb76afae832a4ab2f77de2a1f827a0dcfa6131a645dd23439525a581d22"
+      }
+    ],
+    "recommendedClipIndices": {
+      "idle": 0,
+      "run": 1,
+      "QrecastDash": 2,
+      "Qgrab": 3,
+      "Qcast": 4,
+      "Qout": 5,
+      "Qpull1": 6,
+      "Qpull2": 7
+    },
+    "runtimeGates": [
+      "Hook beam endpoints, target pulling, recast dash, line break and cast/pull/out animation transitions required."
+    ]
+  },
+  "Velkoz": {
+    "status": "exported",
+    "file": "Velkoz.glb.gz",
+    "bytes": 3274944,
+    "gzipBytes": 1116225,
+    "scale": 0.01,
+    "animations": [
+      {
+        "index": 0,
+        "name": "velkoz_idle1v2",
+        "duration": 7.966667175292969
+      },
+      {
+        "index": 1,
+        "name": "velkoz_run",
+        "duration": 7.966667175292969
+      },
+      {
+        "index": 2,
+        "name": "velkoz_spell1",
+        "duration": 1.3000000715255737
+      }
+    ],
+    "materials": {
+      "Velkoz_MAT": "velkoz_base.dds"
+    },
+    "skinCount": 1,
+    "meshBounds": {
+      "min": [
+        -319.7597961425781,
+        -233.12460327148438,
+        -437.39190673828125
+      ],
+      "max": [
+        319.7597961425781,
+        231.07139587402344,
+        88.97930145263672
+      ]
+    },
+    "sourceWad": "C:\\Riot Games\\League of Legends\\Game\\DATA\\FINAL\\Champions\\Velkoz.wad.client",
+    "sourceMesh": "assets\\characters\\velkoz\\skins\\base\\velkoz_base.skn",
+    "hiddenMaterials": [],
+    "skinScale": 0.699999988079071,
+    "sha256": "bc4d5ffab521390793b553420b62489decb36ee8101ed70539b2c236c44babad",
+    "sourceFiles": [
+      {
+        "path": "assets/characters/velkoz/skins/base/velkoz_base.skl",
+        "bytes": 10576,
+        "sha256": "9a99d5e5aef11a1b9f8a858c22b012fea9c132499aca3c24b0b09aa4c28ed6d7"
+      },
+      {
+        "path": "assets/characters/velkoz/skins/base/velkoz_base.skn",
+        "bytes": 277844,
+        "sha256": "7d2bc28e8f7bd6b23fc2138868386a01c56d4a98105d2ec72c833a1ea82803c7"
+      },
+      {
+        "path": "assets/characters/velkoz/skins/base/velkoz_base.tex",
+        "bytes": 174788,
+        "sha256": "a176189e78b9ca23e67eb81e1bcbaf39941fa7f91aa3471c2e972b602f1dc4fe"
+      },
+      {
+        "path": "assets/characters/velkoz/skins/base/animations/velkoz_idle1v2.anm",
+        "bytes": 82768,
+        "sha256": "c46b9b52c8ac4ef929b6f0f14fe7d108f697c34926b190f9e428b9a0787c70c5"
+      },
+      {
+        "path": "assets/characters/velkoz/skins/base/animations/velkoz_run.anm",
+        "bytes": 81168,
+        "sha256": "f1fbccb396f341ad12c90b347c78a768b72159df5bc920a55d242bf321298d33"
+      },
+      {
+        "path": "assets/characters/velkoz/skins/base/animations/velkoz_spell1.anm",
+        "bytes": 39968,
+        "sha256": "8f3173c21acc575e1039b32590937a82cc0685a0b22c01f1a114bc9529c28e39"
+      }
+    ],
+    "recommendedClipIndices": {
+      "idle": 0,
+      "run": 1,
+      "Q": 2
+    },
+    "runtimeGates": [
+      "Original layered casting mask/additive blend and displacement-dependent run speed not represented by raw single-clip playback. Q branch motion, orbital child systems and planar projection required. Original gloss/cubemap reflections not included in diffuse-only GLB material."
+    ]
+  }
+}

@@ -1,0 +1,813 @@
+{
+  "patch": "16.21.829.8620",
+  "patchEvidence": "Installed Game/League of Legends.exe FileVersion and ProductVersion",
+  "format": "RIFF WAV PCM16; original Vorbis sources decoded through original Wwise event graph",
+  "tools": [
+    "wwiser v20260808",
+    "vgmstream r2168"
+  ],
+  "sourceBanks": {
+    "briar_base_globalult_sfx_audio.bnk": {
+      "sha256": "57dc07d1962cdebb2bef169bb32f67ebf1bbf722cee2d087ee355fad108a7631",
+      "bytes": 94766,
+      "events": []
+    },
+    "briar_base_globalult_sfx_events.bnk": {
+      "sha256": "97e090ac88535f4efe409fe5f0847e9c9bfb3b857bad8ced77c68f6b7aa19b39",
+      "bytes": 661,
+      "events": [
+        3153491907
+      ]
+    },
+    "caitlyn_base_sfx_audio.bnk": {
+      "sha256": "d499e723742800834c8ac181761799b7a801e9836129f6e54edb42960cc0e544",
+      "bytes": 1301350,
+      "events": []
+    },
+    "caitlyn_base_sfx_events.bnk": {
+      "sha256": "09971a17462cf561a1c7dcb27206df7aae48a5070f969aabc6cb814560f3614b",
+      "bytes": 14303,
+      "events": [
+        118135369,
+        153322391,
+        181172716,
+        448159041,
+        465038235,
+        531649172,
+        814795258,
+        889724156,
+        912698282,
+        942399986,
+        1045248615,
+        1171953178,
+        1295109990,
+        1317507485,
+        1489080551,
+        1506497922,
+        1550318124,
+        1585770271,
+        1638053283,
+        1639239155,
+        1640523827,
+        1655137249,
+        1734968293,
+        1772149165,
+        1829441333,
+        2085928081,
+        2317345381,
+        2328037208,
+        2734219481,
+        2738330064,
+        2743703013,
+        2825156645,
+        2869554191,
+        2869913104,
+        2905704328,
+        2909837585,
+        2988740622,
+        3018116701,
+        3029500027,
+        3039160977,
+        3126503629,
+        3180452842,
+        3186014688,
+        3211436715,
+        3459300528,
+        3672122968,
+        3700674450,
+        3709821423,
+        3946372346,
+        4114870273,
+        4117192739,
+        4221101834
+      ]
+    },
+    "jayce_base_sfx_audio.bnk": {
+      "sha256": "16986543b1c6c9b950c65045b81e63c58d4b71400e4d462c41d468d80a3d0fb1",
+      "bytes": 1247051,
+      "events": []
+    },
+    "jayce_base_sfx_events.bnk": {
+      "sha256": "96b382cbfb4bb64ccb8c87a86d94c3e43b5157bc89626469c0552b1f5ac91ba0",
+      "bytes": 17848,
+      "events": [
+        103398414,
+        329586486,
+        368713887,
+        425243070,
+        459166314,
+        488253365,
+        626743887,
+        656931227,
+        762785289,
+        817333143,
+        826098616,
+        964666405,
+        1024231209,
+        1027100252,
+        1044401794,
+        1087892123,
+        1182438456,
+        1213863656,
+        1215891288,
+        1309521080,
+        1495452439,
+        1577226649,
+        1632365608,
+        1734456515,
+        1865587773,
+        1979856936,
+        1991487145,
+        2069862745,
+        2083005723,
+        2178575608,
+        2232529539,
+        2305409590,
+        2315641894,
+        2329983931,
+        2448824754,
+        2607275157,
+        2686785767,
+        2813900792,
+        2888264745,
+        2969175473,
+        3037984592,
+        3129358664,
+        3162089936,
+        3303605126,
+        3468954707,
+        3688349397,
+        3696956296,
+        3715360435,
+        3733319681,
+        3813236447,
+        3843128857,
+        3995513399,
+        4105106125,
+        4117630803
+      ]
+    },
+    "jinx_base_sfx_audio.bnk": {
+      "sha256": "acaaae5f8a5a7a70f5b41be7215be87e158de29ee263e22c0593ba13fd4aba29",
+      "bytes": 1709459,
+      "events": []
+    },
+    "jinx_base_sfx_events.bnk": {
+      "sha256": "a92170859d2f8bbb9c97be9653838d5e08827939b62f95c2ee93db772c0451e3",
+      "bytes": 18770,
+      "events": [
+        14754930,
+        137850903,
+        156751588,
+        189614697,
+        222995060,
+        248111213,
+        312159889,
+        501776317,
+        502997051,
+        537967194,
+        548941157,
+        789244345,
+        902891381,
+        962551140,
+        1019785749,
+        1128280354,
+        1195873139,
+        1217993501,
+        1314645828,
+        1497719871,
+        1498630740,
+        1568999787,
+        1635864709,
+        1680098423,
+        1803708241,
+        1810273051,
+        1919760333,
+        1925747938,
+        1987092417,
+        2008737993,
+        2020068372,
+        2099322164,
+        2122226251,
+        2389835449,
+        2541501634,
+        2542650471,
+        2615936713,
+        2660301613,
+        2710077529,
+        2809447307,
+        2853924006,
+        2904829543,
+        2919300194,
+        2939262346,
+        2950440555,
+        2973135528,
+        3096276756,
+        3163423035,
+        3185122759,
+        3242395756,
+        3266218240,
+        3282371915,
+        3363518554,
+        3387701340,
+        3498626954,
+        3547261842,
+        3599818197,
+        3847806028,
+        3850573108,
+        3927059411,
+        3949492036,
+        3951381868,
+        4265788810,
+        4278442233
+      ]
+    },
+    "sion_base_globalult_sfx_audio.bnk": {
+      "sha256": "0741b53692bc4941cff1dd65d8ebbfc469d94477dfdcdd41ffda0c4a10adf3c2",
+      "bytes": 163573,
+      "events": []
+    },
+    "sion_base_globalult_sfx_events.bnk": {
+      "sha256": "1cc4412d2e0ec081faf4c14b8f47b080f1ad7002987f44114c22ccc1ec12794c",
+      "bytes": 869,
+      "events": [
+        2758807516
+      ]
+    }
+  },
+  "events": [
+    {
+      "champion": "sion",
+      "slot": "R",
+      "phase": "warning",
+      "eventName": "Play_sfx_Sion_SionRSoundGlobal_Enemy",
+      "eventId": 2758807516,
+      "bank": "sion_base_globalult_sfx",
+      "asset": "sion-r-warning.wav",
+      "bytes": 684220,
+      "sha256": "70fad70a19d1c3f4b3c40229b90f126ca7b9a374d6a13b2a754c04528898a903",
+      "durationSeconds": 3.878548752834467,
+      "sampleRate": 44100,
+      "channels": 2,
+      "peak": 0.29107666015625,
+      "loop": false,
+      "loopStartSeconds": null,
+      "loopEndSeconds": null,
+      "originalActionDelaysSeconds": [],
+      "actionDelaysBakedIntoWav": true,
+      "sourceMedia": [
+        {
+          "id": 1050409225,
+          "bank": "sion_base_globalult_sfx_audio.bnk",
+          "offsetInData": 119056,
+          "bytes": 44405,
+          "sha256": "a2354953d9704098b814ec1f5a9e7bd2e471af0de18ca679d45fde19ac97a581"
+        },
+        {
+          "id": 723685466,
+          "bank": "sion_base_globalult_sfx_audio.bnk",
+          "offsetInData": 63264,
+          "bytes": 55785,
+          "sha256": "22d9b75cccc8c82b8da235178e15f3f1dd329c6c7daf8ab139417e90f998ca3a"
+        },
+        {
+          "id": 145324373,
+          "bank": "sion_base_globalult_sfx_audio.bnk",
+          "offsetInData": 0,
+          "bytes": 63257,
+          "sha256": "37ccc1dcf00e8f8c19f3d86edf7bf662fc6bee65541efb65d69c46d5d3034dc9"
+        }
+      ],
+      "eventGraph": " ../wem/1050409225.wem #i  #v -12.0dB  ##memory\n ../wem/723685466.wem #i  #v -12.0dB  ##memory\n ../wem/145324373.wem #i  #v -12.0dB  ##memory\ngroup = -R3>1\n\n\n\n# AUTOGENERATED WITH WWISER v20260808\n#\n# Play_sfx_Sion_SionRSoundGlobal_Enemy {r}.txtp\n# - work/final-enemy-assets/banks/sion_base_globalult_sfx_events.bnk\n#\n# PATH\n#   CAkEvent[9] 2758807516\n#   - hashname: Play_sfx_Sion_SionRSoundGlobal_Enemy\n#\n#     CAkActionPlay[8] 562539807\n#\n#       CAkRanSeqCntr[5] 497513912\n#       * sLoopCount: 1\n#       * eMode: 0x00 [Random]\n#       * eRandomMode: 0x01 [Shuffle]\n#       * sLoopCount: 1\n#       * bIsContinuous: 0\n#       * wAvoidRepeatCount: 1\n#\n#         CAkSound[3] 608876204\n#         * StreamType: 0x00 [Data/bnk]\n#\n#           Source 1050409225\n#           * ulPluginID: 0x00040001 [VORBIS]\n#\n#         CAkSound[4] 1064231375\n#         * StreamType: 0x00 [Data/bnk]\n#\n#           Source 723685466\n#           * ulPluginID: 0x00040001 [VORBIS]\n#\n#         CAkSound[2] 534305785\n#         * StreamType: 0x00 [Data/bnk]\n#\n#           Source 145324373\n#           * ulPluginID: 0x00040001 [VORBIS]\n#\n#\n# GAMEVARS\n# - RTPCID: {750440588=0.0,1.0} <[Volume]: -0.14048000591245866,-2.3301100373497228>\n",
+      "metadataRaw": "{\"version\":\"r2168\",\"sampleRate\":44100,\"channels\":2,\"mixingInfo\":{\"inputChannels\":2,\"outputChannels\":2},\"channelLayout\":3,\"loopingInfo\":null,\"numberOfSamples\":171044,\"encoding\":\"Custom Vorbis\",\"layout\":\"flat\",\"metadataSource\":\"Audiokinetic Wwise RIFF header\",\"bitrate\":91153,\"streamInfo\":{\"index\":1,\"name\":null,\"total\":0},\"playSamples\":171044}\n"
+    },
+    {
+      "champion": "briar",
+      "slot": "R",
+      "phase": "warning",
+      "eventName": "Play_sfx_Briar_BriarR_cast_warning_Enemy",
+      "eventId": 3153491907,
+      "bank": "briar_base_globalult_sfx",
+      "asset": "briar-r-warning.wav",
+      "bytes": 847100,
+      "sha256": "8b0ea5b4e740abe3a81a227cdb3eb65c18f116292a4c247479a6fc7f3a6bd4bb",
+      "durationSeconds": 4.801904761904762,
+      "sampleRate": 44100,
+      "channels": 2,
+      "peak": 0.3475341796875,
+      "loop": false,
+      "loopStartSeconds": null,
+      "loopEndSeconds": null,
+      "originalActionDelaysSeconds": [],
+      "actionDelaysBakedIntoWav": true,
+      "sourceMedia": [
+        {
+          "id": 484361502,
+          "bank": "briar_base_globalult_sfx_audio.bnk",
+          "offsetInData": 0,
+          "bytes": 56903,
+          "sha256": "3fa1c52751adeacba8006dab1cc40581818404261b15085e16dd1c5aeaadc91c"
+        },
+        {
+          "id": 701791218,
+          "bank": "briar_base_globalult_sfx_audio.bnk",
+          "offsetInData": 56912,
+          "bytes": 37758,
+          "sha256": "ba8abfee1182e1da6dfc874b241bd70e8408ed927f6b8a5fc7689b54784f619a"
+        }
+      ],
+      "eventGraph": " ../wem/484361502.wem #i  #v -17.0dB  ##memory\n ../wem/701791218.wem #i  #v -13.0dB  ##memory\ngroup = -L2 #@layer-v\n\n\n\n# AUTOGENERATED WITH WWISER v20260808\n#\n# Play_sfx_Briar_BriarR_cast_warning_Enemy.txtp\n# - work/final-enemy-assets/banks/briar_base_globalult_sfx_events.bnk\n#\n# PATH\n#   CAkEvent[9] 3153491907\n#   - hashname: Play_sfx_Briar_BriarR_cast_warning_Enemy\n#\n#     CAkActionPlay[7] 562483683\n#\n#       CAkRanSeqCntr[2] 144720979\n#       * sLoopCount: 1\n#       * eMode: 0x00 [Random]\n#       * eRandomMode: 0x01 [Shuffle]\n#       * sLoopCount: 1\n#       * bIsContinuous: 0\n#       * wAvoidRepeatCount: 1\n#\n#         CAkSound[1] 753176678\n#         * StreamType: 0x00 [Data/bnk]\n#\n#           Source 484361502\n#           * ulPluginID: 0x00040001 [VORBIS]\n#\n#     CAkActionPlay[8] 717430995\n#\n#       CAkRanSeqCntr[4] 754391674\n#       * sLoopCount: 1\n#       * eMode: 0x00 [Random]\n#       * eRandomMode: 0x01 [Shuffle]\n#       * sLoopCount: 1\n#       * bIsContinuous: 0\n#       * wAvoidRepeatCount: 1\n#\n#         CAkSound[3] 240879798\n#         * StreamType: 0x00 [Data/bnk]\n#\n#           Source 701791218\n#           * ulPluginID: 0x00040001 [VORBIS]\n#\n",
+      "metadataRaw": "{\"version\":\"r2168\",\"sampleRate\":44100,\"channels\":2,\"mixingInfo\":{\"inputChannels\":4,\"outputChannels\":2},\"channelLayout\":3,\"loopingInfo\":null,\"numberOfSamples\":211764,\"encoding\":\"Custom Vorbis\",\"layout\":\"layered (2 layers)\",\"metadataSource\":\"Audiokinetic Wwise RIFF header\",\"bitrate\":186331,\"streamInfo\":{\"index\":0,\"name\":null,\"total\":0},\"playSamples\":211764}\n"
+    },
+    {
+      "champion": "jinx",
+      "slot": "W",
+      "phase": "cast",
+      "eventName": "Play_sfx_Jinx_JinxW_OnCast",
+      "eventId": 3927059411,
+      "bank": "jinx_base_sfx",
+      "asset": "jinx-w-cast.wav",
+      "bytes": 75932,
+      "sha256": "4e848271c03ba56e066f304a732f5f03661e5dc6dd6511dab003bf6c344e6f79",
+      "durationSeconds": 0.8604081632653061,
+      "sampleRate": 44100,
+      "channels": 1,
+      "peak": 0.336578369140625,
+      "loop": false,
+      "loopStartSeconds": null,
+      "loopEndSeconds": null,
+      "originalActionDelaysSeconds": [],
+      "actionDelaysBakedIntoWav": true,
+      "sourceMedia": [
+        {
+          "id": 597733685,
+          "bank": "jinx_base_sfx_audio.bnk",
+          "offsetInData": 914656,
+          "bytes": 8209,
+          "sha256": "591485b017380930f1326178d911ac86a64d5bbcf7bf266ff628d6eeec86e805"
+        },
+        {
+          "id": 430974940,
+          "bank": "jinx_base_sfx_audio.bnk",
+          "offsetInData": 565232,
+          "bytes": 6625,
+          "sha256": "047ef7f3d851bf804d2025dd78e3eac457f865fb7918e96ced3aaf4312f643dd"
+        },
+        {
+          "id": 447468533,
+          "bank": "jinx_base_sfx_audio.bnk",
+          "offsetInData": 657200,
+          "bytes": 7897,
+          "sha256": "517242faffb41deb757dee0736b8abc6aa297a500346ce3770afc7964aac250a"
+        }
+      ],
+      "eventGraph": " ../wem/597733685.wem #i  #v -10.0dB  ##memory\n ../wem/430974940.wem #i  #v -10.0dB  ##memory\n ../wem/447468533.wem #i  #v -10.0dB  ##memory\ngroup = -R3>1\n\n\n\n# AUTOGENERATED WITH WWISER v20260808\n#\n# Play_sfx_Jinx_JinxW_OnCast {r}.txtp\n# - work/final-enemy-assets/banks/jinx_base_sfx_events.bnk\n#\n# PATH\n#   CAkEvent[333] 3927059411\n#   - hashname: Play_sfx_Jinx_JinxW_OnCast\n#\n#     CAkActionPlay[332] 430157022\n#\n#       CAkRanSeqCntr[41] 524716969\n#       * sLoopCount: 1\n#       * eMode: 0x00 [Random]\n#       * eRandomMode: 0x01 [Shuffle]\n#       * sLoopCount: 1\n#       * bIsContinuous: 0\n#       * wAvoidRepeatCount: 0\n#\n#         CAkSound[39] 490230614\n#         * StreamType: 0x00 [Data/bnk]\n#\n#           Source 597733685\n#           * ulPluginID: 0x00040001 [VORBIS]\n#\n#         CAkSound[38] 441753205\n#         * StreamType: 0x00 [Data/bnk]\n#\n#           Source 430974940\n#           * ulPluginID: 0x00040001 [VORBIS]\n#\n#         CAkSound[40] 531226877\n#         * StreamType: 0x00 [Data/bnk]\n#\n#           Source 447468533\n#           * ulPluginID: 0x00040001 [VORBIS]\n#\n",
+      "metadataRaw": "{\"version\":\"r2168\",\"sampleRate\":44100,\"channels\":1,\"mixingInfo\":{\"inputChannels\":1,\"outputChannels\":1},\"channelLayout\":4,\"loopingInfo\":null,\"numberOfSamples\":37944,\"encoding\":\"Custom Vorbis\",\"layout\":\"flat\",\"metadataSource\":\"Audiokinetic Wwise RIFF header\",\"bitrate\":74466,\"streamInfo\":{\"index\":1,\"name\":null,\"total\":0},\"playSamples\":37944}\n"
+    },
+    {
+      "champion": "jinx",
+      "slot": "W",
+      "phase": "travel",
+      "eventName": "Play_sfx_Jinx_JinxWMissile_OnMissileLaunch",
+      "eventId": 2904829543,
+      "bank": "jinx_base_sfx",
+      "asset": "jinx-w-travel.wav",
+      "bytes": 140062,
+      "sha256": "8f33ed922804ada9284bf8d27ed5d4d2a8ce0d428f0954cbf279b23dde060b18",
+      "durationSeconds": 1.5875056689342404,
+      "sampleRate": 44100,
+      "channels": 1,
+      "peak": 0.184051513671875,
+      "loop": false,
+      "loopStartSeconds": null,
+      "loopEndSeconds": null,
+      "originalActionDelaysSeconds": [],
+      "actionDelaysBakedIntoWav": true,
+      "sourceMedia": [
+        {
+          "id": 943263367,
+          "bank": "jinx_base_sfx_audio.bnk",
+          "offsetInData": 1525744,
+          "bytes": 13870,
+          "sha256": "bdc570458563c107828368abfc63e568af30d810f9621d1a46d6a4170051be92"
+        },
+        {
+          "id": 6391664,
+          "bank": "jinx_base_sfx_audio.bnk",
+          "offsetInData": 0,
+          "bytes": 15041,
+          "sha256": "9d2255450e239336151cf757f52b0caa29cf60b3ef774c560c68bdcaf0c84ab9"
+        },
+        {
+          "id": 172078372,
+          "bank": "jinx_base_sfx_audio.bnk",
+          "offsetInData": 171072,
+          "bytes": 13752,
+          "sha256": "56b4cff2424a8bfed9c358fe1b7b8b560150032f25edf59c05ce945c860ec353"
+        }
+      ],
+      "eventGraph": " ../wem/943263367.wem #i  #v -15.0dB  ##memory\n ../wem/6391664.wem #i  #v -15.0dB  ##memory\n ../wem/172078372.wem #i  #v -15.0dB  ##memory\ngroup = -R3>1\n\n\n\n# AUTOGENERATED WITH WWISER v20260808\n#\n# Play_sfx_Jinx_JinxWMissile_OnMissileLaunch {r}.txtp\n# - work/final-enemy-assets/banks/jinx_base_sfx_events.bnk\n#\n# PATH\n#   CAkEvent[294] 2904829543\n#   - hashname: Play_sfx_Jinx_JinxWMissile_OnMissileLaunch\n#\n#     CAkActionPlay[293] 19973541\n#\n#       CAkRanSeqCntr[37] 427398160\n#       * sLoopCount: 1\n#       * eMode: 0x00 [Random]\n#       * eRandomMode: 0x01 [Shuffle]\n#       * sLoopCount: 1\n#       * bIsContinuous: 0\n#       * wAvoidRepeatCount: 0\n#\n#         CAkSound[34] 102171580\n#         * StreamType: 0x00 [Data/bnk]\n#\n#           Source 943263367\n#           * ulPluginID: 0x00040001 [VORBIS]\n#\n#         CAkSound[35] 818216456\n#         * StreamType: 0x00 [Data/bnk]\n#\n#           Source 6391664\n#           * ulPluginID: 0x00040001 [VORBIS]\n#\n#         CAkSound[36] 986893498\n#         * StreamType: 0x00 [Data/bnk]\n#\n#           Source 172078372\n#           * ulPluginID: 0x00040001 [VORBIS]\n#\n",
+      "metadataRaw": "{\"version\":\"r2168\",\"sampleRate\":44100,\"channels\":1,\"mixingInfo\":{\"inputChannels\":1,\"outputChannels\":1},\"channelLayout\":4,\"loopingInfo\":null,\"numberOfSamples\":70009,\"encoding\":\"Custom Vorbis\",\"layout\":\"flat\",\"metadataSource\":\"Audiokinetic Wwise RIFF header\",\"bitrate\":68857,\"streamInfo\":{\"index\":1,\"name\":null,\"total\":0},\"playSamples\":70009}\n"
+    },
+    {
+      "champion": "jinx",
+      "slot": "W",
+      "phase": "impact",
+      "eventName": "Play_sfx_Jinx_JinxWMissile_hit",
+      "eventId": 222995060,
+      "bank": "jinx_base_sfx",
+      "asset": "jinx-w-impact.wav",
+      "bytes": 196312,
+      "sha256": "30feeaee22867d2a441b294dd46aab2e4f1313ff50da93b38d7aedc03daae0e8",
+      "durationSeconds": 2.2252607709750567,
+      "sampleRate": 44100,
+      "channels": 1,
+      "peak": 0.331390380859375,
+      "loop": false,
+      "loopStartSeconds": null,
+      "loopEndSeconds": null,
+      "originalActionDelaysSeconds": [],
+      "actionDelaysBakedIntoWav": true,
+      "sourceMedia": [
+        {
+          "id": 614226324,
+          "bank": "jinx_base_sfx_audio.bnk",
+          "offsetInData": 931216,
+          "bytes": 18492,
+          "sha256": "219fddeed6e1c222db1600903a6c44a49513a8d3830f1b0d58f7b2ac08d541df"
+        },
+        {
+          "id": 575666965,
+          "bank": "jinx_base_sfx_audio.bnk",
+          "offsetInData": 881200,
+          "bytes": 19758,
+          "sha256": "231b547e339c46f86aca6931923b07991c3cf58377799d5e11ac484f38333990"
+        },
+        {
+          "id": 75287510,
+          "bank": "jinx_base_sfx_audio.bnk",
+          "offsetInData": 44064,
+          "bytes": 16976,
+          "sha256": "6bf371fb0c520f682696eb47d54f851157c29e483f362336ff7442a1a35b9a1e"
+        }
+      ],
+      "eventGraph": " ../wem/614226324.wem #i  #v -10.0dB  ##memory\n ../wem/575666965.wem #i  #v -10.0dB  ##memory\n ../wem/75287510.wem #i  #v -10.0dB  ##memory\ngroup = -R3>1\n\n\n\n# AUTOGENERATED WITH WWISER v20260808\n#\n# Play_sfx_Jinx_JinxWMissile_hit {r}.txtp\n# - work/final-enemy-assets/banks/jinx_base_sfx_events.bnk\n#\n# PATH\n#   CAkEvent[220] 222995060\n#   - hashname: Play_sfx_Jinx_JinxWMissile_hit\n#\n#     CAkActionPlay[219] 258346304\n#\n#       CAkRanSeqCntr[45] 754819556\n#       * sLoopCount: 1\n#       * eMode: 0x00 [Random]\n#       * eRandomMode: 0x01 [Shuffle]\n#       * sLoopCount: 1\n#       * bIsContinuous: 0\n#       * wAvoidRepeatCount: 0\n#\n#         CAkSound[42] 21208185\n#         * StreamType: 0x00 [Data/bnk]\n#\n#           Source 614226324\n#           * ulPluginID: 0x00040001 [VORBIS]\n#\n#         CAkSound[43] 108971319\n#         * StreamType: 0x00 [Data/bnk]\n#\n#           Source 575666965\n#           * ulPluginID: 0x00040001 [VORBIS]\n#\n#         CAkSound[44] 355898700\n#         * StreamType: 0x00 [Data/bnk]\n#\n#           Source 75287510\n#           * ulPluginID: 0x00040001 [VORBIS]\n#\n",
+      "metadataRaw": "{\"version\":\"r2168\",\"sampleRate\":44100,\"channels\":1,\"mixingInfo\":{\"inputChannels\":1,\"outputChannels\":1},\"channelLayout\":4,\"loopingInfo\":null,\"numberOfSamples\":98134,\"encoding\":\"Custom Vorbis\",\"layout\":\"flat\",\"metadataSource\":\"Audiokinetic Wwise RIFF header\",\"bitrate\":65718,\"streamInfo\":{\"index\":1,\"name\":null,\"total\":0},\"playSamples\":98134}\n"
+    },
+    {
+      "champion": "caitlyn",
+      "slot": "Q",
+      "phase": "cast",
+      "eventName": "Play_sfx_Caitlyn_CaitlynQ_OnCast",
+      "eventId": 2317345381,
+      "bank": "caitlyn_base_sfx",
+      "asset": "caitlyn-q-cast.wav",
+      "bytes": 61784,
+      "sha256": "c332bf27a65e6978a5b06a1258d0345c993235a72eb84649875ec6cc50f347c9",
+      "durationSeconds": 0.7,
+      "sampleRate": 44100,
+      "channels": 1,
+      "peak": 0.323822021484375,
+      "loop": false,
+      "loopStartSeconds": null,
+      "loopEndSeconds": null,
+      "originalActionDelaysSeconds": [],
+      "actionDelaysBakedIntoWav": true,
+      "sourceMedia": [
+        {
+          "id": 482037386,
+          "bank": "caitlyn_base_sfx_audio.bnk",
+          "offsetInData": 692320,
+          "bytes": 6961,
+          "sha256": "16a331e32cd820c0f95c5d6f00a69431b3b6e1d461c589973bdd56cd53dbe4f9"
+        },
+        {
+          "id": 744431079,
+          "bank": "caitlyn_base_sfx_audio.bnk",
+          "offsetInData": 1019344,
+          "bytes": 6713,
+          "sha256": "b66bf165cb2fd133ce355b9e4eb514d6c99b26d1b6039e154a9a260c9b552ab3"
+        },
+        {
+          "id": 234796656,
+          "bank": "caitlyn_base_sfx_audio.bnk",
+          "offsetInData": 333648,
+          "bytes": 6824,
+          "sha256": "a58c3f3bc5cf572438abaa92ea3733c94eeb807a7bb15ee8cfcc47dd9a397169"
+        }
+      ],
+      "eventGraph": " ../wem/482037386.wem #i  #v -10.0dB  ##memory\n ../wem/744431079.wem #i  #v -10.0dB  ##memory\n ../wem/234796656.wem #i  #v -10.0dB  ##memory\ngroup = -R3>1\n\n\n\n# AUTOGENERATED WITH WWISER v20260808\n#\n# Play_sfx_Caitlyn_CaitlynQ_OnCast {r}.txtp\n# - work/final-enemy-assets/banks/caitlyn_base_sfx_events.bnk\n#\n# PATH\n#   CAkEvent[225] 2317345381\n#   - hashname: Play_sfx_Caitlyn_CaitlynQ_OnCast\n#\n#     CAkActionPlay[224] 843716138\n#\n#       CAkRanSeqCntr[52] 396117061\n#       * sLoopCount: 1\n#       * eMode: 0x00 [Random]\n#       * eRandomMode: 0x01 [Shuffle]\n#       * sLoopCount: 1\n#       * bIsContinuous: 0\n#       * wAvoidRepeatCount: 0\n#\n#         CAkSound[51] 317146521\n#         * StreamType: 0x00 [Data/bnk]\n#\n#           Source 482037386\n#           * ulPluginID: 0x00040001 [VORBIS]\n#\n#         CAkSound[49] 13413036\n#         * StreamType: 0x00 [Data/bnk]\n#\n#           Source 744431079\n#           * ulPluginID: 0x00040001 [VORBIS]\n#\n#         CAkSound[50] 226516787\n#         * StreamType: 0x00 [Data/bnk]\n#\n#           Source 234796656\n#           * ulPluginID: 0x00040001 [VORBIS]\n#\n",
+      "metadataRaw": "{\"version\":\"r2168\",\"sampleRate\":44100,\"channels\":1,\"mixingInfo\":{\"inputChannels\":1,\"outputChannels\":1},\"channelLayout\":4,\"loopingInfo\":null,\"numberOfSamples\":30870,\"encoding\":\"Custom Vorbis\",\"layout\":\"flat\",\"metadataSource\":\"Audiokinetic Wwise RIFF header\",\"bitrate\":77268,\"streamInfo\":{\"index\":1,\"name\":null,\"total\":0},\"playSamples\":30870}\n"
+    },
+    {
+      "champion": "caitlyn",
+      "slot": "Q",
+      "phase": "travel",
+      "eventName": "Play_sfx_Caitlyn_CaitlynQ_OnMissileLaunch",
+      "eventId": 118135369,
+      "bank": "caitlyn_base_sfx",
+      "asset": "caitlyn-q-travel.wav",
+      "bytes": 73514,
+      "sha256": "9a6912eab0ca9cfd0f139e18046dafbef8fb2d06bdfd4d7ada32e0eee276f529",
+      "durationSeconds": 0.8329931972789115,
+      "sampleRate": 44100,
+      "channels": 1,
+      "peak": 0.162109375,
+      "loop": false,
+      "loopStartSeconds": null,
+      "loopEndSeconds": null,
+      "originalActionDelaysSeconds": [
+        0.1
+      ],
+      "actionDelaysBakedIntoWav": true,
+      "sourceMedia": [
+        {
+          "id": 786618444,
+          "bank": "caitlyn_base_sfx_audio.bnk",
+          "offsetInData": 1044576,
+          "bytes": 8093,
+          "sha256": "5d6f3b8da51c18ec0c3521ffeeb7288f35fec2781e34ff7bfedaec698b74b1ac"
+        },
+        {
+          "id": 749951350,
+          "bank": "caitlyn_base_sfx_audio.bnk",
+          "offsetInData": 1026064,
+          "bytes": 7386,
+          "sha256": "f5b6608e4e88827ecada90e180d56cd34f2c6edf3b35a1e3bf1e273239f558c7"
+        },
+        {
+          "id": 885155473,
+          "bank": "caitlyn_base_sfx_audio.bnk",
+          "offsetInData": 1110800,
+          "bytes": 13324,
+          "sha256": "ef17aee5e26cbbf3697265206695b4df18d6ec39aeacc13e35ed8369fdf3c324"
+        }
+      ],
+      "eventGraph": " ../wem/786618444.wem #i  #v -13.0dB  ##memory\n ../wem/749951350.wem #i  #v -13.0dB  ##memory\n ../wem/885155473.wem #i  #v -13.0dB  ##memory\ngroup = -R3>1 #p 0.1\n\n\n\n# AUTOGENERATED WITH WWISER v20260808\n#\n# Play_sfx_Caitlyn_CaitlynQ_OnMissileLaunch {r}.txtp\n# - work/final-enemy-assets/banks/caitlyn_base_sfx_events.bnk\n#\n# PATH\n#   CAkEvent[170] 118135369\n#   - hashname: Play_sfx_Caitlyn_CaitlynQ_OnMissileLaunch\n#\n#     CAkActionPlay[169] 600853701\n#     * [DelayTime]: 100\n#\n#       CAkRanSeqCntr[66] 762249914\n#       * sLoopCount: 1\n#       * eMode: 0x00 [Random]\n#       * eRandomMode: 0x01 [Shuffle]\n#       * sLoopCount: 1\n#       * bIsContinuous: 0\n#       * wAvoidRepeatCount: 0\n#\n#         CAkSound[65] 1025867857\n#         * StreamType: 0x00 [Data/bnk]\n#\n#           Source 786618444\n#           * ulPluginID: 0x00040001 [VORBIS]\n#\n#         CAkSound[63] 289434902\n#         * StreamType: 0x00 [Data/bnk]\n#\n#           Source 749951350\n#           * ulPluginID: 0x00040001 [VORBIS]\n#\n#         CAkSound[64] 455459434\n#         * StreamType: 0x00 [Data/bnk]\n#\n#           Source 885155473\n#           * ulPluginID: 0x00040001 [VORBIS]\n#\n",
+      "metadataRaw": "{\"version\":\"r2168\",\"sampleRate\":44100,\"channels\":1,\"mixingInfo\":{\"inputChannels\":1,\"outputChannels\":1},\"channelLayout\":4,\"loopingInfo\":null,\"numberOfSamples\":32325,\"encoding\":\"Custom Vorbis\",\"layout\":\"segmented (1 segments)\",\"metadataSource\":\"Audiokinetic Wwise RIFF header\",\"bitrate\":86145,\"streamInfo\":{\"index\":0,\"name\":null,\"total\":0},\"playSamples\":36735}\n"
+    },
+    {
+      "champion": "caitlyn",
+      "slot": "Q",
+      "phase": "impact",
+      "eventName": "Play_sfx_Caitlyn_CaitlynQ_OnHit",
+      "eventId": 1489080551,
+      "bank": "caitlyn_base_sfx",
+      "asset": "caitlyn-q-impact.wav",
+      "bytes": 100004,
+      "sha256": "0ea081a75c5950b26c68b7c5352f48dec51d432a2895b1a9acaf8e11f6f1c9dc",
+      "durationSeconds": 1.1333333333333333,
+      "sampleRate": 44100,
+      "channels": 1,
+      "peak": 0.2705078125,
+      "loop": false,
+      "loopStartSeconds": null,
+      "loopEndSeconds": null,
+      "originalActionDelaysSeconds": [],
+      "actionDelaysBakedIntoWav": true,
+      "sourceMedia": [
+        {
+          "id": 341738509,
+          "bank": "caitlyn_base_sfx_audio.bnk",
+          "offsetInData": 490016,
+          "bytes": 9483,
+          "sha256": "2e5706053980325a5dc4a1c60b48ee6596652fc133aed526e789a2f2d8965bf1"
+        },
+        {
+          "id": 547173913,
+          "bank": "caitlyn_base_sfx_audio.bnk",
+          "offsetInData": 810064,
+          "bytes": 9045,
+          "sha256": "31e6c110e6783be9af993781bcf79a4a6c06e783d46565521bce275c85ab5e9d"
+        }
+      ],
+      "eventGraph": " ../wem/341738509.wem #i  #v -11.0dB  ##memory\n ../wem/547173913.wem #i  #v -11.0dB  ##memory\ngroup = -R2>1\n\n\n\n# AUTOGENERATED WITH WWISER v20260808\n#\n# Play_sfx_Caitlyn_CaitlynQ_OnHit {r}.txtp\n# - work/final-enemy-assets/banks/caitlyn_base_sfx_events.bnk\n#\n# PATH\n#   CAkEvent[200] 1489080551\n#   - hashname: Play_sfx_Caitlyn_CaitlynQ_OnHit\n#\n#     CAkActionPlay[199] 599672946\n#\n#       CAkRanSeqCntr[62] 570666648\n#       * sLoopCount: 1\n#       * eMode: 0x00 [Random]\n#       * eRandomMode: 0x01 [Shuffle]\n#       * sLoopCount: 1\n#       * bIsContinuous: 0\n#       * wAvoidRepeatCount: 0\n#\n#         CAkSound[60] 537152618\n#         * StreamType: 0x00 [Data/bnk]\n#\n#           Source 341738509\n#           * ulPluginID: 0x00040001 [VORBIS]\n#\n#         CAkSound[61] 845315236\n#         * StreamType: 0x00 [Data/bnk]\n#\n#           Source 547173913\n#           * ulPluginID: 0x00040001 [VORBIS]\n#\n",
+      "metadataRaw": "{\"version\":\"r2168\",\"sampleRate\":44100,\"channels\":1,\"mixingInfo\":{\"inputChannels\":1,\"outputChannels\":1},\"channelLayout\":4,\"loopingInfo\":null,\"numberOfSamples\":49980,\"encoding\":\"Custom Vorbis\",\"layout\":\"flat\",\"metadataSource\":\"Audiokinetic Wwise RIFF header\",\"bitrate\":65484,\"streamInfo\":{\"index\":1,\"name\":null,\"total\":0},\"playSamples\":49980}\n"
+    },
+    {
+      "champion": "jayce",
+      "slot": "Q",
+      "phase": "cast",
+      "eventName": "Play_sfx_Jayce_JayceShockBlast_OnCast",
+      "eventId": 3037984592,
+      "bank": "jayce_base_sfx",
+      "asset": "jayce-q-cast.wav",
+      "bytes": 87968,
+      "sha256": "c3cc8e12266440d69cc4486c2dc767bd1d2d707f070bdcc81f0edafc0c1ed9a4",
+      "durationSeconds": 0.9968707482993198,
+      "sampleRate": 44100,
+      "channels": 1,
+      "peak": 0.61444091796875,
+      "loop": false,
+      "loopStartSeconds": null,
+      "loopEndSeconds": null,
+      "originalActionDelaysSeconds": [],
+      "actionDelaysBakedIntoWav": true,
+      "sourceMedia": [
+        {
+          "id": 93286192,
+          "bank": "jayce_base_sfx_audio.bnk",
+          "offsetInData": 139984,
+          "bytes": 8674,
+          "sha256": "ae03c7bfb8662de42c12d713eda1c196dd250156ec0470b3d2fa39cf641155c8"
+        }
+      ],
+      "eventGraph": "../wem/93286192.wem #i  #v -6.0dB  ##memory\n\n\n\n# AUTOGENERATED WITH WWISER v20260808\n#\n# Play_sfx_Jayce_JayceShockBlast_OnCast.txtp\n# - work/final-enemy-assets/banks/jayce_base_sfx_events.bnk\n#\n# PATH\n#   CAkEvent[290] 3037984592\n#   - hashname: Play_sfx_Jayce_JayceShockBlast_OnCast\n#\n#     CAkActionPlay[289] 556124509\n#\n#       CAkRanSeqCntr[94] 188475600\n#       * sLoopCount: 1\n#       * eMode: 0x00 [Random]\n#       * eRandomMode: 0x01 [Shuffle]\n#       * sLoopCount: 1\n#       * bIsContinuous: 0\n#       * wAvoidRepeatCount: 0\n#\n#         CAkSound[93] 742982044\n#         * StreamType: 0x00 [Data/bnk]\n#\n#           Source 93286192\n#           * ulPluginID: 0x00040001 [VORBIS]\n#\n",
+      "metadataRaw": "{\"version\":\"r2168\",\"sampleRate\":44100,\"channels\":1,\"mixingInfo\":{\"inputChannels\":1,\"outputChannels\":1},\"channelLayout\":4,\"loopingInfo\":null,\"numberOfSamples\":43962,\"encoding\":\"Custom Vorbis\",\"layout\":\"flat\",\"metadataSource\":\"Audiokinetic Wwise RIFF header\",\"bitrate\":68004,\"streamInfo\":{\"index\":1,\"name\":null,\"total\":0},\"playSamples\":43962}\n"
+    },
+    {
+      "champion": "jayce",
+      "slot": "Q",
+      "phase": "travel",
+      "eventName": "Play_sfx_Jayce_JayceShockBlastMis_OnMissileLaunch",
+      "eventId": 3843128857,
+      "bank": "jayce_base_sfx",
+      "asset": "jayce-q-travel.wav",
+      "bytes": 89932,
+      "sha256": "8a19beabb27d10bd27ed5b4b9c84236e5151a046b8b2d2c710b3a91c9ddbad40",
+      "durationSeconds": 1.0191383219954648,
+      "sampleRate": 44100,
+      "channels": 1,
+      "peak": 0.372283935546875,
+      "loop": false,
+      "loopStartSeconds": null,
+      "loopEndSeconds": null,
+      "originalActionDelaysSeconds": [
+        0.074
+      ],
+      "actionDelaysBakedIntoWav": true,
+      "sourceMedia": [
+        {
+          "id": 130386377,
+          "bank": "jayce_base_sfx_audio.bnk",
+          "offsetInData": 186512,
+          "bytes": 8180,
+          "sha256": "543cb50c10a9018c293b50851696a64b729fac8bb56d1e287d8055f65b92e50f"
+        }
+      ],
+      "eventGraph": "../wem/130386377.wem #i #p 0.074  #v -12.0dB  ##memory\n\n\n\n# AUTOGENERATED WITH WWISER v20260808\n#\n# Play_sfx_Jayce_JayceShockBlastMis_OnMissileLaunch.txtp\n# - work/final-enemy-assets/banks/jayce_base_sfx_events.bnk\n#\n# PATH\n#   CAkEvent[311] 3843128857\n#   - hashname: Play_sfx_Jayce_JayceShockBlastMis_OnMissileLaunch\n#\n#     CAkActionPlay[310] 936543037\n#     * [DelayTime]: 74\n#\n#       CAkRanSeqCntr[96] 374694320\n#       * sLoopCount: 1\n#       * eMode: 0x00 [Random]\n#       * eRandomMode: 0x01 [Shuffle]\n#       * sLoopCount: 1\n#       * bIsContinuous: 0\n#       * wAvoidRepeatCount: 0\n#\n#         CAkSound[95] 856037401\n#         * StreamType: 0x00 [Data/bnk]\n#\n#           Source 130386377\n#           * ulPluginID: 0x00040001 [VORBIS]\n#\n",
+      "metadataRaw": "{\"version\":\"r2168\",\"sampleRate\":44100,\"channels\":1,\"mixingInfo\":{\"inputChannels\":1,\"outputChannels\":1},\"channelLayout\":4,\"loopingInfo\":null,\"numberOfSamples\":41681,\"encoding\":\"Custom Vorbis\",\"layout\":\"flat\",\"metadataSource\":\"Audiokinetic Wwise RIFF header\",\"bitrate\":67545,\"streamInfo\":{\"index\":1,\"name\":null,\"total\":0},\"playSamples\":44944}\n"
+    },
+    {
+      "champion": "jayce",
+      "slot": "Q",
+      "phase": "impact",
+      "eventName": "Play_sfx_Jayce_JayceShockBlastMis_hit",
+      "eventId": 425243070,
+      "bank": "jayce_base_sfx",
+      "asset": "jayce-q-impact.wav",
+      "bytes": 153444,
+      "sha256": "f5a00c0894c2836bb341a45e3c488236a95d651e2c31596c29639108dba0715d",
+      "durationSeconds": 1.7392290249433107,
+      "sampleRate": 44100,
+      "channels": 1,
+      "peak": 0.408966064453125,
+      "loop": false,
+      "loopStartSeconds": null,
+      "loopEndSeconds": null,
+      "originalActionDelaysSeconds": [],
+      "actionDelaysBakedIntoWav": true,
+      "sourceMedia": [
+        {
+          "id": 332479465,
+          "bank": "jayce_base_sfx_audio.bnk",
+          "offsetInData": 347472,
+          "bytes": 14710,
+          "sha256": "585ddba30abf63683424aae994924e41d2622d350dbdecfd5af54fda086c0546"
+        }
+      ],
+      "eventGraph": "../wem/332479465.wem #i  #v -9.0dB  ##memory\n\n\n\n# AUTOGENERATED WITH WWISER v20260808\n#\n# Play_sfx_Jayce_JayceShockBlastMis_hit.txtp\n# - work/final-enemy-assets/banks/jayce_base_sfx_events.bnk\n#\n# PATH\n#   CAkEvent[214] 425243070\n#   - hashname: Play_sfx_Jayce_JayceShockBlastMis_hit\n#\n#     CAkActionPlay[213] 128164716\n#\n#       CAkRanSeqCntr[90] 115554600\n#       * sLoopCount: 1\n#       * eMode: 0x00 [Random]\n#       * eRandomMode: 0x01 [Shuffle]\n#       * sLoopCount: 1\n#       * bIsContinuous: 0\n#       * wAvoidRepeatCount: 0\n#\n#         CAkSound[89] 68818871\n#         * StreamType: 0x00 [Data/bnk]\n#\n#           Source 332479465\n#           * ulPluginID: 0x00040001 [VORBIS]\n#\n",
+      "metadataRaw": "{\"version\":\"r2168\",\"sampleRate\":44100,\"channels\":1,\"mixingInfo\":{\"inputChannels\":1,\"outputChannels\":1},\"channelLayout\":4,\"loopingInfo\":null,\"numberOfSamples\":76700,\"encoding\":\"Custom Vorbis\",\"layout\":\"flat\",\"metadataSource\":\"Audiokinetic Wwise RIFF header\",\"bitrate\":66714,\"streamInfo\":{\"index\":1,\"name\":null,\"total\":0},\"playSamples\":76700}\n"
+    },
+    {
+      "champion": "jinx",
+      "slot": "R",
+      "phase": "cast",
+      "eventName": "Play_sfx_Jinx_JinxR_OnCast",
+      "eventId": 1314645828,
+      "bank": "jinx_base_sfx",
+      "asset": "jinx-r-cast.wav",
+      "bytes": 50100,
+      "sha256": "1d333cc18a12a40fbf21ff67bfee72b08b29a43e2ca8464d1edc0ade9df23cd8",
+      "durationSeconds": 0.5675283446712018,
+      "sampleRate": 44100,
+      "channels": 1,
+      "peak": 0.42626953125,
+      "loop": false,
+      "loopStartSeconds": null,
+      "loopEndSeconds": null,
+      "originalActionDelaysSeconds": [],
+      "actionDelaysBakedIntoWav": true,
+      "sourceMedia": [
+        {
+          "id": 81860824,
+          "bank": "jinx_base_sfx_audio.bnk",
+          "offsetInData": 61040,
+          "bytes": 5801,
+          "sha256": "006c825205baaab97c66a6ba49a2bbe60ed55f1d5f0b4bb7960976f4617eb7b9"
+        },
+        {
+          "id": 401838062,
+          "bank": "jinx_base_sfx_audio.bnk",
+          "offsetInData": 534464,
+          "bytes": 7160,
+          "sha256": "c02a38f3772f3d435cd5c82889bfea5c19a96e4a9c10f14feb815936696f6c49"
+        },
+        {
+          "id": 212385564,
+          "bank": "jinx_base_sfx_audio.bnk",
+          "offsetInData": 292672,
+          "bytes": 6485,
+          "sha256": "613f222c78b507a038dab4d508966697f4e52445d9eb98ccdb67bb4afe1577bf"
+        }
+      ],
+      "eventGraph": " ../wem/81860824.wem #i  #v -8.0dB  ##memory\n ../wem/401838062.wem #i  #v -8.0dB  ##memory\n ../wem/212385564.wem #i  #v -8.0dB  ##memory\ngroup = -R3>1\n\n\n\n# AUTOGENERATED WITH WWISER v20260808\n#\n# Play_sfx_Jinx_JinxR_OnCast {r}.txtp\n# - work/final-enemy-assets/banks/jinx_base_sfx_events.bnk\n#\n# PATH\n#   CAkEvent[248] 1314645828\n#   - hashname: Play_sfx_Jinx_JinxR_OnCast\n#\n#     CAkActionPlay[247] 107901519\n#\n#       CAkRanSeqCntr[112] 832744893\n#       * sLoopCount: 1\n#       * eMode: 0x00 [Random]\n#       * eRandomMode: 0x01 [Shuffle]\n#       * sLoopCount: 1\n#       * bIsContinuous: 0\n#       * wAvoidRepeatCount: 0\n#\n#         CAkSound[109] 697829596\n#         * StreamType: 0x00 [Data/bnk]\n#\n#           Source 81860824\n#           * ulPluginID: 0x00040001 [VORBIS]\n#\n#         CAkSound[110] 851800784\n#         * StreamType: 0x00 [Data/bnk]\n#\n#           Source 401838062\n#           * ulPluginID: 0x00040001 [VORBIS]\n#\n#         CAkSound[111] 1042627291\n#         * StreamType: 0x00 [Data/bnk]\n#\n#           Source 212385564\n#           * ulPluginID: 0x00040001 [VORBIS]\n#\n",
+      "metadataRaw": "{\"version\":\"r2168\",\"sampleRate\":44100,\"channels\":1,\"mixingInfo\":{\"inputChannels\":1,\"outputChannels\":1},\"channelLayout\":4,\"loopingInfo\":null,\"numberOfSamples\":25028,\"encoding\":\"Custom Vorbis\",\"layout\":\"flat\",\"metadataSource\":\"Audiokinetic Wwise RIFF header\",\"bitrate\":78868,\"streamInfo\":{\"index\":1,\"name\":null,\"total\":0},\"playSamples\":25028}\n"
+    },
+    {
+      "champion": "jinx",
+      "slot": "R",
+      "phase": "travel",
+      "eventName": "Play_sfx_Jinx_JinxR_missilelaunch",
+      "eventId": 2950440555,
+      "bank": "jinx_base_sfx",
+      "asset": "jinx-r-travel.wav",
+      "bytes": 549472,
+      "sha256": "81ff5337f683505d12fe70747194a360ca986a58b289cc318972828e779df011",
+      "durationSeconds": 6.2293424036281175,
+      "sampleRate": 44100,
+      "channels": 1,
+      "peak": 0.176666259765625,
+      "loop": true,
+      "loopStartSeconds": 0.0,
+      "loopEndSeconds": 6.2293424036281175,
+      "originalActionDelaysSeconds": [],
+      "actionDelaysBakedIntoWav": true,
+      "sourceMedia": [
+        {
+          "id": 519860737,
+          "bank": "jinx_base_sfx_audio.bnk",
+          "offsetInData": 753648,
+          "bytes": 51517,
+          "sha256": "d94f8990e2894215cc7aeb04e7076f817b8cfa91f841c4efc01e3bd340357391"
+        }
+      ],
+      "eventGraph": "../wem/519860737.wem #e  #v -13.0dB  ##memory\n\n\n\n# AUTOGENERATED WITH WWISER v20260808\n#\n# Play_sfx_Jinx_JinxR_missilelaunch.txtp\n# - work/final-enemy-assets/banks/jinx_base_sfx_events.bnk\n#\n# PATH\n#   CAkEvent[300] 2950440555\n#   - hashname: Play_sfx_Jinx_JinxR_missilelaunch\n#\n#     CAkActionPlay[299] 575000321\n#\n#       CAkRanSeqCntr[97] 341273260\n#       * sLoopCount: 0\n#       * eMode: 0x00 [Random]\n#       * eRandomMode: 0x01 [Shuffle]\n#       * sLoopCount: 0\n#       * bIsContinuous: 1\n#       * wAvoidRepeatCount: 0\n#\n#         CAkSound[96] 73029571\n#         * StreamType: 0x00 [Data/bnk]\n#\n#           Source 519860737\n#           * ulPluginID: 0x00040001 [VORBIS]\n#\n",
+      "metadataRaw": "{\"version\":\"r2168\",\"sampleRate\":44100,\"channels\":1,\"mixingInfo\":{\"inputChannels\":1,\"outputChannels\":1},\"channelLayout\":4,\"loopingInfo\":{\"start\":0,\"end\":274714},\"numberOfSamples\":274714,\"encoding\":\"Custom Vorbis\",\"layout\":\"flat\",\"metadataSource\":\"Audiokinetic Wwise RIFF header\",\"bitrate\":65880,\"streamInfo\":{\"index\":1,\"name\":null,\"total\":0},\"playSamples\":990428}\n"
+    },
+    {
+      "champion": "jinx",
+      "slot": "R",
+      "phase": "impact",
+      "eventName": "Play_sfx_Jinx_JinxR_hit",
+      "eventId": 789244345,
+      "bank": "jinx_base_sfx",
+      "asset": "jinx-r-impact.wav",
+      "bytes": 425084,
+      "sha256": "5239a299cbd037091c8374dbc54cad7f2697fe4adba800b50f107d6b7fe8efa9",
+      "durationSeconds": 4.819047619047619,
+      "sampleRate": 44100,
+      "channels": 1,
+      "peak": 0.4237060546875,
+      "loop": false,
+      "loopStartSeconds": null,
+      "loopEndSeconds": null,
+      "originalActionDelaysSeconds": [],
+      "actionDelaysBakedIntoWav": true,
+      "sourceMedia": [
+        {
+          "id": 790514599,
+          "bank": "jinx_base_sfx_audio.bnk",
+          "offsetInData": 1099104,
+          "bytes": 27465,
+          "sha256": "11507b3dbdc153e840912ccfb7d989ce73246a844cc894a9f970a9dc49edc28c"
+        },
+        {
+          "id": 333228728,
+          "bank": "jinx_base_sfx_audio.bnk",
+          "offsetInData": 445888,
+          "bytes": 28942,
+          "sha256": "d9685b5b2b61bbabffe8a2dc517562acecde1af648fc5467335a082fd9a77e35"
+        },
+        {
+          "id": 631062962,
+          "bank": "jinx_base_sfx_audio.bnk",
+          "offsetInData": 994176,
+          "bytes": 27548,
+          "sha256": "c191bcc74f128a0cbc8b11544ddcb9f4fea962cb5f23277f1238ff538a316600"
+        }
+      ],
+      "eventGraph": " ../wem/790514599.wem #i  #v -9.0dB  ##memory\n ../wem/333228728.wem #i  #v -9.0dB  ##memory\n ../wem/631062962.wem #i  #v -9.0dB  ##memory\ngroup = -R3>1\n\n\n\n# AUTOGENERATED WITH WWISER v20260808\n#\n# Play_sfx_Jinx_JinxR_hit {r}.txtp\n# - work/final-enemy-assets/banks/jinx_base_sfx_events.bnk\n#\n# PATH\n#   CAkEvent[234] 789244345\n#   - hashname: Play_sfx_Jinx_JinxR_hit\n#\n#     CAkActionPlay[233] 84767740\n#\n#       CAkRanSeqCntr[108] 534281436\n#       * sLoopCount: 1\n#       * eMode: 0x00 [Random]\n#       * eRandomMode: 0x01 [Shuffle]\n#       * sLoopCount: 1\n#       * bIsContinuous: 0\n#       * wAvoidRepeatCount: 0\n#\n#         CAkSound[105] 650456510\n#         * StreamType: 0x00 [Data/bnk]\n#\n#           Source 790514599\n#           * ulPluginID: 0x00040001 [VORBIS]\n#\n#         CAkSound[106] 688923601\n#         * StreamType: 0x00 [Data/bnk]\n#\n#           Source 333228728\n#           * ulPluginID: 0x00040001 [VORBIS]\n#\n#         CAkSound[107] 1002164385\n#         * StreamType: 0x00 [Data/bnk]\n#\n#           Source 631062962\n#           * ulPluginID: 0x00040001 [VORBIS]\n#\n",
+      "metadataRaw": "{\"version\":\"r2168\",\"sampleRate\":44100,\"channels\":1,\"mixingInfo\":{\"inputChannels\":1,\"outputChannels\":1},\"channelLayout\":4,\"loopingInfo\":null,\"numberOfSamples\":212520,\"encoding\":\"Custom Vorbis\",\"layout\":\"flat\",\"metadataSource\":\"Audiokinetic Wwise RIFF header\",\"bitrate\":45232,\"streamInfo\":{\"index\":1,\"name\":null,\"total\":0},\"playSamples\":212520}\n"
+    }
+  ],
+  "missingEventNames": [],
+  "decodeFailures": [],
+  "totalAudioBytes": 3534928,
+  "limitations": [
+    "Original event node gains preserved; original random first variant fixed for reproducibility. No synthetic replacement.",
+    "Wwise global routing/reverb/distance buses unavailable; these are dry event mixes, not full client audio engine output.",
+    "Travel cues with loop markers require explicit browser loop scheduling and stop on impact/cancellation. MetadataRaw preserves decoder markers; do not blindly loop all travel files.",
+    "Global warning event phase established by dedicated base globalult bank and exact FNV-1 event ID. Precise cast-relative start timestamp requires reference measurement."
+  ]
+}

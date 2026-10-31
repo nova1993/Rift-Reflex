@@ -12,19 +12,19 @@
       content="Practice League-style movement and dodge original champion skillshots on Summoner’s Rift."
     />
     <title>Rift Reflex — League Dodge Trainer</title>
-    <link rel="icon" href="assets/champion-Jinx.png" />
-    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" href="assets/rr-logo.svg" />
+    <link rel="stylesheet" href="style.css" /><link rel="stylesheet" href="reflex.css" />
   </head>
   <body>
     <canvas id="game" tabindex="0" aria-label="3D game world"></canvas>
     <div id="vignette"></div>
     <div id="boot">
-      <div class="emblem">◈</div>
+      <div class="emblem"><img src="assets/rr-logo.svg" alt="RR" width="64"></div>
       <p class="eyebrow">SUMMONER’S RIFT</p>
       <h1>RIFT<br /><span>REFLEX</span></h1>
       <p id="bootText">Loading the Rift engine…</p>
       <div class="loading-track"><i id="bootProgress"></i></div>
-      <small id="bootDetail">Rust · Bevy · WebGPU</small
+      <small id="bootDetail">Loading original game assets</small
       ><button id="retryBoot" hidden>RELOAD</button>
     </div>
     <main id="menu" hidden>

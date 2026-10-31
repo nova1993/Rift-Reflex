@@ -1,0 +1,1453 @@
+{
+  "patch": "16.21.829.8620",
+  "recipe": "enemy-expanded-recipes.json",
+  "recipeSha256": "3ecceee34d967343ea6992c4acfbe06b7e86ab0e4e78e0874826bfd896c26b46",
+  "families": {
+    "EzrealQ": {
+      "missingAssets": [],
+      "customMaterialFields": [],
+      "emitterRequirements": [
+        {
+          "phase": "cast",
+          "system": "Ezreal_Base_Q_bow",
+          "name": "left_bow",
+          "sourcePrimitive": "VfxPrimitiveMesh",
+          "texture": "vfx-enemies-expanded/textures/ezreal_base_r_bow_solid_texutre-c22a26.png",
+          "mesh": "vfx-enemies-expanded/meshes/ezreal_q_bow_left-de3952.glb",
+          "sourceBlendMode": 0,
+          "extractionRenderable": true,
+          "features": [
+            "originalMesh"
+          ],
+          "missingAssets": [],
+          "shader": {}
+        },
+        {
+          "phase": "cast",
+          "system": "Ezreal_Base_Q_bow",
+          "name": "right_bow",
+          "sourcePrimitive": "VfxPrimitiveMesh",
+          "texture": "vfx-enemies-expanded/textures/ezreal_base_r_bow_solid_texutre-c22a26.png",
+          "mesh": "vfx-enemies-expanded/meshes/ezreal_q_bow_right-77a24f.glb",
+          "sourceBlendMode": 0,
+          "extractionRenderable": true,
+          "features": [
+            "originalMesh"
+          ],
+          "missingAssets": [],
+          "shader": {}
+        },
+        {
+          "phase": "missile",
+          "system": "Ezreal_Base_Q_mis",
+          "name": "Trail",
+          "sourcePrimitive": "VfxPrimitiveCameraTrail",
+          "texture": "vfx-enemies-expanded/textures/ezreal_base_q_mis_trail-3537da.png",
+          "mesh": null,
+          "sourceBlendMode": 4,
+          "extractionRenderable": true,
+          "features": [
+            "ribbonHistory"
+          ],
+          "missingAssets": [],
+          "shader": {}
+        },
+        {
+          "phase": "missile",
+          "system": "Ezreal_Base_Q_mis",
+          "name": "Mesh_cone",
+          "sourcePrimitive": "VfxPrimitiveMesh",
+          "texture": "vfx-enemies-expanded/textures/ezreal_base_r_tail_tex-e2c94e.png",
+          "mesh": "vfx-enemies-expanded/meshes/ezreal_base_q_mis-7b3d77.glb",
+          "sourceBlendMode": 4,
+          "extractionRenderable": true,
+          "features": [
+            "erosion",
+            "originalMesh"
+          ],
+          "missingAssets": [],
+          "shader": {
+            "erosion": {
+              "texture": "vfx-enemies-expanded/textures/kayn_base_primary_q1_meshtex-98f7ff.png",
+              "drive": {
+                "constant": 0.0,
+                "times": [
+                  0.0,
+                  1.0
+                ],
+                "values": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "channelMixer": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "featherIn": null,
+              "featherOut": null,
+              "data": {
+                "erosionDriveCurve": {
+                  "dynamics": {
+                    "times": [
+                      0.0,
+                      1.0
+                    ],
+                    "values": [
+                      0.0,
+                      0.0
+                    ],
+                    "__type": "VfxAnimatedFloatVariableData"
+                  },
+                  "__type": "ValueFloat"
+                },
+                "erosionMapName": "ASSETS/Characters/Kayn/Skins/Base/Particles/Kayn_Base_Primary_Q1_meshtex.tex",
+                "__type": "VfxAlphaErosionDefinitionData"
+              }
+            }
+          }
+        },
+        {
+          "phase": "missile",
+          "system": "Ezreal_Base_Q_mis",
+          "name": "cast_mesh",
+          "sourcePrimitive": "VfxPrimitiveMesh",
+          "texture": "vfx-enemies-expanded/textures/ezreal_base_z_sliver-1b4983.png",
+          "mesh": "vfx-enemies-expanded/meshes/ezreal_q_cas-6dc702.glb",
+          "sourceBlendMode": 4,
+          "extractionRenderable": true,
+          "features": [
+            "originalMesh"
+          ],
+          "missingAssets": [],
+          "shader": {}
+        },
+        {
+          "phase": "missile",
+          "system": "Ezreal_Base_Q_mis",
+          "name": "cas_ittle_sparks",
+          "sourcePrimitive": "VfxPrimitiveCameraQuad",
+          "texture": "vfx-enemies-expanded/textures/ezvgu_tristana_skin12_z_glow-a79547.png",
+          "mesh": null,
+          "sourceBlendMode": 0,
+          "extractionRenderable": true,
+          "features": [
+            "colorLookup"
+          ],
+          "missingAssets": [],
+          "shader": {
+            "colorLookup": {
+              "texture": "vfx-enemies-expanded/textures/ezreal_base_z_color-hold-addbba.png",
+              "typeX": 1,
+              "typeY": 0,
+              "offsets": [
+                0,
+                0
+              ],
+              "scales": [
+                1,
+                1
+              ]
+            }
+          }
+        },
+        {
+          "phase": "impact",
+          "system": "Ezreal_Base_Q_tar",
+          "name": "Ray_Longer_AoE_lines",
+          "sourcePrimitive": "VfxPrimitiveRay",
+          "texture": "vfx-enemies-expanded/textures/ezreal_base_z_sliver-1b4983.png",
+          "mesh": null,
+          "sourceBlendMode": 0,
+          "extractionRenderable": true,
+          "features": [
+            "rayGeometry"
+          ],
+          "missingAssets": [],
+          "shader": {}
+        }
+      ]
+    },
+    "AhriE": {
+      "missingAssets": [],
+      "customMaterialFields": [],
+      "emitterRequirements": [
+        {
+          "phase": "cast",
+          "system": "Ahri_Base_E_cas",
+          "name": "Avatar1",
+          "sourcePrimitive": "VfxPrimitiveAttachedMesh",
+          "texture": "vfx-enemies-expanded/textures/ahri_base_color-hold-8cbe25.png",
+          "mesh": null,
+          "sourceBlendMode": 1,
+          "extractionRenderable": false,
+          "features": [
+            "erosion",
+            "ownerSkinnedOverlay"
+          ],
+          "missingAssets": [],
+          "shader": {
+            "erosion": {
+              "texture": "vfx-enemies-expanded/textures/ahri_base_q_smoke_erode_2-38b79f.png",
+              "drive": {
+                "constant": 0.0,
+                "times": [
+                  0.0,
+                  1.0
+                ],
+                "values": [
+                  0.0,
+                  1.0
+                ]
+              },
+              "channelMixer": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "featherIn": 0.3499999940395355,
+              "featherOut": 0.3499999940395355,
+              "data": {
+                "erosionDriveCurve": {
+                  "dynamics": {
+                    "times": [
+                      0.0,
+                      1.0
+                    ],
+                    "values": [
+                      0.0,
+                      1.0
+                    ],
+                    "__type": "VfxAnimatedFloatVariableData"
+                  },
+                  "__type": "ValueFloat"
+                },
+                "erosionFeatherIn": 0.3499999940395355,
+                "erosionFeatherOut": 0.3499999940395355,
+                "erosionMapName": "ASSETS/Characters/Ahri/Skins/Base/Particles/Ahri_Base_Q_Smoke_Erode_2.tex",
+                "__type": "VfxAlphaErosionDefinitionData"
+              }
+            }
+          }
+        },
+        {
+          "phase": "cast",
+          "system": "Ahri_Base_E_cas",
+          "name": "Temp_Mesh",
+          "sourcePrimitive": "VfxPrimitiveMesh",
+          "texture": "vfx-enemies-expanded/textures/ahri_base_blastring-fa3eb1.png",
+          "mesh": "vfx-enemies-expanded/meshes/ahri_base_e_swirls_01-27763f.glb",
+          "sourceBlendMode": 4,
+          "extractionRenderable": true,
+          "features": [
+            "originalMesh"
+          ],
+          "missingAssets": [],
+          "shader": {}
+        },
+        {
+          "phase": "cast",
+          "system": "Ahri_Base_E_cas",
+          "name": "Temp_GroundGlow",
+          "sourcePrimitive": "VfxPrimitiveCameraQuad",
+          "texture": "vfx-enemies-expanded/textures/ahri_base_e_heart_01-3d8dbb.png",
+          "mesh": null,
+          "sourceBlendMode": 4,
+          "extractionRenderable": true,
+          "features": [
+            "erosion"
+          ],
+          "missingAssets": [],
+          "shader": {
+            "erosion": {
+              "texture": "vfx-enemies-expanded/textures/ahri_base_e_heart_01_dissolve-9c6fe2.png",
+              "drive": {
+                "constant": 0.0,
+                "times": [
+                  0.0,
+                  0.20000000298023224,
+                  0.4000000059604645,
+                  1.0
+                ],
+                "values": [
+                  0.0,
+                  0.0,
+                  0.800000011920929,
+                  1.0
+                ]
+              },
+              "channelMixer": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "featherIn": 0.800000011920929,
+              "featherOut": 0.25,
+              "data": {
+                "erosionDriveCurve": {
+                  "dynamics": {
+                    "times": [
+                      0.0,
+                      0.20000000298023224,
+                      0.4000000059604645,
+                      1.0
+                    ],
+                    "values": [
+                      0.0,
+                      0.0,
+                      0.800000011920929,
+                      1.0
+                    ],
+                    "__type": "VfxAnimatedFloatVariableData"
+                  },
+                  "__type": "ValueFloat"
+                },
+                "erosionFeatherIn": 0.800000011920929,
+                "erosionFeatherOut": 0.25,
+                "erosionMapName": "ASSETS/Characters/Ahri/Skins/Base/Particles/Ahri_Base_E_Heart_01_Dissolve.tex",
+                "__type": "VfxAlphaErosionDefinitionData"
+              }
+            }
+          }
+        },
+        {
+          "phase": "cast",
+          "system": "Ahri_Base_E_cas",
+          "name": "HeartMesh_WORLD1",
+          "sourcePrimitive": "VfxPrimitiveCameraQuad",
+          "texture": "vfx-enemies-expanded/textures/ahri_base_e_heart_02-4a1d2e.png",
+          "mesh": null,
+          "sourceBlendMode": 4,
+          "extractionRenderable": true,
+          "features": [
+            "erosion"
+          ],
+          "missingAssets": [],
+          "shader": {
+            "erosion": {
+              "texture": "vfx-enemies-expanded/textures/ahri_base_e_heart_02_dissolve-199574.png",
+              "drive": {
+                "constant": 1.0,
+                "times": [
+                  0.0,
+                  0.30000001192092896,
+                  1.0
+                ],
+                "values": [
+                  1.0,
+                  0.0,
+                  1.0
+                ]
+              },
+              "channelMixer": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "featherIn": 0.20000000298023224,
+              "featherOut": 0.25,
+              "data": {
+                "erosionDriveCurve": {
+                  "dynamics": {
+                    "times": [
+                      0.0,
+                      0.30000001192092896,
+                      1.0
+                    ],
+                    "values": [
+                      1.0,
+                      0.0,
+                      1.0
+                    ],
+                    "__type": "VfxAnimatedFloatVariableData"
+                  },
+                  "__type": "ValueFloat"
+                },
+                "erosionFeatherIn": 0.20000000298023224,
+                "erosionFeatherOut": 0.25,
+                "erosionMapName": "ASSETS/Characters/Ahri/Skins/Base/Particles/Ahri_Base_E_Heart_02_Dissolve.tex",
+                "__type": "VfxAlphaErosionDefinitionData"
+              }
+            }
+          }
+        },
+        {
+          "phase": "missile",
+          "system": "Ahri_Base_E_mis",
+          "name": "HeartMesh_WORLD1",
+          "sourcePrimitive": "VfxPrimitiveCameraQuad",
+          "texture": "vfx-enemies-expanded/textures/ahri_base_e_heart_01-3d8dbb.png",
+          "mesh": null,
+          "sourceBlendMode": 4,
+          "extractionRenderable": true,
+          "features": [
+            "erosion"
+          ],
+          "missingAssets": [],
+          "shader": {
+            "erosion": {
+              "texture": "vfx-enemies-expanded/textures/ahri_base_e_heart_01_dissolve-9c6fe2.png",
+              "drive": {
+                "constant": -0.25,
+                "times": [
+                  0.5,
+                  1.0
+                ],
+                "values": [
+                  -0.25,
+                  1.25
+                ]
+              },
+              "channelMixer": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "featherIn": 0.25,
+              "featherOut": 0.25,
+              "data": {
+                "erosionDriveCurve": {
+                  "dynamics": {
+                    "times": [
+                      0.5,
+                      1.0
+                    ],
+                    "values": [
+                      -0.25,
+                      1.25
+                    ],
+                    "__type": "VfxAnimatedFloatVariableData"
+                  },
+                  "__type": "ValueFloat"
+                },
+                "erosionFeatherIn": 0.25,
+                "erosionFeatherOut": 0.25,
+                "erosionMapName": "ASSETS/Characters/Ahri/Skins/Base/Particles/Ahri_Base_E_Heart_01_Dissolve.tex",
+                "__type": "VfxAlphaErosionDefinitionData"
+              }
+            }
+          }
+        },
+        {
+          "phase": "missile",
+          "system": "Ahri_Base_E_mis",
+          "name": "HeartMesh_WORLD3",
+          "sourcePrimitive": "VfxPrimitiveCameraQuad",
+          "texture": "vfx-enemies-expanded/textures/ahri_base_e_heart_02-4a1d2e.png",
+          "mesh": null,
+          "sourceBlendMode": 4,
+          "extractionRenderable": true,
+          "features": [
+            "erosion"
+          ],
+          "missingAssets": [],
+          "shader": {
+            "erosion": {
+              "texture": "vfx-enemies-expanded/textures/ahri_base_q_smoke_erode_2-38b79f.png",
+              "drive": {
+                "constant": 0.0,
+                "times": [
+                  0.0,
+                  1.0
+                ],
+                "values": [
+                  0.0,
+                  1.0
+                ]
+              },
+              "channelMixer": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "featherIn": 0.30000001192092896,
+              "featherOut": 0.3499999940395355,
+              "data": {
+                "erosionDriveCurve": {
+                  "dynamics": {
+                    "times": [
+                      0.0,
+                      1.0
+                    ],
+                    "values": [
+                      0.0,
+                      1.0
+                    ],
+                    "__type": "VfxAnimatedFloatVariableData"
+                  },
+                  "__type": "ValueFloat"
+                },
+                "erosionFeatherIn": 0.30000001192092896,
+                "erosionFeatherOut": 0.3499999940395355,
+                "erosionMapName": "ASSETS/Characters/Ahri/Skins/Base/Particles/Ahri_Base_Q_Smoke_Erode_2.tex",
+                "__type": "VfxAlphaErosionDefinitionData"
+              }
+            }
+          }
+        },
+        {
+          "phase": "missile",
+          "system": "Ahri_Base_E_mis",
+          "name": "Temp_Mesh2",
+          "sourcePrimitive": "VfxPrimitiveMesh",
+          "texture": "vfx-enemies-expanded/textures/ahri_base_blastring_2-533641.png",
+          "mesh": "vfx-enemies-expanded/meshes/ahri_base_e_swirls_01-27763f.glb",
+          "sourceBlendMode": 4,
+          "extractionRenderable": true,
+          "features": [
+            "originalMesh"
+          ],
+          "missingAssets": [],
+          "shader": {}
+        },
+        {
+          "phase": "missile",
+          "system": "Ahri_Base_E_mis",
+          "name": "Trail6",
+          "sourcePrimitive": "VfxPrimitiveCameraTrail",
+          "texture": "vfx-enemies-expanded/textures/ahri_base_q_trail_01-6bc47b.png",
+          "mesh": null,
+          "sourceBlendMode": 1,
+          "extractionRenderable": true,
+          "features": [
+            "erosion",
+            "ribbonHistory"
+          ],
+          "missingAssets": [],
+          "shader": {
+            "erosion": {
+              "texture": "vfx-enemies-expanded/textures/ahri_base_q_smoke_erode_2-38b79f.png",
+              "drive": {
+                "constant": 0.0,
+                "times": [
+                  0.0,
+                  1.0
+                ],
+                "values": [
+                  0.0,
+                  1.0
+                ]
+              },
+              "channelMixer": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "featherIn": 0.3499999940395355,
+              "featherOut": 0.3499999940395355,
+              "data": {
+                "erosionDriveCurve": {
+                  "dynamics": {
+                    "times": [
+                      0.0,
+                      1.0
+                    ],
+                    "values": [
+                      0.0,
+                      1.0
+                    ],
+                    "__type": "VfxAnimatedFloatVariableData"
+                  },
+                  "__type": "ValueFloat"
+                },
+                "erosionFeatherIn": 0.3499999940395355,
+                "erosionFeatherOut": 0.3499999940395355,
+                "erosionSliceWidth": 1.399999976158142,
+                "erosionMapName": "ASSETS/Characters/Ahri/Skins/Base/Particles/Ahri_Base_Q_Smoke_Erode_2.tex",
+                "erosionMapAddressMode": 0,
+                "__type": "VfxAlphaErosionDefinitionData"
+              }
+            }
+          }
+        },
+        {
+          "phase": "missile",
+          "system": "Ahri_Base_E_mis",
+          "name": "Trail7",
+          "sourcePrimitive": "VfxPrimitiveCameraTrail",
+          "texture": "vfx-enemies-expanded/textures/ahri_base_q_trail_01-6bc47b.png",
+          "mesh": null,
+          "sourceBlendMode": 1,
+          "extractionRenderable": true,
+          "features": [
+            "erosion",
+            "ribbonHistory"
+          ],
+          "missingAssets": [],
+          "shader": {
+            "erosion": {
+              "texture": "vfx-enemies-expanded/textures/ahri_base_q_smoke_erode_2-38b79f.png",
+              "drive": {
+                "constant": 0.0,
+                "times": [
+                  0.0,
+                  1.0
+                ],
+                "values": [
+                  0.0,
+                  1.0
+                ]
+              },
+              "channelMixer": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "featherIn": 0.3499999940395355,
+              "featherOut": 0.3499999940395355,
+              "data": {
+                "erosionDriveCurve": {
+                  "dynamics": {
+                    "times": [
+                      0.0,
+                      1.0
+                    ],
+                    "values": [
+                      0.0,
+                      1.0
+                    ],
+                    "__type": "VfxAnimatedFloatVariableData"
+                  },
+                  "__type": "ValueFloat"
+                },
+                "erosionFeatherIn": 0.3499999940395355,
+                "erosionFeatherOut": 0.3499999940395355,
+                "erosionSliceWidth": 1.399999976158142,
+                "erosionMapName": "ASSETS/Characters/Ahri/Skins/Base/Particles/Ahri_Base_Q_Smoke_Erode_2.tex",
+                "erosionMapAddressMode": 0,
+                "__type": "VfxAlphaErosionDefinitionData"
+              }
+            }
+          }
+        },
+        {
+          "phase": "missile",
+          "system": "Ahri_Base_E_mis",
+          "name": "Trail8",
+          "sourcePrimitive": "VfxPrimitiveCameraTrail",
+          "texture": "vfx-enemies-expanded/textures/ahri_base_q_trail_01-6bc47b.png",
+          "mesh": null,
+          "sourceBlendMode": 1,
+          "extractionRenderable": true,
+          "features": [
+            "erosion",
+            "ribbonHistory"
+          ],
+          "missingAssets": [],
+          "shader": {
+            "erosion": {
+              "texture": "vfx-enemies-expanded/textures/ahri_base_q_smoke_erode_2-38b79f.png",
+              "drive": {
+                "constant": 0.0,
+                "times": [
+                  0.0,
+                  1.0
+                ],
+                "values": [
+                  0.0,
+                  1.0
+                ]
+              },
+              "channelMixer": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "featherIn": 0.3499999940395355,
+              "featherOut": 0.3499999940395355,
+              "data": {
+                "erosionDriveCurve": {
+                  "dynamics": {
+                    "times": [
+                      0.0,
+                      1.0
+                    ],
+                    "values": [
+                      0.0,
+                      1.0
+                    ],
+                    "__type": "VfxAnimatedFloatVariableData"
+                  },
+                  "__type": "ValueFloat"
+                },
+                "erosionFeatherIn": 0.3499999940395355,
+                "erosionFeatherOut": 0.3499999940395355,
+                "erosionSliceWidth": 1.399999976158142,
+                "erosionMapName": "ASSETS/Characters/Ahri/Skins/Base/Particles/Ahri_Base_Q_Smoke_Erode_2.tex",
+                "erosionMapAddressMode": 0,
+                "__type": "VfxAlphaErosionDefinitionData"
+              }
+            }
+          }
+        },
+        {
+          "phase": "missile",
+          "system": "Ahri_Base_E_mis",
+          "name": "HeartMesh_ADD1",
+          "sourcePrimitive": "VfxPrimitiveMesh",
+          "texture": "vfx-enemies-expanded/textures/ahri_base_heart_mesh_adjusted-30eece.png",
+          "mesh": "vfx-enemies-expanded/meshes/ahri_base_e_heart_01-f0cbe3.glb",
+          "sourceBlendMode": 5,
+          "extractionRenderable": true,
+          "features": [
+            "originalMesh"
+          ],
+          "missingAssets": [],
+          "shader": {}
+        },
+        {
+          "phase": "missile",
+          "system": "Ahri_Base_E_mis",
+          "name": "HeartMesh_ALPHA2",
+          "sourcePrimitive": "VfxPrimitiveMesh",
+          "texture": "vfx-enemies-expanded/textures/ahri_base_heart_mesh_adjusted-30eece.png",
+          "mesh": "vfx-enemies-expanded/meshes/ahri_base_e_heart_01-f0cbe3.glb",
+          "sourceBlendMode": 1,
+          "extractionRenderable": true,
+          "features": [
+            "originalMesh"
+          ],
+          "missingAssets": [],
+          "shader": {}
+        },
+        {
+          "phase": "missile",
+          "system": "Ahri_Base_E_mis",
+          "name": "Dustring4",
+          "sourcePrimitive": "VfxPrimitiveCameraQuad",
+          "texture": "vfx-enemies-expanded/textures/ahri_base_w_smoke_2x2-f05b4f.png",
+          "mesh": null,
+          "sourceBlendMode": 1,
+          "extractionRenderable": true,
+          "features": [
+            "erosion"
+          ],
+          "missingAssets": [],
+          "shader": {
+            "erosion": {
+              "texture": "vfx-enemies-expanded/textures/ahri_base_erosion_smokepuff_02-9cdf60.png",
+              "drive": {
+                "constant": 0.0,
+                "times": [
+                  0.0,
+                  1.0
+                ],
+                "values": [
+                  0.0,
+                  1.0
+                ]
+              },
+              "channelMixer": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "featherIn": 0.30000001192092896,
+              "featherOut": 0.30000001192092896,
+              "data": {
+                "erosionDriveCurve": {
+                  "dynamics": {
+                    "times": [
+                      0.0,
+                      1.0
+                    ],
+                    "values": [
+                      0.0,
+                      1.0
+                    ],
+                    "__type": "VfxAnimatedFloatVariableData"
+                  },
+                  "__type": "ValueFloat"
+                },
+                "erosionFeatherIn": 0.30000001192092896,
+                "erosionFeatherOut": 0.30000001192092896,
+                "erosionMapName": "ASSETS/Characters/Ahri/Skins/Base/Particles/Ahri_Base_Erosion_SmokePuff_02.tex",
+                "erosionMapChannelMixer": {
+                  "constantValue": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "__type": "ValueColor"
+                },
+                "__type": "VfxAlphaErosionDefinitionData"
+              }
+            }
+          }
+        },
+        {
+          "phase": "impact",
+          "system": "Ahri_Base_E_tar",
+          "name": "FireCards_CAST",
+          "sourcePrimitive": "VfxPrimitiveCameraQuad",
+          "texture": "vfx-enemies-expanded/textures/ahri_base_fireshapes_01-490d9f.png",
+          "mesh": null,
+          "sourceBlendMode": 4,
+          "extractionRenderable": true,
+          "features": [
+            "erosion"
+          ],
+          "missingAssets": [],
+          "shader": {
+            "erosion": {
+              "texture": "vfx-enemies-expanded/textures/ahri_base_wall_erosion-c9e0f6.png",
+              "drive": {
+                "constant": 0.3611111044883728,
+                "times": [
+                  0.20000000298023224,
+                  0.48592057824134827,
+                  1.0
+                ],
+                "values": [
+                  0.3611111044883728,
+                  0.7976660132408142,
+                  1.25
+                ]
+              },
+              "channelMixer": [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              "featherIn": null,
+              "featherOut": null,
+              "data": {
+                "erosionDriveCurve": {
+                  "dynamics": {
+                    "times": [
+                      0.20000000298023224,
+                      0.48592057824134827,
+                      1.0
+                    ],
+                    "values": [
+                      0.3611111044883728,
+                      0.7976660132408142,
+                      1.25
+                    ],
+                    "__type": "VfxAnimatedFloatVariableData"
+                  },
+                  "__type": "ValueFloat"
+                },
+                "erosionMapName": "ASSETS/Characters/Ahri/Skins/Base/Particles/Ahri_Base_Wall_Erosion.tex",
+                "erosionMapChannelMixer": {
+                  "constantValue": [
+                    0.0,
+                    1.0,
+                    0.0,
+                    0.0
+                  ],
+                  "__type": "ValueColor"
+                },
+                "erosionMapAddressMode": 0,
+                "__type": "VfxAlphaErosionDefinitionData"
+              }
+            }
+          }
+        },
+        {
+          "phase": "impact",
+          "system": "Ahri_Base_E_tar",
+          "name": "Dustring",
+          "sourcePrimitive": "VfxPrimitiveCameraQuad",
+          "texture": "vfx-enemies-expanded/textures/ahri_base_smokepuff_02-71d55a.png",
+          "mesh": null,
+          "sourceBlendMode": 1,
+          "extractionRenderable": true,
+          "features": [
+            "erosion"
+          ],
+          "missingAssets": [],
+          "shader": {
+            "erosion": {
+              "texture": "vfx-enemies-expanded/textures/ahri_base_erosion_smokepuff_02-9cdf60.png",
+              "drive": {
+                "constant": 0.0,
+                "times": [
+                  0.0,
+                  1.0
+                ],
+                "values": [
+                  0.0,
+                  1.0
+                ]
+              },
+              "channelMixer": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "featherIn": 0.2199999988079071,
+              "featherOut": 0.2199999988079071,
+              "data": {
+                "erosionDriveCurve": {
+                  "dynamics": {
+                    "times": [
+                      0.0,
+                      1.0
+                    ],
+                    "values": [
+                      0.0,
+                      1.0
+                    ],
+                    "__type": "VfxAnimatedFloatVariableData"
+                  },
+                  "__type": "ValueFloat"
+                },
+                "erosionFeatherIn": 0.2199999988079071,
+                "erosionFeatherOut": 0.2199999988079071,
+                "erosionMapName": "ASSETS/Characters/Ahri/Skins/Base/Particles/Ahri_Base_Erosion_SmokePuff_02.tex",
+                "erosionMapChannelMixer": {
+                  "constantValue": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "__type": "ValueColor"
+                },
+                "__type": "VfxAlphaErosionDefinitionData"
+              }
+            }
+          }
+        },
+        {
+          "phase": "impact",
+          "system": "Ahri_Base_E_tar",
+          "name": "Temp_GroundGlow",
+          "sourcePrimitive": "VfxPrimitiveCameraQuad",
+          "texture": "vfx-enemies-expanded/textures/ahri_base_e_heart_01-3d8dbb.png",
+          "mesh": null,
+          "sourceBlendMode": 4,
+          "extractionRenderable": true,
+          "features": [
+            "erosion"
+          ],
+          "missingAssets": [],
+          "shader": {
+            "erosion": {
+              "texture": "vfx-enemies-expanded/textures/ahri_base_e_heart_01_dissolve-9c6fe2.png",
+              "drive": {
+                "constant": 0.0,
+                "times": [
+                  0.0,
+                  0.20000000298023224,
+                  0.4000000059604645,
+                  1.0
+                ],
+                "values": [
+                  0.0,
+                  0.0,
+                  0.800000011920929,
+                  1.0
+                ]
+              },
+              "channelMixer": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "featherIn": 0.800000011920929,
+              "featherOut": 0.25,
+              "data": {
+                "erosionDriveCurve": {
+                  "dynamics": {
+                    "times": [
+                      0.0,
+                      0.20000000298023224,
+                      0.4000000059604645,
+                      1.0
+                    ],
+                    "values": [
+                      0.0,
+                      0.0,
+                      0.800000011920929,
+                      1.0
+                    ],
+                    "__type": "VfxAnimatedFloatVariableData"
+                  },
+                  "__type": "ValueFloat"
+                },
+                "erosionFeatherIn": 0.800000011920929,
+                "erosionFeatherOut": 0.25,
+                "erosionMapName": "ASSETS/Characters/Ahri/Skins/Base/Particles/Ahri_Base_E_Heart_01_Dissolve.tex",
+                "__type": "VfxAlphaErosionDefinitionData"
+              }
+            }
+          }
+        },
+        {
+          "phase": "field",
+          "system": "Ahri_Base_E_buf",
+          "name": "Avatar",
+          "sourcePrimitive": "VfxPrimitiveAttachedMesh",
+          "texture": "vfx-enemies-expanded/textures/ahri_e_rays_mult-83b43c.png",
+          "mesh": null,
+          "sourceBlendMode": 4,
+          "extractionRenderable": false,
+          "features": [
+            "ownerSkinnedOverlay"
+          ],
+          "missingAssets": [],
+          "shader": {}
+        }
+      ]
+    },
+    "XerathE": {
+      "missingAssets": [],
+      "customMaterialFields": [],
+      "emitterRequirements": [
+        {
+          "phase": "missile",
+          "system": "Xerath_Base_E_mis",
+          "name": "Lightning",
+          "sourcePrimitive": "VfxPrimitiveArbitraryQuad",
+          "texture": "vfx-enemies-expanded/textures/xerath_base_z_boltsthin-0d4721.png",
+          "mesh": null,
+          "sourceBlendMode": 4,
+          "extractionRenderable": true,
+          "features": [
+            "colorLookup"
+          ],
+          "missingAssets": [],
+          "shader": {
+            "colorLookup": {
+              "texture": "vfx-enemies-expanded/textures/color-flicker_blue-14fe91.png",
+              "typeX": 1,
+              "typeY": 0,
+              "offsets": [
+                0,
+                0
+              ],
+              "scales": [
+                1,
+                1
+              ]
+            }
+          }
+        },
+        {
+          "phase": "missile",
+          "system": "Xerath_Base_E_mis",
+          "name": "Energy",
+          "sourcePrimitive": "VfxPrimitiveCameraQuad",
+          "texture": "vfx-enemies-expanded/textures/xerath_base_z_energy_4x4-237cde.png",
+          "mesh": null,
+          "sourceBlendMode": 4,
+          "extractionRenderable": true,
+          "features": [
+            "multiply"
+          ],
+          "missingAssets": [],
+          "shader": {
+            "multiply": {
+              "texture": "vfx-enemies-expanded/textures/xerath_base_z_energy_mult-5131b7.png",
+              "data": {
+                "textureMult": "ASSETS/Characters/Xerath/Skins/Base/Particles/Xerath_Base_Z_Energy_Mult.tex",
+                "birthUvScrollRateMult": {
+                  "constantValue": [
+                    -0.30000001192092896,
+                    1.350000023841858
+                  ],
+                  "dynamics": {
+                    "probabilityTables": [
+                      {
+                        "keyTimes": [
+                          0.0,
+                          1.0
+                        ],
+                        "keyValues": [
+                          -1.0,
+                          1.0
+                        ],
+                        "__type": "VfxProbabilityTableData"
+                      },
+                      {
+                        "keyTimes": [
+                          0.0,
+                          1.0
+                        ],
+                        "keyValues": [
+                          0.5,
+                          1.0
+                        ],
+                        "__type": "VfxProbabilityTableData"
+                      }
+                    ],
+                    "times": [
+                      0.0
+                    ],
+                    "values": [
+                      [
+                        -0.30000001192092896,
+                        1.350000023841858
+                      ]
+                    ],
+                    "__type": "VfxAnimatedVector2fVariableData"
+                  },
+                  "__type": "ValueVector2"
+                },
+                "birthUVOffsetMult": {
+                  "constantValue": [
+                    1.0,
+                    1.0
+                  ],
+                  "dynamics": {
+                    "probabilityTables": [
+                      {
+                        "keyTimes": [
+                          0.0,
+                          1.0
+                        ],
+                        "keyValues": [
+                          0.0,
+                          1.0
+                        ],
+                        "__type": "VfxProbabilityTableData"
+                      },
+                      {
+                        "keyTimes": [
+                          0.0,
+                          1.0
+                        ],
+                        "keyValues": [
+                          0.0,
+                          1.0
+                        ],
+                        "__type": "VfxProbabilityTableData"
+                      }
+                    ],
+                    "times": [
+                      0.0
+                    ],
+                    "values": [
+                      [
+                        1.0,
+                        1.0
+                      ]
+                    ],
+                    "__type": "VfxAnimatedVector2fVariableData"
+                  },
+                  "__type": "ValueVector2"
+                },
+                "__type": "VfxTextureMultDefinitionData"
+              }
+            }
+          }
+        },
+        {
+          "phase": "impact",
+          "system": "Xerath_Base_E_tar",
+          "name": "Flash",
+          "sourcePrimitive": "VfxPrimitiveCameraQuad",
+          "texture": "vfx-enemies-expanded/textures/xerath_base_z_mote-e7b95a.png",
+          "mesh": null,
+          "sourceBlendMode": 0,
+          "extractionRenderable": true,
+          "features": [
+            "colorLookup"
+          ],
+          "missingAssets": [],
+          "shader": {
+            "colorLookup": {
+              "texture": "vfx-enemies-expanded/textures/common_color-hold-20646d.png",
+              "typeX": 1,
+              "typeY": 0,
+              "offsets": [
+                0,
+                0
+              ],
+              "scales": [
+                1,
+                1
+              ]
+            }
+          }
+        },
+        {
+          "phase": "impact",
+          "system": "Xerath_Base_E_tar",
+          "name": "LightningLinger",
+          "sourcePrimitive": "VfxPrimitiveRay",
+          "texture": "vfx-enemies-expanded/textures/xerath_base_z_boltsblue-28a424.png",
+          "mesh": null,
+          "sourceBlendMode": 4,
+          "extractionRenderable": true,
+          "features": [
+            "colorLookup",
+            "rayGeometry"
+          ],
+          "missingAssets": [],
+          "shader": {
+            "colorLookup": {
+              "texture": "vfx-enemies-expanded/textures/color-flicker_blue-14fe91.png",
+              "typeX": 1,
+              "typeY": 0,
+              "offsets": [
+                0,
+                0
+              ],
+              "scales": [
+                1,
+                1
+              ]
+            }
+          }
+        },
+        {
+          "phase": "explosion",
+          "system": "Xerath_Base_E_Explosion",
+          "name": "Pulse",
+          "sourcePrimitive": "VfxPrimitiveCameraQuad",
+          "texture": "vfx-enemies-expanded/textures/xerath_base_z_rings-7d3754.png",
+          "mesh": null,
+          "sourceBlendMode": 0,
+          "extractionRenderable": true,
+          "features": [
+            "colorLookup"
+          ],
+          "missingAssets": [],
+          "shader": {
+            "colorLookup": {
+              "texture": "vfx-enemies-expanded/textures/common_color-flicker-3f8ae9.png",
+              "typeX": 1,
+              "typeY": 3,
+              "offsets": [
+                0,
+                0
+              ],
+              "scales": [
+                1,
+                1
+              ]
+            }
+          }
+        },
+        {
+          "phase": "explosion",
+          "system": "Xerath_Base_E_Explosion",
+          "name": "Lightning",
+          "sourcePrimitive": "VfxPrimitiveRay",
+          "texture": "vfx-enemies-expanded/textures/xerath_base_z_boltsblue-28a424.png",
+          "mesh": null,
+          "sourceBlendMode": 4,
+          "extractionRenderable": true,
+          "features": [
+            "colorLookup",
+            "rayGeometry"
+          ],
+          "missingAssets": [],
+          "shader": {
+            "colorLookup": {
+              "texture": "vfx-enemies-expanded/textures/color-flicker_blue-14fe91.png",
+              "typeX": 1,
+              "typeY": 0,
+              "offsets": [
+                0,
+                0
+              ],
+              "scales": [
+                1,
+                1
+              ]
+            }
+          }
+        },
+        {
+          "phase": "explosion",
+          "system": "Xerath_Base_E_Explosion",
+          "name": "Flash",
+          "sourcePrimitive": "VfxPrimitiveCameraQuad",
+          "texture": "vfx-enemies-expanded/textures/xerath_base_z_mote-e7b95a.png",
+          "mesh": null,
+          "sourceBlendMode": 0,
+          "extractionRenderable": true,
+          "features": [
+            "colorLookup"
+          ],
+          "missingAssets": [],
+          "shader": {
+            "colorLookup": {
+              "texture": "vfx-enemies-expanded/textures/common_color-hold-20646d.png",
+              "typeX": 1,
+              "typeY": 0,
+              "offsets": [
+                0,
+                0
+              ],
+              "scales": [
+                1,
+                1
+              ]
+            }
+          }
+        },
+        {
+          "phase": "explosion",
+          "system": "Xerath_Base_E_Explosion",
+          "name": "LightningLinger",
+          "sourcePrimitive": "VfxPrimitiveRay",
+          "texture": "vfx-enemies-expanded/textures/xerath_base_z_boltsblue-28a424.png",
+          "mesh": null,
+          "sourceBlendMode": 4,
+          "extractionRenderable": true,
+          "features": [
+            "colorLookup",
+            "rayGeometry"
+          ],
+          "missingAssets": [],
+          "shader": {
+            "colorLookup": {
+              "texture": "vfx-enemies-expanded/textures/color-flicker_blue-14fe91.png",
+              "typeX": 1,
+              "typeY": 0,
+              "offsets": [
+                0,
+                0
+              ],
+              "scales": [
+                1,
+                1
+              ]
+            }
+          }
+        },
+        {
+          "phase": "explosion",
+          "system": "Xerath_Base_E_Explosion",
+          "name": "EnergyWisps",
+          "sourcePrimitive": "VfxPrimitiveArbitraryQuad",
+          "texture": "vfx-enemies-expanded/textures/xerath_base_z_energy_4x4_blur-2bf5f7.png",
+          "mesh": null,
+          "sourceBlendMode": 4,
+          "extractionRenderable": true,
+          "features": [
+            "multiply"
+          ],
+          "missingAssets": [],
+          "shader": {
+            "multiply": {
+              "texture": "vfx-enemies-expanded/textures/xerath_base_z_energy_mult-5131b7.png",
+              "data": {
+                "textureMult": "ASSETS/Characters/Xerath/Skins/Base/Particles/Xerath_Base_Z_Energy_Mult.tex",
+                "birthUvScrollRateMult": {
+                  "constantValue": [
+                    -0.30000001192092896,
+                    1.350000023841858
+                  ],
+                  "dynamics": {
+                    "probabilityTables": [
+                      {
+                        "keyTimes": [
+                          0.0,
+                          1.0
+                        ],
+                        "keyValues": [
+                          -1.0,
+                          1.0
+                        ],
+                        "__type": "VfxProbabilityTableData"
+                      },
+                      {
+                        "keyTimes": [
+                          0.0,
+                          1.0
+                        ],
+                        "keyValues": [
+                          0.5,
+                          1.0
+                        ],
+                        "__type": "VfxProbabilityTableData"
+                      }
+                    ],
+                    "times": [
+                      0.0
+                    ],
+                    "values": [
+                      [
+                        -0.30000001192092896,
+                        1.350000023841858
+                      ]
+                    ],
+                    "__type": "VfxAnimatedVector2fVariableData"
+                  },
+                  "__type": "ValueVector2"
+                },
+                "birthUVOffsetMult": {
+                  "constantValue": [
+                    1.0,
+                    1.0
+                  ],
+                  "dynamics": {
+                    "probabilityTables": [
+                      {
+                        "keyTimes": [
+                          0.0,
+                          1.0
+                        ],
+                        "keyValues": [
+                          0.0,
+                          1.0
+                        ],
+                        "__type": "VfxProbabilityTableData"
+                      },
+                      {
+                        "keyTimes": [
+                          0.0,
+                          1.0
+                        ],
+                        "keyValues": [
+                          0.0,
+                          1.0
+                        ],
+                        "__type": "VfxProbabilityTableData"
+                      }
+                    ],
+                    "times": [
+                      0.0
+                    ],
+                    "values": [
+                      [
+                        1.0,
+                        1.0
+                      ]
+                    ],
+                    "__type": "VfxAnimatedVector2fVariableData"
+                  },
+                  "__type": "ValueVector2"
+                },
+                "__type": "VfxTextureMultDefinitionData"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "gatingRules": [
+    "An optional shader object with texture:null and empty data is absence of that feature, not a missing material.",
+    "Gate actual missing asset references, unsupported sourcePrimitive, distortion, or owner-skinned-overlay requirements separately.",
+    "A colorLookup type enum without a colorLookup texture does not require palette/lookup sampling.",
+    "renderable=true in extraction means assets are ready; it does not assert runtime support for rays, trails, or mesh bindings.",
+    "Original cross-champion texture paths are valid dependencies; do not reject them by champion name."
+  ],
+  "notes": {
+    "EzrealQ": "Mesh_cone legitimately references Kayn_Base_Primary_Q1_meshtex erosion sprite; this is not an incorrect material fallback. Erosion constant drive0 is authored.",
+    "AhriE": "Avatar1 cast and Avatar field require animated skinned-pose overlays. Field owner/target binding must be resolved by phase caller, not inferred from caster overlay. Do not substitute a rectangle.",
+    "XerathE": "Energy/EnergyWisps require original textureMult sampling and authored random UV/scroll parameters. Pulse explosion has real colorLookup typeY3; other typeY3 fields without lookup texture are inert. Unknown lookup Y selector semantics remain a shader-fidelity limitation."
+  }
+}

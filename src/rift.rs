@@ -16,8 +16,27 @@ pub struct Navigation {
     cell_size: f32,
     heights: Vec<f32>,
     flags: Vec<u16>,
+    #[serde(skip)]
+    brush_regions: std::sync::OnceLock<Vec<usize>>,
 }
 impl Navigation {
+    // Client nav flags are verified; this conservative trainer visibility rule
+    // is not a reconstruction of League's server-side vision implementation.
+    pub fn visible(&self, from:Vec3, to:Vec3) -> bool {
+        if (to-from).with_y(0.).length()>13.5{return false;}
+        let (Some(a),Some(b))=(self.index(from),self.index(to))else{return false;};
+        let regions=self.brush_regions.get_or_init(||{
+            let mut labels=vec![0;self.flags.len()];let mut region=0;
+            for i in 0..labels.len(){if labels[i]!=0||self.flags[i]&1==0{continue;}region+=1;labels[i]=region;let mut queue=vec![i];
+                while let Some(j)=queue.pop(){let x=j%self.width;let z=j/self.width;
+                    for (dx,dz) in [(-1,0),(1,0),(0,-1),(0,1)]{let nx=x as isize+dx;let nz=z as isize+dz;if nx<0||nz<0||nx>=self.width as isize||nz>=self.height as isize{continue;}let k=nz as usize*self.width+nx as usize;if labels[k]==0&&self.flags[k]&1!=0{labels[k]=region;queue.push(k);}}
+                }
+            }labels
+        });
+        if regions[b]!=0&&regions[a]!=regions[b]{return false;}
+        let steps=((to-from).with_y(0.).length()/0.2).ceil().max(1.)as usize;
+        (0..=steps).all(|i|self.index(from.lerp(to,i as f32/steps as f32)).is_some_and(|j|self.flags[j]&2==0||self.flags[j]&64!=0))
+    }
     pub fn index(&self, p: Vec3) -> Option<usize> {
         let x = ((p.x * 100. + 7500. - self.origin[0]) / self.cell_size).floor() as isize;
         let z = ((p.z * 100. + 7500. - self.origin[2]) / self.cell_size).floor() as isize;
@@ -351,7 +370,7 @@ pub fn setup(w: &mut World) {
 pub fn select(w:&mut World,arena:usize){
     if w.resource::<Rift>().arena==arena{return;}
     if arena==0{setup(w);return;}
-    let (folder,index,nav)=if arena==1{("howling-abyss",include_str!("../dist/assets/maps/howling-abyss/map-index.json"),include_str!("../dist/assets/maps/howling-abyss/navigation.json"))}else{("butchers-bridge",include_str!("../dist/assets/maps/butchers-bridge/map-index.json"),include_str!("../dist/assets/maps/butchers-bridge/navigation.json"))};
+    let (folder,index,nav)=if arena==1{("howling-abyss",include_str!("../dist/assets/maps/howling-abyss/map-index.json"),include_str!("../dist/assets/maps/howling-abyss/navigation.json"))}else{("butchers-bridge",include_str!("../source-assets/unreleased-maps/butchers-bridge/map-index.json"),include_str!("../source-assets/unreleased-maps/butchers-bridge/navigation.json"))};
     let index:Index=serde_json::from_str(index).expect("validated ARAM index");
     let nav=Arc::new(serde_json::from_str(nav).expect("validated ARAM navigation"));
     let server=w.resource::<AssetServer>();let scenes=index.chunks.iter().map(|c|server.load(format!("maps/{folder}/{}#Scene0",c.file))).collect();

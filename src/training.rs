@@ -11,7 +11,7 @@ pub struct Mobility {
     pub q_stacks:u32,pub q_window:f32,pub dummies:Vec<Dummy>,pub walls:Vec<Wall>,
     tornadoes:Vec<Tornado>,pub blocked:u32,pub uses:u32,pub start_level:u32,pub progression:bool,
     pub dummy_hits:u32,pub echo:Option<Entity>,
-    pub vi_charging:bool,pub vi_charge:f32,nets:Vec<Net>,
+    pub vi_charging:bool,pub vi_charge:f32,nets:Vec<Net>,cait_pending:Option<(f32,Vec3)>,
 }
 pub fn visual(g:&Game)->usize {match g.player {6=>11,7=>12,8=>if g.mobility.cougar{13}else{15},9=>14,10=>16,_=>g.champ}}
 pub fn effects_player(g:&Game)->usize{match g.player{6=>7,7=>8,8=>9,9=>10,10=>6,_=>g.champ}}
@@ -34,6 +34,9 @@ pub fn start(w:&mut World,g:&mut Game,inp:&Input){
     if g.player==2 {let e=ring(w,g.pos,0.5,Color::srgba(0.2,1.,0.9,0.45));g.mobility.echo=Some(e);}
 }
 pub fn clear(w:&mut World,g:&mut Game){for t in g.mobility.nets.drain(..){despawn(w,t.entity);}for t in g.mobility.dummies.drain(..){despawn(w,t.entity);}for t in g.mobility.walls.drain(..){despawn(w,t.entity);}for t in g.mobility.tornadoes.drain(..){despawn(w,t.entity);}if let Some(e)=g.mobility.echo.take(){despawn(w,e);}}
+pub fn move_targets(w:&mut World,g:&mut Game,center:Vec3){
+    for (i,d) in g.mobility.dummies.iter_mut().enumerate(){let angle=i as f32*PI/4.;d.pos=center+Vec3::new(angle.cos(),0.,angle.sin())*if i%2==0{3.2}else{6.};if let Some(n)=&g.nav{n.snap(&mut d.pos);}d.lock=0.;d.airborne=0.;if let Some(mut t)=w.get_mut::<Transform>(d.entity){t.translation=d.pos;}}
+}
 fn ring(w:&mut World,p:Vec3,r:f32,c:Color)->Entity {let mesh=w.resource_mut::<Assets<Mesh>>().add(Annulus::new((r-0.06).max(0.01),r));let mat=w.resource_mut::<Assets<StandardMaterial>>().add(StandardMaterial{base_color:c,unlit:true,alpha_mode:AlphaMode::Blend,cull_mode:None,..default()});w.spawn((Mesh3d(mesh),MeshMaterial3d(mat),Transform::from_translation(p+Vec3::Y*0.1).with_rotation(Quat::from_rotation_x(-PI/2.)),Visibility::default())).id()}
 fn direction(g:&Game)->Vec3 {(g.aim.unwrap_or(g.pos+g.dir)-g.pos).with_y(0.).normalize_or_zero()}
 fn target(g:&Game,range:f32,locked:bool)->Option<usize>{let aim=g.aim?;g.mobility.dummies.iter().enumerate().filter(|(_,d)|(!locked||d.lock<=0.)&&(d.pos-g.pos).with_y(0.).length()<=range&&(d.pos-aim).with_y(0.).length()<1.7).min_by(|(_,a),(_,b)|(a.pos-aim).length_squared().total_cmp(&(b.pos-aim).length_squared())).map(|(i,_)|i)}
@@ -53,7 +56,7 @@ pub fn release_charge(w:&mut World,g:&mut Game,cancel:bool){
 }
 pub fn cast(w:&mut World,a:&Art,g:&mut Game,k:usize){
     if g.player==1&&k==0&&g.mobility.vi_charging{release_charge(w,g,false);return;}
-    if g.mobility.vi_charging&&k==5{release_charge(w,g,true);}
+    if g.mobility.vi_charging&&k==5&&g.cd[5]<=0.{release_charge(w,g,true);}
     if k==5 {if g.cd[5]<=0.{g.mobility.motion=None;g.mobility.lift=0.;}dodge::flash(w,a,g);return;}
     if k==4 {if g.cd[4]<=0.{g.cd[4]=240.;g.mobility.ghost=10.;if let Some(h)=g.hero.as_ref().map(|h|h.root){league_vfx::emit(w,11,1,"field",g.pos,g.dir,Some(h),10.);}g.events.push("cast4".into());note(g,"Ghost · 10 seconds");}return;}
     if k>3||g.rank[k]==0 {note(g,"Ability is not learned at this champion level");return;}
@@ -65,8 +68,8 @@ pub fn cast(w:&mut World,a:&Art,g:&mut Game,k:usize){
     if g.mobility.motion.is_some()&&!(g.player==10&&k==0){return;}
     let empowered_q=g.player==10&&k==0&&g.mobility.q_stacks==2;
     match (g.player,k){
-        (1,0)=>{g.mobility.vi_charging=true;g.mobility.vi_charge=0.;animate(g,3,4.,dir);if let Some(h)=g.hero.as_ref().map(|h|h.root){league_vfx::emit(w,1,0,"charge",g.pos,dir,Some(h),4.);}note(g,"Hold Q to charge · release Q to dash");return;},
-        (3,2)=>{g.cd[2]=cd(g,2,&[16.,14.,12.,10.,8.]);let pos=g.pos+Vec3::Y;let e=art::root(w,pos);w.entity_mut(e).insert(Transform::from_translation(pos).with_rotation(Quat::from_rotation_arc(Vec3::Y,dir)));league_vfx::emit(w,3,2,"missile",pos,dir,Some(e),0.5);g.mobility.nets.push(Net{entity:e,pos,dir,life:7.5/16.});dash(g,g.pos-dir*3.9,0.26,0.,5);animate(g,5,0.4,dir);},
+        (1,0)=>{g.mobility.vi_charging=true;g.mobility.vi_charge=0.;animate(g,7,0.25,dir);if let Some(h)=g.hero.as_ref().map(|h|h.root){league_vfx::emit(w,1,0,"charge",g.pos,dir,Some(h),6.);}note(g,"Hold Q to charge · release Q to dash");return;},
+        (3,2)=>{g.cd[2]=cd(g,2,&[16.,14.,12.,10.,8.]);g.mobility.cait_pending=Some((0.15,dir));g.target=None;g.path.clear();animate(g,5,0.41,dir);},
         (6,0)=>{if !recast{g.cd[0]=13.;g.mobility.remaining=3;}let n=3-g.mobility.remaining;g.mobility.remaining-=1;g.mobility.window=4.;g.mobility.recast=0.35;dash(g,g.pos+dir*2.25,0.25,if n==2{0.35}else{0.},2+n as usize);},
         (6,2)=>{g.cd[2]=cd(g,2,&[10.,9.,8.,7.,6.]);dash(g,g.pos+dir*2.5,0.25,0.,5);},
         (7,3)=>{if !recast{g.cd[3]=cd(g,3,&[140.,120.,100.]);g.mobility.remaining=3;g.mobility.window=15.;}g.mobility.remaining-=1;g.mobility.recast=1.;dash(g,g.pos+dir*5.,5./12.,0.,2);},
@@ -103,7 +106,8 @@ pub fn cast(w:&mut World,a:&Art,g:&mut Game,k:usize){
     g.events.push("mobility".into());
 }
 pub fn tick(w:&mut World,g:&mut Game,dt:f32){
-    if g.mobility.vi_charging{g.mobility.vi_charge+=dt;g.cast_timer=0.2;g.cast_dir=direction(g);if g.mobility.vi_charge>=4.{release_charge(w,g,true);}}
+    if let Some((left,dir))=g.mobility.cait_pending.take(){if left>dt{g.mobility.cait_pending=Some((left-dt,dir));}else{let pos=g.pos+Vec3::Y;let e=art::root(w,pos);w.entity_mut(e).insert(Transform::from_translation(pos).with_rotation(Quat::from_rotation_arc(Vec3::Y,dir)));league_vfx::emit(w,3,2,"missile",pos,dir,Some(e),0.5);g.mobility.nets.push(Net{entity:e,pos,dir,life:8./16.});let serial=g.anim_serial;dash(g,g.pos-dir*3.9,0.26,0.,5);g.anim_serial=serial;g.cast_dir=dir;}}
+    if g.mobility.vi_charging{g.mobility.vi_charge+=dt;g.cast_timer=0.17;g.cast_dir=direction(g);let clip=if g.mobility.vi_charge<0.25{7}else if g.moving{9}else{8};if g.cast_clip!=clip{g.cast_clip=clip;g.anim_serial+=1;}if g.mobility.vi_charge>=6.{release_charge(w,g,true);}}
     for n in &mut g.mobility.nets{n.life-=dt;n.pos+=n.dir*16.*dt;if let Some(mut t)=w.get_mut::<Transform>(n.entity){t.translation=n.pos;}}
     let mut i=0;while i<g.mobility.nets.len(){if g.mobility.nets[i].life<=0.{let n=g.mobility.nets.swap_remove(i);league_vfx::stop_bound(w,n.entity);despawn(w,n.entity);}else{i+=1;}}
     g.mobility.ghost=(g.mobility.ghost-dt).max(0.);g.mobility.window=(g.mobility.window-dt).max(0.);g.mobility.recast=(g.mobility.recast-dt).max(0.);g.mobility.q_window=(g.mobility.q_window-dt).max(0.);
@@ -117,4 +121,4 @@ pub fn tick(w:&mut World,g:&mut Game,dt:f32){
     if let Some(e)=g.mobility.echo{if let Some(mut tr)=w.get_mut::<Transform>(e){tr.translation=g.history.iter().rev().find(|p|p.0<=g.time-4.).map(|p|p.1).unwrap_or(g.pos)+Vec3::Y*0.1;}}
 }
 pub fn blocked(g:&mut Game,from:Vec3,to:Vec3,radius:f32)->bool {if g.mobility.walls.iter().any(|b|training_rules::wall_hit([from.x,from.z],[to.x,to.z],[b.pos.x,b.pos.z],[b.dir.x,b.dir.z],b.width/2.,radius+0.5)){g.mobility.blocked+=1;true}else{false}}
-pub fn state(g:&Game)->serde_json::Value{json!({"player":g.player,"stage":training_rules::stage(g.time),"remaining":g.mobility.remaining,"window":g.mobility.window,"recast":g.mobility.recast,"sylasRecast":g.mobility.sylas_recast,"cougar":g.mobility.cougar,"ghost":g.mobility.ghost,"qStacks":g.mobility.q_stacks,"qWindow":g.mobility.q_window,"blocked":g.mobility.blocked,"uses":g.mobility.uses,"dummyHits":g.mobility.dummy_hits,"targetLocks":g.mobility.dummies.iter().map(|d|d.lock).collect::<Vec<_>>()})}
+pub fn state(g:&Game)->serde_json::Value{json!({"viCharging":g.mobility.vi_charging,"viCharge":g.mobility.vi_charge,"viChargeFraction":training_rules::vi_charge_fraction(g.mobility.vi_charge),"player":g.player,"stage":training_rules::stage(g.time),"remaining":g.mobility.remaining,"window":g.mobility.window,"recast":g.mobility.recast,"sylasRecast":g.mobility.sylas_recast,"cougar":g.mobility.cougar,"ghost":g.mobility.ghost,"qStacks":g.mobility.q_stacks,"qWindow":g.mobility.q_window,"blocked":g.mobility.blocked,"uses":g.mobility.uses,"dummyHits":g.mobility.dummy_hits,"targetLocks":g.mobility.dummies.iter().map(|d|d.lock).collect::<Vec<_>>()})}

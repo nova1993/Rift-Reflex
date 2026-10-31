@@ -1,0 +1,362 @@
+[
+  {
+    "file": "tools/extraction/model-conversion/append-jinx-rocket.py",
+    "sha256": "421da59e6a677cce0e6f3db3ca4bd9bb00e7ee52be99fdafc0127099834e4528"
+  },
+  {
+    "file": "tools/extraction/model-conversion/check-particle-glb.py",
+    "sha256": "32e3af730b1b557df1c9ac11abc0fdf2aef8338d8179503e280ef373a2f2534b"
+  },
+  {
+    "file": "tools/extraction/model-conversion/check-rockets.py",
+    "sha256": "c5ec8c0a524e25b61db44b226ef96e3cf14a7da250d544838096f1f52afbe2a5"
+  },
+  {
+    "file": "tools/extraction/model-conversion/check-runtime-priorities.py",
+    "sha256": "d30ab126bc19e4b835b936db59d72daf6f30da9a9596f45b8911c7c61a856a05"
+  },
+  {
+    "file": "tools/extraction/model-conversion/convert-particle-meshes.py",
+    "sha256": "8ed3e6c4111d31b1f46a7f8e775298255eac87fe305d745760ec5475dc92c316"
+  },
+  {
+    "file": "tools/extraction/model-conversion/convert-particle-skins.py",
+    "sha256": "d1af17adf36ed84bdf9c2040747d6f9b16c1e1580281a9919d9536fdd34a147e"
+  },
+  {
+    "file": "tools/extraction/model-conversion/convert-rift-structures.py",
+    "sha256": "7728661df7b5f1f6150306f988b1e0b06d8df168a10017fe74c7afe783e5728d"
+  },
+  {
+    "file": "tools/extraction/model-conversion/convert_models.py",
+    "sha256": "74ff5eaecd35eff6ca12be8b8c5f7e4d05c737daf9dbe25b3e9902e35194ce65"
+  },
+  {
+    "file": "tools/extraction/model-conversion/export-jinx-chomper.py",
+    "sha256": "c34b5d4d9fbced7a8a363b48c3d2deda5ad19028865831f7d432aa8c62164d18"
+  },
+  {
+    "file": "tools/extraction/model-conversion/export-league-fonts.py",
+    "sha256": "5bf5983634dd4b7a294bff628bdd48c37ce7a6fcff1881c774aba421de486053"
+  },
+  {
+    "file": "tools/extraction/model-conversion/export-original-vfx.py",
+    "sha256": "e50366eb5468d9981395612df0ca11fcd264c2c51fd6f68814f81249d6c385f2"
+  },
+  {
+    "file": "tools/extraction/model-conversion/export-rift-nav.py",
+    "sha256": "73272f3a82eeede5a6fba131715735fa52bc7d15b4089c810944c0c84ab8ed36"
+  },
+  {
+    "file": "tools/extraction/model-conversion/extract-environment.py",
+    "sha256": "e1a0246a3274cd4915966b3dc7e0c19e6a3fe564b87e134dfcdffb84c43f453c"
+  },
+  {
+    "file": "tools/extraction/model-conversion/extract-jinxmine.py",
+    "sha256": "7a0d4d9837d4d99bc298881e2b4f4b5f81805ec3b971f07eff7ae6233a7d7b87"
+  },
+  {
+    "file": "tools/extraction/model-conversion/extract-linked-particles.py",
+    "sha256": "a448974b290b419a3d81dabbffbff198d8d64b815230c2a2e91dc1fc9c6c1df4"
+  },
+  {
+    "file": "tools/extraction/model-conversion/extract-mapgeo.py",
+    "sha256": "00cee4b1bd2baf6ae013cf50af532647b707e1f4224dc3a94b578e4ce4f74328"
+  },
+  {
+    "file": "tools/extraction/model-conversion/extract-rift-minimap.py",
+    "sha256": "1b2171c672432789fd23464ae30050d4d8570cc4a7380ea1bcc631a8db81b0ff"
+  },
+  {
+    "file": "tools/extraction/model-conversion/extract-rift-structures.py",
+    "sha256": "d3cfe216c08cd6189b8a00d973be62345de0b500893e7ea110d5d3c0ac718e94"
+  },
+  {
+    "file": "tools/extraction/model-conversion/extract-rift.py",
+    "sha256": "0b6bca0379384d92da5556e27cef55d44b3db2a0aa4314b00a32175a4ead47c3"
+  },
+  {
+    "file": "tools/extraction/model-conversion/extract-structure-dependencies.py",
+    "sha256": "0312d9f42088184719a0be2b8615b72ec5d1072bdf1fc1eb167e79b669047b10"
+  },
+  {
+    "file": "tools/extraction/model-conversion/extract-structure-placements.py",
+    "sha256": "1bfadf30cdb70f73a9ee3024995b3082449463b8d7dbeff2f7ea37b9abd25df7"
+  },
+  {
+    "file": "tools/extraction/model-conversion/extract-vfx.py",
+    "sha256": "432aae1ac95f824ab3f08cbd440de8b820da1f0ee1910fd075377d3aa14dd06d"
+  },
+  {
+    "file": "tools/extraction/model-conversion/extract_models.py",
+    "sha256": "a409ed22a55cf90274f5b9871bcae1fc9286cbfdb9591ac7802bb375150618e0"
+  },
+  {
+    "file": "tools/extraction/model-conversion/finalize-environment.py",
+    "sha256": "3975b7f4f85d6fb49bf8f77c3c01cc496610a755c2a6c1a4a6e75cda52c2954d"
+  },
+  {
+    "file": "tools/extraction/model-conversion/finalize-models.mjs",
+    "sha256": "bd583512c34d631175f10dd3778cd5c9369252d29ddbc2692b3051e2a0946029"
+  },
+  {
+    "file": "tools/extraction/model-conversion/finalize-vfx.py",
+    "sha256": "4fd95eb0004eea1a96c57b82cbdd1c87d5fb1cf244295eac769b6738371421db"
+  },
+  {
+    "file": "tools/extraction/model-conversion/fix-rift-materials.py",
+    "sha256": "b40f9d61a052b114b19b0312f837ab0e6be8458b348b5c8edc48645224ff9344"
+  },
+  {
+    "file": "tools/extraction/model-conversion/inspect-bin.py",
+    "sha256": "1013d14d4f500cf253461ed334847aae99e504fbfa525390086604f0bdcc2d40"
+  },
+  {
+    "file": "tools/extraction/model-conversion/inspect-environment.py",
+    "sha256": "9e5e9363f0b192361061e93685c501d88bfc8c696332d50bdd70c5932b50aae8"
+  },
+  {
+    "file": "tools/extraction/model-conversion/inspect-mapcontainer.py",
+    "sha256": "49d39e81f55a17456743579c58dc7665a1e58bdbb8e9fa0df914c0ed7fa5527b"
+  },
+  {
+    "file": "tools/extraction/model-conversion/inspect-missing-materials.py",
+    "sha256": "8ff3ffd7ee71ff6c6254c52fa1982cef29c60a730a9716102528907927c5e28a"
+  },
+  {
+    "file": "tools/extraction/model-conversion/inspect-particles.py",
+    "sha256": "bb22f85e086affb7005ca783d65fbb190ba0d178827ef609c2cecfe985f85a4c"
+  },
+  {
+    "file": "tools/extraction/model-conversion/inspect-rift-glb.py",
+    "sha256": "ebce067f639e800454c5c81da7fa03cb02e1e88536dc63afab2162c9160f9c10"
+  },
+  {
+    "file": "tools/extraction/model-conversion/inspect-structure-models.py",
+    "sha256": "72ced2df686f5a4fffcab31744bc6f19e4c68ee00ab737d9235cef0a0fc706a4"
+  },
+  {
+    "file": "tools/extraction/model-conversion/inspect-structures-bin.py",
+    "sha256": "9da70da83c21b570127b89e4726897ac64e924a03850f17f3468f35c448a23ea"
+  },
+  {
+    "file": "tools/extraction/model-conversion/list-particle-systems.py",
+    "sha256": "9be6cdad5b6f2b43327c3fbc00b9becf6145981b33e582d11da7d1f166a10b4e"
+  },
+  {
+    "file": "tools/extraction/model-conversion/make-runtime-recipes.py",
+    "sha256": "49bc0101b118aca4f55d8e9436d86e3b0182a55ea4aeff02da7a0103538469d7"
+  },
+  {
+    "file": "tools/extraction/model-conversion/normalize-mapbin.py",
+    "sha256": "ebf59786e7d74c55e6ae093f2c2ee4a734f956613e0aea19de1b2061bcb7b4c2"
+  },
+  {
+    "file": "tools/extraction/model-conversion/package-rift.py",
+    "sha256": "d6c9be741ea14bd8348da1f4b0fa1904049b17a6b9ecfbb214ce973e5bb3443b"
+  },
+  {
+    "file": "tools/extraction/model-conversion/parse-particles.py",
+    "sha256": "22fbbc633d0d11abebd75c2d510d6c00efdf3676c369e90074043c2fe83473fd"
+  },
+  {
+    "file": "tools/extraction/model-conversion/probe-nav.py",
+    "sha256": "60bededefa4986a3c6a67da0510b37e5b9771d79db9bed95b020512d293e52c6"
+  },
+  {
+    "file": "tools/extraction/model-conversion/reference-script.py",
+    "sha256": "4ec519c3489aaa0f9f474aa5a87198590ab8d0e66739be09eeb887bd52a237b3"
+  },
+  {
+    "file": "tools/extraction/model-conversion/refine-rift-height.py",
+    "sha256": "2e202347cfdb78ebd2b22bdb89fe54507e18b28fb19933ae0acfc4c17276545b"
+  },
+  {
+    "file": "tools/extraction/model-conversion/render-rift-minimap.py",
+    "sha256": "962ce18640f6a7f756651e599bf5872a37c2c14cdf8b23255c1d199e34bdd1f7"
+  },
+  {
+    "file": "tools/extraction/model-conversion/review-alpha.py",
+    "sha256": "8fa9c0052df995f72e6550ef9bbf476bc2575e738d1394db9777ed5f874153fb"
+  },
+  {
+    "file": "tools/extraction/model-conversion/review-mesh-life.py",
+    "sha256": "792b36c4a69768febf6303f0acb06676a562d2711898f453ba6bd8ca0a193d2f"
+  },
+  {
+    "file": "tools/extraction/model-conversion/review-particle-bounds.py",
+    "sha256": "5c33daa9847efb61dd0bc9f66d8ff671d70ecb602f7662f1189940d39d7874fa"
+  },
+  {
+    "file": "tools/extraction/model-conversion/review-recipe-atlas.py",
+    "sha256": "efec5514cd8d34749e16659d19904ac35a41e7d70b18e2e8cb0a4023c1a10ee3"
+  },
+  {
+    "file": "tools/extraction/model-conversion/review-uniform.py",
+    "sha256": "05c39c4469b52afe9ebfea3d50a6fcc5efb122c30747a66333c686dc7c58e8af"
+  },
+  {
+    "file": "tools/extraction/model-conversion/sample-emitters.py",
+    "sha256": "b156f9e49c751b2947712a8a084466fe97b684b21b650b2224b496f0cd50f632"
+  },
+  {
+    "file": "tools/extraction/model-conversion/validate-original-vfx-final.py",
+    "sha256": "afbb35f13aa07f8c46bfc7e4691a0b36e99cd02212159efd8bb192921cd58e6a"
+  },
+  {
+    "file": "tools/extraction/model-conversion/validate-rift.py",
+    "sha256": "24e7a3f0e407c624845502acde5a653e40e5b723473e01ed00979c873b72563e"
+  },
+  {
+    "file": "tools/extraction/model-conversion/validate-vfx.py",
+    "sha256": "db1c725e6b4f5b6074c916dc21d12c33dea9aaefa67d156aa1c0c8ea6f8fb2b0"
+  },
+  {
+    "file": "tools/extraction/model-conversion/vfx-expansion/audit.py",
+    "sha256": "97b8212446ce8b561c29d509fca26a94118f512385ed02e27466bdc2cc1ec47c"
+  },
+  {
+    "file": "tools/extraction/model-conversion/vfx-expansion/build-threats.py",
+    "sha256": "66546a9e7d1ceae63d36b0b371f0f8809df54337198d828c6474b5eab7c847a3"
+  },
+  {
+    "file": "tools/extraction/model-conversion/vfx-expansion/build-yasuo.py",
+    "sha256": "8f23cfce36c0561ca281d8ed9adf916fc306a03aea508ef01ada52fb41fe9c10"
+  },
+  {
+    "file": "tools/extraction/model-conversion/vfx-expansion/child-detail.py",
+    "sha256": "fd8a372814033170051d13d106e4b0ef36c4f99f1e5b60c237b89d9680540ae1"
+  },
+  {
+    "file": "tools/extraction/model-conversion/vfx-expansion/child-inspect.py",
+    "sha256": "e09dc1f4cb43da53747823d343f0bbf4af1896a33db21875507c2b286efbe29c"
+  },
+  {
+    "file": "tools/extraction/model-conversion/vfx-expansion/extract-inputs.py",
+    "sha256": "7379a6016e43451b3e4e0141dd526471d207f9ef2b09647916d9a2a17b5a08fa"
+  },
+  {
+    "file": "tools/extraction/model-conversion/vfx-expansion/extract-yasuo.py",
+    "sha256": "1e0fb4ed08a9556a0113f2d05ae721cb5e5925c0a07499daed8621da33ece54f"
+  },
+  {
+    "file": "tools/extraction/model-conversion/vfx-expansion/find-global.py",
+    "sha256": "af0dcedd217f4b0bb194bed430f045e15e50c999ec77ab81431319ee53bcdf89"
+  },
+  {
+    "file": "tools/extraction/model-conversion/vfx-expansion/finish-cast-audio.py",
+    "sha256": "cff3a6fd1b092353a9956aa08252b4a62778c7f0f12a964e03ffdbfe541f80d7"
+  },
+  {
+    "file": "tools/extraction/model-conversion/vfx-expansion/gameplay-and-global.py",
+    "sha256": "5c63703a39721befe3e965a8a9a55a0fb745d0a621c328f760066333ff8ef23a"
+  },
+  {
+    "file": "tools/extraction/model-conversion/vfx-expansion/get-audio-tools.py",
+    "sha256": "7208a5d19fdda300e74641829ce4c1213129fdb4e621a7a45510cfe64281e9ab"
+  },
+  {
+    "file": "tools/extraction/model-conversion/vfx-expansion/palettes.py",
+    "sha256": "35a0115b2510f68e4c892197f77768adb37fbe1f3dbc769e572549fd344c3468"
+  },
+  {
+    "file": "tools/extraction/model-conversion/vfx-expansion/prepare-cast-audio.py",
+    "sha256": "e129cb0c248331b96795e0f80b19d19a12b607d855e0541dd8c95cf27fe2ceb1"
+  },
+  {
+    "file": "tools/extraction/model-conversion/vfx-expansion/shader-examples-print.py",
+    "sha256": "179a18d757c6a438cd78092e1427958fc7ec3734a90bfa421550c479b0dd2058"
+  },
+  {
+    "file": "tools/extraction/model-conversion/vfx-expansion/summarize-gameplay.py",
+    "sha256": "eba2c4ce061895454e0df94f4c7d891df685410c6391bbb44c7463114987c7d9"
+  },
+  {
+    "file": "tools/extraction/model-conversion/vi-charge/append-charge-clips.py",
+    "sha256": "712a89afbd50286ae06546887f6167b880272334e1be31f8d7362958ef449e7b"
+  },
+  {
+    "file": "tools/extraction/model-conversion/vi-charge/export-charge-vfx.py",
+    "sha256": "52131b57642ee90f4125b2e54c05cdad84f5adda5cf102d7636235a69d6f9ec3"
+  },
+  {
+    "file": "tools/extraction/model-conversion/vi-charge/package-integration.py",
+    "sha256": "3c6a7caeb6d63cb9988f02e00271d6c93f16bf78bbab8595190f7626a7d1fd09"
+  },
+  {
+    "file": "tools/extraction/model-conversion/nav-visibility/audit-navigation.py",
+    "sha256": "dee48d30f97ac102358ecef3930acb5e72b5744d57d9351fe701135024b41108"
+  },
+  {
+    "file": "tools/extraction/final-ui-assets/extract-click-resources.py",
+    "sha256": "34843a8f9ce33f2d615a9e816deaf8edb90b3f2af2c0ff756097927478db39d3"
+  },
+  {
+    "file": "tools/extraction/final-ui-assets/extract-ui.py",
+    "sha256": "12f45ceb64285f112ee5a00e16427a49c8f7e760d0002c3acf0ac691bde1ef94"
+  },
+  {
+    "file": "tools/extraction/final-ui-assets/inspect-input-assets.py",
+    "sha256": "59de97313d36daa09bb67d79feb39b9a6d07566a0e6fd86a7ae0665c1abaec4f"
+  },
+  {
+    "file": "tools/extraction/final-ui-assets/package-ui.py",
+    "sha256": "d2923259560ed6e4371bb3769d5d68b8ff5bcf9289adb8eb5307167376e0ea18"
+  },
+  {
+    "file": "tools/extraction/final-enemy-assets/append-ahri-e.py",
+    "sha256": "705fb54e8b2f3849f7f37bf03dc95d2174db78786ee17a5d6e45b97a64701216"
+  },
+  {
+    "file": "tools/extraction/final-enemy-assets/build-gap-evidence.py",
+    "sha256": "c8de8230c744b137f4b48f116e35ae4b8a246b8065bceaab4e002670bba1987f"
+  },
+  {
+    "file": "tools/extraction/final-enemy-assets/build-integration-audit.py",
+    "sha256": "c0fe21b2964caacce90ea61c53960904cff01bea2855cf431ebf8b96ec405517"
+  },
+  {
+    "file": "tools/extraction/final-enemy-assets/expanded-evidence.py",
+    "sha256": "e316da2a5454c61835990c06f463f7b7c11cbdd7f5b572d907154927de55b1fb"
+  },
+  {
+    "file": "tools/extraction/final-enemy-assets/export-audio.py",
+    "sha256": "59df5cb0a7d5783783dc64ef7f859a073c913ff4c8f28fd0a443c5370b824860"
+  },
+  {
+    "file": "tools/extraction/final-enemy-assets/export-enemy-vfx.py",
+    "sha256": "b33ffbf6f76a90a08b09c313383446c9061c90717b8faed142905340ac3bfbec"
+  },
+  {
+    "file": "tools/extraction/final-enemy-assets/export-expanded-audio.py",
+    "sha256": "d9fe8de48d8102e4972114d790b7d7cb22ffa5d45131c3a26e17fe1032713855"
+  },
+  {
+    "file": "tools/extraction/final-enemy-assets/export-expanded-models.py",
+    "sha256": "0b1391669e6d4c62c69924fcb144e2b12351afad8ada20986b7677b627512dc8"
+  },
+  {
+    "file": "tools/extraction/final-enemy-assets/export-expanded-vfx.py",
+    "sha256": "16012a8e5438060561898d174946c2a74cf6256d46a19c98b04e6cf0b6775bff"
+  },
+  {
+    "file": "tools/extraction/final-enemy-assets/export-models.py",
+    "sha256": "02367e4afbf3d6d97f52e07f3059d66f34e023515a7f3f3199298857e283d8a3"
+  },
+  {
+    "file": "tools/extraction/final-enemy-assets/gameplay-evidence.py",
+    "sha256": "037765b14c1c4c4dddaac5a19ee3f4ec4431c71ff43c175d6e8b93b6b054bcd9"
+  },
+  {
+    "file": "tools/extraction/final-enemy-assets/inspect-animations.py",
+    "sha256": "e7ffee27e2dd4bde770df8610feea395c8a58f96d7e691018ab4bdc73ef77d65"
+  },
+  {
+    "file": "tools/extraction/final-enemy-assets/package-expanded.py",
+    "sha256": "73ce0216f4c388ffee019aeae5c50c5f93947602518ba7fd5397a1b9d250f649"
+  },
+  {
+    "file": "tools/extraction/final-enemy-assets/prepare-sources.py",
+    "sha256": "6e2c6ee6cb65cceb591425e30506fb6bda0df5e0916e55950154af73ac8d72ee"
+  }
+]

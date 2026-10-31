@@ -1,0 +1,291 @@
+{
+  "source": "ux/hud/globals",
+  "sourceEntry": "UX/HUD/Globals/CursorConfigUpdate",
+  "coordinates": "Hotspots in source texture pixels. Scale hotspot with rendered cursor dimensions if resizing.",
+  "default": {
+    "file": "cursors/hover_precise.png",
+    "hotspot": [
+      8,
+      8
+    ]
+  },
+  "contexts": [
+    {
+      "sourceContext": "/mSingleContextCursors/0",
+      "hotspot": [
+        8.0,
+        8.0
+      ],
+      "textures": {
+        "mTextureName": "cursors/hover_precise.png",
+        "mTargetChampionsOnlyTextureName": "cursors/hover_enemychamponly_precise.png"
+      }
+    },
+    {
+      "sourceContext": "/mSingleContextCursors/1",
+      "hotspot": [
+        8.0,
+        8.0
+      ],
+      "textures": {
+        "mTextureName": "cursors/hover_precise.png",
+        "mTargetChampionsOnlyTextureName": "cursors/hover_enemychamponly_precise.png"
+      }
+    },
+    {
+      "sourceContext": "/mSingleContextCursors/2",
+      "hotspot": [
+        8.0,
+        8.0
+      ],
+      "textures": {
+        "mTextureName": "cursors/hover_ally_precise.png"
+      }
+    },
+    {
+      "sourceContext": "/mSingleContextCursors/3",
+      "hotspot": [
+        8.0,
+        8.0
+      ],
+      "textures": {
+        "mTextureName": "cursors/hover_enemycannotattack_precise.png"
+      }
+    },
+    {
+      "sourceContext": "/mSingleContextCursors/4",
+      "hotspot": [
+        8.0,
+        8.0
+      ],
+      "textures": {
+        "mTextureName": "cursors/hover_shop_precise.png"
+      }
+    },
+    {
+      "sourceContext": "/mSingleContextCursors/5",
+      "hotspot": [
+        8.0,
+        8.0
+      ],
+      "textures": {
+        "mTextureName": "cursors/hover_scaling_precise.png"
+      }
+    },
+    {
+      "sourceContext": "/mSingleContextCursors/6",
+      "hotspot": [
+        8.0,
+        8.0
+      ],
+      "textures": {
+        "mTextureName": "cursors/usehover_precise.png",
+        "mColorblindTextureName": "cursors/usehover_precise_colorblind.png"
+      }
+    },
+    {
+      "sourceContext": "/mSingleContextCursors/7",
+      "hotspot": [
+        8.0,
+        8.0
+      ],
+      "textures": {
+        "mTextureName": "cursors/usehoveractive_precise.png",
+        "mColorblindTextureName": "cursors/usehoveractive_precise_colorblind.png"
+      }
+    },
+    {
+      "sourceContext": "/mSingleContextCursors/8",
+      "hotspot": [
+        8.0,
+        8.0
+      ],
+      "textures": {
+        "mTextureName": "cursors/hover_emotes_precise.png"
+      }
+    },
+    {
+      "sourceContext": "/mSingleContextCursors/9",
+      "hotspot": [
+        8.0,
+        8.0
+      ],
+      "textures": {
+        "mTextureName": "cursors/hover_ping_precise.png"
+      }
+    },
+    {
+      "sourceContext": "/mTeamContextCursors/0/mData/0",
+      "hotspot": [
+        8.0,
+        8.0
+      ],
+      "textures": {
+        "mTextureName": "cursors/hover_enemy_precise.png",
+        "mColorblindTextureName": "cursors/hover_enemy_precise_colorblind.png",
+        "mTargetChampionsOnlyTextureName": "cursors/hover_enemychamponly_precise.png"
+      }
+    },
+    {
+      "sourceContext": "/mTeamContextCursors/0/mData/1",
+      "hotspot": [
+        8.0,
+        8.0
+      ],
+      "textures": {
+        "mTextureName": "cursors/hover_ally_precise.png"
+      }
+    },
+    {
+      "sourceContext": "/mTeamContextCursors/0/mData/2",
+      "hotspot": [
+        8.0,
+        8.0
+      ],
+      "textures": {
+        "mTextureName": "cursors/hover_enemy_precise.png",
+        "mColorblindTextureName": "cursors/hover_enemy_precise_colorblind.png",
+        "mTargetChampionsOnlyTextureName": "cursors/hover_enemychamponly_attack_precise.png"
+      }
+    },
+    {
+      "sourceContext": "/mTeamContextCursors/1/mData/0",
+      "hotspot": [
+        64.0,
+        64.0
+      ],
+      "textures": {
+        "mTextureName": "cursors/target_precise.png",
+        "mColorblindTextureName": "cursors/target_precise_colorblind.png",
+        "mTargetChampionsOnlyTextureName": "cursors/target_enemy_precise.png",
+        "mColorblindTargetChampionsOnlyTextureName": "cursors/target_enemy_precise_colorblind.png"
+      }
+    },
+    {
+      "sourceContext": "/mTeamContextCursors/1/mData/1",
+      "hotspot": [
+        64.0,
+        64.0
+      ],
+      "textures": {
+        "mTextureName": "cursors/target_ally_precise.png"
+      }
+    },
+    {
+      "sourceContext": "/mTeamContextCursors/1/mData/2",
+      "hotspot": [
+        64.0,
+        64.0
+      ],
+      "textures": {
+        "mTextureName": "cursors/target_enemy_precise.png",
+        "mColorblindTextureName": "cursors/target_enemy_precise_colorblind.png",
+        "mTargetChampionsOnlyTextureName": "cursors/target_enemy_precise.png",
+        "mColorblindTargetChampionsOnlyTextureName": "cursors/target_enemy_precise_colorblind.png"
+      }
+    },
+    {
+      "sourceContext": "/mTeamContextCursors/2/mData/0",
+      "hotspot": [
+        8.0,
+        8.0
+      ],
+      "textures": {
+        "mTextureName": "cursors/usehoveractive_precise.png",
+        "mColorblindTextureName": "cursors/usehoveractive_precise_colorblind.png"
+      }
+    },
+    {
+      "sourceContext": "/mTeamContextCursors/2/mData/1",
+      "hotspot": [
+        8.0,
+        8.0
+      ],
+      "textures": {
+        "mTextureName": "cursors/usehoveractive_precise.png",
+        "mColorblindTextureName": "cursors/usehoveractive_precise_colorblind.png"
+      }
+    },
+    {
+      "sourceContext": "/mTeamContextCursors/2/mData/2",
+      "hotspot": [
+        8.0,
+        8.0
+      ],
+      "textures": {
+        "mTextureName": "cursors/usehoveractive_precise.png",
+        "mColorblindTextureName": "cursors/usehoveractive_precise_colorblind.png"
+      }
+    },
+    {
+      "sourceContext": "/mHoverNotUseableCursor/mData/0",
+      "hotspot": [
+        8.0,
+        8.0
+      ],
+      "textures": {
+        "mTextureName": "cursors/usehovercooldown0_precise.png"
+      }
+    },
+    {
+      "sourceContext": "/mHoverNotUseableCursor/mData/1",
+      "hotspot": [
+        8.0,
+        8.0
+      ],
+      "textures": {
+        "mTextureName": "cursors/usehovercooldown1_precise.png"
+      }
+    },
+    {
+      "sourceContext": "/mHoverNotUseableCursor/mData/2",
+      "hotspot": [
+        8.0,
+        8.0
+      ],
+      "textures": {
+        "mTextureName": "cursors/usehovercooldown2_precise.png"
+      }
+    },
+    {
+      "sourceContext": "/mHoverNotUseableCursor/mData/3",
+      "hotspot": [
+        8.0,
+        8.0
+      ],
+      "textures": {
+        "mTextureName": "cursors/usehovercooldown3_precise.png"
+      }
+    },
+    {
+      "sourceContext": "/mHoverNotUseableCursor/mData/4",
+      "hotspot": [
+        8.0,
+        8.0
+      ],
+      "textures": {
+        "mTextureName": "cursors/usehovercooldown4_precise.png"
+      }
+    },
+    {
+      "sourceContext": "/mHoverNotUseableCursor/mData/5",
+      "hotspot": [
+        8.0,
+        8.0
+      ],
+      "textures": {
+        "mTextureName": "cursors/usehovercooldown5_precise.png"
+      }
+    },
+    {
+      "sourceContext": "/mHoverNotUseableCursor/mData/6",
+      "hotspot": [
+        8.0,
+        8.0
+      ],
+      "textures": {
+        "mTextureName": "cursors/usehovercooldown6_precise.png"
+      }
+    }
+  ]
+}

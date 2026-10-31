@@ -1,0 +1,2699 @@
+{
+  "textures": {
+    "assets/shared/particles/color-rainbowbell.tex": {
+      "file": "textures/color-rainbowbell-d1b5f6.png",
+      "width": 64,
+      "height": 64,
+      "alphaMin": 255,
+      "alphaMax": 255,
+      "bytes": 3242,
+      "sourceWad": "Champions\\Lux.wad.client",
+      "sourceSha256": "a5e36a23f9fbd9c7fb202ba77a6c28fc3561cb9da8ac236046f063f4440fcdca",
+      "channelExtrema": [
+        [
+          0,
+          247
+        ],
+        [
+          0,
+          251
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          255,
+          255
+        ]
+      ]
+    },
+    "assets/particles/color-spectralbell.tex": {
+      "file": "textures/color-spectralbell-c4fef3.png",
+      "width": 64,
+      "height": 64,
+      "alphaMin": 255,
+      "alphaMax": 255,
+      "bytes": 4784,
+      "sourceWad": "Champions\\Lux.wad.client",
+      "sourceSha256": "a9e745d6fa57cf32fec58ed2d53762fc0a9d173c4978946ba890bfa6e1abf242",
+      "channelExtrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          255,
+          255
+        ]
+      ]
+    },
+    "assets/characters/lux/skins/base/particles/flame_trail_gradient.tex": {
+      "file": "textures/flame_trail_gradient-630e15.png",
+      "width": 256,
+      "height": 32,
+      "alphaMin": 255,
+      "alphaMax": 255,
+      "bytes": 3388,
+      "sourceWad": "Champions\\Lux.wad.client",
+      "sourceSha256": "b12007d17f737964e414d3accae6c6509f8604daa379ed74c0745edae238be4f",
+      "channelExtrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          255,
+          255
+        ]
+      ]
+    },
+    "assets/characters/lux/skins/base/particles/lux_base_r_rainbowmult.tex": {
+      "file": "textures/lux_base_r_rainbowmult-7dbf70.png",
+      "width": 64,
+      "height": 4,
+      "alphaMin": 255,
+      "alphaMax": 255,
+      "bytes": 217,
+      "sourceWad": "Champions\\Lux.wad.client",
+      "sourceSha256": "a91da116fd6036a7b312d296303964add824b0a5f1e66cdf92f645e7dc0dd9d2",
+      "channelExtrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          255,
+          255
+        ]
+      ]
+    },
+    "assets/characters/lux/skins/base/particles/lux_base_r_mote.tex": {
+      "file": "textures/lux_base_r_mote-28058f.png",
+      "width": 128,
+      "height": 128,
+      "alphaMin": 255,
+      "alphaMax": 255,
+      "bytes": 7030,
+      "sourceWad": "Champions\\Lux.wad.client",
+      "sourceSha256": "938f91619f0bf2b08354fe26221628bb25e16ad1a9a298242189566623a74a94",
+      "channelExtrema": [
+        [
+          0,
+          247
+        ],
+        [
+          0,
+          247
+        ],
+        [
+          0,
+          247
+        ],
+        [
+          255,
+          255
+        ]
+      ]
+    },
+    "assets/characters/lux/skins/base/particles/lux_base_q_gradient_1.tex": {
+      "file": "textures/lux_base_q_gradient_1-72f14c.png",
+      "width": 4,
+      "height": 64,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "bytes": 274,
+      "sourceWad": "Champions\\Lux.wad.client",
+      "sourceSha256": "3a4694d537a18ff6bbb6bcf0f98d61150b041d6bd4cb8c4cf6dc2811fa5e85de",
+      "channelExtrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ]
+    },
+    "assets/characters/lux/skins/base/particles/diana_skin11_r_glow.tex": {
+      "file": "textures/diana_skin11_r_glow-b662ce.png",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 184,
+      "bytes": 37122,
+      "sourceWad": "Champions\\Lux.wad.client",
+      "sourceSha256": "aa581cc955565289a957ebb7ec46c36532d6a1ea701d560c8541f2957397a7a7",
+      "channelExtrema": [
+        [
+          0,
+          186
+        ],
+        [
+          0,
+          184
+        ],
+        [
+          0,
+          186
+        ],
+        [
+          0,
+          184
+        ]
+      ]
+    },
+    "assets/characters/lux/skins/base/particles/lux_base_rainbowmult.tex": {
+      "file": "textures/lux_base_rainbowmult-120988.png",
+      "width": 64,
+      "height": 4,
+      "alphaMin": 255,
+      "alphaMax": 255,
+      "bytes": 180,
+      "sourceWad": "Champions\\Lux.wad.client",
+      "sourceSha256": "6fd7f805824fc7d1d7fdab2a02f90149609566620b5c95012e4b7fac3dd1c166",
+      "channelExtrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          255,
+          255
+        ]
+      ]
+    },
+    "assets/characters/lux/skins/base/particles/lux_base_q_trail.tex": {
+      "file": "textures/lux_base_q_trail-8f233b.png",
+      "width": 128,
+      "height": 128,
+      "alphaMin": 0,
+      "alphaMax": 187,
+      "bytes": 10091,
+      "sourceWad": "Champions\\Lux.wad.client",
+      "sourceSha256": "c9eb0da25c83a67d041faf4a1de3bf03c7c6bd725eb50dd471097fe2ea2abd23",
+      "channelExtrema": [
+        [
+          203,
+          244
+        ],
+        [
+          204,
+          244
+        ],
+        [
+          203,
+          244
+        ],
+        [
+          0,
+          187
+        ]
+      ]
+    },
+    "assets/characters/lux/skins/base/particles/lux_base_q_spark.tex": {
+      "file": "textures/lux_base_q_spark-270689.png",
+      "width": 128,
+      "height": 128,
+      "alphaMin": 1,
+      "alphaMax": 255,
+      "bytes": 15573,
+      "sourceWad": "Champions\\Lux.wad.client",
+      "sourceSha256": "522e8bd43c9f67b920e9ddda12ed4ed40b5955e90b9a269651742477581a06f4",
+      "channelExtrema": [
+        [
+          0,
+          247
+        ],
+        [
+          1,
+          255
+        ],
+        [
+          0,
+          247
+        ],
+        [
+          1,
+          255
+        ]
+      ]
+    },
+    "assets/characters/lux/skins/base/particles/lux_base_light_sparks.tex": {
+      "file": "textures/lux_base_light_sparks-263ecc.png",
+      "width": 128,
+      "height": 128,
+      "alphaMin": 255,
+      "alphaMax": 255,
+      "bytes": 8846,
+      "sourceWad": "Champions\\Lux.wad.client",
+      "sourceSha256": "732d4b920eada150821207fbd1d0ace7dfe39d4bd8389a947634af504fb50a93",
+      "channelExtrema": [
+        [
+          0,
+          239
+        ],
+        [
+          0,
+          235
+        ],
+        [
+          0,
+          239
+        ],
+        [
+          255,
+          255
+        ]
+      ]
+    },
+    "assets/characters/lux/skins/base/particles/lux_q_shape.tex": {
+      "file": "textures/lux_q_shape-ded78f.png",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 233,
+      "bytes": 11836,
+      "sourceWad": "Champions\\Lux.wad.client",
+      "sourceSha256": "da01955d9268960bee538de4765ecad2d163b8e66f22d9591e534577efaa1aac",
+      "channelExtrema": [
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ],
+        [
+          0,
+          233
+        ]
+      ]
+    },
+    "assets/characters/lux/skins/base/particles/lux_base_p_rainbowray.tex": {
+      "file": "textures/lux_base_p_rainbowray-5a1238.png",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 255,
+      "alphaMax": 255,
+      "bytes": 11538,
+      "sourceWad": "Champions\\Lux.wad.client",
+      "sourceSha256": "79cad9c46d7eeb6d157401e02c46106efad204c87002c6f51ccb446a97b77377",
+      "channelExtrema": [
+        [
+          0,
+          99
+        ],
+        [
+          0,
+          113
+        ],
+        [
+          0,
+          107
+        ],
+        [
+          255,
+          255
+        ]
+      ]
+    },
+    "assets/characters/lux/skins/base/particles/diana_base_r_glow.tex": {
+      "file": "textures/diana_base_r_glow-2e074c.png",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 184,
+      "bytes": 37122,
+      "sourceWad": "Champions\\Lux.wad.client",
+      "sourceSha256": "aa581cc955565289a957ebb7ec46c36532d6a1ea701d560c8541f2957397a7a7",
+      "channelExtrema": [
+        [
+          0,
+          186
+        ],
+        [
+          0,
+          184
+        ],
+        [
+          0,
+          186
+        ],
+        [
+          0,
+          184
+        ]
+      ]
+    },
+    "assets/particles/starfilter.tex": {
+      "file": "textures/starfilter-7267e5.png",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 255,
+      "alphaMax": 255,
+      "bytes": 18357,
+      "sourceWad": "Champions\\Lux.wad.client",
+      "sourceSha256": "08afc3f877fd07d0a62cf683965fb559134b1628a2fb228bb14d6ce15676f011",
+      "channelExtrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          255,
+          255
+        ]
+      ]
+    },
+    "assets/characters/lux/skins/base/particles/lux_base_q_buf_cylinder.tex": {
+      "file": "textures/lux_base_q_buf_cylinder-0c9035.png",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "bytes": 34329,
+      "sourceWad": "Champions\\Lux.wad.client",
+      "sourceSha256": "e7c150d987fea361fba7dc434d45714b5faeebf6f1978ab61fc237663e8efc65",
+      "channelExtrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ]
+    },
+    "assets/shared/particles/bigglow02_2.tex": {
+      "file": "textures/bigglow02_2-8969ec.png",
+      "width": 64,
+      "height": 64,
+      "alphaMin": 255,
+      "alphaMax": 255,
+      "bytes": 3141,
+      "sourceWad": "Champions\\Lux.wad.client",
+      "sourceSha256": "6a347f4c46ff7541c05bf2d175df0e6874ff4477fb0fd7f411bf9c20c0ab819a",
+      "channelExtrema": [
+        [
+          0,
+          247
+        ],
+        [
+          0,
+          251
+        ],
+        [
+          0,
+          247
+        ],
+        [
+          255,
+          255
+        ]
+      ]
+    },
+    "assets/characters/lux/skins/base/particles/lux_base_q_tar_cap.tex": {
+      "file": "textures/lux_base_q_tar_cap-a1d162.png",
+      "width": 128,
+      "height": 128,
+      "alphaMin": 0,
+      "alphaMax": 175,
+      "bytes": 5682,
+      "sourceWad": "Champions\\Lux.wad.client",
+      "sourceSha256": "72ce3a25f5d967ec40ec40a7c2377ce07ac9c3ef0061479049e2d265c55c85e3",
+      "channelExtrema": [
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ],
+        [
+          0,
+          175
+        ]
+      ]
+    },
+    "assets/characters/lux/skins/base/particles/lux_base_z_bokeh_dots_4x4.tex": {
+      "file": "textures/lux_base_z_bokeh_dots_4x4-85dc19.png",
+      "width": 128,
+      "height": 128,
+      "alphaMin": 255,
+      "alphaMax": 255,
+      "bytes": 9333,
+      "sourceWad": "Champions\\Lux.wad.client",
+      "sourceSha256": "c7b2478580109da3a6f2367ab6bc5d5b6ba83b9b5092204cb9abdfd1c7788e4a",
+      "channelExtrema": [
+        [
+          0,
+          247
+        ],
+        [
+          0,
+          251
+        ],
+        [
+          0,
+          247
+        ],
+        [
+          255,
+          255
+        ]
+      ]
+    },
+    "assets/shared/particles/rainbowhalo.tex": {
+      "file": "textures/rainbowhalo-bfb170.png",
+      "width": 128,
+      "height": 128,
+      "alphaMin": 255,
+      "alphaMax": 255,
+      "bytes": 7350,
+      "sourceWad": "Champions\\Lux.wad.client",
+      "sourceSha256": "ad806ed2e43cfea03b53ccfd687a1f1a72bec6faa5fad0ae445cc60d385f49e8",
+      "channelExtrema": [
+        [
+          0,
+          57
+        ],
+        [
+          0,
+          65
+        ],
+        [
+          0,
+          57
+        ],
+        [
+          255,
+          255
+        ]
+      ]
+    },
+    "assets/particles/color-rampdown.tex": {
+      "file": "textures/color-rampdown-c50388.png",
+      "width": 64,
+      "height": 4,
+      "alphaMin": 255,
+      "alphaMax": 255,
+      "bytes": 167,
+      "sourceWad": "Champions\\Lux.wad.client",
+      "sourceSha256": "0a232f017ef0377baba4b8b2f772ce10cecdf5ce5fbad950ab71495a11ee0dc6",
+      "channelExtrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          251
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          255,
+          255
+        ]
+      ]
+    },
+    "assets/particles/runeprison.tex": {
+      "file": "textures/runeprison-be1e0b.png",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 255,
+      "alphaMax": 255,
+      "bytes": 17539,
+      "sourceWad": "Champions\\Lux.wad.client",
+      "sourceSha256": "3b6a3654cff94f676f79bd92fd63154950fc9b0d48ad28d825c86e537fdac29b",
+      "channelExtrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          255,
+          255
+        ]
+      ]
+    },
+    "assets/characters/lux/skins/base/particles/lux_base_shield_erosionmap.tex": {
+      "file": "textures/lux_base_shield_erosionmap-d12d3f.png",
+      "width": 128,
+      "height": 128,
+      "alphaMin": 0,
+      "alphaMax": 177,
+      "bytes": 15609,
+      "sourceWad": "Champions\\Lux.wad.client",
+      "sourceSha256": "9055c7b91f4cdc98894cb1aa41a3456c495b7ab44bd768380f5b1c21d7edf7ec",
+      "channelExtrema": [
+        [
+          0,
+          189
+        ],
+        [
+          0,
+          190
+        ],
+        [
+          0,
+          189
+        ],
+        [
+          0,
+          177
+        ]
+      ]
+    },
+    "assets/characters/morgana/skins/base/particles/morgana_base_r_trailmult.tex": {
+      "file": "textures/morgana_base_r_trailmult-a74128.png",
+      "width": 128,
+      "height": 128,
+      "alphaMin": 0,
+      "alphaMax": 246,
+      "bytes": 23807,
+      "sourceWad": "Champions\\Morgana.wad.client",
+      "sourceSha256": "80eb4e79aaee6abcf14caab3716cb9ccbd5d6e3ba88001667882dff2d4cbfa11",
+      "channelExtrema": [
+        [
+          0,
+          247
+        ],
+        [
+          0,
+          251
+        ],
+        [
+          0,
+          247
+        ],
+        [
+          0,
+          246
+        ]
+      ]
+    },
+    "assets/characters/morgana/skins/base/particles/morgana_base_w_tar_ground_erode.tex": {
+      "file": "textures/morgana_base_w_tar_ground_erode-871bf7.png",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 1,
+      "alphaMax": 255,
+      "bytes": 51849,
+      "sourceWad": "Champions\\Morgana.wad.client",
+      "sourceSha256": "98092454fa28c758734f2e5f723ed7c4e60fc76da0c706c15888d7d09fc98c8d",
+      "channelExtrema": [
+        [
+          16,
+          255
+        ],
+        [
+          20,
+          255
+        ],
+        [
+          33,
+          255
+        ],
+        [
+          1,
+          255
+        ]
+      ]
+    },
+    "assets/characters/morgana/skins/base/particles/morgana_base_e_smoke_erode.tex": {
+      "file": "textures/morgana_base_e_smoke_erode-d19506.png",
+      "width": 128,
+      "height": 128,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "bytes": 23408,
+      "sourceWad": "Champions\\Morgana.wad.client",
+      "sourceSha256": "4265e8af420763f690d805d0b9ebc78ea032194d0e48c85f1b47118cb3125f18",
+      "channelExtrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ]
+    },
+    "assets/characters/morgana/skins/base/particles/morgana_base_w_swirl.tex": {
+      "file": "textures/morgana_base_w_swirl-2546d9.png",
+      "width": 64,
+      "height": 128,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "bytes": 7678,
+      "sourceWad": "Champions\\Morgana.wad.client",
+      "sourceSha256": "e330b4fd0f542712ebaac69f41a728b3ead617c4ab5a99e3e2d2463a79df52ed",
+      "channelExtrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ]
+    },
+    "assets/characters/morgana/skins/base/particles/morgana_base_e_darkerode.tex": {
+      "file": "textures/morgana_base_e_darkerode-e06f55.png",
+      "width": 128,
+      "height": 128,
+      "alphaMin": 4,
+      "alphaMax": 236,
+      "bytes": 23484,
+      "sourceWad": "Champions\\Morgana.wad.client",
+      "sourceSha256": "8551c7ccafeeb64cf4b3f77dfb50eebde188345b18d2fab49c96518bb9c6cea3",
+      "channelExtrema": [
+        [
+          5,
+          247
+        ],
+        [
+          5,
+          247
+        ],
+        [
+          5,
+          247
+        ],
+        [
+          4,
+          236
+        ]
+      ]
+    },
+    "assets/characters/morgana/skins/base/particles/morgana_base_q_flames.tex": {
+      "file": "textures/morgana_base_q_flames-72e77b.png",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "bytes": 62219,
+      "sourceWad": "Champions\\Morgana.wad.client",
+      "sourceSha256": "ac27f0fee347f99640f157ef0973826082eb8c0b0b8b3a4e94249771fe548dd5",
+      "channelExtrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ]
+    },
+    "assets/characters/morgana/skins/base/particles/morgana_base_e_wisps_mult.tex": {
+      "file": "textures/morgana_base_e_wisps_mult-8cb031.png",
+      "width": 4,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "bytes": 589,
+      "sourceWad": "Champions\\Morgana.wad.client",
+      "sourceSha256": "83ff5b7723b5b95ab86b894ad784cc7d9163755d2f5cbaee864db668a7b34614",
+      "channelExtrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ]
+    },
+    "assets/characters/morgana/skins/base/particles/morgana_base_r_fire_trail_up.tex": {
+      "file": "textures/morgana_base_r_fire_trail_up-efb666.png",
+      "width": 128,
+      "height": 128,
+      "alphaMin": 12,
+      "alphaMax": 246,
+      "bytes": 24235,
+      "sourceWad": "Champions\\Morgana.wad.client",
+      "sourceSha256": "6b14882bd9c3b103db8188cfdd1f04061c88abdb976d755faa601aba2359f84d",
+      "channelExtrema": [
+        [
+          13,
+          247
+        ],
+        [
+          13,
+          247
+        ],
+        [
+          13,
+          247
+        ],
+        [
+          12,
+          246
+        ]
+      ]
+    },
+    "assets/characters/morgana/skins/base/particles/morgana_base_e_shield_ringburnoff.tex": {
+      "file": "textures/morgana_base_e_shield_ringburnoff-a5f18e.png",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 214,
+      "bytes": 43798,
+      "sourceWad": "Champions\\Morgana.wad.client",
+      "sourceSha256": "be9fbe56d452e35f370c81bd0fd2d31fd312b7b86d2f5253a2f2b9cad700600a",
+      "channelExtrema": [
+        [
+          0,
+          222
+        ],
+        [
+          0,
+          223
+        ],
+        [
+          0,
+          222
+        ],
+        [
+          0,
+          214
+        ]
+      ]
+    },
+    "assets/characters/morgana/skins/base/particles/morgana_base_q_mis_electric_mult.tex": {
+      "file": "textures/morgana_base_q_mis_electric_mult-a9ed54.png",
+      "width": 4,
+      "height": 128,
+      "alphaMin": 255,
+      "alphaMax": 255,
+      "bytes": 268,
+      "sourceWad": "Champions\\Morgana.wad.client",
+      "sourceSha256": "f4f37daf09720c93ea3290fd695b1b3b624f84a0f0906c3b21d67b0527944c6a",
+      "channelExtrema": [
+        [
+          41,
+          123
+        ],
+        [
+          0,
+          227
+        ],
+        [
+          82,
+          255
+        ],
+        [
+          255,
+          255
+        ]
+      ]
+    },
+    "assets/characters/morgana/skins/base/particles/morgana_base_p_stardustmote.tex": {
+      "file": "textures/morgana_base_p_stardustmote-6d4208.png",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 255,
+      "alphaMax": 255,
+      "bytes": 11713,
+      "sourceWad": "Champions\\Morgana.wad.client",
+      "sourceSha256": "900b45c159aca6343711275d4f13f43c0e603ea229046f8dc8872010c735c29c",
+      "channelExtrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          255,
+          255
+        ]
+      ]
+    },
+    "assets/characters/morgana/skins/base/particles/morgana_base_p_stardustmotealpha.tex": {
+      "file": "textures/morgana_base_p_stardustmotealpha-47d5ba.png",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "bytes": 19796,
+      "sourceWad": "Champions\\Morgana.wad.client",
+      "sourceSha256": "b7f55344fe3715db3636367966d32d7e125b9ccdf4c108f3683315e35172d83f",
+      "channelExtrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ]
+    },
+    "assets/characters/morgana/skins/base/particles/morgana_base_q_tar_impact_erode.tex": {
+      "file": "textures/morgana_base_q_tar_impact_erode-e4d0d4.png",
+      "width": 64,
+      "height": 64,
+      "alphaMin": 0,
+      "alphaMax": 204,
+      "bytes": 5332,
+      "sourceWad": "Champions\\Morgana.wad.client",
+      "sourceSha256": "25d9d551e2ee59903385192dce51d7ba4a9f7a45559e22e141d6c3a8745a8541",
+      "channelExtrema": [
+        [
+          0,
+          214
+        ],
+        [
+          0,
+          215
+        ],
+        [
+          0,
+          214
+        ],
+        [
+          0,
+          204
+        ]
+      ]
+    },
+    "assets/characters/morgana/skins/base/particles/morgana_base_e_backdrop.tex": {
+      "file": "textures/morgana_base_e_backdrop-59c70c.png",
+      "width": 128,
+      "height": 128,
+      "alphaMin": 0,
+      "alphaMax": 253,
+      "bytes": 15191,
+      "sourceWad": "Champions\\Morgana.wad.client",
+      "sourceSha256": "402dbc2999fefa8cf5576da67f7882afcb0115b734a6c1b7f4dd6e24bb4ddb8c",
+      "channelExtrema": [
+        [
+          0,
+          252
+        ],
+        [
+          0,
+          253
+        ],
+        [
+          0,
+          252
+        ],
+        [
+          0,
+          253
+        ]
+      ]
+    },
+    "assets/characters/morgana/skins/base/particles/morgana_ba_impactcloud.tex": {
+      "file": "textures/morgana_ba_impactcloud-a4faf8.png",
+      "width": 128,
+      "height": 128,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "bytes": 16261,
+      "sourceWad": "Champions\\Morgana.wad.client",
+      "sourceSha256": "060a514c5305a195ef2bae55f57f1280a4eff7a79e85c34a2419005c189c051b",
+      "channelExtrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ]
+    },
+    "assets/characters/morgana/skins/base/particles/morgana_base_q_cas_flare.tex": {
+      "file": "textures/morgana_base_q_cas_flare-dcb95a.png",
+      "width": 128,
+      "height": 128,
+      "alphaMin": 0,
+      "alphaMax": 194,
+      "bytes": 14256,
+      "sourceWad": "Champions\\Morgana.wad.client",
+      "sourceSha256": "14b813a68fdb5156e26b0dab4b2bcddea07904dd0a10b62d8c9342999a537b02",
+      "channelExtrema": [
+        [
+          0,
+          206
+        ],
+        [
+          0,
+          203
+        ],
+        [
+          0,
+          206
+        ],
+        [
+          0,
+          194
+        ]
+      ]
+    },
+    "assets/characters/morgana/skins/base/particles/morgana_base_q_firetrail.tex": {
+      "file": "textures/morgana_base_q_firetrail-c6d205.png",
+      "width": 128,
+      "height": 128,
+      "alphaMin": 0,
+      "alphaMax": 243,
+      "bytes": 20831,
+      "sourceWad": "Champions\\Morgana.wad.client",
+      "sourceSha256": "cb7c6bce921abf92faf3cbfcb85843512034ebd4b8e7a3cf55e30bbc7b36d9a6",
+      "channelExtrema": [
+        [
+          0,
+          244
+        ],
+        [
+          0,
+          244
+        ],
+        [
+          0,
+          244
+        ],
+        [
+          0,
+          243
+        ]
+      ]
+    },
+    "assets/characters/morgana/skins/base/particles/morgana_base_r_tar_shadow.tex": {
+      "file": "textures/morgana_base_r_tar_shadow-d28640.png",
+      "width": 128,
+      "height": 128,
+      "alphaMin": 0,
+      "alphaMax": 238,
+      "bytes": 14183,
+      "sourceWad": "Champions\\Morgana.wad.client",
+      "sourceSha256": "33f683d64653346495addbddc187f0d04588e23502b20852d2f89a9e316c66be",
+      "channelExtrema": [
+        [
+          0,
+          241
+        ],
+        [
+          0,
+          241
+        ],
+        [
+          0,
+          241
+        ],
+        [
+          0,
+          238
+        ]
+      ]
+    },
+    "assets/characters/morgana/skins/base/particles/morgana_base_r_sparks.tex": {
+      "file": "textures/morgana_base_r_sparks-48b362.png",
+      "width": 128,
+      "height": 128,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "bytes": 12592,
+      "sourceWad": "Champions\\Morgana.wad.client",
+      "sourceSha256": "bef1a16dabeb5ecb7c815187730eb56ecdf1d1377a84f3f27670315d0e5f0676",
+      "channelExtrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ]
+    },
+    "assets/characters/morgana/skins/base/particles/morgana_base_r_shadow.tex": {
+      "file": "textures/morgana_base_r_shadow-4c61b5.png",
+      "width": 32,
+      "height": 128,
+      "alphaMin": 0,
+      "alphaMax": 253,
+      "bytes": 3189,
+      "sourceWad": "Champions\\Morgana.wad.client",
+      "sourceSha256": "4ef832290e74584ad2eed84ea159f2773af9f7ead6033203506e18578dc22d39",
+      "channelExtrema": [
+        [
+          0,
+          247
+        ],
+        [
+          0,
+          251
+        ],
+        [
+          0,
+          247
+        ],
+        [
+          0,
+          253
+        ]
+      ]
+    },
+    "assets/characters/morgana/skins/base/particles/morgana_base_r_chaintrail.tex": {
+      "file": "textures/morgana_base_r_chaintrail-d2e16b.png",
+      "width": 256,
+      "height": 128,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "bytes": 24801,
+      "sourceWad": "Champions\\Morgana.wad.client",
+      "sourceSha256": "6d15f0d9446c823cc5a9b71e44f4a586b2e3b94ac7589f810f048527de7ccbd0",
+      "channelExtrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ]
+    },
+    "assets/characters/morgana/skins/base/particles/morgana_q_tar_chainscroll.tex": {
+      "file": "textures/morgana_q_tar_chainscroll-85b51a.png",
+      "width": 128,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "bytes": 26498,
+      "sourceWad": "Champions\\Morgana.wad.client",
+      "sourceSha256": "a23e1c8b56550b3a2a14ef86bce9f672cd8390d53435b4331806512e465daa8d",
+      "channelExtrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ]
+    },
+    "assets/characters/morgana/skins/base/particles/morgana_base_q_cas_embers.tex": {
+      "file": "textures/morgana_base_q_cas_embers-8bef64.png",
+      "width": 128,
+      "height": 128,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "bytes": 14453,
+      "sourceWad": "Champions\\Morgana.wad.client",
+      "sourceSha256": "ca917d34f6569dc9fc2574cc20af774b6ef1a0f30060a4454c5fb92f3b98bd4e",
+      "channelExtrema": [
+        [
+          60,
+          233
+        ],
+        [
+          59,
+          235
+        ],
+        [
+          60,
+          233
+        ],
+        [
+          0,
+          255
+        ]
+      ]
+    },
+    "assets/characters/morgana/skins/base/particles/morgana_base_e_ringmult.tex": {
+      "file": "textures/morgana_base_e_ringmult-2ef456.png",
+      "width": 128,
+      "height": 128,
+      "alphaMin": 0,
+      "alphaMax": 246,
+      "bytes": 24144,
+      "sourceWad": "Champions\\Morgana.wad.client",
+      "sourceSha256": "11e0bef6915a6584e5c61234029be285f657ec4467d8dac717c5e2bd9a7740ba",
+      "channelExtrema": [
+        [
+          0,
+          247
+        ],
+        [
+          0,
+          251
+        ],
+        [
+          0,
+          247
+        ],
+        [
+          0,
+          246
+        ]
+      ]
+    },
+    "assets/characters/morgana/skins/base/particles/color-hold.tex": {
+      "file": "textures/color-hold-e76fae.png",
+      "width": 8,
+      "height": 8,
+      "alphaMin": 255,
+      "alphaMax": 255,
+      "bytes": 79,
+      "sourceWad": "Champions\\Morgana.wad.client",
+      "sourceSha256": "bc06557b44402fee1498430bd4008df9598085f44b29fea2f02218473674b2f8",
+      "channelExtrema": [
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ]
+      ]
+    },
+    "assets/characters/morgana/skins/base/particles/morgana_base_q_impact_flare.tex": {
+      "file": "textures/morgana_base_q_impact_flare-a3793b.png",
+      "width": 128,
+      "height": 128,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "bytes": 9336,
+      "sourceWad": "Champions\\Morgana.wad.client",
+      "sourceSha256": "f626b6ff2b3b12d8c22cdf1f7a24df101e27e88e3afbf4213673a5f354752b89",
+      "channelExtrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ]
+    },
+    "assets/characters/morgana/skins/base/particles/morgana_base_q_tar_impact.tex": {
+      "file": "textures/morgana_base_q_tar_impact-5ade54.png",
+      "width": 128,
+      "height": 128,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "bytes": 14372,
+      "sourceWad": "Champions\\Morgana.wad.client",
+      "sourceSha256": "dae943a9df79c8bbd9ab319e14bbc0158b598b73c9f3496f7824ffcbded6eb92",
+      "channelExtrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ]
+    },
+    "assets/characters/morgana/skins/base/particles/morgana_base_r_misglow.tex": {
+      "file": "textures/morgana_base_r_misglow-1310d4.png",
+      "width": 128,
+      "height": 128,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "bytes": 15821,
+      "sourceWad": "Champions\\Morgana.wad.client",
+      "sourceSha256": "8caa505be9d53da4888b1d3f408e5f90ca01bed405503c37edd5b3945622d922",
+      "channelExtrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ]
+    },
+    "assets/characters/morgana/skins/base/particles/morgana_base_r_funnelmult.tex": {
+      "file": "textures/morgana_base_r_funnelmult-e160c8.png",
+      "width": 4,
+      "height": 64,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "bytes": 283,
+      "sourceWad": "Champions\\Morgana.wad.client",
+      "sourceSha256": "10b5d3c19779d9042bc855a5ffcf08089d76254d9f3914bcfcbbc715a528e5d1",
+      "channelExtrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ]
+    },
+    "assets/characters/morgana/skins/base/particles/morgana_base_q_color_mult.tex": {
+      "file": "textures/morgana_base_q_color_mult-32ecd8.png",
+      "width": 64,
+      "height": 64,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "bytes": 2956,
+      "sourceWad": "Champions\\Morgana.wad.client",
+      "sourceSha256": "a1366599725e8abc32492554eecd3d5b8755e4f2e953f7d7289e1dc226decf21",
+      "channelExtrema": [
+        [
+          90,
+          145
+        ],
+        [
+          4,
+          239
+        ],
+        [
+          128,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ]
+    },
+    "assets/characters/morgana/skins/base/particles/morg_base_ba_meshmult.tex": {
+      "file": "textures/morg_base_ba_meshmult-066b29.png",
+      "width": 4,
+      "height": 128,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "bytes": 457,
+      "sourceWad": "Champions\\Morgana.wad.client",
+      "sourceSha256": "4e109c73fa0c97031c90a03bca175b60338d1eb3d2ed42aeb8e25e9233b1a6b0",
+      "channelExtrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ]
+    },
+    "assets/characters/morgana/skins/base/particles/morgana_base_q_mis_energy_mult.tex": {
+      "file": "textures/morgana_base_q_mis_energy_mult-01cbe6.png",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 63,
+      "alphaMax": 255,
+      "bytes": 44526,
+      "sourceWad": "Champions\\Morgana.wad.client",
+      "sourceSha256": "e2f9c9a5865fa6e3a918faf3f8398953704d99dcb6938812a0e7039928cb0a75",
+      "channelExtrema": [
+        [
+          2,
+          195
+        ],
+        [
+          0,
+          252
+        ],
+        [
+          140,
+          255
+        ],
+        [
+          63,
+          255
+        ]
+      ]
+    },
+    "assets/characters/morgana/skins/base/particles/morgna_base_w_bolt.tex": {
+      "file": "textures/morgna_base_w_bolt-0b4ebc.png",
+      "width": 64,
+      "height": 128,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "bytes": 9139,
+      "sourceWad": "Champions\\Morgana.wad.client",
+      "sourceSha256": "bc425f59dd14aa3f45682e979478d1c43e269ed478e7f033a111fbf3f285c818",
+      "channelExtrema": [
+        [
+          0,
+          249
+        ],
+        [
+          0,
+          251
+        ],
+        [
+          0,
+          249
+        ],
+        [
+          0,
+          255
+        ]
+      ]
+    },
+    "assets/characters/morgana/skins/base/particles/morgana_base_q_chainglow.tex": {
+      "file": "textures/morgana_base_q_chainglow-69411d.png",
+      "width": 256,
+      "height": 128,
+      "alphaMin": 0,
+      "alphaMax": 217,
+      "bytes": 22395,
+      "sourceWad": "Champions\\Morgana.wad.client",
+      "sourceSha256": "3c02e348fce0d734312472528c38cad87445477bb31c6e1489d745910fadb2bd",
+      "channelExtrema": [
+        [
+          0,
+          216
+        ],
+        [
+          0,
+          217
+        ],
+        [
+          0,
+          216
+        ],
+        [
+          0,
+          217
+        ]
+      ]
+    },
+    "assets/characters/morgana/skins/base/particles/morgana_base_r_mis_add.tex": {
+      "file": "textures/morgana_base_r_mis_add-183c8b.png",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 255,
+      "alphaMax": 255,
+      "bytes": 25160,
+      "sourceWad": "Champions\\Morgana.wad.client",
+      "sourceSha256": "c33c8eb1d0a72e36bd30dbb2544a4c3cb2451d1b450f618f2e3873b0b22772e1",
+      "channelExtrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          255,
+          255
+        ]
+      ]
+    },
+    "assets/characters/morgana/skins/base/particles/morgana_base_q_side_swerves.tex": {
+      "file": "textures/morgana_base_q_side_swerves-aea507.png",
+      "width": 64,
+      "height": 512,
+      "alphaMin": 0,
+      "alphaMax": 219,
+      "bytes": 21900,
+      "sourceWad": "Champions\\Morgana.wad.client",
+      "sourceSha256": "c50236e0c311520db27b7489b2f0b20abbab4038a841e43785851466877004b7",
+      "channelExtrema": [
+        [
+          5,
+          63
+        ],
+        [
+          0,
+          16
+        ],
+        [
+          13,
+          66
+        ],
+        [
+          0,
+          219
+        ]
+      ]
+    },
+    "assets/characters/morgana/skins/base/particles/morgana_base_r_chaintrailmult.tex": {
+      "file": "textures/morgana_base_r_chaintrailmult-e6e369.png",
+      "width": 256,
+      "height": 4,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "bytes": 459,
+      "sourceWad": "Champions\\Morgana.wad.client",
+      "sourceSha256": "b09256e5d0c92eec87af1ca71bae5a5a5b8520514ec907f8fbad8aa268dd914d",
+      "channelExtrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ]
+    },
+    "assets/characters/ashe/skins/base/particles/ashe_base_ba_erosionpack01.tex": {
+      "file": "textures/ashe_base_ba_erosionpack01-c88dd3.png",
+      "width": 512,
+      "height": 512,
+      "alphaMin": 255,
+      "alphaMax": 255,
+      "bytes": 138274,
+      "sourceWad": "Champions\\Ashe.wad.client",
+      "sourceSha256": "ee5a16c2711867cd65725dca34835dcd251f99d2cf9c4e0db3d95fd748e49c1d",
+      "channelExtrema": [
+        [
+          0,
+          216
+        ],
+        [
+          2,
+          255
+        ],
+        [
+          0,
+          107
+        ],
+        [
+          255,
+          255
+        ]
+      ]
+    },
+    "assets/characters/ashe/skins/base/particles/ashe_base_aa_arrowtext.tex": {
+      "file": "textures/ashe_base_aa_arrowtext-db9d72.png",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 255,
+      "alphaMax": 255,
+      "bytes": 27775,
+      "sourceWad": "Champions\\Ashe.wad.client",
+      "sourceSha256": "b6793eb3f2868d518ab69843696e2ddf641dd933d922580cbb576cf51b7ea9be",
+      "channelExtrema": [
+        [
+          0,
+          231
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          255,
+          255
+        ]
+      ]
+    },
+    "assets/characters/ashe/skins/base/particles/ashe_base_e_wispysmoke01.tex": {
+      "file": "textures/ashe_base_e_wispysmoke01-2dc95e.png",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 253,
+      "bytes": 65966,
+      "sourceWad": "Champions\\Ashe.wad.client",
+      "sourceSha256": "292c890bdf856e4b2333d0a43266e463e931a0e3255007ec1ff81ab0675f18f7",
+      "channelExtrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          253
+        ]
+      ]
+    },
+    "assets/characters/ashe/skins/base/particles/ashe_freljord_sparkle.tex": {
+      "file": "textures/ashe_freljord_sparkle-907abc.png",
+      "width": 128,
+      "height": 128,
+      "alphaMin": 255,
+      "alphaMax": 255,
+      "bytes": 3073,
+      "sourceWad": "Champions\\Ashe.wad.client",
+      "sourceSha256": "60fce4e2455c0aeec1f6819eca43f18adfc35d5d3eb5cf0afac6b5e4b7e79c25",
+      "channelExtrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          255,
+          255
+        ]
+      ]
+    },
+    "assets/characters/ashe/skins/base/particles/ashe_base_e_smokeerosion.tex": {
+      "file": "textures/ashe_base_e_smokeerosion-a18eea.png",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 255,
+      "alphaMax": 255,
+      "bytes": 29078,
+      "sourceWad": "Champions\\Ashe.wad.client",
+      "sourceSha256": "8eef4f1df5496089c80567a7fac2138fc93c41bd7831fb84e042286c7fcc4d4a",
+      "channelExtrema": [
+        [
+          0,
+          173
+        ],
+        [
+          0,
+          174
+        ],
+        [
+          0,
+          173
+        ],
+        [
+          255,
+          255
+        ]
+      ]
+    },
+    "assets/characters/ashe/skins/base/particles/ashe_base_ba_glow.tex": {
+      "file": "textures/ashe_base_ba_glow-18d17b.png",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "bytes": 20536,
+      "sourceWad": "Champions\\Ashe.wad.client",
+      "sourceSha256": "0976c09543b07b12fedbaad697c1bb82885289b48c16ba6428d5fa0ad9e54b1d",
+      "channelExtrema": [
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ]
+    },
+    "assets/characters/ashe/skins/base/particles/ashe_base_ba_ashe_teal_sparkle.tex": {
+      "file": "textures/ashe_base_ba_ashe_teal_sparkle-3d2ea9.png",
+      "width": 128,
+      "height": 128,
+      "alphaMin": 255,
+      "alphaMax": 255,
+      "bytes": 2919,
+      "sourceWad": "Champions\\Ashe.wad.client",
+      "sourceSha256": "b35d232adc6b8c2de2d34776561eb813ca980106b4135fc9a9c661f771aaa7c8",
+      "channelExtrema": [
+        [
+          0,
+          189
+        ],
+        [
+          0,
+          219
+        ],
+        [
+          0,
+          231
+        ],
+        [
+          255,
+          255
+        ]
+      ]
+    },
+    "assets/characters/ashe/skins/base/particles/irelia_skin06_shards.tex": {
+      "file": "textures/irelia_skin06_shards-43f02d.png",
+      "width": 128,
+      "height": 128,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "bytes": 9906,
+      "sourceWad": "Champions\\Ashe.wad.client",
+      "sourceSha256": "2f9b32f00dd84a8d49a46b6cbfa500e7776880bdc867401bfb6b394842ec5a13",
+      "channelExtrema": [
+        [
+          115,
+          165
+        ],
+        [
+          105,
+          166
+        ],
+        [
+          109,
+          165
+        ],
+        [
+          0,
+          255
+        ]
+      ]
+    },
+    "assets/characters/ashe/skins/base/particles/ashe_base_r_gradient.tex": {
+      "file": "textures/ashe_base_r_gradient-3c9ed4.png",
+      "width": 64,
+      "height": 64,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "bytes": 894,
+      "sourceWad": "Champions\\Ashe.wad.client",
+      "sourceSha256": "72b00a133586c24e44c15311d5ee5301336b5dddab9b04451cc00c8d2c3700bf",
+      "channelExtrema": [
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ]
+    },
+    "assets/characters/ashe/skins/base/particles/ashe_r_shape.tex": {
+      "file": "textures/ashe_r_shape-e669a4.png",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 225,
+      "bytes": 17866,
+      "sourceWad": "Champions\\Ashe.wad.client",
+      "sourceSha256": "c1e4513fe5fac56b4d3fccabb9bb607407b573e61e87c0018510af2c35cf2749",
+      "channelExtrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          225
+        ]
+      ]
+    },
+    "assets/characters/ashe/skins/base/particles/ashe_base_r_smoke_trail.tex": {
+      "file": "textures/ashe_base_r_smoke_trail-4836f4.png",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 229,
+      "bytes": 57848,
+      "sourceWad": "Champions\\Ashe.wad.client",
+      "sourceSha256": "1563762b9fdb99e5c79c1ff45129c1f6d3f64bb661a4cc15681c183fdb3c22e4",
+      "channelExtrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          229
+        ]
+      ]
+    },
+    "assets/characters/ashe/skins/base/particles/common_frost_cloud_01.tex": {
+      "file": "textures/common_frost_cloud_01-d0047e.png",
+      "width": 128,
+      "height": 128,
+      "alphaMin": 255,
+      "alphaMax": 255,
+      "bytes": 15527,
+      "sourceWad": "Champions\\Ashe.wad.client",
+      "sourceSha256": "92941a137e738c2490348f6a0b767339534352e9fe986a5e4c5dc372f27edebf",
+      "channelExtrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          255,
+          255
+        ]
+      ]
+    },
+    "assets/characters/ashe/skins/base/particles/ashe_base_w_windswirl01.tex": {
+      "file": "textures/ashe_base_w_windswirl01-302811.png",
+      "width": 128,
+      "height": 512,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "bytes": 24836,
+      "sourceWad": "Champions\\Ashe.wad.client",
+      "sourceSha256": "8fd450628bdccde4f6ec371e09aae093121260ef58020098b59dd0bfcb7a834e",
+      "channelExtrema": [
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ]
+    },
+    "assets/characters/ashe/skins/base/particles/common_color-rampdown.tex": {
+      "file": "textures/common_color-rampdown-781642.png",
+      "width": 64,
+      "height": 64,
+      "alphaMin": 255,
+      "alphaMax": 255,
+      "bytes": 251,
+      "sourceWad": "Champions\\Ashe.wad.client",
+      "sourceSha256": "3fac764e02b2cb8dc91ff01feb7401681e8dffd631f9661a3452d210eea43220",
+      "channelExtrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          251
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          255,
+          255
+        ]
+      ]
+    },
+    "assets/characters/ashe/skins/base/particles/common_smoke_02.tex": {
+      "file": "textures/common_smoke_02-6445c5.png",
+      "width": 128,
+      "height": 128,
+      "alphaMin": 0,
+      "alphaMax": 115,
+      "bytes": 4670,
+      "sourceWad": "Champions\\Ashe.wad.client",
+      "sourceSha256": "79ec85770faf2bd8251ff199dcd2303789880c33cb57546e341affef9bfbee2f",
+      "channelExtrema": [
+        [
+          0,
+          156
+        ],
+        [
+          0,
+          154
+        ],
+        [
+          0,
+          156
+        ],
+        [
+          0,
+          115
+        ]
+      ]
+    },
+    "assets/characters/ashe/skins/base/particles/common_alpha_01.tex": {
+      "file": "textures/common_alpha_01-07922b.png",
+      "width": 128,
+      "height": 128,
+      "alphaMin": 255,
+      "alphaMax": 255,
+      "bytes": 1270,
+      "sourceWad": "Champions\\Ashe.wad.client",
+      "sourceSha256": "dbe0bed58c1091cb5946683512eab4a337f66f5d3433a4b96f8bf44d63d89be3",
+      "channelExtrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          255,
+          255
+        ]
+      ]
+    },
+    "assets/characters/ashe/skins/base/particles/ashe_r_ice.tex": {
+      "file": "textures/ashe_r_ice-1b9d35.png",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "bytes": 64613,
+      "sourceWad": "Champions\\Ashe.wad.client",
+      "sourceSha256": "ef1e426215641a8090ccf0b02c147b91577191c17fcb3edc316939df85af75d5",
+      "channelExtrema": [
+        [
+          57,
+          255
+        ],
+        [
+          60,
+          255
+        ],
+        [
+          57,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ]
+    },
+    "assets/characters/ashe/skins/base/particles/ashe_base_q_mis_star.tex": {
+      "file": "textures/ashe_base_q_mis_star-cf6506.png",
+      "width": 64,
+      "height": 64,
+      "alphaMin": 0,
+      "alphaMax": 209,
+      "bytes": 5871,
+      "sourceWad": "Champions\\Ashe.wad.client",
+      "sourceSha256": "c6888bb1821765bb1f9e9b5976a65e294f0becc25c73632b1e2daf7ee154b752",
+      "channelExtrema": [
+        [
+          0,
+          189
+        ],
+        [
+          32,
+          227
+        ],
+        [
+          90,
+          255
+        ],
+        [
+          0,
+          209
+        ]
+      ]
+    },
+    "assets/characters/ashe/skins/base/particles/base_colorgrad_04.tex": {
+      "file": "textures/base_colorgrad_04-934045.png",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 255,
+      "alphaMax": 255,
+      "bytes": 50979,
+      "sourceWad": "Champions\\Ashe.wad.client",
+      "sourceSha256": "090d42aa0e21d395e95e364f861c6244f9cc96ad4d6ceac728946f5c9e9a3754",
+      "channelExtrema": [
+        [
+          33,
+          255
+        ],
+        [
+          103,
+          255
+        ],
+        [
+          165,
+          255
+        ],
+        [
+          255,
+          255
+        ]
+      ]
+    },
+    "assets/characters/ashe/skins/base/particles/flare-rainbow_lightblue.tex": {
+      "file": "textures/flare-rainbow_lightblue-9c1921.png",
+      "width": 128,
+      "height": 128,
+      "alphaMin": 255,
+      "alphaMax": 255,
+      "bytes": 9388,
+      "sourceWad": "Champions\\Ashe.wad.client",
+      "sourceSha256": "fa5f3ea34fff496819f2ac62474b0f172799465006e07958ea60e465d6dadb5e",
+      "channelExtrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          255,
+          255
+        ]
+      ]
+    },
+    "assets/characters/ashe/skins/base/particles/ashe_r_ice_trail.tex": {
+      "file": "textures/ashe_r_ice_trail-adcf60.png",
+      "width": 128,
+      "height": 128,
+      "alphaMin": 61,
+      "alphaMax": 255,
+      "bytes": 29512,
+      "sourceWad": "Champions\\Ashe.wad.client",
+      "sourceSha256": "dc7e7ce83152e9f430fcd2997cc73b06b0dcb43dacd9f5847441880bb4a401cf",
+      "channelExtrema": [
+        [
+          41,
+          239
+        ],
+        [
+          60,
+          247
+        ],
+        [
+          90,
+          247
+        ],
+        [
+          61,
+          255
+        ]
+      ]
+    }
+  },
+  "meshes": {
+    "assets/characters/lux/skins/base/particles/lux_base_expo_cylinder.scb": {
+      "glb": "meshes/lux_base_expo_cylinder-823251.glb",
+      "runtimeSupported": true,
+      "conversion": {
+        "vertices": 120,
+        "triangles": 40,
+        "originalVersion": [
+          3,
+          2
+        ],
+        "bounds": {
+          "min": [
+            -98.48860168457031,
+            0.0,
+            -98.48858642578125
+          ],
+          "max": [
+            98.48857879638672,
+            139.49725341796875,
+            98.4886245727539
+          ]
+        },
+        "sourceName": "e:\\riot_perforce\\__main__\\devroot\\data_future\\characters\\bardguy\\skins\\base\\particles\\bard_base_r_expo_cylinder.mesh.dae",
+        "hasVertexColors": false,
+        "note": "Original positions/UVs/colors and triangle geometry, generated flat normals. Use the emitter texture/material and scale. No coordinate recentering."
+      },
+      "bytes": 6744,
+      "sourceWad": "Champions\\Lux.wad.client",
+      "sourceSha256": "25ada043a65ee7f137b35d87d8ee5a5de756a0128cefde106ce65d3760e05af0"
+    },
+    "assets/characters/lux/skins/base/particles/lux_base_q_circle_fixed.scb": {
+      "glb": "meshes/lux_base_q_circle_fixed-fea62c.glb",
+      "runtimeSupported": true,
+      "conversion": {
+        "vertices": 720,
+        "triangles": 240,
+        "originalVersion": [
+          3,
+          2
+        ],
+        "bounds": {
+          "min": [
+            -17.318510055541992,
+            0.0,
+            -17.31825065612793
+          ],
+          "max": [
+            17.318510055541992,
+            0.0,
+            17.318260192871094
+          ]
+        },
+        "sourceName": "",
+        "hasVertexColors": false,
+        "note": "Original positions/UVs/colors and triangle geometry, generated flat normals. Use the emitter texture/material and scale. No coordinate recentering."
+      },
+      "bytes": 35540,
+      "sourceWad": "Champions\\Lux.wad.client",
+      "sourceSha256": "948005d65285f94881a1a8dff78da21a5c6aff563fcb8476691361111063d20a"
+    },
+    "assets/characters/lux/skins/base/particles/lux_base_q_portaledge_circle.scb": {
+      "glb": "meshes/lux_base_q_portaledge_circle-20a5ee.glb",
+      "runtimeSupported": true,
+      "conversion": {
+        "vertices": 1440,
+        "triangles": 480,
+        "originalVersion": [
+          3,
+          2
+        ],
+        "bounds": {
+          "min": [
+            -10.755889892578125,
+            0.0,
+            -10.755729675292969
+          ],
+          "max": [
+            10.755889892578125,
+            0.0,
+            10.75574016571045
+          ]
+        },
+        "sourceName": "",
+        "hasVertexColors": false,
+        "note": "Original positions/UVs/colors and triangle geometry, generated flat normals. Use the emitter texture/material and scale. No coordinate recentering."
+      },
+      "bytes": 70108,
+      "sourceWad": "Champions\\Lux.wad.client",
+      "sourceSha256": "fe8f65a02c371cf08c2364ee29c65b3247db74c5bf84268ac2179966d0967cca"
+    },
+    "assets/characters/morgana/skins/base/particles/morgana_base_q_mis_sideswerve.scb": {
+      "glb": "meshes/morgana_base_q_mis_sideswerve-7eb893.glb",
+      "runtimeSupported": true,
+      "conversion": {
+        "vertices": 660,
+        "triangles": 220,
+        "originalVersion": [
+          3,
+          2
+        ],
+        "bounds": {
+          "min": [
+            -2.0821521282196045,
+            -245.39959716796875,
+            -4.709823198112417e-09
+          ],
+          "max": [
+            52.45189666748047,
+            1.1057779788970947,
+            1.8696307002574741e-10
+          ]
+        },
+        "sourceName": "c:\\lol\\depot\\lol\\__main__\\devroot\\data_soon\\characters\\morgana\\skins\\base\\particles\\morgana_base_q_mis_sideswerve.mesh.dae",
+        "hasVertexColors": true,
+        "note": "Original positions/UVs/colors and triangle geometry, generated flat normals. Use the emitter texture/material and scale. No coordinate recentering."
+      },
+      "bytes": 32696,
+      "sourceWad": "Champions\\Morgana.wad.client",
+      "sourceSha256": "ace85b83e924d254b4073fcdcbbfa911242c722f6e942ac762ceb69b343f295c"
+    },
+    "assets/characters/morgana/skins/base/particles/morgana_base_e_shield_skirt_mesh.scb": {
+      "glb": "meshes/morgana_base_e_shield_skirt_mesh-df417c.glb",
+      "runtimeSupported": true,
+      "conversion": {
+        "vertices": 1020,
+        "triangles": 340,
+        "originalVersion": [
+          3,
+          2
+        ],
+        "bounds": {
+          "min": [
+            -50.30529022216797,
+            -1.1920928955078125e-06,
+            -50.3052864074707
+          ],
+          "max": [
+            50.3052864074707,
+            11.355411529541016,
+            50.30530548095703
+          ]
+        },
+        "sourceName": "",
+        "hasVertexColors": false,
+        "note": "Original positions/UVs/colors and triangle geometry, generated flat normals. Use the emitter texture/material and scale. No coordinate recentering."
+      },
+      "bytes": 49976,
+      "sourceWad": "Champions\\Morgana.wad.client",
+      "sourceSha256": "3ec94ce048f41cf8c78c7ea47efaa12848330b43132deaa4892056e382b7be10"
+    },
+    "assets/characters/morgana/skins/base/particles/morgana_base_q_skirt.scb": {
+      "glb": "meshes/morgana_base_q_skirt-8811fd.glb",
+      "runtimeSupported": true,
+      "conversion": {
+        "vertices": 600,
+        "triangles": 200,
+        "originalVersion": [
+          3,
+          2
+        ],
+        "bounds": {
+          "min": [
+            -17.58833122253418,
+            0.0,
+            -17.58833122253418
+          ],
+          "max": [
+            17.588340759277344,
+            6.965847015380859,
+            17.588340759277344
+          ]
+        },
+        "sourceName": "",
+        "hasVertexColors": false,
+        "note": "Original positions/UVs/colors and triangle geometry, generated flat normals. Use the emitter texture/material and scale. No coordinate recentering."
+      },
+      "bytes": 29792,
+      "sourceWad": "Champions\\Morgana.wad.client",
+      "sourceSha256": "00e2508c35fe89d2130fa6d528ba61753ba8033b5d731f67d8a5d98b2a2a886d"
+    },
+    "assets/characters/morgana/skins/base/particles/morgana_base_q_cas_swirl.scb": {
+      "glb": "meshes/morgana_base_q_cas_swirl-10c37c.glb",
+      "runtimeSupported": true,
+      "conversion": {
+        "vertices": 180,
+        "triangles": 60,
+        "originalVersion": [
+          3,
+          2
+        ],
+        "bounds": {
+          "min": [
+            -9.985981941223145,
+            -1.71085524559021,
+            -0.543083667755127
+          ],
+          "max": [
+            9.98598575592041,
+            3.1351451873779297,
+            9.985074043273926
+          ]
+        },
+        "sourceName": "",
+        "hasVertexColors": false,
+        "note": "Original positions/UVs/colors and triangle geometry, generated flat normals. Use the emitter texture/material and scale. No coordinate recentering."
+      },
+      "bytes": 9640,
+      "sourceWad": "Champions\\Morgana.wad.client",
+      "sourceSha256": "aa427da7d4ea73dc9e74c7a54d684b083aa1075f2aac8210d52a0334f73835be"
+    },
+    "assets/characters/morgana/skins/base/particles/morgana_base_q_cas_ribbon.scb": {
+      "glb": "meshes/morgana_base_q_cas_ribbon-29c12d.glb",
+      "runtimeSupported": true,
+      "conversion": {
+        "vertices": 264,
+        "triangles": 88,
+        "originalVersion": [
+          3,
+          2
+        ],
+        "bounds": {
+          "min": [
+            -44.60220718383789,
+            0.8128727078437805,
+            -84.25598907470703
+          ],
+          "max": [
+            39.470008850097656,
+            28.505857467651367,
+            107.823974609375
+          ]
+        },
+        "sourceName": "",
+        "hasVertexColors": false,
+        "note": "Original positions/UVs/colors and triangle geometry, generated flat normals. Use the emitter texture/material and scale. No coordinate recentering."
+      },
+      "bytes": 13676,
+      "sourceWad": "Champions\\Morgana.wad.client",
+      "sourceSha256": "4835a2f9de39f5df801ab64b13cb0e13bdfb0f4e791b7bb5f11912635a46c719"
+    },
+    "assets/characters/morgana/skins/base/particles/morgana_base_q_mis_energyflame.scb": {
+      "glb": "meshes/morgana_base_q_mis_energyflame-6512f3.glb",
+      "runtimeSupported": true,
+      "conversion": {
+        "vertices": 2520,
+        "triangles": 840,
+        "originalVersion": [
+          3,
+          2
+        ],
+        "bounds": {
+          "min": [
+            -30.097808837890625,
+            -90.68289184570312,
+            -30.097808837890625
+          ],
+          "max": [
+            30.097808837890625,
+            0.0005550030036829412,
+            30.097808837890625
+          ]
+        },
+        "sourceName": "c:\\lol\\depot\\lol\\__main__\\devroot\\data_soon\\characters\\morgana\\skins\\base\\particles\\morgana_base_q_mis_energyflame.mesh.dae",
+        "hasVertexColors": true,
+        "note": "Original positions/UVs/colors and triangle geometry, generated flat normals. Use the emitter texture/material and scale. No coordinate recentering."
+      },
+      "bytes": 121984,
+      "sourceWad": "Champions\\Morgana.wad.client",
+      "sourceSha256": "3d67b24826b3cbba7ad904424363ed8bee104a2c839a0aed28c1afdc8d43116c"
+    },
+    "assets/characters/morgana/skins/base/particles/morgana_base_q_mis.scb": {
+      "glb": "meshes/morgana_base_q_mis-d24f76.glb",
+      "runtimeSupported": true,
+      "conversion": {
+        "vertices": 1188,
+        "triangles": 396,
+        "originalVersion": [
+          3,
+          2
+        ],
+        "bounds": {
+          "min": [
+            -11.889730453491211,
+            -3.7821383476257324,
+            -15.830791473388672
+          ],
+          "max": [
+            11.651067733764648,
+            3.7821176052093506,
+            18.02484130859375
+          ]
+        },
+        "sourceName": "",
+        "hasVertexColors": false,
+        "note": "Original positions/UVs/colors and triangle geometry, generated flat normals. Use the emitter texture/material and scale. No coordinate recentering."
+      },
+      "bytes": 58040,
+      "sourceWad": "Champions\\Morgana.wad.client",
+      "sourceSha256": "357dbea7fe58a99e7ee3c35446c2a248b39704d0fd2ae8b72f4afd10794149f8"
+    },
+    "assets/characters/morgana/skins/base/particles/morgana_base_q_groundring.scb": {
+      "glb": "meshes/morgana_base_q_groundring-344765.glb",
+      "runtimeSupported": true,
+      "conversion": {
+        "vertices": 300,
+        "triangles": 100,
+        "originalVersion": [
+          3,
+          2
+        ],
+        "bounds": {
+          "min": [
+            -128.06695556640625,
+            0.0,
+            -127.81421661376953
+          ],
+          "max": [
+            128.06695556640625,
+            0.0,
+            127.8143310546875
+          ]
+        },
+        "sourceName": "",
+        "hasVertexColors": false,
+        "note": "Original positions/UVs/colors and triangle geometry, generated flat normals. Use the emitter texture/material and scale. No coordinate recentering."
+      },
+      "bytes": 15376,
+      "sourceWad": "Champions\\Morgana.wad.client",
+      "sourceSha256": "094e97540598923abcdc128cb8805988e177bc273b67555bd52ae7669c9d34a6"
+    },
+    "assets/characters/morgana/skins/base/particles/morgana_base_q_mis_energydisc.scb": {
+      "glb": "meshes/morgana_base_q_mis_energydisc-fd4c2a.glb",
+      "runtimeSupported": true,
+      "conversion": {
+        "vertices": 2400,
+        "triangles": 800,
+        "originalVersion": [
+          3,
+          2
+        ],
+        "bounds": {
+          "min": [
+            -49.932891845703125,
+            0.0,
+            -49.932899475097656
+          ],
+          "max": [
+            49.932891845703125,
+            0.0,
+            49.932899475097656
+          ]
+        },
+        "sourceName": "c:\\lol\\depot\\lol\\__main__\\devroot\\data_soon\\characters\\morgana\\skins\\base\\particles\\morgana_base_q_mis_energydisc.mesh.dae",
+        "hasVertexColors": true,
+        "note": "Original positions/UVs/colors and triangle geometry, generated flat normals. Use the emitter texture/material and scale. No coordinate recentering."
+      },
+      "bytes": 116188,
+      "sourceWad": "Champions\\Morgana.wad.client",
+      "sourceSha256": "676f24a52ad89baf25ccea1a7d452445b353c708519e4dfed030bd4319f4e8a6"
+    },
+    "assets/characters/ashe/skins/base/particles/ashe_base_ba_windtunnelmesh02.scb": {
+      "glb": "meshes/ashe_base_ba_windtunnelmesh02-696f57.glb",
+      "runtimeSupported": true,
+      "conversion": {
+        "vertices": 300,
+        "triangles": 100,
+        "originalVersion": [
+          3,
+          2
+        ],
+        "bounds": {
+          "min": [
+            -22.516801834106445,
+            -22.520368576049805,
+            -62.646602630615234
+          ],
+          "max": [
+            22.516807556152344,
+            22.520360946655273,
+            62.646602630615234
+          ]
+        },
+        "sourceName": "",
+        "hasVertexColors": false,
+        "note": "Original positions/UVs/colors and triangle geometry, generated flat normals. Use the emitter texture/material and scale. No coordinate recentering."
+      },
+      "bytes": 15408,
+      "sourceWad": "Champions\\Ashe.wad.client",
+      "sourceSha256": "fbc5ded02d81c926f30351c6bdccd7f9e35eaea25248e0cd527fa1a1e76cc7b4"
+    },
+    "assets/characters/ashe/skins/base/particles/ashe_base_r_arrow.scb": {
+      "glb": "meshes/ashe_base_r_arrow-1508cb.glb",
+      "runtimeSupported": true,
+      "conversion": {
+        "vertices": 732,
+        "triangles": 244,
+        "originalVersion": [
+          3,
+          2
+        ],
+        "bounds": {
+          "min": [
+            -10.917459487915039,
+            -2.9091808795928955,
+            -45.16849136352539
+          ],
+          "max": [
+            10.917459487915039,
+            0.9697253108024597,
+            45.237762451171875
+          ]
+        },
+        "sourceName": "",
+        "hasVertexColors": true,
+        "note": "Original positions/UVs/colors and triangle geometry, generated flat normals. Use the emitter texture/material and scale. No coordinate recentering."
+      },
+      "bytes": 36148,
+      "sourceWad": "Champions\\Ashe.wad.client",
+      "sourceSha256": "006f28f358a1f275fd5eed73a01f8fff1df7e984a7af9ed6cf3f53d8568e34a1"
+    }
+  },
+  "missing": [],
+  "errors": [],
+  "assetBytes": 2106576,
+  "systemCount": 11,
+  "emitterCount": 129
+}
