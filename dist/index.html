@@ -13,7 +13,7 @@
     />
     <title>Rift Reflex — League Dodge Trainer</title>
     <link rel="icon" href="assets/rr-logo.svg" />
-    <link rel="stylesheet" href="style.css" /><link rel="stylesheet" href="reflex.css" /><link rel="stylesheet" href="home.css" /><link rel="stylesheet" href="responsive.css" />
+    <link rel="stylesheet" href="style.css" /><link rel="stylesheet" href="reflex.css" /><link rel="stylesheet" href="home.css" /><link rel="stylesheet" href="responsive.css" /><link rel="stylesheet" href="champion-difficulty.css" />
   </head>
   <body>
     <canvas id="game" tabindex="0" aria-label="3D game world"></canvas>
@@ -46,6 +46,7 @@
         <section class="panel champion-panel">
           <p class="eyebrow">01 / YOUR LEGEND</p>
           <h2>CHAMPION</h2>
+          <div class="champion-order"><span>DODGE DIFFICULTY</span><span>EASY <b aria-hidden="true">→</b> HARD</span></div>
           <div id="champions"></div>
         </section>
         <section class="hero-info">
@@ -55,6 +56,7 @@
           <div class="hero-card">
             <p class="eyebrow" id="heroTitle"></p>
             <h1 id="heroName">JINX</h1>
+            <div id="championDifficulty" class="champion-difficulty" aria-live="polite"></div>
             <div class="menu-spells" id="menuSpells"></div>
             <div class="build-heading">
               <span>DIFFICULTY</span><small id="buildDetail"></small>

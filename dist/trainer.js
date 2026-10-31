@@ -1,3 +1,4 @@
+import {championDifficulty,difficultyOrder,difficultyStars} from './champion-difficulty.mjs';
 import {resultRankMarkup,resultActionMarkup} from './result-rank.mjs';
 import {mountVfxReview} from './vfx-review.mjs';
 import {mountResponsive} from './responsive.mjs';
@@ -35,7 +36,7 @@ const KITS = {
   10: { slots: [0, 1, 2], text: "Q: tornado · E: champion dash · W: wall" },
 };
 const MAPS = ["Summoner’s Rift", "Howling Abyss", "Magma Bridge (custom)"];
-const ORDER = [10, 6, 7, 2, 1, 3, 9, 8, 4, 0, 5];
+const ORDER = difficultyOrder(NAMES);
 const DIFFICULTIES = ["NEWBIE", "STANDARD", "EXPERT", "MASTER"];
 const PATTERNS = [
   {
@@ -196,10 +197,12 @@ function renderMenu() {
   const c = champions[NAMES[saved.champ]];
   $("#champions").innerHTML = ORDER.map((i) => {
     const n = NAMES[i];
-    return `<button class="champion-button ${i === saved.champ ? "selected" : ""}" data-champ="${i}" aria-label="Select ${n}" aria-pressed="${i === saved.champ}">${img(champions[n].portrait)}<span><b>${n.toUpperCase()}</b><small>${KITS[i] ? "MOBILITY KIT" : "FOOTWORK ONLY"}</small></span></button>`;
+    return `<button class="champion-button ${i === saved.champ ? "selected" : ""}" data-champ="${i}" title="${n} · ${championDifficulty(n).stars}/5 — ${championDifficulty(n).label}" aria-label="Select ${n}, ${championDifficulty(n).stars} of 5 difficulty stars, ${championDifficulty(n).label}" aria-pressed="${i === saved.champ}"><span class="champion-portrait">${img(champions[n].portrait)}${difficultyStars(n)}</span><span><b>${n.toUpperCase()}</b></span></button>`;
   }).join("");
   $("#heroName").textContent = c.name.toUpperCase();
   $("#heroTitle").textContent = c.title.toUpperCase();
+  const rating=championDifficulty(NAMES[saved.champ]);
+  $("#championDifficulty").innerHTML=`<div class="dodge-rating-heading"><span>DODGE DIFFICULTY</span>${difficultyStars(NAMES[saved.champ])}<strong>${rating.label}</strong></div><p>${rating.reason}</p>`;
   $("#menuSpells").innerHTML =
     c.spells
       .map(
