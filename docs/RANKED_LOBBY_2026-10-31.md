@@ -33,3 +33,7 @@ Proof: `qa/ranked-lobby-1920.jpg`, `qa/ranked-lobby-1366.jpg`, `qa/ranked-lobby-
 ## Limits
 
 No new full winning run was manually played; completion/unlocking was checked with actual progression functions and validated full-route fixtures. Physical tablet input, sound quality, FPS and overall gameplay balance were not newly certified by this UI change. Original current-client rank art intentionally differs from the screenshot's rendered artwork. Local browser saves remain local, not server-authoritative ranks. Arena asset decoding briefly stalls UI on a cold map switch; this pre-existing loading path was not redesigned. Public hosting unchanged; this is local preview/private source work.
+
+## Sizing correction
+
+Removed the selected-rank 1.6× transform that clipped the emblem in taller windows. Rank artwork now fits its own padded box. Champion cards are capped at 96 design pixels wide with compact rows, and portrait images use contain instead of cover so faces are not cropped. Verified at the actual 1252×851 window and 1366×768, with Riven/Jinx selection and no browser errors. Proof: `qa/rank-portrait-sizing.jpg`. CSS-only change; no gameplay or save changes.

@@ -40,7 +40,7 @@
 #menu .tier-picker:hover{background:none;box-shadow:none;color:#fff4da}
 #menu .tier-picker b{color:#dec17e;font-size:calc(24 * var(--rs))}
 #menu .selected-rank{display:flex;align-items:center;gap:calc(20 * var(--rs));flex:1;min-height:0;overflow:hidden}
-#menu .selected-rank>img{width:40%;height:100%;min-height:0;object-fit:contain;transform:scale(1.6);pointer-events:none}
+#menu .selected-rank>img{width:38%;height:100%;min-height:0;flex:none;object-fit:contain;transform:none;padding:calc(4 * var(--rs));pointer-events:none}
 #menu .selected-rank>div{position:relative;flex:1;min-width:0;padding-right:calc(12 * var(--rs));z-index:1}
 #menu .selected-rank h3{font:700 calc(58 * var(--rs))/1.1 Beaufort,serif;color:#fcf3df;text-transform:uppercase;margin:0 0 calc(6 * var(--rs));letter-spacing:calc(1.1 * var(--rs))}
 #menu .selected-rank p{font:400 calc(22 * var(--rs))/1.35 Spiegel,sans-serif;color:#bbd1e2;margin:0}
@@ -93,11 +93,11 @@
 #menu .menu-summoners{margin-top:calc(20 * var(--rs));gap:calc(36 * var(--rs));pointer-events:auto}#menu .menu-summoners img{width:calc(40 * var(--rs));height:calc(40 * var(--rs))}#menu .menu-summoners b,#menu .menu-summoners kbd{font-size:calc(15 * var(--rs))}
 #menu .champion-panel{position:absolute!important;inset:auto 0 0 50.5%!important;width:auto;height:29%!important;padding:calc(16 * var(--rs)) calc(65 * var(--rs))!important;border:1px solid #997b46!important;border-radius:0;background:linear-gradient(120deg,#031621d9,#021019ef)!important;clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 12px,100% calc(100% - 12px),calc(100% - 12px) 100%,12px 100%,0 calc(100% - 12px),0 12px);overflow:visible!important}
 #menu .champion-order{display:none}
-#menu #champions{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));grid-auto-flow:row;gap:calc(10 * var(--rs)) calc(18 * var(--rs))!important;height:100%!important;padding:0!important;overflow:visible!important}
-#menu .champion-button{position:relative;display:flex!important;flex-direction:column;align-items:stretch!important;justify-content:flex-start;min-width:0!important;min-height:0!important;height:100%!important;width:100%;padding:0!important;gap:0!important;border:1px solid #274047!important;border-radius:3px;background:#05141cb0!important;flex:none!important;overflow:visible}
+#menu #champions{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,calc(100 * var(--rs)));grid-auto-flow:row;justify-items:center;align-content:center;gap:calc(10 * var(--rs)) calc(18 * var(--rs))!important;height:100%!important;padding:0!important;overflow:visible!important}
+#menu .champion-button{position:relative;display:flex!important;flex-direction:column;align-items:stretch!important;justify-content:flex-start;min-width:0!important;min-height:0!important;height:100%!important;width:min(100%,calc(96 * var(--rs)));padding:0!important;gap:0!important;border:1px solid #274047!important;border-radius:3px;background:#05141cb0!important;flex:none!important;overflow:visible}
 #menu .champion-button[hidden]{display:none!important}
 #menu .champion-portrait{width:100%;height:calc(100% - 25 * var(--rs));min-height:0;flex:1;overflow:hidden;border:1px solid #a78345;border-radius:3px}
-#menu .champion-button img{display:block;width:100%!important;height:100%!important;object-fit:cover;object-position:50% 34%;border:0!important;transform:none}
+#menu .champion-button img{display:block;width:100%!important;height:100%!important;object-fit:contain;object-position:center;border:0!important;transform:none}
 #menu .champion-button>.champion-portrait>.difficulty-stars{display:none}
 #menu .champion-button>span:last-child{flex:none;line-height:calc(23 * var(--rs));text-align:center;white-space:nowrap}
 #menu .champion-button b{font:600 calc(15 * var(--rs))/1 Beaufort,serif!important;letter-spacing:.3px!important;color:#ece9d9}
