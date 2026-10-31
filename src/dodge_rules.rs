@@ -6,6 +6,12 @@ pub fn approaching(player:[f32;2], shot:[f32;2], direction:[f32;2], radius:f32)-
     (player[0]-shot[0])*direction[0]+(player[1]-shot[1])*direction[1]>=-radius-1.
 }
 pub fn travel_is_timed(tier:usize)->bool {tier>0}
+pub fn fatal_skillshot(spell:usize,blocked:bool)->bool {spell==6&&!blocked}
+pub fn hit_failure(fatal:bool,hits:u32,limit:u32)->Option<String> {
+    if fatal {Some("Ashe R hit — instant failure".into())}
+    else if hits>limit {Some(format!("Exceeded the {limit} hit allowance"))}
+    else {None}
+}
 pub fn swept_hit(
     player_from: [f32; 2],
     player_to: [f32; 2],
@@ -49,6 +55,15 @@ mod tests {
     #[test]
     fn beginner_travel_is_not_a_hidden_failure_timer() {
         assert!(!travel_is_timed(0));assert!(travel_is_timed(1));
+    }
+    #[test]
+    fn ashe_hit_fails_with_hits_to_spare_but_wind_wall_is_safe() {
+        assert!(swept_hit([0.,0.],[0.,0.],[-2.,0.],[2.,0.],1.75));
+        assert_eq!(hit_failure(fatal_skillshot(6,false),1,8).as_deref(),Some("Ashe R hit — instant failure"));
+        assert!(hit_failure(fatal_skillshot(6,true),0,8).is_none());
+        assert!(hit_failure(fatal_skillshot(5,false),1,8).is_none());
+        assert!(hit_failure(false,8,8).is_none());
+        assert!(hit_failure(false,9,8).is_some());
     }
     #[test]
     fn fast_shot_crosses_player_between_frames() {

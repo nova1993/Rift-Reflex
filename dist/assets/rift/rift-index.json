@@ -172,10 +172,11 @@
           11564.9697265625
         ]
       },
-      "bytes": 4873248,
+      "bytes": 4872744,
       "meshes": 26,
       "triangles": 59237,
-      "sharedTextures": 21
+      "sharedTextures": 21,
+      "visibleMeshes": 17
     },
     {
       "file": "rift-chunk-07.glb",
@@ -247,10 +248,11 @@
           8700.2490234375
         ]
       },
-      "bytes": 4586776,
+      "bytes": 4586508,
       "meshes": 18,
       "triangles": 53362,
-      "sharedTextures": 12
+      "sharedTextures": 12,
+      "visibleMeshes": 17
     },
     {
       "file": "rift-chunk-10.glb",
@@ -440,7 +442,7 @@
         94.748
       ],
       "nearest": 94.748,
-      "error": 0.0
+      "error": 0
     },
     "midLane": {
       "expected": 43.791,
@@ -448,7 +450,7 @@
         43.791
       ],
       "nearest": 43.791,
-      "error": 0.0
+      "error": 0
     },
     "redBase": {
       "expected": 90.43,
@@ -456,7 +458,7 @@
         90.43
       ],
       "nearest": 90.43,
-      "error": 0.0
+      "error": 0
     }
   },
   "totalMeshes": 198,
@@ -472,5 +474,6 @@
     ],
     "axes": "Original X,Z; image vertical direction is inverted Z."
   },
-  "structures": "structures.json"
+  "structures": "structures.json",
+  "pitVariantSelection": "Original base Baron and Dragon terrain only. Tunnel, Walled, Upgraded Baron and Ocean Dragon variants are excluded from the default scene; their source binary data is retained."
 }

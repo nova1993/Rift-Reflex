@@ -7,6 +7,8 @@ mod view_rules;
 mod control_rules;
 #[path="../../src/dodge_rules.rs"]
 mod dodge_rules;
+#[path="../../src/challenge_rules.rs"]
+mod challenge_rules;
 
 #[cfg(test)]
 mod tests {
@@ -14,6 +16,24 @@ mod tests {
     use bevy::prelude::*;
     fn nav()->navigation::Navigation {
         serde_json::from_str(include_str!("../../dist/assets/rift/navigation.json")).unwrap()
+    }
+    #[test]
+    fn whole_level_walks_mid_baron_dragon_without_teleporting() {
+        let nav=nav();let mut position=Vec3::new(0.239,0.533,0.078);nav.snap(&mut position);
+        for stage in 0..3 {
+            let point=challenge_rules::objective(stage,0);let mut goal=Vec3::new(point[0],0.,point[1]);nav.snap(&mut goal);
+            let route=nav.path(position,goal);assert!(!route.is_empty(),"route to {}",challenge_rules::location(stage,0));
+            for waypoint in route {
+                let mut ticks=0;
+                while (position-waypoint).with_y(0.).length()>0.04 {
+                    let next=dodge_rules::step_toward([position.x,position.z],[waypoint.x,waypoint.z],3.4/60.);
+                    position=nav.slide(position,Vec3::new(next[0],position.y,next[1]));ticks+=1;
+                    assert!(ticks<3600,"stalled on route to {}",challenge_rules::location(stage,0));
+                }
+            }
+            assert!((position-goal).with_y(0.).length()<0.05);
+            assert_eq!(challenge_rules::final_location(stage+1),stage==2,"only Dragon ends the whole level");
+        }
     }
     fn camera()->Quat {
         let position=Vec3::new(view_rules::YAW.sin()*8.,14.,view_rules::YAW.cos()*8.);

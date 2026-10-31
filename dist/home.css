@@ -12,6 +12,7 @@
 #objectiveMove[hidden]{display:none}.objective-alert.urgent{border-color:#df805f}
 #menu .model-status{font:500 13px Spiegel,Arial,sans-serif!important;letter-spacing:.02em;opacity:1;color:#cae7ea;padding:9px 14px;background:#061923d9;border-left:2px solid #79bdc4;top:12px;left:12px;transform:none}
 #menu .model-status[hidden]{display:none!important}
+.route-stop{display:flex;align-items:center;gap:7px;font:600 12px Spiegel,Arial,sans-serif;color:#d8e0df;padding:10px 2px}.route-stop i{display:grid;place-items:center;font-style:normal;color:#c8aa6e;border:1px solid #c8aa6e55;width:20px;height:20px;border-radius:50%}.route-stop b{margin-left:auto;color:#64868c;font-size:20px}.pass-rules .lethal-rule{color:#eab48b;font-size:12px}
 @font-face{font-family:Beaufort;src:url('assets/fonts/beaufortforlol-regular.otf') format('opentype');font-weight:400;font-display:swap}
 @font-face{font-family:Beaufort;src:url('assets/fonts/beaufortforlol-medium.otf') format('opentype');font-weight:500;font-display:swap}
 @font-face{font-family:Spiegel;src:url('assets/fonts/spiegel-semibold.otf') format('opentype');font-weight:600;font-display:swap}

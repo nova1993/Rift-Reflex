@@ -7,6 +7,15 @@ pub const CONCURRENT: [usize;11] = [1,1,2,2,2,3,3,3,4,4,4];
 pub fn tier(v:usize)->usize {v.min(10)}
 pub fn allowed(mode:&str, selected:usize, earned:usize)->bool {mode=="testing" || selected<=earned.min(10)}
 pub fn minimum_threats(tier:usize)->u32 {8 + (tier.min(10)/2) as u32}
+pub fn location(stage:usize,arena:usize)->&'static str {
+ if arena==0{["Mid lane","Baron pit","Dragon pit"][stage.min(2)]}
+ else{["Bridge entry","Mid bridge","Far bridge"][stage.min(2)]}
+}
+pub fn objective(stage:usize,arena:usize)->[f32;2] {
+ if arena!=0{let offset=6.+stage.min(2) as f32*5.;return [-19.715886+offset,-19.56009+offset];}
+ [[6.239,-2.922],[-24.93,29.71],[23.376738,-31.022388]][stage.min(2)]
+}
+pub fn final_location(completed:usize)->bool {completed>=3}
 pub fn pass(t:usize,hits:u32,avoided:u32,objective:bool,completed:bool)->bool {
  let t=tier(t);let total=hits+avoided;
  objective&&completed&&hits<=HITS[t]&&total>=minimum_threats(t)&&avoided*100>=RATES[t]*total

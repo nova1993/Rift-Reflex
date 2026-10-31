@@ -2,6 +2,7 @@ SUMMONER'S RIFT - ORIGINAL INSTALLED ASSET EXPORT
 
 Source: C:/Riot Games/League of Legends/Game/DATA/FINAL/Maps/Shipping/Map11.wad.client
 Geometry: data/maps/mapgeometry/map11/base_srx.mapgeo
+Pit scene correction: normal Baron and Dragon variants selected explicitly. Tunnel, Walled and Upgraded Baron meshes plus the Ocean Dragon floor shared the base visibility layer and were previously stacked. Their nodes are excluded from the active scene while their original binary geometry/textures remain in the GLBs. See pit-variant-selection.json and tools/extraction/model-conversion/select-base-pits.mjs.
 Materials: data/maps/mapgeometry/map11/base_srx.materials.bin
 Navigation: assets/maps/navgrid/map11/aipath_srx_3.aimesh_ngrid
 Minimap: top-down software projection of the exported original terrain, UVs, vertex colors and diffuse textures; see projection bounds in rift-index.json.

@@ -18,6 +18,12 @@ for(const [logical,entry] of Object.entries(packs)){
   if(!logical.endsWith('.glb'))continue;
   glbs++;assert.equal(b.toString('ascii',0,4),'glTF',logical);assert.equal(b.readUInt32LE(8),b.length,logical);
   const j=JSON.parse(b.subarray(20,20+b.readUInt32LE(12)).toString());
+  if(logical==='assets/rift/rift-chunk-06.glb'||logical==='assets/rift/rift-chunk-09.glb'){
+    const active=j.scenes[j.scene||0].nodes.flatMap(i=>j.meshes[j.nodes[i].mesh]?.primitives.map(p=>j.materials[p.material]?.name)||[]);
+    assert(active.every(n=>!/Baron_(Tunnel|Walled|Upgraded)_|DragonPit_Ocean_/i.test(n)),'Mutually exclusive pit variants must not cover the base entrance');
+    assert(active.some(n=>/Ground_B2_BaronPit_A_MAT|Ground_D4_DragonPit_A_MAT/.test(n)),'Original base pit floor remains active');
+    if(logical.endsWith('06.glb'))assert(active.some(n=>/Chaos_Baron_A_MAT/.test(n))&&active.some(n=>/Chaos_Baron_B_MAT/.test(n)),'Base pit wall geometry retained');
+  }
   if(logical==='assets/models/Morgana.glb'){
     const bin=b.subarray(28+b.readUInt32LE(12));
     for(const mesh of j.meshes)for(const p of mesh.primitives){

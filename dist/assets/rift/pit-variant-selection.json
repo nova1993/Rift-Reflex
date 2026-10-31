@@ -1,0 +1,75 @@
+{
+  "selection": "base",
+  "excluded": [
+    {
+      "file": "rift-chunk-06.glb",
+      "node": "MapGeo_Instance_8",
+      "materials": [
+        "Maps/KitPieces/SRS/Base/Materials/Default/Ground_B2_Baron_Tunnel_A_MAT"
+      ]
+    },
+    {
+      "file": "rift-chunk-06.glb",
+      "node": "MapGeo_Instance_117",
+      "materials": [
+        "Maps/KitPieces/SRS/Base/Materials/Default/Ground_B2_Baron_Walled_A_MAT"
+      ]
+    },
+    {
+      "file": "rift-chunk-06.glb",
+      "node": "MapGeo_Instance_129",
+      "materials": [
+        "Maps/KitPieces/SRS/Base/Materials/Default/Ground_B2_Baron_Upgraded_A_MAT"
+      ]
+    },
+    {
+      "file": "rift-chunk-06.glb",
+      "node": "MapGeo_Instance_235",
+      "materials": [
+        "Maps/KitPieces/SRS/Base/Materials/Default/Chaos_Baron_Tunnel_A_MAT"
+      ]
+    },
+    {
+      "file": "rift-chunk-06.glb",
+      "node": "MapGeo_Instance_237",
+      "materials": [
+        "Maps/KitPieces/SRS/Base/Materials/Default/Chaos_Baron_Upgraded_A_MAT"
+      ]
+    },
+    {
+      "file": "rift-chunk-06.glb",
+      "node": "MapGeo_Instance_244",
+      "materials": [
+        "Maps/KitPieces/SRS/Base/Materials/Default/Chaos_Baron_Walled_A_MAT"
+      ]
+    },
+    {
+      "file": "rift-chunk-06.glb",
+      "node": "MapGeo_Instance_261",
+      "materials": [
+        "Maps/KitPieces/SRS/Base/Materials/Default/Chaos_Baron_Upgraded_B_MAT"
+      ]
+    },
+    {
+      "file": "rift-chunk-06.glb",
+      "node": "MapGeo_Instance_262",
+      "materials": [
+        "Maps/KitPieces/SRS/Base/Materials/Default/Chaos_Baron_Walled_B_MAT"
+      ]
+    },
+    {
+      "file": "rift-chunk-06.glb",
+      "node": "MapGeo_Instance_274",
+      "materials": [
+        "Maps/KitPieces/SRS/Base/Materials/Default/Chaos_Baron_Tunnel_B_MAT"
+      ]
+    },
+    {
+      "file": "rift-chunk-09.glb",
+      "node": "MapGeo_Instance_141",
+      "materials": [
+        "Maps/KitPieces/SRS/Base/Materials/Default/Ground_D4_DragonPit_Ocean_A_MAT"
+      ]
+    }
+  ]
+}

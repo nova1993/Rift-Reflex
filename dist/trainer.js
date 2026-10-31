@@ -28,7 +28,7 @@ const KITS = {
   7: { slots: [3], text: "R: three Spirit Rush dashes" },
   8: { slots: [1, 3], text: "W: cougar Pounce · R: transform" },
   9: { slots: [1, 2], text: "E: dash + chain · W: target dash" },
-  10: { slots: [0, 1, 2], text: "Q: tornado · E: minion dash · W: wall" },
+  10: { slots: [0, 1, 2], text: "Q: tornado · E: champion dash · W: wall" },
 };
 const MAPS = ["Summoner’s Rift", "Howling Abyss", "Magma Bridge (custom)"];
 const ORDER = [10, 6, 9, 2, 7, 8, 1, 3, 4, 0, 5];
@@ -234,7 +234,7 @@ function renderMenu() {
       `<button class="location ${i === saved.pattern ? "selected" : ""}" style="--zone:#49b5bf" data-pattern="${i}" aria-pressed="${i === saved.pattern}"><span class="zone-symbol">${p.icon}</span><span><b>${p.name}</b><small>${p.sub}</small></span></button>`,
   ).join("");
   $("#zoneIntel").innerHTML =
-    `<div class="intel"><b>THE DRILL</b><p>${PATTERNS[saved.pattern].text}</p><b>${esc(MAPS[saved.arena])}</b><p>Stages become harder every 10 seconds. Five hits end the round. ${saved.champ === 10 ? "Build Q on minions, chain E through fresh targets, block missiles with W." : "Aim your mobility spells with the cursor."}</p></div>`;
+    `<div class="intel"><b>THE DRILL</b><p>${PATTERNS[saved.pattern].text}</p><b>${esc(MAPS[saved.arena])}</b><p>Stages become harder every 10 seconds. Five hits end the round. ${saved.champ === 10 ? "Build Q on enemy champions, chain E through fresh targets, block missiles with W." : "Aim your mobility spells with the cursor."}</p></div>`;
   $("#startBtn").innerHTML = "START TRAINING <span>→</span>";
   $("#startBtn").disabled = !ready || !state?.trainingReady;
   $("#duration").value = String(saved.duration);
@@ -297,14 +297,14 @@ function updateHUD() {
   if (!d) return;
   $("#kills").textContent = d.score;
   $("#timer").textContent = d.phase===0&&d.tier===0?'GET READY':time(Math.max(0,d.remaining));
-  $("#hpText").textContent = `${d.hits} / ${d.hitLimit} HITS · FAIL ON ${d.hitLimit+1}`;
-  $("#hpFill").style.width = `${Math.max(0,100-d.hits/d.hitLimit*100)}%`;
+  $("#hpText").textContent = d.fatalHit?'ASHE R · INSTANT FAILURE':`${d.hits} / ${d.hitLimit} HITS · FAIL ON ${d.hitLimit+1}`;
+  $("#hpFill").style.width = `${d.fatalHit?0:Math.max(0,100-d.hits/d.hitLimit*100)}%`;
   $("#manaText").textContent = `${accuracy(d)}% DODGE RATE`;
   $("#manaFill").style.width = accuracy(d) + "%";
   $("#xpFill").style.width =
     Math.min(100, (state.time / state.duration) * 100) + "%";
   $("#bossCountdown").textContent =
-    (d.runMode==="practice" ? "ASSISTED PRACTICE" : d.tierName.toUpperCase()+" · STAGE "+(d.challengeStage+1)+" / 3") + (d.guides?" · GUIDES ON":"");
+    (d.runMode==="practice" ? "ASSISTED PRACTICE" : d.tierName.toUpperCase()+" · LOCATION "+(d.challengeStage+1)+" / 3") + (d.guides?" · GUIDES ON":"");
   $("#champStats").innerHTML =
     `<span>MOVE SPEED <b>${Math.round(state.stats.speed * 100)}</b></span><span>DODGED <b>${d.dodged}</b></span><span>STREAK <b>${d.streak}</b></span><span>BEST <b>${d.best}</b></span>`;
   $("#questTracker").innerHTML =
@@ -462,10 +462,10 @@ function showPause() {
 }
 function showResult() {
   const d = state.drill;
-  const preset=d.runMode==='practice'?`${PATTERNS[d.pattern].name} · ${DIFFICULTIES[d.difficulty]}`:`${d.tierName} · ${['Technique','Crossfire','Pit finale'][d.challengeStage]}`;
+  const preset=d.runMode==='practice'?`${PATTERNS[d.pattern].name} · ${DIFFICULTIES[d.difficulty]}`:`${d.tierName} · ${d.completedLocations}/3 locations cleared`;
   modal(
     "result",
-    state.mode === "win" ? "STAGE COMPLETE" : "STAGE NOT PASSED",
+    state.mode === "win" ? "LEVEL COMPLETE" : "STAGE NOT PASSED",
     `<p class="dialog-intro">${NAMES[state.champ]} · ${esc(preset)} · ${time(d.encounterTime)}</p><div class="score-grid"><div><b>${d.score}</b><span>SCORE</span></div><div><b>${accuracy(d)}%</b><span>DODGE RATE</span></div><div><b>${d.best}</b><span>BEST STREAK</span></div><div><b>${d.hits}</b><span>HITS TAKEN</span></div></div><p class="dialog-intro">${d.dodged} qualified threats avoided · ${d.flashUses} Flashes used</p><p>${esc(d.reason || (d.hits>0?"Review your path before the hit. Try a shorter sidestep across the projectile direction.":"Keep using short clicks and vary your escape route."))}</p><div class="dialog-actions"><button class="primary" data-action="retry">TRY AGAIN</button><button data-action="menu">CHANGE DRILL</button></div>`,
   );
 }
@@ -554,7 +554,7 @@ $("#creditsBtn").onclick = () =>
   modal(
     "credits",
     "A LEAGUE FAN TRAINER",
-    '<p class="dialog-intro">An unofficial, noncommercial browser prototype. League of Legends, champion models, animations, fonts, map and spell assets belong to Riot Games. Not affiliated with or endorsed by Riot Games.</p><p class="dialog-intro">Original assets with an adapted training simulation: speeds, hitboxes and cooldowns are not a substitute for the live League client. Eleven player models, with mobility kits for Vi, Caitlyn, Riven, Ahri, Nidalee, Sylas, Ekko and Yasuo. Yasuo Q/E/W include target dummies. Non-mobility combat spells are not enabled. Seven incoming spell variants from six enemy champions. Some script-only dash timings are approximations.</p>',
+    '<p class="dialog-intro">An unofficial, noncommercial browser prototype. League of Legends, champion models, animations, fonts, map and spell assets belong to Riot Games. Not affiliated with or endorsed by Riot Games.</p><p class="dialog-intro">Original assets with an adapted training simulation: speeds, hitboxes and cooldowns are not a substitute for the live League client. Eleven player models, with mobility kits for Vi, Caitlyn, Riven, Ahri, Nidalee, Sylas, Ekko and Yasuo. Yasuo Q/E and targeted mobility use enemy champions; no minions are spawned. Non-mobility combat spells are not enabled. Seven incoming spell variants from six enemy champions. Some script-only dash timings are approximations.</p>',
   );
 $("#fullscreenBtn").onclick = () =>
   document.fullscreenElement

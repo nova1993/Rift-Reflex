@@ -13,4 +13,13 @@ assert.throws(()=>importProfile(exportProfile(test),'release-preview'));
 assert.throws(()=>importProfile('{broken','testing'));assert.equal(cleanProfile({avatar:'javascript:alert(1)'},'testing').avatar,'');
 assert.equal(importProfile(exportProfile(p),'release-preview').rank,1);
 assert.equal(cleanProfile({name:'  Example  ',settings:{edgeSpeed:Infinity}},'testing').name,'Example');
+const route=result(2,{id:'full-route',preset:'level6-route-v1',completedLocations:3});
+const earned=applyResult(cleanProfile({},'release-preview'),route);
+assert.equal(earned.rank,1,'one complete route earns the next tier');
+assert.equal(earned.completed[0],7);
+for(const extra of [{completedLocations:0},{completedLocations:1},{completedLocations:2},{fatalHit:true},{passed:false},{seconds:59}]){
+ assert.equal(applyResult(cleanProfile({},'release-preview'),{...route,...extra}).rank,0,'partial or fatal route cannot promote');
+}
+assert.equal(applyResult(cleanProfile({},'testing'),{...route,profile:'testing'}).rank,0);
+assert.equal(importProfile(exportProfile(earned),'release-preview').records[0].completedLocations,3);
 console.log('Progression: boundaries, isolated testing, promotion, duplicates, import and validation pass');

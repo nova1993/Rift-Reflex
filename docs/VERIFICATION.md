@@ -1,5 +1,19 @@
 # Verification — 31 October 2026
 
+## Combined route, pit variants and lethal Ashe R
+
+- Challenge tiers now run Mid lane → Baron pit → Dragon pit as one level. The existing total combat duration is divided equally among the locations (Beginner: 20 seconds each), with normal walking between encounters. Hits, score and ability cooldowns carry across locations; only the completed route can produce a passing result. ARAM keeps equivalent entry/mid/far checkpoints.
+- User-requested trainer rule: an unblocked Ashe R hit immediately fails the run, even with hits remaining or if the final timer expires on that tick. It records one actual hit, not an inflated hit allowance. Wind Wall-blocked arrows remain safe. The home screen warns about the rule; fatal hits cannot award progression.
+- Original terrain contained mutually exclusive Baron normal, Tunnel, Walled and Upgraded variants simultaneously, plus the Ocean Dragon floor. The scene now selects the normal pit variants. Ten alternative nodes are excluded from the default scene; original mesh/texture binary data is retained. Repair script: tools/extraction/model-conversion/select-base-pits.mjs. Runtime report: assets/rift/pit-variant-selection.json.
+- Twenty-three native tests pass, including simulated movement through all three real navigation routes, pit caster placement, collision, fatal-hit/block handling and control duration. Asset checks verify variant exclusion and base-floor/wall retention. Progression checks reject incomplete/fatal routes and preserve existing save history.
+- Browser: the first 20-second encounter continued into Baron travel without a result screen, carrying four hits. Vi entered the visibly open Baron pit and enemy casts ran. An Ashe R hit then failed the run with seven hits against an eight-hit allowance. Screenshots: qa/open-baron-route.png and qa/ashe-instant-failure.png. A successful full three-location browser run/promotion has not been verified.
+
+## Minions removed
+
+- Removed the eight spawned minion targets and their training-only model load. Targeted mobility now references the encounter's enemy champions: Yasuo E and Q, Sylas W/E2, and Ekko E2. Target positions follow caster movement; Yasuo's per-target lock persists. Training cleanup clears references while encounter cleanup owns champion despawning.
+- Browser: Yasuo Precision practice displayed two original Jinx casters and no minions. Out-of-range E requests correctly retained the cooldown and showed an enemy-champion targeting message. A successful targeted dash was not captured during this check; all mobility kits/levels are not certified. Updated menu screenshot: qa/yasuo-champion-target-menu.png.
+- Final WASM release, Node syntax, 23 native tests, progression/save checks and packed-asset validation pass. Runtime payload: approximately 253.44 MiB / 1,685 files. No public deployment performed.
+
 ## Beginner arrival and champion loading follow-up
 
 - The former dragon portrait was incorrectly shown during all three stages. Replaced it with compact stage-specific lane, river, dragon and Baron symbols, location names and distance to the actual objective. Move to marker uses the normal terrain pathfinder and temporarily follows the player; it does not teleport or start the encounter remotely.

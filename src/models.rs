@@ -60,7 +60,6 @@ fn update_models(w: &mut World) {
     let mut bank = w.remove_resource::<ModelBank>().unwrap();
     let g=w.resource::<Game>();
     let mut needed=vec![training::visual(g),0,3,4,17,18,19];
-    if [2,9,10].contains(&g.player){needed.push(9);}
     if g.player==8{needed.extend([13,15]);}
     if g.expedition{needed.extend(0..names.len());}
     let server=w.resource::<AssetServer>();
@@ -98,9 +97,6 @@ fn update_models(w: &mut World) {
             attach_model(w, hero.root, model, scale);
             g.visual_champ = visual;
         }
-    }
-    for d in &g.mobility.dummies {
-        if w.get::<OriginalModel>(d.entity).is_none(){if let Some(m)=bank.loaded[9].clone(){attach_model(w,d.entity,m,0.012);}}
     }
     for e in &g.enemies {
         if w.get::<OriginalModel>(e.model.root).is_some() {
