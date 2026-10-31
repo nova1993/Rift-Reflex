@@ -1,0 +1,1 @@
+export const frameMarkup=['tl','tr','br','bl'].map(c=>'<svg class="ornament '+c+'" viewBox="0 0 28 28" aria-hidden="true"><path d="M2 28V16Q2 2 16 2H28 M7 28V18Q7 7 18 7H28 M2 20Q20 20 20 2 M13 2L10 10 2 13"/></svg>').join('')+'<span class="frame-gem" aria-hidden="true"></span>';

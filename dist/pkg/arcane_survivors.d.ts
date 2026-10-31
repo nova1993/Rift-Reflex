@@ -6,12 +6,12 @@ export type InitInput = RequestInfo | URL | Response | BufferSource | WebAssembl
 export interface InitOutput {
     readonly memory: WebAssembly.Memory;
     readonly main: (a: number, b: number) => number;
-    readonly __wasm_bindgen_func_elem_128212: (a: number, b: number) => void;
-    readonly __wasm_bindgen_func_elem_4178: (a: number, b: number) => void;
-    readonly __wasm_bindgen_func_elem_4538: (a: number, b: number, c: number, d: number) => void;
-    readonly __wasm_bindgen_func_elem_128217: (a: number, b: number, c: number) => void;
-    readonly __wasm_bindgen_func_elem_4537: (a: number, b: number, c: number) => void;
-    readonly __wasm_bindgen_func_elem_4536: (a: number, b: number) => void;
+    readonly __wasm_bindgen_func_elem_128218: (a: number, b: number) => void;
+    readonly __wasm_bindgen_func_elem_4184: (a: number, b: number) => void;
+    readonly __wasm_bindgen_func_elem_4544: (a: number, b: number, c: number, d: number) => void;
+    readonly __wasm_bindgen_func_elem_128223: (a: number, b: number, c: number) => void;
+    readonly __wasm_bindgen_func_elem_4543: (a: number, b: number, c: number) => void;
+    readonly __wasm_bindgen_func_elem_4542: (a: number, b: number) => void;
     readonly __wbindgen_export: (a: number, b: number) => number;
     readonly __wbindgen_export2: (a: number, b: number, c: number, d: number) => number;
     readonly __wbindgen_export3: (a: number) => void;

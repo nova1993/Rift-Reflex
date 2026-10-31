@@ -6,10 +6,20 @@ pub fn approaching(player:[f32;2], shot:[f32;2], direction:[f32;2], radius:f32)-
     (player[0]-shot[0])*direction[0]+(player[1]-shot[1])*direction[1]>=-radius-1.
 }
 pub fn travel_is_timed(tier:usize)->bool {tier>0}
-pub fn fatal_skillshot(spell:usize,blocked:bool)->bool {spell==6&&!blocked}
-pub fn hit_failure(fatal:bool,hits:u32,limit:u32)->Option<String> {
-    if fatal {Some("Ashe R hit — instant failure".into())}
-    else if hits>limit {Some(format!("Exceeded the {limit} hit allowance"))}
+// A clean miss is counted when the missile passes the player, never on a
+// cancelled cast, wind-wall block, or late projectile lifetime expiry.
+#[derive(Default)]
+pub struct DodgeMilestones {pub clean:u32,pub jukes:u32,window:Vec<f32>}
+impl DodgeMilestones {
+    pub fn record(&mut self,now:f32){
+        self.clean+=1;
+        self.window.retain(|t|now-*t<=8.);
+        self.window.push(now);
+        if self.window.len()>=5 {self.jukes+=1;self.window.clear();}
+    }
+}
+pub fn hit_failure(hits:u32,limit:u32)->Option<String> {
+    if hits>limit {Some(format!("Hit limit exceeded — {hits} / {limit}"))}
     else {None}
 }
 pub fn swept_hit(
@@ -46,6 +56,15 @@ pub fn step_toward(from: [f32; 2], target: [f32; 2], distance: f32) -> [f32; 2] 
 mod tests {
     use super::*;
     #[test]
+    fn juke_windows_require_five_distinct_misses_within_eight_seconds(){
+        let mut m=DodgeMilestones::default();
+        for t in [0.,2.,4.,6.,8.] {m.record(t);}
+        assert_eq!((m.clean,m.jukes),(5,1));
+        for t in [20.,23.,26.,29.,32.] {m.record(t);}
+        assert_eq!((m.clean,m.jukes),(10,1));
+        m.record(33.);m.record(34.);assert_eq!(m.jukes,2);
+    }
+    #[test]
     fn global_shot_behind_player_does_not_block_new_casts() {
         assert!(approaching([0.,0.],[-8.,0.],[1.,0.],1.3));
         assert!(approaching([0.,0.],[1.,0.],[1.,0.],1.3));
@@ -57,13 +76,12 @@ mod tests {
         assert!(!travel_is_timed(0));assert!(travel_is_timed(1));
     }
     #[test]
-    fn ashe_hit_fails_with_hits_to_spare_but_wind_wall_is_safe() {
+    fn every_skillshot_including_ashe_uses_the_hit_allowance() {
         assert!(swept_hit([0.,0.],[0.,0.],[-2.,0.],[2.,0.],1.75));
-        assert_eq!(hit_failure(fatal_skillshot(6,false),1,8).as_deref(),Some("Ashe R hit — instant failure"));
-        assert!(hit_failure(fatal_skillshot(6,true),0,8).is_none());
-        assert!(hit_failure(fatal_skillshot(5,false),1,8).is_none());
-        assert!(hit_failure(false,8,8).is_none());
-        assert!(hit_failure(false,9,8).is_some());
+        assert!(hit_failure(1,8).is_none());
+        assert!(hit_failure(0,8).is_none());
+        assert!(hit_failure(8,8).is_none());
+        assert_eq!(hit_failure(9,8).as_deref(),Some("Hit limit exceeded — 9 / 8"));
     }
     #[test]
     fn fast_shot_crosses_player_between_frames() {

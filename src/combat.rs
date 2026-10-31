@@ -834,7 +834,7 @@ fn update_camera(w: &mut World, g: &mut Game, inp: &Input, dt: f32) {
                 if let Some(nav)=&g.nav{g.camera_focus.y=nav.height(g.camera_focus);}
             }
         }
-        let target=if g.drill.is_some(){g.camera_focus+Vec3::Y*0.6}else{g.pos+Vec3::Y*1.2};
+        let target=if g.drill.is_some(){g.camera_focus+Vec3::Y*0.6}else{g.pos+Vec3::Y*0.75};
         let pitch = if menu {
             (inp.pitch - 0.36).clamp(0.08, 1.1)
         } else {

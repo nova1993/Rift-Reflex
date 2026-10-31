@@ -1,0 +1,99 @@
+{
+  "source": "plugins/rcp-be-lol-game-data/global/default/v1/challenges.json",
+  "archive": "C:\\Riot Games\\League of Legends\\Plugins\\rcp-be-lol-game-data\\default-assets.wad",
+  "sha256": "446b8a96691be25cf11b2f03e03f2f2546862dc9b85656e319704369c67389b4",
+  "patch": "16.21",
+  "note": "Original catalogue and unmodified token PNGs from installed client. Local counters are trainer adaptations, not Riot account awards.",
+  "tokens": [
+    {
+      "file": "101202-bronze.png",
+      "source": "plugins/rcp-be-lol-game-data/global/default/assets/challenges/config/101202/tokens/bronze.png",
+      "sha256": "4673f5c3b53114884899b29e4cadc67934c067f5537f2fb01daf6bfca42437f5"
+    },
+    {
+      "file": "101202-challenger.png",
+      "source": "plugins/rcp-be-lol-game-data/global/default/assets/challenges/config/101202/tokens/challenger.png",
+      "sha256": "096677e8252b9f95db742b7d66052fb3c0e023cf5030315db7f08e206c7fc510"
+    },
+    {
+      "file": "101202-diamond.png",
+      "source": "plugins/rcp-be-lol-game-data/global/default/assets/challenges/config/101202/tokens/diamond.png",
+      "sha256": "cbd946d26c31216793e8c7838c6d982c4483606cb2e08555e2f3906c2c6ffa94"
+    },
+    {
+      "file": "101202-gold.png",
+      "source": "plugins/rcp-be-lol-game-data/global/default/assets/challenges/config/101202/tokens/gold.png",
+      "sha256": "cec46648de87088e092f2c6aa9e252e923097032e1e997cf733b060e34e3f5be"
+    },
+    {
+      "file": "101202-grandmaster.png",
+      "source": "plugins/rcp-be-lol-game-data/global/default/assets/challenges/config/101202/tokens/grandmaster.png",
+      "sha256": "5ba5411fb5bba2ef0f2e11c261fbda24aefad9db4a24593d5e68a4d5180f7ead"
+    },
+    {
+      "file": "101202-iron.png",
+      "source": "plugins/rcp-be-lol-game-data/global/default/assets/challenges/config/101202/tokens/iron.png",
+      "sha256": "25c018105735e50053a34cecbfb130dd9d9c3db12280beb6424595eb047da4cb"
+    },
+    {
+      "file": "101202-master.png",
+      "source": "plugins/rcp-be-lol-game-data/global/default/assets/challenges/config/101202/tokens/master.png",
+      "sha256": "4f5ebba9011886ac61c0aae2ae47e5823279c60289588144eec2f94b7e54a0aa"
+    },
+    {
+      "file": "101202-platinum.png",
+      "source": "plugins/rcp-be-lol-game-data/global/default/assets/challenges/config/101202/tokens/platinum.png",
+      "sha256": "d1b78a51d130b5bb51e6899261eeefa5086a85eeab4c25eae443f22d5eb39dc8"
+    },
+    {
+      "file": "101202-silver.png",
+      "source": "plugins/rcp-be-lol-game-data/global/default/assets/challenges/config/101202/tokens/silver.png",
+      "sha256": "108aaf7d793c5d7f8f79334eb141696f79247052ee68e03986d14d449c6590a9"
+    },
+    {
+      "file": "203102-bronze.png",
+      "source": "plugins/rcp-be-lol-game-data/global/default/assets/challenges/config/203102/tokens/bronze.png",
+      "sha256": "1e282ac1497dacc8106cde0dfa54f913db2afce897bc5a180504fb9ecfc7e4ee"
+    },
+    {
+      "file": "203102-challenger.png",
+      "source": "plugins/rcp-be-lol-game-data/global/default/assets/challenges/config/203102/tokens/challenger.png",
+      "sha256": "f072c8ba80b15236ab512ee77ffa81e2c06d18b9252be83ad40145e00f538045"
+    },
+    {
+      "file": "203102-diamond.png",
+      "source": "plugins/rcp-be-lol-game-data/global/default/assets/challenges/config/203102/tokens/diamond.png",
+      "sha256": "3ee4f897727647e45e27adf48ed7b7533470731fc676a60fd9ead35ccbaf349b"
+    },
+    {
+      "file": "203102-gold.png",
+      "source": "plugins/rcp-be-lol-game-data/global/default/assets/challenges/config/203102/tokens/gold.png",
+      "sha256": "6e449483a9f280f62fffb07cb1d158546c5c98974545b8e84969bf02264751f5"
+    },
+    {
+      "file": "203102-grandmaster.png",
+      "source": "plugins/rcp-be-lol-game-data/global/default/assets/challenges/config/203102/tokens/grandmaster.png",
+      "sha256": "f950e537f29a6c7e7b3c1ca6857d9c0e5a101f3e1e9b48853a9d040dabe80d5f"
+    },
+    {
+      "file": "203102-iron.png",
+      "source": "plugins/rcp-be-lol-game-data/global/default/assets/challenges/config/203102/tokens/iron.png",
+      "sha256": "832a22fcd046e4d0f138f5ca9f12dcbc546d2848967fdc459deec4e51989de23"
+    },
+    {
+      "file": "203102-master.png",
+      "source": "plugins/rcp-be-lol-game-data/global/default/assets/challenges/config/203102/tokens/master.png",
+      "sha256": "3e9bfa470e5e07924fbed9e4937eb7fffcfa0c89dd3711236956daf3120211f3"
+    },
+    {
+      "file": "203102-platinum.png",
+      "source": "plugins/rcp-be-lol-game-data/global/default/assets/challenges/config/203102/tokens/platinum.png",
+      "sha256": "f3ee8f19e58ef2534c22aa1f1f02b328db35b9386ef2f509e5548c3a307a6508"
+    },
+    {
+      "file": "203102-silver.png",
+      "source": "plugins/rcp-be-lol-game-data/global/default/assets/challenges/config/203102/tokens/silver.png",
+      "sha256": "b15b20255751f093659268ef5fc04cb529b50a3d0b1a88a01e00660766eaa879"
+    }
+  ]
+}

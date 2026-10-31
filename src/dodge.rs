@@ -77,12 +77,14 @@ struct Threat {
     cancelled: bool,
     blocked: bool,
     eligible: bool,
+    milestone_counted: bool,
 }
 struct Actor {entity:Entity,pos:Vec3,path:std::collections::VecDeque<Vec3>,spell:usize,next:f32,recovery:f32,known:Vec3,repath:f32}
 pub struct Drill {
+    pub milestones:dodge_rules::DodgeMilestones,
     pub run_mode:String,pub tier:usize,pub challenge_stage:usize,pub hit_limit:u32,
     pub objective:Vec3,pub phase:u8,pub phase_remaining:f32,pub encounter_time:f32,
-    pub reached:bool,pub passed:bool,pub reason:String,pub outside:f32,pub fatal_hit:bool,pub completed_legs:usize,
+    pub reached:bool,pub passed:bool,pub reason:String,pub outside:f32,pub completed_legs:usize,
     actors:Vec<Actor>,
     pub difficulty: usize,
     pub pattern: usize,
@@ -153,10 +155,10 @@ pub fn start(w: &mut World, g: &mut Game, inp: &Input) {
     let marker = ring(w, g.pos, 0.28, Color::srgba(0.28, 1., 0.52, 0.9));
     w.entity_mut(marker).insert(Visibility::Hidden);
     g.drill = Some(Drill {
-        run_mode:if ranked{inp.run_mode.clone()}else{"practice".into()},tier,challenge_stage,
-        hit_limit:if ranked{challenge_rules::HITS[tier]}else{5},objective,phase:if ranked{0}else{1},phase_remaining:if ranked{travel}else{g.duration},encounter_time:0.,reached:!ranked,passed:false,reason:String::new(),outside:0.,fatal_hit:false,completed_legs:0,actors:vec![],
+        milestones:dodge_rules::DodgeMilestones::default(),run_mode:if ranked{inp.run_mode.clone()}else{"practice".into()},tier,challenge_stage,
+        hit_limit:challenge_rules::HITS[tier],objective,phase:if ranked{0}else{1},phase_remaining:if ranked{travel}else{g.duration},encounter_time:0.,reached:!ranked,passed:false,reason:String::new(),outside:0.,completed_legs:0,actors:vec![],
         difficulty: if ranked{if tier==0{0}else if tier>=8{3}else if tier>=5{2}else{1}}else{inp.difficulty.min(3)},
-        pattern: if ranked{challenge_stage.min(2)}else{inp.pattern.min(2)},
+        pattern: inp.pattern.min(2),
         dodged: 0,
         hits: 0,
         streak: 0,
@@ -310,7 +312,7 @@ fn spawn(w: &mut World, g: &mut Game, d: &mut Drill, _offset: f32) -> bool {
         hit: false,
         released: false,
         eligible:challenge_rules::qualified([pos.x,pos.z],[dir.x,dir.z],[g.pos.x,g.pos.z],spell.range,spell.width+0.45)||challenge_rules::qualified([pos.x,pos.z],[dir.x,dir.z],[g.pos.x+g.velocity.x*0.25,g.pos.z+g.velocity.z*0.25],spell.range,spell.width+0.45),
-        fake, cancelled:false, blocked:false,
+        fake, cancelled:false, blocked:false, milestone_counted:false,
     });
     d.casts += 1;
     d.last = spell.name.into();
@@ -443,9 +445,9 @@ pub fn tick(w: &mut World, _a: &Art, g: &mut Game, dt: f32) {
         {
             t.hit = true;
             d.hits += 1;
-            d.fatal_hit=dodge_rules::fatal_skillshot(t.spell_index,t.blocked);
+
             d.streak = 0;
-            g.hp = if d.fatal_hit{0.}else{(d.hit_limit as f32 - d.hits as f32).max(0.)};
+            g.hp = (d.hit_limit as f32 - d.hits as f32).max(0.);
             g.hurt = 0.2;
             g.events.push("hurt".into());
             g.events.push(format!("impact{}:{}",t.spell_index,t.id));
@@ -462,7 +464,12 @@ pub fn tick(w: &mut World, _a: &Art, g: &mut Game, dt: f32) {
                 None,
                 0.,
             );}
-            if d.fatal_hit{break;}
+
+        }
+    }
+    for t in &mut d.threats {
+        if t.released && t.eligible && !t.cancelled && !t.hit && !t.blocked && !t.milestone_counted && (g.pos-t.pos).dot(t.dir)< -(t.spell.width+0.45) {
+            t.milestone_counted=true;d.milestones.record(g.time);
         }
     }
     let mut i = 0;
@@ -497,7 +504,7 @@ pub fn tick(w: &mut World, _a: &Art, g: &mut Game, dt: f32) {
             i += 1;
         }
     }
-    if let Some(reason)=dodge_rules::hit_failure(d.fatal_hit,d.hits,d.hit_limit) {
+    if let Some(reason)=dodge_rules::hit_failure(d.hits,d.hit_limit) {
         d.reason=reason;
         d.passed=false;
         g.mode = 4;
@@ -519,7 +526,7 @@ pub fn tick(w: &mut World, _a: &Art, g: &mut Game, dt: f32) {
                 d.previous=g.pos;g.drill=Some(d);return;
             }
         }
-        d.passed=if d.run_mode=="practice"{true}else{challenge_rules::pass(d.tier,d.hits,d.dodged,d.reached,challenge_rules::final_location(d.completed_legs))};
+        d.passed=challenge_rules::pass(d.tier,d.hits,d.dodged,d.reached,d.run_mode=="practice"||challenge_rules::final_location(d.completed_legs));
         if !d.passed{d.reason=if d.hits+d.dodged<challenge_rules::minimum_threats(d.tier){"Not enough qualified threats completed".into()}else{"Dodge-rate target not reached".into()};}
         g.mode=if d.passed{5}else{4};
         g.moving = false;
@@ -532,7 +539,7 @@ fn next_location(w:&mut World,g:&mut Game,d:&mut Drill){
     for t in d.threats.drain(..){league_vfx::stop_bound(w,t.entity);despawn(w,t.entity);despawn(w,t.warning);g.events.push(format!("stop:{}",t.id));}
     for actor in d.actors.drain(..){league_vfx::stop_bound(w,actor.entity);despawn(w,actor.entity);}
     g.mobility.targets.clear();
-    d.challenge_stage=d.completed_legs;d.pattern=d.challenge_stage;d.phase=0;d.reached=false;d.outside=0.;d.next=1.5;
+    d.challenge_stage=d.completed_legs;d.phase=0;d.reached=false;d.outside=0.;d.next=1.5;
     let point=challenge_rules::objective(d.challenge_stage,g.arena);d.objective=Vec3::new(point[0],0.,point[1]);
     let mut length=(d.objective-g.pos).with_y(0.).length();
     if let Some(nav)=&g.nav{nav.snap(&mut d.objective);let route=nav.path(g.pos,d.objective);if route.is_empty()&&length>3.{d.reason="Next objective route unavailable".into();g.mode=4;return;}let mut previous=g.pos;length=0.;for point in route{length+=(point-previous).with_y(0.).length();previous=point;}}
@@ -542,5 +549,5 @@ fn next_location(w:&mut World,g:&mut Game,d:&mut Drill){
     g.message=format!("Location cleared — continue to {}",challenge_rules::location(d.challenge_stage,g.arena));
 }
 pub fn state(g: &Game) -> serde_json::Value {
-    g.drill.as_ref().map(|d|json!({"casters":d.actors.iter().filter(|a|g.nav.as_ref().is_none_or(|n|n.visible(g.pos,a.pos))).map(|a|[a.pos.x,a.pos.z]).collect::<Vec<_>>(),"threats":d.threats.iter().filter(|t|t.released).map(|t|json!({"id":t.id,"pos":[t.pos.x,t.pos.z],"radius":t.spell.width,"direction":[t.dir.x,t.dir.z]})).collect::<Vec<_>>(),"runMode":d.run_mode,"tier":d.tier,"tierName":challenge_rules::TIERS[d.tier],"challengeStage":d.challenge_stage,"hitLimit":d.hit_limit,"fatalHit":d.fatal_hit,"completedLocations":d.completed_legs,"location":challenge_rules::location(d.challenge_stage,g.arena),"arena":g.arena,"rateTarget":challenge_rules::RATES[d.tier],"minimumThreats":challenge_rules::minimum_threats(d.tier),"objective":[d.objective.x,d.objective.z],"phase":d.phase,"remaining":d.phase_remaining,"encounterTime":d.encounter_time,"reached":d.reached,"passed":d.passed,"reason":d.reason,"outside":d.outside,"difficulty":d.difficulty,"pattern":d.pattern,"dodged":d.dodged,"hits":d.hits,"streak":d.streak,"best":d.best,"score":d.score,"casts":d.casts,"last":d.last,"flashUses":d.flash_uses,"next":d.next,"stage":training_rules::stage(g.time),"guides":training_rules::guides(d.difficulty)})).unwrap_or(serde_json::Value::Null)
+    g.drill.as_ref().map(|d|json!({"casters":d.actors.iter().filter(|a|g.nav.as_ref().is_none_or(|n|n.visible(g.pos,a.pos))).map(|a|[a.pos.x,a.pos.z]).collect::<Vec<_>>(),"threats":d.threats.iter().filter(|t|t.released).map(|t|json!({"id":t.id,"pos":[t.pos.x,t.pos.z],"radius":t.spell.width,"direction":[t.dir.x,t.dir.z]})).collect::<Vec<_>>(),"runMode":d.run_mode,"tier":d.tier,"tierName":challenge_rules::TIERS[d.tier],"challengeStage":d.challenge_stage,"hitLimit":d.hit_limit,"fatalHit":false,"cleanDodges":d.milestones.clean,"jukeWindows":d.milestones.jukes,"completedLocations":d.completed_legs,"location":challenge_rules::location(d.challenge_stage,g.arena),"arena":g.arena,"rateTarget":challenge_rules::RATES[d.tier],"minimumThreats":challenge_rules::minimum_threats(d.tier),"objective":[d.objective.x,d.objective.z],"phase":d.phase,"remaining":d.phase_remaining,"encounterTime":d.encounter_time,"reached":d.reached,"passed":d.passed,"reason":d.reason,"outside":d.outside,"difficulty":d.difficulty,"pattern":d.pattern,"dodged":d.dodged,"hits":d.hits,"streak":d.streak,"best":d.best,"score":d.score,"casts":d.casts,"last":d.last,"flashUses":d.flash_uses,"next":d.next,"stage":training_rules::stage(g.time),"guides":training_rules::guides(d.difficulty)})).unwrap_or(serde_json::Value::Null)
 }

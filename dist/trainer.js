@@ -1,3 +1,4 @@
+import {frameMarkup} from './frame.mjs';
 import {createDiagnostics} from './diagnostics.mjs';
 const diagnostics=createDiagnostics();
 import { mountTrainer } from "./trainer-shell.mjs";
@@ -31,7 +32,7 @@ const KITS = {
   10: { slots: [0, 1, 2], text: "Q: tornado · E: champion dash · W: wall" },
 };
 const MAPS = ["Summoner’s Rift", "Howling Abyss", "Magma Bridge (custom)"];
-const ORDER = [10, 6, 9, 2, 7, 8, 1, 3, 4, 0, 5];
+const ORDER = [10, 6, 7, 2, 1, 3, 9, 8, 4, 0, 5];
 const SPELL_AUDIO = [
   "cast-0-jinx-w.wav",
   "cast-1-caitlyn-q.wav",
@@ -48,7 +49,7 @@ const PATTERNS = [
     text: "Read one narrow skillshot. Practice short clicks and clean sidesteps.",
   },
   {
-    name: "Mixed skillshots",
+    name: "Mixed",
     sub: "JINX · CAITLYN · JAYCE · LUX · MORGANA · ASHE",
     icon: "◇",
     text: "Read seven original spell families with committed aim.",
@@ -175,7 +176,7 @@ window.arcaneInput = () => {
       : 0,
     yaw: state?.mode === "menu" || !state ? yaw : Math.PI,
     pitch: state?.mode === "menu" || !state ? pitch : 1.02,
-    zoom: state?.mode === "menu" || !state ? 15 : saved.zoom,
+    zoom: state?.mode === "menu" || !state ? 10.3 : saved.zoom,
     aim,
     target,
     auto: false,
@@ -231,11 +232,11 @@ function renderMenu() {
   ).join("");
   $("#locations").innerHTML = PATTERNS.map(
     (p, i) =>
-      `<button class="location ${i === saved.pattern ? "selected" : ""}" style="--zone:#49b5bf" data-pattern="${i}" aria-pressed="${i === saved.pattern}"><span class="zone-symbol">${p.icon}</span><span><b>${p.name}</b><small>${p.sub}</small></span></button>`,
+      `<button class="location ${i === saved.pattern ? "selected" : ""}" style="--zone:#49b5bf" data-pattern="${i}" aria-pressed="${i === saved.pattern}"><span class="zone-symbol">${'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+["M12 2v5 M12 17v5 M2 12h5 M17 12h5 M19 12a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M12 10v4 M10 12h4","m4 20 15-15 M13 5h6v6 M5 5l14 14 M5 11V5h6 M13 19h6v-6","M10 5a3 3 0 1 0 6 0 3 3 0 1 0-6 0 M2 19a3 3 0 1 0 6 0 3 3 0 1 0-6 0 M16 19a3 3 0 1 0 6 0 3 3 0 1 0-6 0 M7 16l4-8 M15 8l3 8 M8 19h8"][i]+'"></path></svg>'}</span><span><b>${p.name}</b><small>${p.sub}</small></span></button>`,
   ).join("");
   $("#zoneIntel").innerHTML =
     `<div class="intel"><b>THE DRILL</b><p>${PATTERNS[saved.pattern].text}</p><b>${esc(MAPS[saved.arena])}</b><p>Stages become harder every 10 seconds. Five hits end the round. ${saved.champ === 10 ? "Build Q on enemy champions, chain E through fresh targets, block missiles with W." : "Aim your mobility spells with the cursor."}</p></div>`;
-  $("#startBtn").innerHTML = "START TRAINING <span>→</span>";
+  $("#startBtn").innerHTML = "START TRAINING <span>»</span>";
   $("#startBtn").disabled = !ready || !state?.trainingReady;
   $("#duration").value = String(saved.duration);
   $("#arena").value = String(saved.arena);
@@ -297,8 +298,8 @@ function updateHUD() {
   if (!d) return;
   $("#kills").textContent = d.score;
   $("#timer").textContent = d.phase===0&&d.tier===0?'GET READY':time(Math.max(0,d.remaining));
-  $("#hpText").textContent = d.fatalHit?'ASHE R · INSTANT FAILURE':`${d.hits} / ${d.hitLimit} HITS · FAIL ON ${d.hitLimit+1}`;
-  $("#hpFill").style.width = `${d.fatalHit?0:Math.max(0,100-d.hits/d.hitLimit*100)}%`;
+  $("#hpText").textContent = `${d.hits} / ${d.hitLimit} HITS · FAIL ON ${d.hitLimit+1}`;
+  $("#hpFill").style.width = `${Math.max(0,100-d.hits/d.hitLimit*100)}%`;
   $("#manaText").textContent = `${accuracy(d)}% DODGE RATE`;
   $("#manaFill").style.width = accuracy(d) + "%";
   $("#xpFill").style.width =
@@ -441,14 +442,18 @@ function drawMap() {
 function modal(type, title, body) {
   resetInput();
   modalType = type;
+  const section=({result:"records",records:"records",achievements:"achievements",catalogue:"champions",settings:"settings"})[type]||"home";
+  document.querySelectorAll(".home-rail button").forEach(b=>b.classList.toggle("active",b.dataset.shell===section));
   $("#modalCard").className = `dialog-${type}`;
   $("#modalCard").innerHTML =
     `<button class="close-modal" data-action="close" aria-label="Close dialog">×</button><h2 id="modalTitle">${title}</h2>${body}`;
+  $("#modalCard").insertAdjacentHTML("beforeend",frameMarkup);
   $("#modal").hidden = false;
   $("#modalCard button")?.focus();
 }
 function closeModal() {
   modalType = "";
+  document.querySelectorAll(".home-rail button").forEach(b=>b.classList.toggle("active",b.dataset.shell==="home"));
   $("#modal").hidden = true;
   resetInput();
   $("#game").focus({ preventScroll: true });
@@ -461,16 +466,16 @@ function showPause() {
   );
 }
 function showResult() {
-  const d = state.drill;
-  const won=state.mode==='win',practice=d.runMode==='practice',rate=d.hits+d.dodged?accuracy(d):0;
-  const preset=practice?`${PATTERNS[d.pattern].name} · ${DIFFICULTIES[d.difficulty]}`:`${d.tierName} challenge`;
-  const locations=d.arena===0?['Mid lane','Baron pit','Dragon pit']:['Bridge entry','Mid bridge','Far bridge'];
-  const route=practice?'<p class="result-practice">Practice session · no rank change</p>':`<ol class="result-route" aria-label="Locations completed">${locations.map((name,i)=>`<li class="${i<d.completedLocations?'cleared':i===d.challengeStage?'current':''}"><span>${i<d.completedLocations?'✓':String(i+1).padStart(2,'0')}</span><b>${name}</b><small>${i<d.completedLocations?'Cleared':i===d.challengeStage?'Not cleared':'Not reached'}</small></li>`).join('')}</ol>`;
-  modal(
-    "result",
-    won ? "Level complete" : "Run ended",
-    `<div class="result-identity"><img src="assets/${esc(champions[NAMES[state.champ]].portrait)}" alt="${NAMES[state.champ]}"><div><strong>${NAMES[state.champ]}</strong><span>${esc(preset)}</span></div><div class="result-duration"><strong>${time(d.encounterTime)}</strong><span>Combat time</span></div><span class="result-outcome ${won?'passed':''}">${won?'Passed':'Not passed'}</span></div>${route}<div class="result-performance"><div class="result-accuracy"><span class="metric-label">Dodge rate</span><strong>${d.hits+d.dodged?rate:'—'}<small>${d.hits+d.dodged?'%':''}</small></strong><div class="accuracy-track"><i style="width:${Math.max(0,Math.min(100,rate))}%"></i></div><p>${d.dodged} of ${d.dodged+d.hits} qualified threats avoided</p></div><dl class="result-stats"><div><dt>Score</dt><dd>${d.score.toLocaleString()}</dd></div><div><dt>Best streak</dt><dd>${d.best}</dd></div><div><dt>Hits taken</dt><dd>${d.hits}<small>${practice?'':` / ${d.hitLimit}`}</small></dd></div></dl></div><div class="result-insight ${won?'passed':''}"><span class="insight-mark" aria-hidden="true">${won?'✓':'!'}</span><div><strong>${esc(d.reason || (won?(practice?'Practice complete. Well played.':'Route complete. Well played.'):'Dodge-rate target not reached.'))}</strong><p>${won?'Your result has been recorded.':d.fatalHit?'Ashe’s arrow ends the run on impact. Watch her cast and move across its path.':'Review your movement, then try again with shorter sidesteps.'}</p></div></div><div class="result-footnote"><span>${d.flashUses} ${d.flashUses===1?'Flash':'Flashes'} used</span><span>${practice?'Practice results do not award rank.':`${d.completedLocations} of 3 locations cleared`}</span></div><div class="dialog-actions"><button class="primary" data-action="retry">Try again <span aria-hidden="true">→</span></button><button data-action="menu">Change drill</button></div>`,
-  );
+  const d=state.drill,won=state.mode==='win',practice=d.runMode==='practice',rate=d.hits+d.dodged?accuracy(d):0;
+  const rank=features.profile.rank,rankName=['Beginner','Iron','Bronze','Silver','Gold','Platinum','Emerald','Diamond','Master','Grandmaster','Challenger'][rank];
+  modal('result',won?'STAGE COMPLETE':'STAGE NOT PASSED',
+    '<p class="result-subtitle">'+NAMES[state.champ]+' <i>•</i> '+esc(d.tierName)+' <i>•</i> '+esc(PATTERNS[d.pattern].name)+(practice?' Practice':' Footwork')+'</p>'+
+    '<div class="result-reason '+(won?'passed':'')+'"><span aria-hidden="true">'+(won?'◇':'⚠')+'</span>'+esc(d.reason||(won?'Training complete':'Dodge goal not reached'))+'</div>'+
+    '<div class="result-metrics">'+["<svg viewBox=\"0 0 32 32\" aria-hidden=\"true\"><path d=\"m17 3 8 3-5 12 7 5-3 5H8l-2-4 10-8Z M7 24h16 M11 8l-5 2 M9 14l-5 3\"/></svg>","<svg viewBox=\"0 0 32 32\" aria-hidden=\"true\"><path d=\"M18 2c3 8-5 10-2 15 2-1 4-4 4-7 7 5 9 11 5 16-5 7-17 4-18-3-1-6 3-9 5-12-1 7 1 9 3 8-5-7 0-10 3-17Z\"/></svg>","<svg viewBox=\"0 0 32 32\" aria-hidden=\"true\"><path d=\"m5 3 10 10-3 3L3 6Z M19 16l10 10-3 3-10-10 M29 3 19 13l-3-3L26 1Z M13 19 3 29l-2-3 10-10 M8 19l5 5 M18 13l6 5\"/></svg>"].map((icon,i)=>[icon,[rate+'%',d.best,d.hits][i],['Dodge rate','Best streak','Hits taken'][i]]).map(([icon,value,label])=>'<div><span class="metric-symbol" aria-hidden="true">'+icon+'</span><b>'+value+'</b><small>'+label+'</small></div>').join('')+'</div>'+
+    '<div class="result-tip"><span aria-hidden="true"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M11 23h10 M12 27h8 M13 30h6 M11 20C1 8 9 2 16 2s15 6 5 18v3H11Z"/></svg></span>'+(won?'Keep your clicks controlled as the pressure rises.':'Try shorter sidesteps against straight skillshots.')+'</div>'+
+    '<div class="dialog-actions"><button class="primary" data-action="retry">TRY AGAIN</button><button data-action="menu">CHANGE DRILL</button></div>'+
+    '<div class="result-earned"><small>EARNED RANK</small><div id="resultRank">'+(rank?'<img src="'+features.rankImage(rank)+'" alt="">':'')+'<strong>'+rankName+'</strong></div></div>'+
+    '<div class="result-extra"><span>'+time(d.encounterTime)+' · '+d.score.toLocaleString()+' score'+(practice?' · Practice':' · '+d.completedLocations+'/3 locations cleared')+'</span></div>');
 }
 function showSettings() {
   if (state?.mode === "play") send("pause");
@@ -672,7 +677,7 @@ document.addEventListener(
 );
 $("#touchFlash").onclick = () => send("cast", 5);
 async function showAudioLibrary(){try{await originalAudio.unlock();const families=['jinx-w','caitlyn-q','jayce-q','jinx-r','lux-q','morgana-q','ashe-r'];modal('audio-test','ORIGINAL SPELL AUDIO','<p>Cast, travel and impact cues from the pinned client. Full Sion/Briar encounters remain unavailable.</p>'+families.map(n=>'<div class="record"><b>'+n.toUpperCase().replace('-',' ')+'</b>'+['cast','travel','impact'].map(p=>'<button data-sound="'+n+'-'+p+'">'+p+'</button>').join('')+'</div>').join('')+'<button data-sound="sion-r-warning">SION R WARNING</button><button data-sound="briar-r-warning">BRIAR R WARNING</button>');document.querySelectorAll('[data-sound]').forEach(b=>b.onclick=()=>{originalAudio.stopAll();originalAudio.play(b.dataset.sound);});}catch(e){modal('audio','AUDIO UNAVAILABLE','<p>'+esc(e.message)+'</p>');}}
-features=mountTrainer({saved,names:NAMES,kits:KITS,send,renderMenu,modal,closeModal,mapSource,getState:()=>state,records:showRecords,settings:showSettings,audioTest:showAudioLibrary,diagnostics:()=>{const d=diagnostics.snapshot();modal("diagnostics","LOCAL PERFORMANCE",'<pre id="performanceReport">'+esc(JSON.stringify({...d,inputEvents:d.inputEvents.length},null,2))+'</pre><p>Visible-page render timings, including effects. Not a live League parity benchmark.</p>');}});
+features=mountTrainer({saved,names:NAMES,portrait:i=>champions[NAMES[i]]?"assets/"+champions[NAMES[i]].portrait:"assets/champion-Yasuo.png",kits:KITS,send,renderMenu,modal,closeModal,mapSource,getState:()=>state,records:showRecords,settings:showSettings,audioTest:showAudioLibrary,diagnostics:()=>{const d=diagnostics.snapshot();modal("diagnostics","LOCAL PERFORMANCE",'<pre id="performanceReport">'+esc(JSON.stringify({...d,inputEvents:d.inputEvents.length},null,2))+'</pre><p>Visible-page render timings, including effects. Not a live League parity benchmark.</p>');}});
 if(matchMedia('(pointer:coarse)').matches&&!matchMedia('(any-pointer:fine)').matches){const notice=document.createElement('div');notice.className='compatibility';notice.textContent='Rift Reflex needs a keyboard and mouse for play. You can browse champions here; open this page on a desktop to train.';document.body.append(notice);$("#startBtn").style.display='none';}
 async function boot() {
   window.addEventListener('asset-progress',e=>{if(!ready)$('#bootText').textContent=`Preparing originals · ${e.detail.loaded} files decoded · ${Math.round(e.detail.decodedBytes/1048576)} MB`;});
