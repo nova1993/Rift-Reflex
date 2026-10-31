@@ -86,6 +86,7 @@ struct Threat {
 struct Actor {entity:Entity,pos:Vec3,path:std::collections::VecDeque<Vec3>,spell:usize,next:f32,recovery:f32,known:Vec3,repath:f32}
 pub struct Drill {
     pub review:bool,
+    route:Vec<Vec3>,
     pub enraged:bool,
     review_spell: Option<usize>,
     pub milestones:dodge_rules::DodgeMilestones,
@@ -107,6 +108,7 @@ pub struct Drill {
     threats: Vec<Threat>,
     ring: Entity,
     marker: Entity,
+    scanner:Entity,
     marker_time: f32,
     center: Vec3,
     pub previous: Vec3,
@@ -164,6 +166,8 @@ pub fn start(w: &mut World, g: &mut Game, inp: &Input) {
     w.entity_mut(marker).insert(Visibility::Hidden);
     league_vfx::review_layer(w,if !ranked && inp.review_spell.is_some(){inp.review_layer}else{0});
     g.drill = Some(Drill {
+        scanner:oracle::spawn(w),
+        route:g.nav.as_ref().map_or(vec![g.pos,objective],|n|std::iter::once(g.pos).chain(n.path(g.pos,objective)).collect()),
         review:!ranked&&(inp.review_spell.is_some()||inp.review_route>0),
         enraged:false,
         review_spell: if !ranked && inp.review_spell.is_some() {inp.review_spell.filter(|s|*s<SPELLS.len())}else{None},
@@ -201,6 +205,7 @@ pub fn clear(w: &mut World, g: &mut Game) {
         }
         despawn(w, d.ring);
         despawn(w, d.marker);
+        despawn(w, d.scanner);
     }
 }
 pub fn constrain(g: &Game, p: Vec3) -> Vec3 {
@@ -332,7 +337,13 @@ fn spawn(w: &mut World, g: &mut Game, d: &mut Drill, _offset: f32) -> bool {
 }
 pub fn tick(w: &mut World, _a: &Art, g: &mut Game, dt: f32) {
     let Some(mut d) = g.drill.take() else { return };
-    if d.phase!=0||d.challenge_stage>0||dodge_rules::travel_is_timed(d.tier){d.phase_remaining=(d.phase_remaining-dt).max(0.);}
+    let sweep=oracle::active(g.nav.as_deref(),g.pos);
+    oracle::tick(w,d.scanner,g.pos,g.time,sweep);
+    if d.run_mode!="practice"{
+        d.outside=boundary_rules::boundary_time(d.outside,boundary_rules::allowed(g.pos,d.objective,d.phase,&d.route),dt);
+        if d.outside>=boundary_rules::RETURN_SECONDS{d.reason="Out of bounds — did not return within six seconds".into();d.passed=false;g.mode=4;g.moving=false;g.target=None;g.path.clear();g.velocity=Vec3::ZERO;g.drill=Some(d);return;}
+    }
+    if d.outside==0.&&(d.phase!=0||d.challenge_stage>0||dodge_rules::travel_is_timed(d.tier)){d.phase_remaining=(d.phase_remaining-dt).max(0.);}
     if d.phase==0 {
         if (g.pos-d.objective).with_y(0.).length()<3. {clear_encounter(w,g,&mut d);d.reached=true;d.phase=1;d.phase_remaining=g.duration/3.;d.center=g.pos;d.next=1.5;g.events.push("objective".into());}
         else if encounter_rules::overtime(d.phase,d.challenge_stage,d.phase_remaining)&&!d.enraged{
@@ -340,7 +351,7 @@ pub fn tick(w: &mut World, _a: &Art, g: &mut Game, dt: f32) {
         }else if d.challenge_stage==0&&d.phase_remaining<=0.{d.reason="Did not reach Mid lane before the travel timer ended".into();g.mode=4;}
         if g.mode==4||d.challenge_stage==0&&d.phase==0 {d.previous=g.pos;g.drill=Some(d);return;}
     }
-    if d.phase==1{d.encounter_time+=dt;}
+    if d.phase==1&&d.outside==0.{d.encounter_time+=dt;}
     if d.actors.is_empty()&&d.phase==1{
         let list=if let Some(spell)=d.review_spell{vec![spell]}else if d.pattern==0{vec![0,0]}else{encounter_rules::encounter_roster(if d.enraged{10}else{d.tier},d.challenge_stage)};
         let count=list.len();
@@ -360,7 +371,8 @@ pub fn tick(w: &mut World, _a: &Art, g: &mut Game, dt: f32) {
         let mut reserved:Vec<_>=d.actors.iter().enumerate().filter(|(i,_)|*i!=index).map(|(_,a)|a.path.back().copied().unwrap_or(a.pos)).collect();
         let actor=&mut d.actors[index];
         let visible=g.nav.as_ref().is_none_or(|n|n.visible(g.pos,actor.pos));
-        w.entity_mut(actor.entity).insert(if visible{Visibility::Visible}else{Visibility::Hidden});
+        let detected=sweep&&oracle::detected(g.nav.as_deref(),g.pos,actor.pos);
+        w.entity_mut(actor.entity).insert((oracle::Revealed(detected),if visible||detected{Visibility::Visible}else{Visibility::Hidden}));
         if g.nav.as_ref().is_none_or(|n|n.visible(actor.pos,g.pos)){actor.known=g.pos;}
         actor.next-=dt;actor.recovery=(actor.recovery-dt).max(0.);actor.repath=(actor.repath-dt).max(0.);let spell=SPELLS[actor.spell];
         let airborne=g.mobility.targets.iter().find(|t|t.entity==actor.entity).map_or(0.,|t|t.airborne);
@@ -388,10 +400,6 @@ pub fn tick(w: &mut World, _a: &Art, g: &mut Game, dt: f32) {
         }
         if let Some(target)=g.mobility.targets.iter_mut().find(|t|t.entity==actor.entity){target.pos=actor.pos;target.visible=visible;}
         if let Some(mut tr)=w.get_mut::<Transform>(actor.entity){tr.translation=actor.pos+Vec3::Y*(airborne*PI).sin().max(0.)*1.5;}
-    }
-    if d.run_mode!="practice"&&d.phase==1{
-        if (g.pos-d.objective).with_y(0.).length()>20.{d.outside+=dt;}else{d.outside=0.;}
-        if d.outside>6.{d.reason="Left the encounter for more than six seconds".into();g.mode=4;}
     }
     d.next -= dt;
     d.marker_time -= dt;
@@ -532,7 +540,7 @@ pub fn tick(w: &mut World, _a: &Art, g: &mut Game, dt: f32) {
         g.mode = 4;
         g.moving = false;
         g.events.push("death".into());
-    } else if g.mode!=4 && d.phase==1 && d.phase_remaining<=0. {
+    } else if g.mode!=4 && d.phase==1 && d.outside==0. && d.phase_remaining<=0. {
         // Global missiles may still be visible far beyond the player at a
         // checkpoint. Credit those already passed before clearing the scene.
         let mut resolved=0;
@@ -587,6 +595,7 @@ fn next_location(w:&mut World,g:&mut Game,d:&mut Drill){
     let mut length=(d.objective-g.pos).with_y(0.).length();
     if let Some(nav)=&g.nav{nav.snap(&mut d.objective);let route=nav.path(g.pos,d.objective);if route.is_empty()&&length>3.{d.reason="Next objective route unavailable".into();g.mode=4;return;}let mut previous=g.pos;length=0.;for point in route{length+=(point-previous).with_y(0.).length();previous=point;}}
     d.phase_remaining=(length/training::base_speed(g.player)*1.8+12.).max(15.);
+    d.route=g.nav.as_ref().map_or(vec![g.pos,d.objective],|n|std::iter::once(g.pos).chain(n.path(g.pos,d.objective)).collect());
     spawn_ambushes(w,g,d);
     if let Some(mut tr)=w.get_mut::<Transform>(d.ring){tr.translation=d.objective+Vec3::Y*0.05;}
     g.target=None;g.path.clear();g.velocity=Vec3::ZERO;g.moving=false;
@@ -597,6 +606,23 @@ pub fn review_route(w:&mut World,g:&mut Game,stage:usize){
     d.run_mode="review".into();d.review=true;d.review_spell=None;d.completed_legs=stage;d.tier=0;
     if stage==2 {let p=challenge_rules::objective(1,g.arena);g.pos=Vec3::new(p[0],0.,p[1]);if let Some(nav)=&g.nav{nav.snap(&mut g.pos);}}
     next_location(w,g,&mut d);g.camera_focus=g.pos;g.drill=Some(d);
+}
+// Explicit visual QA only; fixtures remain marked non-awarding in every state.
+pub fn review_fixture(w:&mut World,g:&mut Game,fixture:u8){
+ let Some(mut d)=g.drill.take()else{return;};clear_encounter(w,g,&mut d);d.review=true;d.phase=1;d.review_spell=None;d.next=1000.;d.phase_remaining=60.;
+ let p=challenge_rules::objective(0,g.arena);d.objective=Vec3::new(p[0],0.,p[1]);
+ if fixture==2{
+  g.pos=Vec3::new(-0.2610498,0.43791,5.0775585);g.aim=Some(g.pos+Vec3::new(-0.9238795,0.,0.3826834)*10.);d.run_mode="practice".into();
+ }else if fixture==3{
+  if let Some(nav)=g.nav.as_ref(){'outer:for x in -32..32{for z in -32..32{let mut target=Vec3::new(x as f32*0.5,0.,z as f32*0.5);target.y=nav.height(target);if !nav.in_brush(target)||!nav.line_clear(target,target){continue;}
+   for turn in 0..16{let angle=turn as f32/16.*PI*2.;let mut from=target+Vec3::new(angle.cos(),0.,angle.sin())*6.;from.y=nav.height(from);
+    if !nav.in_brush(from)&&nav.line_clear(from,target)&&!nav.visible(from,target){g.pos=from;let spell=SPELLS[1];let entity=art::root(w,target);if let Some(model)=w.get_resource::<ModelBank>().and_then(|b|b.loaded[spell.model].clone()){attach_model(w,entity,model,spell.scale);}w.entity_mut(entity).insert(Caster{clip:spell.clip,idle:spell.idle,casting:false});d.actors.push(Actor{entity,pos:target,path:Default::default(),spell:1,next:1000.,recovery:1000.,known:from,repath:1000.});g.mobility.targets.push(training::ChampionTarget{entity,pos:target,lock:0.,airborne:0.,visible:false});break 'outer;}
+   }
+  }}}
+  d.run_mode="practice".into();
+ }else{g.pos=d.objective;d.run_mode="review".into();d.reached=true;}
+ if let Some(nav)=&g.nav{nav.snap(&mut g.pos);nav.snap(&mut d.objective);}
+ d.center=g.pos;d.previous=g.pos;d.route=vec![g.pos,d.objective];g.camera_focus=g.pos;g.target=None;g.path.clear();g.velocity=Vec3::ZERO;g.drill=Some(d);
 }
 pub fn state(g: &Game) -> serde_json::Value {
     g.drill.as_ref().map(|d|json!({"casters":d.actors.iter().filter(|a|g.nav.as_ref().is_none_or(|n|n.visible(g.pos,a.pos))).map(|a|[a.pos.x,a.pos.z]).collect::<Vec<_>>(),"enraged":d.enraged,"pressure":encounter_rules::pressure(d.enraged),"visualReview":d.review,"threats":d.threats.iter().filter(|t|t.released).map(|t|json!({"id":t.id,"age":t.age,"spell":t.spell_index,"pos":[t.pos.x,t.pos.z],"radius":t.spell.width,"direction":[t.dir.x,t.dir.z]})).collect::<Vec<_>>(),"runMode":d.run_mode,"tier":d.tier,"tierName":challenge_rules::TIERS[d.tier],"challengeStage":d.challenge_stage,"hitLimit":d.hit_limit,"fatalHit":false,"cleanDodges":d.milestones.clean,"jukeWindows":d.milestones.jukes,"completedLocations":d.completed_legs,"location":challenge_rules::location(d.challenge_stage,g.arena),"arena":g.arena,"rateTarget":challenge_rules::RATES[d.tier],"minimumThreats":challenge_rules::minimum_threats(d.tier),"objective":[d.objective.x,d.objective.z],"phase":d.phase,"remaining":d.phase_remaining,"encounterTime":d.encounter_time,"reached":d.reached,"passed":d.passed,"reason":d.reason,"outside":d.outside,"difficulty":d.difficulty,"pattern":d.pattern,"dodged":d.dodged,"hits":d.hits,"streak":d.streak,"best":d.best,"score":d.score,"casts":d.casts,"last":d.last,"flashUses":d.flash_uses,"next":d.next,"stage":training_rules::stage(g.time),"guides":training_rules::guides(d.difficulty)})).unwrap_or(serde_json::Value::Null)

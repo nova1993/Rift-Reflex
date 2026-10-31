@@ -1,5 +1,5 @@
 use super::*;
-pub struct Motion { start:Vec3,end:Vec3,time:f32,duration:f32,arc:f32,impact:Option<(usize,usize,&'static str)> }
+pub struct Motion { start:Vec3,end:Vec3,time:f32,duration:f32,arc:f32,terrain_hop:bool,impact:Option<(usize,usize,&'static str)> }
 // References to encounter-owned champions; training never spawns or owns targets.
 pub struct ChampionTarget { pub entity:Entity,pub pos:Vec3,pub lock:f32,pub airborne:f32,pub visible:bool }
 pub struct Wall { entity:Entity,pub pos:Vec3,pub dir:Vec3,pub width:f32,life:f32 }
@@ -32,7 +32,7 @@ pub fn clear(w:&mut World,g:&mut Game){for e in g.mobility.control_effects.drain
 pub fn apply_control(w:&mut World,g:&mut Game,spell:usize,distance:f32){
     let seconds=g.mobility.control.apply(spell,1,distance);if seconds<=0.{return;}
     if g.mobility.vi_charging{release_charge(w,g,true);}
-    g.mobility.motion=None;g.mobility.cait_pending=None;g.mobility.lift=0.;g.velocity=Vec3::ZERO;g.moving=false;g.cast_timer=0.;
+    stop_motion(g);g.mobility.cait_pending=None;g.mobility.lift=0.;g.velocity=Vec3::ZERO;g.moving=false;g.cast_timer=0.;
     let anchor=art::root(w,g.pos);let (champ,slot,phase)=match spell{4=>(12,0,"impact"),5=>(13,0,"field"),8=>(6,0,"tornadoImpact"),10=>(17,3,"impact"),_=>(14,3,"impact")};
     league_vfx::emit(w,champ,slot,phase,g.pos,g.dir,Some(anchor),seconds);
     g.mobility.control_effects.push(ControlEffect{entity:anchor,remaining:seconds});
@@ -46,7 +46,15 @@ fn ring(w:&mut World,p:Vec3,r:f32,c:Color)->Entity {let mesh=w.resource_mut::<As
 fn direction(g:&Game)->Vec3 {(g.aim.unwrap_or(g.pos+g.dir)-g.pos).with_y(0.).normalize_or_zero()}
 fn target(g:&Game,range:f32,locked:bool)->Option<usize>{let aim=g.aim?;g.mobility.targets.iter().enumerate().filter(|(_,d)|d.visible&&(!locked||d.lock<=0.)&&(d.pos-g.pos).with_y(0.).length()<=range&&(d.pos-aim).with_y(0.).length()<1.7).min_by(|(_,a),(_,b)|(a.pos-aim).length_squared().total_cmp(&(b.pos-aim).length_squared())).map(|(i,_)|i)}
 fn animate(g:&mut Game,clip:usize,duration:f32,dir:Vec3){g.cast_clip=clip;g.cast_timer=duration;g.cast_basic=false;g.cast_dir=dir;g.dir=dir;g.anim_serial+=1;}
-fn dash(g:&mut Game,end:Vec3,duration:f32,arc:f32,clip:usize){let end=dodge::constrain(g,end);let dir=(end-g.pos).with_y(0.).normalize_or_zero();g.mobility.motion=Some(Motion{start:g.pos,end,time:0.,duration:duration.max(0.08),arc,impact:None});g.target=None;g.path.clear();animate(g,clip,duration,dir);g.mobility.uses+=1;}
+fn dash(g:&mut Game,end:Vec3,duration:f32,arc:f32,clip:usize){let end=dodge::constrain(g,end);let dir=(end-g.pos).with_y(0.).normalize_or_zero();g.mobility.motion=Some(Motion{start:g.pos,end,time:0.,duration:duration.max(0.08),arc,terrain_hop:false,impact:None});g.target=None;g.path.clear();animate(g,clip,duration,dir);g.mobility.uses+=1;}
+fn stop_motion(g:&mut Game){
+    if let Some(m)=g.mobility.motion.take(){
+        if m.terrain_hop&&g.nav.as_ref().is_some_and(|n|!n.line_clear(g.pos,g.pos)){
+            g.pos=if g.pos.distance_squared(m.start)<=g.pos.distance_squared(m.end){m.start}else{m.end};
+        }
+    }
+    g.mobility.lift=0.;
+}
 fn cd(g:&Game,slot:usize,values:&[f32])->f32{values[(g.rank[slot].saturating_sub(1) as usize).min(values.len()-1)]}
 fn note(g:&mut Game,s:&str){g.message=s.into();}
 pub fn release_charge(w:&mut World,g:&mut Game,cancel:bool){
@@ -63,7 +71,7 @@ pub fn cast(w:&mut World,a:&Art,g:&mut Game,k:usize){
     if g.mobility.control.blocks(g.player,k){note(g,if g.mobility.control.stun>0.{"Stunned — wait for the timer"}else{"Rooted — movement abilities are locked"});return;}
     if g.player==1&&k==0&&g.mobility.vi_charging{release_charge(w,g,false);return;}
     if g.mobility.vi_charging&&k==5&&g.cd[5]<=0.{release_charge(w,g,true);}
-    if k==5 {if g.cd[5]<=0.{g.mobility.motion=None;g.mobility.lift=0.;}dodge::flash(w,a,g);return;}
+    if k==5 {if g.cd[5]<=0.{stop_motion(g);g.mobility.lift=0.;}dodge::flash(w,a,g);return;}
     if k==4 {if g.cd[4]<=0.{g.cd[4]=240.;g.mobility.ghost=10.;if let Some(h)=g.hero.as_ref().map(|h|h.root){league_vfx::emit(w,11,1,"field",g.pos,g.dir,Some(h),10.);}g.events.push("cast4".into());note(g,"Ghost · 10 seconds");}return;}
     if k>3||g.rank[k]==0 {note(g,"Ability is not learned at this champion level");return;}
     let recast=(g.player==6&&k==0||g.player==7&&k==3)&&g.mobility.remaining>0&&g.mobility.window>0.;
@@ -76,7 +84,7 @@ pub fn cast(w:&mut World,a:&Art,g:&mut Game,k:usize){
     match (g.player,k){
         (1,0)=>{g.mobility.vi_charging=true;g.mobility.vi_charge=0.;animate(g,7,0.25,dir);if let Some(h)=g.hero.as_ref().map(|h|h.root){league_vfx::emit(w,1,0,"charge",g.pos,dir,Some(h),6.);}note(g,"Hold Q to charge · release Q to dash");return;},
         (3,2)=>{g.cd[2]=cd(g,2,&[16.,14.,12.,10.,8.]);g.mobility.cait_pending=Some((0.15,dir));g.target=None;g.path.clear();animate(g,5,0.41,dir);},
-        (6,0)=>{if !recast{g.cd[0]=13.;g.mobility.remaining=3;}let n=3-g.mobility.remaining;g.mobility.remaining-=1;g.mobility.window=4.;g.mobility.recast=0.35;dash(g,g.pos+dir*2.25,0.25,if n==2{0.35}else{0.},2+n as usize);},
+        (6,0)=>{if !recast{g.cd[0]=13.;g.mobility.remaining=3;}let n=3-g.mobility.remaining;g.mobility.remaining-=1;g.mobility.window=4.;g.mobility.recast=0.35;let end=g.pos+dir*2.25;let hop=if n==2{g.nav.as_ref().and_then(|nav|nav.small_obstacle_hop(g.pos,end))}else{None};dash(g,hop.unwrap_or(end),0.25,if n==2{0.8}else{0.},2+n as usize);if hop.is_some(){if let Some(m)=g.mobility.motion.as_mut(){m.terrain_hop=true;}}},
         (6,2)=>{g.cd[2]=cd(g,2,&[10.,9.,8.,7.,6.]);dash(g,g.pos+dir*2.5,0.25,0.,5);},
         (7,3)=>{if !recast{g.cd[3]=cd(g,3,&[140.,120.,100.]);g.mobility.remaining=3;g.mobility.window=15.;}g.mobility.remaining-=1;g.mobility.recast=1.;dash(g,g.pos+dir*5.,5./12.,0.,2);},
         (8,1)=>{if !g.mobility.cougar{note(g,"Press R to enter cougar form before Pounce");return;}g.cd[1]=6.;dash(g,g.pos+dir*3.5,0.4,0.55,3);},
@@ -112,7 +120,7 @@ pub fn cast(w:&mut World,a:&Art,g:&mut Game,k:usize){
     g.events.push("mobility".into());
 }
 pub fn tick(w:&mut World,g:&mut Game,dt:f32){
-    if g.mobility.control.immobile(){g.mobility.motion=None;g.mobility.cait_pending=None;}
+    if g.mobility.control.immobile(){stop_motion(g);g.mobility.cait_pending=None;}
     if let Some((left,dir))=g.mobility.cait_pending.take(){if left>dt{g.mobility.cait_pending=Some((left-dt,dir));}else{let pos=g.pos+Vec3::Y;let e=art::root(w,pos);w.entity_mut(e).insert(Transform::from_translation(pos).with_rotation(Quat::from_rotation_arc(Vec3::Y,dir)));league_vfx::emit(w,3,2,"missile",pos,dir,Some(e),0.5);g.mobility.nets.push(Net{entity:e,pos,dir,life:8./16.});let serial=g.anim_serial;dash(g,g.pos-dir*3.9,0.26,0.,5);g.anim_serial=serial;g.cast_dir=dir;}}
     if g.mobility.vi_charging{g.mobility.vi_charge+=dt;g.cast_timer=0.17;g.cast_dir=direction(g);let clip=if g.mobility.vi_charge<0.25{7}else if g.moving{9}else{8};if g.cast_clip!=clip{g.cast_clip=clip;g.anim_serial+=1;}if g.mobility.vi_charge>=6.{release_charge(w,g,true);}}
     for n in &mut g.mobility.nets{n.life-=dt;n.pos+=n.dir*16.*dt;if let Some(mut t)=w.get_mut::<Transform>(n.entity){t.translation=n.pos;}}
@@ -121,7 +129,7 @@ pub fn tick(w:&mut World,g:&mut Game,dt:f32){
     if g.mobility.window<=0.{g.mobility.remaining=0;g.mobility.sylas_recast=false;}if g.mobility.q_window<=0.{g.mobility.q_stacks=0;}
     if g.mobility.progression{g.level=(g.mobility.start_level+training_rules::stage(g.time)-1).min(18);g.rank=training_rules::ranks(g.player,g.level);}
     g.stats.speed=speed(g);g.mobility.lift=0.;
-    if let Some(mut m)=g.mobility.motion.take(){m.time+=dt;let t=(m.time/m.duration).min(1.);let next=m.start.lerp(m.end,t);let before=g.pos;g.pos=if let Some(n)=&g.nav{n.slide(g.pos,next)}else{next};g.mobility.lift=(PI*t).sin()*m.arc;g.velocity=(g.pos-before).with_y(0.)/dt.max(0.0001);g.moving=true;if t<1.{g.mobility.motion=Some(m);}else if let Some((c,k,phase))=m.impact{league_vfx::emit(w,c,k,phase,g.pos,g.dir,None,0.6);}}
+    if let Some(mut m)=g.mobility.motion.take(){m.time+=dt;let t=(m.time/m.duration).min(1.);let next=m.start.lerp(m.end,t);let before=g.pos;g.pos=if m.terrain_hop{next}else if let Some(n)=&g.nav{n.slide(g.pos,next)}else{next};g.mobility.lift=(PI*t).sin()*m.arc;g.velocity=(g.pos-before).with_y(0.)/dt.max(0.0001);g.moving=true;if t<1.{g.mobility.motion=Some(m);}else if let Some((c,k,phase))=m.impact{league_vfx::emit(w,c,k,phase,g.pos,g.dir,None,0.6);}}
     for d in &mut g.mobility.targets{d.lock=(d.lock-dt).max(0.);d.airborne=(d.airborne-dt).max(0.);}
     for t in &mut g.mobility.walls {t.life-=dt;}let mut i=0;while i<g.mobility.walls.len(){if g.mobility.walls[i].life<=0.{let t=g.mobility.walls.swap_remove(i);despawn(w,t.entity);}else{i+=1;}}
     for t in &mut g.mobility.tornadoes{t.life-=dt;let old=t.pos;t.pos+=t.dir*12.*dt;if let Some(mut tr)=w.get_mut::<Transform>(t.entity){tr.translation=t.pos;}for (i,d) in g.mobility.targets.iter_mut().enumerate(){if !t.hits.contains(&i)&&dodge_rules::swept_hit([d.pos.x,d.pos.z],[d.pos.x,d.pos.z],[old.x,old.z],[t.pos.x,t.pos.z],0.8){d.airborne=1.;league_vfx::emit(w,6,0,"tornadoImpact",d.pos, t.dir,None,0.4);t.hits.push(i);g.mobility.target_hits+=1;}}}let mut i=0;while i<g.mobility.tornadoes.len(){if g.mobility.tornadoes[i].life<=0.{let t=g.mobility.tornadoes.swap_remove(i);despawn(w,t.entity);}else{i+=1;}}

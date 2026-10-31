@@ -14,7 +14,53 @@ pub struct Navigation {
     #[serde(skip)]
     brush_regions: std::sync::OnceLock<Vec<usize>>,
 }
+
+#[cfg(test)]
+mod hop_tests {
+    use super::*;
+    fn terrain(walls:&[(usize,usize)])->Navigation {
+        let mut flags=vec![0;32*24];
+        for &(from,to) in walls{for z in 0..24{for x in from..to{flags[z*32+x]=2;}}}
+        Navigation{width:32,height:24,origin:[7500.,0.,7500.],cell_size:25.,heights:vec![0.;32*24],flags,brush_regions:Default::default()}
+    }
+    #[test] fn thin_wall_hop_has_clear_landing_while_ground_dash_stays_blocked(){
+        let nav=terrain(&[(12,16)]);let start=Vec3::new(2.75,0.,2.);let end=start+Vec3::X*2.25;
+        assert!(!nav.line_clear(start,end));assert!(nav.slide(start,end).x<3.);
+        let landing=nav.small_obstacle_hop(start,end).unwrap();assert!(nav.line_clear(landing,landing));assert_eq!(landing,end);
+        assert!(nav.small_obstacle_hop(Vec3::new(4.25,0.,2.),Vec3::new(2.,0.,2.)).is_some());
+    }
+    #[test] fn thick_walls_blocked_landings_distant_takeoffs_and_edges_cannot_be_hopped(){
+        let start=Vec3::new(2.75,0.,2.);
+        assert!(terrain(&[(12,20)]).small_obstacle_hop(start,start+Vec3::X*2.25).is_none());
+        assert!(terrain(&[(12,16)]).small_obstacle_hop(start,Vec3::new(3.8,0.,2.)).is_none());
+        assert!(terrain(&[(16,18)]).small_obstacle_hop(start,start+Vec3::X*2.25).is_none());
+        assert!(terrain(&[]).small_obstacle_hop(Vec3::new(7.,0.,2.),Vec3::new(9.25,0.,2.)).is_none());
+        assert!(terrain(&[]).small_obstacle_hop(start,start+Vec3::X*2.25).is_none());
+    }
+    #[test] fn separate_obstacles_and_unsafe_elevation_do_not_become_one_jump(){
+        let start=Vec3::new(2.75,0.,2.);let end=start+Vec3::X*2.25;
+        assert!(terrain(&[(12,14),(16,18)]).small_obstacle_hop(start,end).is_none());
+        let mut nav=terrain(&[(12,16)]);for z in 0..24{for x in 16..32{nav.heights[z*32+x]=200.;}}
+        assert!(nav.small_obstacle_hop(start,end).is_none());
+    }
+    #[test] fn third_q_can_take_off_when_previous_qs_stopped_at_wall(){
+        let nav=terrain(&[(12,16)]);let takeoff=Vec3::new(2.95,0.,2.);
+        assert!(!nav.line_clear(takeoff,takeoff));assert!(nav.small_obstacle_hop(takeoff,takeoff+Vec3::X*2.25).is_some());
+    }
+    #[test] fn brush_detection_is_local_and_does_not_grant_normal_visibility(){
+        let mut nav=terrain(&[]);nav.flags[8*32+16]=1;let enemy=Vec3::new(4.125,0.,2.125);let player=Vec3::new(2.,0.,2.);
+        assert!(nav.in_brush(enemy));assert!(!nav.in_brush(player));assert!(nav.near_brush(player,3.));assert!(!nav.near_brush(player,1.));assert!(!nav.visible(player,enemy));assert!(nav.visible(enemy,enemy));
+    }
+}
 impl Navigation {
+    pub fn in_brush(&self,pos:Vec3)->bool{self.index(pos).is_some_and(|i|self.flags[i]&1!=0)}
+    pub fn near_brush(&self,pos:Vec3,radius:f32)->bool{
+        let Some(i)=self.index(pos)else{return false;};let x=i%self.width;let z=i/self.width;
+        let cells=(radius*100./self.cell_size).ceil()as usize;
+        for nz in z.saturating_sub(cells)..=(z+cells).min(self.height-1){for nx in x.saturating_sub(cells)..=(x+cells).min(self.width-1){
+            if self.flags[nz*self.width+nx]&1!=0&&((nx as f32-x as f32).powi(2)+(nz as f32-z as f32).powi(2)).sqrt()*self.cell_size/100.<=radius{return true;}
+        }}false
+    }
     /// Find an unobstructed firing position, not merely a walkable cell on the
     /// other side of a pit wall. The arrival point and every candidate share
     /// a walkable segment and mutual visibility (including brush rules).
@@ -96,6 +142,29 @@ impl Navigation {
         }
         to.y = self.height(to);
         to
+    }
+    /// Riven Q3 can cross one thin obstacle, within its existing 225-unit dash.
+    /// Require a nearby takeoff, a clear landing footprint and similar ground
+    /// height. Never snap a blocked landing through a thick wall or map edge.
+    pub fn small_obstacle_hop(&self,from:Vec3,mut to:Vec3)->Option<Vec3>{
+        let distance=(to-from).with_y(0.).length();
+        // Ground Qs can stop with the champion's edge touching the wall.
+        // The takeoff center must be walkable; the landing needs full clearance.
+        if !(0.01..=2.2501).contains(&distance)||!self.walkable(from)||!self.line_clear(to,to){return None;}
+        to.y=self.height(to);
+        if (to.y-self.height(from)).abs()>1.5{return None;}
+        let steps=(distance/0.08).ceil() as usize;let mut first=None;let mut last=0.;let mut exited=false;
+        for i in 1..=steps{
+            let p=from.lerp(to,i as f32/steps as f32);let index=self.index(p)?;
+            if !self.open(index){
+                if exited{return None;}
+                first.get_or_insert(distance*(i-1) as f32/steps as f32);
+                last=distance*i as f32/steps as f32;
+            }else if first.is_some(){exited=true;}
+        }
+        let first=first?;
+        if !exited||first>0.85||last-first>1.6{return None;}
+        Some(to)
     }
     pub fn point(&self, i: usize) -> Vec3 {
         Vec3::new(

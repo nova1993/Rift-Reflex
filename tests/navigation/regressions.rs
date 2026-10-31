@@ -1,4 +1,6 @@
 #![allow(dead_code)]
+#[path="../../src/boundary_rules.rs"]
+mod boundary_rules;
 #[path="../../src/navigation.rs"]
 mod navigation;
 #[path="../../src/view_rules.rs"]
@@ -24,16 +26,32 @@ mod tests {
         serde_json::from_str(include_str!("../../dist/assets/rift/navigation.json")).unwrap()
     }
     #[test]
+    fn original_rift_has_a_valid_short_wall_jump_near_mid() {
+        let nav=nav();let center=Vec3::new(0.239,0.533,0.078);
+        let mut points:Vec<_>=(0..nav.width*nav.height).map(|i|nav.point(i)).filter(|p|(*p-center).with_y(0.).length()<18.).collect();
+        points.sort_by(|a,b|a.distance_squared(center).total_cmp(&b.distance_squared(center)));
+        for start in points{for heading in 0..16{let angle=heading as f32*std::f32::consts::TAU/16.;let end=start+Vec3::new(angle.cos(),0.,angle.sin())*2.25;
+            if let Some(landing)=nav.small_obstacle_hop(start,end){
+                assert!(!nav.line_clear(start,landing));assert!(nav.line_clear(landing,landing));
+                assert!((nav.slide(start,landing)-landing).with_y(0.).length()>0.5);
+                println!("Rift short wall: {start:?} -> {landing:?}");return;
+            }
+        }}
+        panic!("Riven Q3 must have usable small obstacles on the actual Rift");
+    }
+    #[test]
     fn whole_level_walks_mid_baron_dragon_without_teleporting() {
         let nav=nav();let mut position=Vec3::new(0.239,0.533,0.078);nav.snap(&mut position);
         for stage in 0..3 {
             let point=challenge_rules::objective(stage,0);let mut goal=Vec3::new(point[0],0.,point[1]);nav.snap(&mut goal);
             let route=nav.path(position,goal);assert!(!route.is_empty(),"route to {}",challenge_rules::location(stage,0));
+            let boundary:Vec<_>=std::iter::once(position).chain(route.iter().copied()).collect();
             for waypoint in route {
                 let mut ticks=0;
                 while (position-waypoint).with_y(0.).length()>0.04 {
                     let next=dodge_rules::step_toward([position.x,position.z],[waypoint.x,waypoint.z],3.4/60.);
                     position=nav.slide(position,Vec3::new(next[0],position.y,next[1]));ticks+=1;
+                    assert!(boundary_rules::allowed(position,goal,0,&boundary),"valid objective route must stay inside training boundaries");
                     assert!(ticks<3600,"stalled on route to {}",challenge_rules::location(stage,0));
                 }
             }

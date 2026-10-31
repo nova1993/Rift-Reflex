@@ -14,6 +14,8 @@ mod projectile_visuals;
 mod windwall_rules;
 mod encounter_rules;
 mod control_rules;
+mod boundary_rules;
+mod oracle;
 mod rules;
 mod vfx;
 include!("combat.rs");
@@ -65,6 +67,7 @@ struct Input {
     review_spell: Option<usize>,
     review_layer: u8,
     review_route: usize,
+    review_fixture:u8,
     camera_locked: bool,
     camera_hold: bool,
     camera_pan: [f32;2],
@@ -378,6 +381,7 @@ fn main() {
             Update,
             (
                 update_models,
+                oracle::update_materials,
                 vfx::update,
                 league_vfx::update,
                 rift::animate,
@@ -590,6 +594,7 @@ fn tick(w: &mut World) {
             if inp.training {
                 dodge::start(w, &mut g, &inp);
                 if inp.run_mode=="practice"&&(1..=2).contains(&inp.review_route){dodge::review_route(w,&mut g,inp.review_route);}
+                if inp.run_mode=="practice"&&inp.review_fixture>0{dodge::review_fixture(w,&mut g,inp.review_fixture);}
             }
             if g.expedition {
                 if let Some(p) = inp.progress.as_ref() {

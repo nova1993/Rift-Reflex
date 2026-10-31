@@ -1,0 +1,104 @@
+{
+  "method": "Restore grass tint in converted static meshes; original atlas/geometry stay intact.\nRun with the extracted installed-client grasstint_srx.dds and Oracle radar.dds folder.\nCOLOR_0 in VertexDeform holds wind weights, not PBR colors. Replace those adapter\ncolors with chroma sampled from the original map tint (per brush instance).\nThis is a static tint adapter, not an implementation of Riot's grass shader.\n",
+  "source": [
+    {
+      "source": "assets/maps/info/map11/grasstint.tex",
+      "wad": "Map11.wad.client",
+      "file": "grasstint.tex",
+      "bytes": 174788,
+      "sha256": "0d79299db9eddca73c2e23e72cfa18c2f66a115fff681b8432aa469771ea0ab8"
+    },
+    {
+      "source": "assets/maps/info/map11/grasstint_srx.tex",
+      "wad": "Map11.wad.client",
+      "file": "grasstint_srx.tex",
+      "bytes": 43716,
+      "sha256": "620557f0ff6e2b2cdff53a891122627f11ff471eb6eab57429e26031efcdc803"
+    },
+    {
+      "source": "assets/items/3364/particles/global_trinket_greaterspotter.tex",
+      "wad": "Global.wad.client",
+      "file": "global_trinket_greaterspotter.tex",
+      "bytes": 174788,
+      "sha256": "201ac6cc82fb7ef8f9df8abb2220b6b9965ca4e57544f900f1c0bba119dcf83f"
+    },
+    {
+      "source": "assets/items/icons2d/3364_class_t1_oracleslens.dds",
+      "wad": "Global.wad.client",
+      "file": "3364_class_t1_oracleslens.dds",
+      "bytes": 2176,
+      "sha256": "c0a608ec2619f9d0e609607b7b3becad1f9c8d2cb08dec30200f09d13f547b8d"
+    },
+    {
+      "source": "assets/items/3364/particles/global_trinket_spotter_color-radar.tex",
+      "wad": "Global.wad.client",
+      "file": "global_trinket_spotter_color-radar.tex",
+      "bytes": 2756,
+      "sha256": "5b1523fab60fd0647872de372ae6d87b6851c82b60bfa6d0511c8910d4322419"
+    },
+    {
+      "source": "assets/items/3364/particles/global_trinket_spotter_radar.tex",
+      "wad": "Global.wad.client",
+      "file": "global_trinket_spotter_radar.tex",
+      "bytes": 43716,
+      "sha256": "1b013e9d93b72e04fa40c6a33c19712e766720caaba06ac084a2ee0363e150da"
+    },
+    {
+      "source": "assets/items/3364/particles/global_trinket_spotter_radarmesh.tex",
+      "wad": "Global.wad.client",
+      "file": "global_trinket_spotter_radarmesh.tex",
+      "bytes": 87420,
+      "sha256": "595a85c59c87547fa6ee5089fb6eb0827bf143485f2d8b45704a07e02d61d7a4"
+    }
+  ],
+  "chunks": [
+    {
+      "file": "rift-chunk-02.glb.gz",
+      "brushInstances": 5
+    },
+    {
+      "file": "rift-chunk-03.glb.gz",
+      "brushInstances": 6
+    },
+    {
+      "file": "rift-chunk-04.glb.gz",
+      "brushInstances": 3
+    },
+    {
+      "file": "rift-chunk-05.glb.gz",
+      "brushInstances": 2
+    },
+    {
+      "file": "rift-chunk-06.glb.gz",
+      "brushInstances": 5
+    },
+    {
+      "file": "rift-chunk-07.glb.gz",
+      "brushInstances": 6
+    },
+    {
+      "file": "rift-chunk-08.glb.gz",
+      "brushInstances": 7
+    },
+    {
+      "file": "rift-chunk-09.glb.gz",
+      "brushInstances": 7
+    },
+    {
+      "file": "rift-chunk-10.glb.gz",
+      "brushInstances": 3
+    },
+    {
+      "file": "rift-chunk-11.glb.gz",
+      "brushInstances": 2
+    },
+    {
+      "file": "rift-chunk-12.glb.gz",
+      "brushInstances": 4
+    },
+    {
+      "file": "rift-chunk-13.glb.gz",
+      "brushInstances": 9
+    }
+  ]
+}

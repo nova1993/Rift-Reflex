@@ -1,4 +1,5 @@
-import {resultRankMarkup} from './result-rank.mjs';
+import {objectiveHud} from './objective-hud.mjs';
+import {resultRankMarkup,nextTier,canAdvanceTier} from './result-rank.mjs';
 import {createPlaytimeTracker} from './playtime.mjs';
 import {frameMarkup} from './frame.mjs';
 import {mountAchievements} from './achievements.mjs';
@@ -48,7 +49,7 @@ export function mountTrainer(api){
  $('#menu footer').firstElementChild.textContent='RIFT REFLEX · UNOFFICIAL FAN TRAINER';
  $('.minimap').append(el('button',{id:'cameraLock',class:'camera-lock','aria-label':'Toggle camera lock',title:'Camera lock · Y'},'<img id="cameraLockImage" alt=""><span>Y</span>'));
  $('#hud').append(el('div',{id:'objectiveAlert',class:'objective-alert',hidden:''},'<div class="objective-art" aria-hidden="true"></div><div class="objective-symbol"><svg viewBox="0 0 64 64" aria-hidden="true"><path id="objectiveSymbol"></path></svg></div><div class="objective-copy"><span id="objectiveTitle"></span><strong id="objectivePhase"></strong><small id="objectiveInstruction"></small></div><b id="objectiveClock"></b><button id="objectiveMove" type="button">MOVE TO MARKER <span>↗</span></button>'));
- $('#objectiveMove').onclick=()=>{const s=api.getState();if(s?.mode==='play'&&s.drill?.phase===0){travelTarget=s.drill.objective;travelFollow=true;}};
+ $('#objectiveMove').onclick=()=>{const s=api.getState();if(s?.mode==='play'&&(s.drill?.phase===0||s.drill?.outside>0)){travelTarget=s.drill.objective;travelFollow=true;}};
  $('#hud').append(el('div',{id:'resumeCountdown',hidden:''}));
  $('#hud').append(el('div',{id:'crowdControl',role:'status',hidden:''}));
  document.body.append(el('input',{id:'avatarFile',type:'file',accept:'image/png,image/jpeg,image/webp',hidden:''}));
@@ -111,6 +112,7 @@ export function mountTrainer(api){
  window.addEventListener('pagehide',()=>{if(unsavedPlaytime>0)write();});
  render();
  return {
+  advanceTier(s){if(!canAdvanceTier(s,profile.rank))return false;tier=nextTier(s.drill,true);stage=0;kind='challenge';travelTarget=null;travelFollow=false;render();return true;},
   render,settingsHtml,rankImage,records(){const records=profile.records;api.modal("records","TRAINING RECORDS",`<p>${esc(profileMode)} profile · patch ${PATCH}. Different presets are listed separately.</p>${records.map(x=>`<div class="record"><b>${esc(x.champion)}</b><span>${TIERS[x.tier]} · ${recordStage(x)}<br>${esc(x.preset)} · ${x.practice?"Practice":x.passed?"Passed":"Not passed"}</span><strong>${x.dodged}/${x.dodged+x.hits} avoided</strong></div>`).join("")||"<p>No records in this profile.</p>"}`);},get profile(){return profile;},get kind(){return kind;},
   keySlot(slot){return slot>=4&&profile.settings.swap?9-slot:slot;},
   input(keys){const p=cameraPoint;cameraPoint=null;const destination=travelTarget;travelTarget=null;const margin=16,active=api.getState()?.mode==='play';return {world_target:active?destination:null,camera_locked:profile.settings.locked,camera_hold:keys.has(profile.settings.followKey)||travelFollow,camera_point:p,camera_pan:active&&!overUI&&!travelFollow?[((mouse[0]>innerWidth-margin?1:0)-(mouse[0]<margin?1:0))*profile.settings.edgeSpeed*profile.settings.cameraSensitivity,((mouse[1]<margin?1:0)-(mouse[1]>innerHeight-margin?1:0))*profile.settings.edgeSpeed*profile.settings.cameraSensitivity]:[0,0],pattern:1,run_mode:kind==='practice'?'practice':profileMode,duration:TIMES[tier],difficulty:tier===0?0:tier>=8?3:tier>=5?2:1,tier,challenge_stage:stage,earned_rank:profile.rank,seed:65712+tier*137+stage*19};},
@@ -121,16 +123,17 @@ export function mountTrainer(api){
    const cc=s.mobility?.control,ccLabel=$('#crowdControl');ccLabel.hidden=!(cc?.remaining>0)||!['play','paused'].includes(s.mode);
    if(!ccLabel.hidden){ccLabel.textContent=`${cc.label} · ${cc.remaining.toFixed(1)}s`;ccLabel.dataset.kind=cc.stunned?'stun':'root';const p=s.controlScreen||[0,0];ccLabel.style.left=(50+p[0]/(innerWidth/innerHeight)*50)+'%';ccLabel.style.top=(50-p[1]*50)+'%';}
    const countdown=$('#resumeCountdown');countdown.hidden=!(s.resume>0);countdown.textContent=s.resume>0?`RESUMING ${Math.ceil(s.resume)}`:'';
-   const objective=$('#objectiveAlert');objective.hidden=d.runMode==='practice'||!['play','paused'].includes(s.mode);
+   const view=objectiveHud(d,s.mode),objective=$('#objectiveAlert');objective.hidden=view.hidden;
    if(!objective.hidden){
-    const key=d.arena===0?['lane','baron','dragon'][d.challengeStage]:'lane',title=d.location,travel=d.phase===0;
+    const {key,travel}=view,title=d.location;
+    $('.objective-art').dataset.title=view.title;
     const units=Math.ceil(Math.hypot(s.pos[0]-d.objective[0],s.pos[1]-d.objective[1])*100);
     $('#objectiveSymbol').setAttribute('d',objectivePaths[key]);$('#objectiveTitle').textContent=title;
     $('#objectivePhase').textContent=`${travel?'REACH THE GOLD RING':'SURVIVE'} · ${d.challengeStage+1}/3`;
-    const clock=Math.ceil(Math.max(0,d.remaining));$('#objectiveClock').textContent=travel&&d.challengeStage===0&&d.tier===0?'':String(Math.floor(clock/60)).padStart(2,'0')+':'+String(clock%60).padStart(2,'0');
-    $('#objectiveInstruction').textContent=d.enraged?'+1000% ENEMY PRESSURE':d.outside>0?'Return to the encounter':travel?'Reach the '+(key==='baron'?'Baron pit':key==='dragon'?'dragon pit':'marked location'):'Dodge incoming skillshots';
-    objective.dataset.objective=key;objective.classList.toggle('pit-timer',travel&&(key==='baron'||key==='dragon'));objective.classList.toggle('overtime',!!d.enraged);
-    $('#objectiveMove').hidden=!travel;$('#objectiveMove').disabled=s.mode!=='play';
+    const clock=Math.ceil(Math.max(0,view.returning?6-d.outside:d.remaining));$('#objectiveClock').textContent=!view.returning&&travel&&d.challengeStage===0&&d.tier===0?'':String(Math.floor(clock/60)).padStart(2,'0')+':'+String(clock%60).padStart(2,'0');
+    $('#objectiveInstruction').textContent=view.instruction;
+    objective.dataset.objective=key;objective.classList.toggle('pit-timer',view.illustrated);objective.classList.toggle('overtime',!!d.enraged);objective.classList.toggle('out-of-bounds',view.returning);
+    $('#objectiveMove').hidden=!travel&&!view.returning;$('#objectiveMove').disabled=s.mode!=='play';
     objective.classList.toggle('urgent',(!travel||d.tier>0)&&d.remaining<=5||d.outside>0);
    }
    if(s.mode==='play'&&s.time<lastSample){replay=[];lastSample=-1;runId=Date.now().toString(36);}

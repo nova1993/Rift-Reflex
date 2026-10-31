@@ -22,7 +22,7 @@
           5125.82373046875
         ]
       },
-      "bytes": 1696692,
+      "bytes": 1696516,
       "meshes": 8,
       "triangles": 22256,
       "sharedTextures": 8
@@ -47,7 +47,7 @@
           9214.7734375
         ]
       },
-      "bytes": 1525584,
+      "bytes": 1525452,
       "meshes": 6,
       "triangles": 16125,
       "sharedTextures": 6
@@ -72,7 +72,7 @@
           11771.1298828125
         ]
       },
-      "bytes": 4662624,
+      "bytes": 4662380,
       "meshes": 14,
       "triangles": 55495,
       "sharedTextures": 10
@@ -97,7 +97,7 @@
           24093.427734375
         ]
       },
-      "bytes": 4873076,
+      "bytes": 4872884,
       "meshes": 13,
       "triangles": 66400,
       "sharedTextures": 8
@@ -122,7 +122,7 @@
           4532.646443763049
         ]
       },
-      "bytes": 2939156,
+      "bytes": 2939004,
       "meshes": 9,
       "triangles": 33213,
       "sharedTextures": 7
@@ -147,7 +147,7 @@
           14587.8486328125
         ]
       },
-      "bytes": 3185440,
+      "bytes": 3185176,
       "meshes": 13,
       "triangles": 34616,
       "sharedTextures": 12
@@ -198,7 +198,7 @@
           17079.078125
         ]
       },
-      "bytes": 4332220,
+      "bytes": 4332044,
       "meshes": 14,
       "triangles": 52476,
       "sharedTextures": 8
@@ -223,7 +223,7 @@
           3672.64208984375
         ]
       },
-      "bytes": 4499752,
+      "bytes": 4499576,
       "meshes": 14,
       "triangles": 52915,
       "sharedTextures": 8
@@ -274,7 +274,7 @@
           11784.3095703125
         ]
       },
-      "bytes": 2539424,
+      "bytes": 2539248,
       "meshes": 10,
       "triangles": 27764,
       "sharedTextures": 8
@@ -299,7 +299,7 @@
           33164.88671875
         ]
       },
-      "bytes": 3024680,
+      "bytes": 3024528,
       "meshes": 8,
       "triangles": 33825,
       "sharedTextures": 7
@@ -324,7 +324,7 @@
           3993.018310546875
         ]
       },
-      "bytes": 3257312,
+      "bytes": 3257156,
       "meshes": 10,
       "triangles": 40151,
       "sharedTextures": 7
@@ -349,7 +349,7 @@
           8698.0830078125
         ]
       },
-      "bytes": 4680524,
+      "bytes": 4680244,
       "meshes": 20,
       "triangles": 54395,
       "sharedTextures": 12
@@ -374,7 +374,7 @@
           11675.9697265625
         ]
       },
-      "bytes": 1239988,
+      "bytes": 1239876,
       "meshes": 5,
       "triangles": 12796,
       "sharedTextures": 5
@@ -399,7 +399,7 @@
           20768.6796875
         ]
       },
-      "bytes": 2802436,
+      "bytes": 2802216,
       "meshes": 10,
       "triangles": 30465,
       "sharedTextures": 10
@@ -431,7 +431,7 @@
   "sourceGeometry": "data/maps/mapgeometry/map11/base_srx.mapgeo",
   "meshCount": 210,
   "triangles": 649897,
-  "totalGlbBytes": 54718932,
+  "totalGlbBytes": 54715552,
   "sharedTextureCount": 137,
   "sharedTextureBytes": 130616130,
   "totalAssetBytes": 185335062,

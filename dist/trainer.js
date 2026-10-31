@@ -1,4 +1,4 @@
-import {resultRankMarkup} from './result-rank.mjs';
+import {resultRankMarkup,resultActionMarkup} from './result-rank.mjs';
 import {mountVfxReview} from './vfx-review.mjs';
 import {mountResponsive} from './responsive.mjs';
 import {frameMarkup} from './frame.mjs';
@@ -483,7 +483,7 @@ function showResult(result=state) {
     '<div class="result-reason '+(won?'passed':'')+'"><span aria-hidden="true">'+(won?'◇':'⚠')+'</span>'+esc(d.reason||(won?'Training complete':'Dodge goal not reached'))+'</div>'+
     '<div class="result-metrics">'+["<svg viewBox=\"0 0 32 32\" aria-hidden=\"true\"><path d=\"m17 3 8 3-5 12 7 5-3 5H8l-2-4 10-8Z M7 24h16 M11 8l-5 2 M9 14l-5 3\"/></svg>","<svg viewBox=\"0 0 32 32\" aria-hidden=\"true\"><path d=\"M18 2c3 8-5 10-2 15 2-1 4-4 4-7 7 5 9 11 5 16-5 7-17 4-18-3-1-6 3-9 5-12-1 7 1 9 3 8-5-7 0-10 3-17Z\"/></svg>","<svg viewBox=\"0 0 32 32\" aria-hidden=\"true\"><path d=\"m5 3 10 10-3 3L3 6Z M19 16l10 10-3 3-10-10 M29 3 19 13l-3-3L26 1Z M13 19 3 29l-2-3 10-10 M8 19l5 5 M18 13l6 5\"/></svg>"].map((icon,i)=>[icon,[rate+'%',d.best,d.hits][i],['Dodge rate','Best streak','Hits taken'][i]]).map(([icon,value,label])=>'<div><span class="metric-symbol" aria-hidden="true">'+icon+'</span><b>'+value+'</b><small>'+label+'</small></div>').join('')+'</div>'+
     '<div class="result-tip"><span aria-hidden="true"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M11 23h10 M12 27h8 M13 30h6 M11 20C1 8 9 2 16 2s15 6 5 18v3H11Z"/></svg></span>'+(won?'Keep your clicks controlled as the pressure rises.':'Try shorter sidesteps against straight skillshots.')+'</div>'+
-    '<div class="dialog-actions"><button class="primary" data-action="retry">TRY AGAIN</button><button data-action="menu">CHANGE DRILL</button></div>'+
+    '<div class="dialog-actions">'+resultActionMarkup(d,won,result!==state||d.visualReview)+'<button data-action="menu">CHANGE DRILL</button></div>'+
     '<div class="result-earned">'+resultRankMarkup(d,won,features.profile.rank)+'</div>'+
     '<div class="result-extra"><span>'+time(d.encounterTime)+' · '+d.score.toLocaleString()+' score'+(practice?' · Practice':' · '+d.completedLocations+'/3 locations cleared')+'</span></div>');
 }
@@ -514,6 +514,10 @@ function action(a) {
   if (a === "resume") {
     closeModal();
     if (state?.mode === "paused") send("pause");
+  } else if (a === "next-tier") {
+    if(!features.advanceTier(state))return;
+    closeModal();
+    send("start");
   } else if (a === "retry") {
     closeModal();
     send("start");

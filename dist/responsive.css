@@ -2,11 +2,19 @@
 #game{touch-action:none}
 #touchControls{display:none}
 .objective-art{display:none}
-#resultRank .rank-crop{position:relative;display:inline-block;overflow:hidden;flex-shrink:0}
-#resultRank .rank-crop img{position:absolute;max-width:none;object-fit:fill}
+.rank-crop{position:relative;display:inline-block;overflow:hidden;flex-shrink:0}
+.rank-crop img{position:absolute;max-width:none;object-fit:fill}
+#modalCard .next-tier{display:flex;align-items:center;justify-content:center;gap:14px;font-size:22px}
+#modalCard .next-tier>span:not(.rank-crop){line-height:1.15}
+#modalCard .next-tier small{display:block;margin-top:3px;color:#c8aa6e;font:600 12px/1.2 Spiegel,sans-serif;letter-spacing:2px;text-transform:uppercase}
+.objective-alert.out-of-bounds #objectiveClock{color:#ff5252;text-shadow:0 0 12px #b70000}
+.objective-alert.out-of-bounds #objectiveInstruction{color:#ffd2ca}
 .objective-alert.pit-timer{width:235px;display:flex;flex-direction:column;gap:0;padding:0;border:0;box-shadow:none;text-align:center;background:none!important;filter:drop-shadow(0 3px 5px #000);top:12px}
-.pit-timer .objective-art{display:block;width:235px;height:198px;background-image:url('assets/objective-reference.webp');background-repeat:no-repeat;background-size:745px 274px;background-position:-121px 0}
-.pit-timer[data-objective=dragon] .objective-art{background-position:-391px 0}
+.pit-timer .objective-art{display:block;align-self:center;width:117.5px;height:99px;background-image:url('assets/objective-reference.webp');background-repeat:no-repeat;background-size:372.5px 137px;background-position:-60.5px 0}
+.pit-timer[data-objective=dragon] .objective-art{background-position:-195.5px 0}
+.pit-timer[data-objective=lane] .objective-art{position:relative;background:none;filter:drop-shadow(0 0 7px #009bc5)}
+.pit-timer[data-objective=lane] .objective-art:before{content:'';position:absolute;left:19px;top:6px;width:80px;height:80px;border:3px solid #f2ca63;border-radius:50%;background:linear-gradient(#00334c22,#00152244),url('assets/rift/minimap.png') center/240px;box-shadow:0 0 0 2px #4a300c,0 0 0 4px #e7b54b,inset 0 0 9px #00111c}
+.pit-timer[data-objective=lane] .objective-art:after{content:attr(data-title);position:absolute;bottom:1px;left:-10px;width:137.5px;padding:4px 1px;border:1px solid #b99244;border-radius:5px;background:linear-gradient(#172e36,#061923);color:#ffdf83;text-shadow:0 2px 2px #000;font:700 11px/1 Beaufort,serif;white-space:nowrap}
 .pit-timer .objective-symbol,.pit-timer #objectiveTitle,.pit-timer #objectivePhase{display:none}
 .pit-timer #objectiveClock{order:2;font:800 45px/.98 Spiegel,sans-serif;letter-spacing:1px;color:#fff;text-shadow:0 3px 2px #000;margin-top:-3px}
 .pit-timer .objective-copy{order:3}.pit-timer #objectiveInstruction{font:16px/1.4 Spiegel,sans-serif;color:#fff;white-space:normal;text-shadow:0 2px 3px #000}

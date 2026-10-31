@@ -19,6 +19,15 @@ for(const [logical,entry] of Object.entries(packs)){
   if(!logical.endsWith('.glb'))continue;
   glbs++;assert.equal(b.toString('ascii',0,4),'glTF',logical);assert.equal(b.readUInt32LE(8),b.length,logical);
   const j=JSON.parse(b.subarray(20,20+b.readUInt32LE(12)).toString());
+  if(logical.startsWith('assets/rift/rift-chunk-')){
+    const bin=b.subarray(28+b.readUInt32LE(12));
+    for(const mesh of j.meshes)for(const p of mesh.primitives){
+      if(!j.materials[p.material].name?.includes('VertexDeform'))continue;
+      const a=j.accessors[p.attributes.COLOR_0],v=j.bufferViews[a.bufferView],offset=(v.byteOffset||0)+(a.byteOffset||0);
+      assert(bin[offset+1]>bin[offset]&&bin[offset+1]>bin[offset+2],'Grass tint must be green, not map-padding blue');
+      for(let i=0;i<a.count;i++)assert.equal(bin[offset+i*(v.byteStride||4)+3],255,'Wind weights cannot become leaf opacity');
+    }
+  }
   if(logical.includes('/vfx-')&&j.skins?.length){
     skinnedEffects.add(logical);
     assert(j.scenes?.length&&j.animations?.length,`Effect needs its complete animated scene: ${logical}`);
