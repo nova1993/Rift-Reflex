@@ -2,6 +2,7 @@ import { installAssetPacks } from "./asset-packs.mjs";
 import { cleanTrainingSave } from "./trainer-save.mjs";
 const $ = (s) => document.querySelector(s),
   $$ = (s) => [...document.querySelectorAll(s)];
+const REVIEW_SPEED = new URLSearchParams(location.search).has('particle-preview') ? 0.25 : 1;
 const NAMES = [
   "Jinx",
   "Vi",
@@ -16,6 +17,8 @@ const NAMES = [
   "Yasuo",
 ];
 const KITS = {
+  1: { slots: [0], text: "Q: hold to charge · release to dash" },
+  3: { slots: [2], text: "E: fire net · recoil backward" },
   2: { slots: [2, 3], text: "E: roll + target blink · R: rewind" },
   6: { slots: [0, 2], text: "Q: three casts · E: dash" },
   7: { slots: [3], text: "R: three Spirit Rush dashes" },
@@ -151,6 +154,8 @@ window.arcaneInput = () => {
     build: 1,
     duration: saved.duration,
     training: true,
+    // Explicit visual QA URL only; normal training always runs at real time.
+    review_speed: REVIEW_SPEED,
     difficulty: saved.difficulty,
     pattern: saved.pattern,
     champion_level: saved.championLevel,
@@ -588,7 +593,10 @@ document.addEventListener("keydown", (e) => {
     save();
   }
 });
-document.addEventListener("keyup", (e) => keys.delete(e.code));
+document.addEventListener("keyup", (e) => {
+  const held=keys.has(e.code);keys.delete(e.code);
+  if(held && e.code==='KeyQ' && state?.champ===1 && state?.mode==='play') send('release_charge');
+});
 window.addEventListener("blur", () => {
   resetInput();
   if (state?.mode === "play") send("pause");

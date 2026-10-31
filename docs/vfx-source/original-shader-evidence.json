@@ -1,0 +1,31 @@
+{
+  "sourceWad": "Bootstrap.windows.wad.client",
+  "sourceAsset": "assets/shaders/hlsl/particlesystem/quad_ps.ps-dx11_0",
+  "method": "D3DDisassemble using Windows d3dcompiler_47.dll; untouched original client bytecode",
+  "variants": [
+    {
+      "index": 0,
+      "sourceOffset": 4,
+      "bytecodeBytes": 4088,
+      "assembly": "quad-variant-0.asm.txt"
+    },
+    {
+      "index": 6,
+      "sourceOffset": 25590,
+      "bytecodeBytes": 4392,
+      "assembly": "quad-variant-6.asm.txt"
+    },
+    {
+      "index": 11,
+      "sourceOffset": 47811,
+      "bytecodeBytes": 4488,
+      "assembly": "quad-variant-11.asm.txt"
+    },
+    {
+      "index": 25,
+      "sourceOffset": 112245,
+      "bytecodeBytes": 4688,
+      "assembly": "quad-variant-25.asm.txt"
+    }
+  ]
+}

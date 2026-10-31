@@ -27,6 +27,6 @@ for(const [logical,entry] of Object.entries(packs)){
 }
 const recipes=JSON.parse(fs.readFileSync(path.join(dist,'assets/vfx-original/runtime-recipes.json')));
 for(const champ of Object.values(recipes.champions))for(const spell of Object.values(champ))for(const phase of Object.values(spell))for(const recipe of phase){
-  emitters++;for(const p of [recipe.texture,recipe.mesh].filter(Boolean))assert(exists('assets/'+p),`Missing VFX asset: ${p}`);
+  emitters++;for(const p of [recipe.texture,recipe.mesh,...Object.values(recipe.shader??{}).map(s=>s?.texture)].filter(Boolean))assert(exists('assets/'+p),`Missing VFX asset: ${p}`);
 }
 console.log(JSON.stringify({files:files.length,packedGlbs:glbs,effectEmitters:emitters,archiveMiB:+(bytes/1048576).toFixed(2),largestFileMiB:+(largest/1048576).toFixed(2)}));

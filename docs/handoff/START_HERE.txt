@@ -1,0 +1,13 @@
+RIFT REFLEX — ASTRA MAX HANDOFF
+Prepared 31 October 2026
+
+1. Extract this folder into the project workspace used by Astra Max.
+2. Open RIFT_REFLEX_ASTRA_MAX_PROMPT.md (or the identical .txt copy).
+3. Give Astra the prompt and the references folder. Select your preferred Astra Max setting in the application; the prompt itself cannot switch models.
+4. The prompt instructs Astra to inspect the existing project, implement the improvements, test the browser game, and create a NEW PRIVATE Rift-Reflex GitHub repository.
+
+Ready-to-paste launch instruction:
+
+Read RIFT_REFLEX_ASTRA_MAX_PROMPT.md in this extracted handoff folder in full. Inspect the images listed in references/REFERENCE_INDEX.md, and read DISCUSSION_AND_DECISIONS.md and RESEARCH_NOTES.md. Execute the implementation prompt against my existing Rift Reflex / Arcane Survivors project. Keep updates short. Original League assets, exact-feeling movement, the clickable camera-lock and movement icons, animated 3D champions, transparent top-center boss alerts, earned ranks and the private GitHub repository are essential. Discover the project and League installation paths; ask only for genuinely missing access. Do not mark untested or unsupported work complete.
+
+This package contains planning documents and visual references. It does not contain the game's source code, extracted League assets, a new build or a created GitHub repository. Those are the implementation deliverables requested by the prompt.

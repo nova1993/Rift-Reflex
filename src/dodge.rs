@@ -187,7 +187,7 @@ pub fn click(w: &mut World, g: &mut Game, target: Vec3) {
         w.entity_mut(d.marker).insert(Visibility::Visible);
     }
 }
-pub fn flash(w: &mut World, a: &Art, g: &mut Game) {
+pub fn flash(w: &mut World, _a: &Art, g: &mut Game) {
     if g.cd[5] > 0. {
         return;
     }
@@ -207,8 +207,8 @@ pub fn flash(w: &mut World, a: &Art, g: &mut Game) {
         d.flash_uses += 1;
         d.previous = g.pos;
     }
-    pulse(w, a, g, old, 0.8, 5, 0.22);
-    pulse(w, a, g, g.pos, 0.8, 5, 0.22);
+    league_vfx::emit(w,11,0,"cast",old,direction,None,0.4);
+    league_vfx::emit(w,11,0,"arrival",g.pos,direction,None,0.5);
     g.events.push("cast5".into());
 }
 fn spawn(w: &mut World, g: &mut Game, d: &mut Drill, offset: f32) {

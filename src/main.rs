@@ -5,6 +5,7 @@ mod training;
 mod training_rules;
 mod environment;
 mod league_vfx;
+mod vfx_material;
 mod rift;
 mod rules;
 mod vfx;
@@ -52,6 +53,7 @@ struct Input {
     champion_level: u32,
     progression: bool,
     arena: usize,
+    review_speed: Option<f32>,
 }
 #[derive(Default, Deserialize)]
 #[serde(default)]
@@ -342,6 +344,7 @@ fn main() {
                     ..default()
                 }),
         )
+        .add_plugins(MaterialPlugin::<vfx_material::VfxMaterial>::default())
         .init_resource::<Game>()
         .add_systems(Startup, setup)
         .add_systems(
@@ -525,6 +528,9 @@ fn tick(w: &mut World) {
     let mut g = w.remove_resource::<Game>().unwrap();
     g.clock += dt;
     let inp: Input = serde_json::from_str(&input_json()).unwrap_or_default();
+    if let Some(speed)=inp.review_speed.filter(|v|v.is_finite()) {
+        w.resource_mut::<Time<Virtual>>().set_relative_speed(speed.clamp(0.1,1.));
+    }
     match inp.cmd.as_str() {
         "select" => {
             if g.mode == 0 {
@@ -615,6 +621,7 @@ fn tick(w: &mut World) {
             reset(w, &mut g, c, z, b, false, d,m);
         }
         "pause" => {
+            if g.mobility.vi_charging {training::release_charge(w,&mut g,true);}
             if g.mode == 1 {
                 g.mode = 3;
             } else if g.mode == 3 {
@@ -664,7 +671,7 @@ fn tick(w: &mut World) {
     if g.mode == 1 {
         if (g.zone == 5 && !rift::ready(w))
             || !g.model_ready
-            || !league_vfx::ready(w, if g.player==10 {6}else{g.champ})
+            || !training::effects_ready(w,&g)
             || (g.drill.is_some() && !dodge::ready(w))
         {
             w.insert_resource(g);
@@ -791,6 +798,8 @@ fn tick(w: &mut World) {
             g.history.remove(0);
         }
         if g.drill.is_some() {
+            if inp.cmd=="release_charge" {training::release_charge(w,&mut g,false);}
+            if inp.cmd=="cancel_charge" {training::release_charge(w,&mut g,true);}
             if inp.cmd == "cast" {
                 training::cast(w, &a, &mut g, inp.arg.clamp(0,5) as usize);
             }

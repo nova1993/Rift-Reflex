@@ -1,0 +1,56 @@
+[
+  {
+    "file": "references/01_arena_selection_caitlyn.png",
+    "original_filename": "exec-b401143d-9538-450b-888d-d8712c8579fe.png",
+    "sha256": "35f137a30435704e042c9e918db53f92823df74683e2eaeb482c6147e877bf43",
+    "purpose": "Arena cards, training controls, navy/gold/cyan styling. Replace static champion illustration with live 3D."
+  },
+  {
+    "file": "references/02_home_training_vi.png",
+    "original_filename": "exec-3fe9c624-488f-4489-a57c-95d69568b232.png",
+    "sha256": "4878e738964e4188109ad122d7ebcfd3dbe11213d0f43bcd74765508b057621b",
+    "purpose": "Primary home composition: left navigation, large live 3D champion, bottom portraits, right training panel."
+  },
+  {
+    "file": "references/03_keep_3d_champion_preview.jpg",
+    "original_filename": "Captdsqdsqdsqre.JPG",
+    "sha256": "34a29a290995dc8d4db763e127eff15d0a67393530fa468cc20b28c45d68af3b",
+    "purpose": "Existing Ekko 3D map/champion preview: preserve this presentation quality and animation."
+  },
+  {
+    "file": "references/04_profile_reference.jpg",
+    "original_filename": "Captdsqdsqure.JPG",
+    "sha256": "77e41b3897fa4c25f563832fa96c1a6410a4b92e1707b7dbbb86c48a8c8ec498",
+    "purpose": "Profile presentation; open only by clicking top-right earned-rank icon. Use real trainer stats."
+  },
+  {
+    "file": "references/05_current_movement_problem.jpg",
+    "original_filename": "Captsdqdqsure.JPG",
+    "sha256": "be4f02695cd7d78e05a04d394332998baad04460a19534e129e34418b4aaffa6",
+    "purpose": "Annotated current arena: constrained movement and repetitive launchers are problems to fix."
+  },
+  {
+    "file": "references/06_azeroth_visual_reference.jpg",
+    "original_filename": "Cadsqdsqdsqpture.JPG",
+    "sha256": "efbb9fbec3c319a2a0efd4e476f513fa25b03d76328834d815458cac33263ce0",
+    "purpose": "User-provided visual quality/effects reference. Not evidence about the League conversion pipeline."
+  },
+  {
+    "file": "references/07_circular_alert_reference.jpg",
+    "original_filename": "Cadsqdsqpture(1).JPG",
+    "sha256": "3792291fe1deb8acbb7d9f98a3334f68f985f2a36ff15b71f67357ebc81bfec7",
+    "purpose": "Gold circular alert. Replace central 400/of 3000 numbers with original Baron/dragon portrait; bold timer below."
+  },
+  {
+    "file": "references/08_boss_alert_generated_concept.png",
+    "original_filename": "exec-497bb973-4863-4ea3-95c2-346c4232761a.png",
+    "sha256": "cbd2ff93b19c9a1be2250c61d8df89ce59101fefe6bcf3761c8bb6bfefc8e17e",
+    "purpose": "Generated concept only. Preserve circular ornament idea; use original League portraits, actual alpha, compact single top-center alert and bold live countdown."
+  },
+  {
+    "file": "references/09_folder_attributes_question.jpg",
+    "original_filename": "Capdsqdsqture.JPG",
+    "sha256": "7516e113abc37fd7b6c390d05548fef1ba4739d7e0f3e2767474b43ddf4869ee",
+    "purpose": "Context only: user asked about Read-only. No instruction to modify game installation permissions."
+  }
+]

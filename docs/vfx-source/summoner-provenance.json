@@ -1,0 +1,157 @@
+{
+  "textures": {
+    "data/particles/color-ss-flash.dds": {
+      "file": "textures/color-ss-flash-ef23a1.png",
+      "width": 128,
+      "height": 128,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "bytes": 664,
+      "sourceWad": "DATA.wad.client",
+      "sourceSha256": "1243b7e2f6cbb0ffd139ac7698673628f3abcf2618d653d2622a36f76963f003"
+    },
+    "data/particles/global_ss_ghost_swirl.dds": {
+      "file": "textures/global_ss_ghost_swirl-d0f6ff.png",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 255,
+      "alphaMax": 255,
+      "bytes": 17020,
+      "sourceWad": "DATA.wad.client",
+      "sourceSha256": "c1519fd69826e96ebba4d05298b7e383a4c9dec393be1f983ac9324c71ffe0e3"
+    },
+    "data/particles/global_ss_flash_godray.dds": {
+      "file": "textures/global_ss_flash_godray-b4cd17.png",
+      "width": 512,
+      "height": 64,
+      "alphaMin": 0,
+      "alphaMax": 250,
+      "bytes": 19045,
+      "sourceWad": "DATA.wad.client",
+      "sourceSha256": "f14a44dc5c067ebbdab23b5fe206bb3cce36c2ecd7d83821d286c0378e7446f2"
+    },
+    "data/particles/color-ss-ghostramp.dds": {
+      "file": "textures/color-ss-ghostramp-dea103.png",
+      "width": 64,
+      "height": 64,
+      "alphaMin": 0,
+      "alphaMax": 115,
+      "bytes": 3870,
+      "sourceWad": "DATA.wad.client",
+      "sourceSha256": "9b39db4d376e060202aa3f63f735e10fc2f3ee1f066ac119bbfc07dfcf6e5b6f"
+    },
+    "data/particles/alphaslice_mesh2.dds": {
+      "file": "textures/alphaslice_mesh2-c17bc7.png",
+      "width": 512,
+      "height": 512,
+      "alphaMin": 225,
+      "alphaMax": 255,
+      "bytes": 202247,
+      "sourceWad": "DATA.wad.client",
+      "sourceSha256": "fa9a07c949f229be570ee603086b516ea35534221e5e74ba879607dae8bb7780"
+    },
+    "data/particles/global_ss_ghost_color.dds": {
+      "file": "textures/global_ss_ghost_color-ca9cec.png",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 251,
+      "bytes": 157372,
+      "sourceWad": "DATA.wad.client",
+      "sourceSha256": "59ce0e11c3dd41b98d946ae8ec3a082728401484575cbc0f385287ff5bf3b6de"
+    },
+    "data/particles/global_ss_flash_flare_core_2x5.dds": {
+      "file": "textures/global_ss_flash_flare_core_2x5-77e7e6.png",
+      "width": 512,
+      "height": 512,
+      "alphaMin": 255,
+      "alphaMax": 255,
+      "bytes": 134600,
+      "sourceWad": "DATA.wad.client",
+      "sourceSha256": "f64fafc6c9b8dc60790e4b78387bf7810072e813e290d6523312561859ae73e9"
+    },
+    "data/particles/global_ss_flash_godray_color.dds": {
+      "file": "textures/global_ss_flash_godray_color-1aacc8.png",
+      "width": 64,
+      "height": 4,
+      "alphaMin": 255,
+      "alphaMax": 255,
+      "bytes": 202,
+      "sourceWad": "DATA.wad.client",
+      "sourceSha256": "e9f2296715ddbe36e085c4311f59c960b1aaf3f6b1670e740cd28a1cb6c63c1e"
+    },
+    "data/particles/global_ss_flash_sparkle_2x2.dds": {
+      "file": "textures/global_ss_flash_sparkle_2x2-62bf3e.png",
+      "width": 128,
+      "height": 128,
+      "alphaMin": 0,
+      "alphaMax": 210,
+      "bytes": 7471,
+      "sourceWad": "DATA.wad.client",
+      "sourceSha256": "0c030a8767b18f35aecae0caee8cbc779feb63e02f0050ee9ad18f2dbd16cab9"
+    },
+    "data/particles/bigglow.dds": {
+      "file": "textures/bigglow-d6cebc.png",
+      "width": 128,
+      "height": 128,
+      "alphaMin": 255,
+      "alphaMax": 255,
+      "bytes": 6761,
+      "sourceWad": "DATA.wad.client",
+      "sourceSha256": "cb945f9a8ada89dc85407883ed1ec49dbeba14e19ddd6765c0f8ac5cfb786bd9"
+    },
+    "data/particles/global_ss_ghost_linger.dds": {
+      "file": "textures/global_ss_ghost_linger-3a1f31.png",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 216,
+      "bytes": 58690,
+      "sourceWad": "DATA.wad.client",
+      "sourceSha256": "012ace9f6d9ff16b2f325616a9f9d2ddc07239e4811a33d1cf94ee7c1335d558"
+    },
+    "data/particles/global_ss_flash_cloudpuff.dds": {
+      "file": "textures/global_ss_flash_cloudpuff-0cdb3e.png",
+      "width": 512,
+      "height": 512,
+      "alphaMin": 0,
+      "alphaMax": 252,
+      "bytes": 272489,
+      "sourceWad": "DATA.wad.client",
+      "sourceSha256": "ca4c5737d50650527a7c5402fe7c1073283992e5f8e03f973ffcdb33491a6092"
+    }
+  },
+  "meshes": {
+    "data/shared/particles/sand_cylinder.scb": {
+      "glb": "meshes/sand_cylinder-4c0f0f.glb",
+      "runtimeSupported": true,
+      "conversion": {
+        "vertices": 960,
+        "triangles": 320,
+        "originalVersion": [
+          3,
+          2
+        ],
+        "bounds": {
+          "min": [
+            -52.897098541259766,
+            0.20679999887943268,
+            -52.897098541259766
+          ],
+          "max": [
+            52.897098541259766,
+            38.801998138427734,
+            52.897098541259766
+          ]
+        },
+        "sourceName": "",
+        "hasVertexColors": true,
+        "note": "Original positions/UVs/colors and triangle geometry, generated flat normals. Use the emitter texture/material and scale. No coordinate recentering."
+      },
+      "bytes": 47096,
+      "sourceWad": "DATA.wad.client"
+    }
+  },
+  "missing": [],
+  "assetBytes": 927527
+}

@@ -36,7 +36,9 @@ Arenas: original Summoner’s Rift, original Howling Abyss, and a custom Magma B
 
 Original client files remain untouched. Converted copies contain original maps, textures, champion rigs, animation clips, spell meshes, cast audio and Beaufort/Spiegel fonts. Provenance is retained with the asset packs. GLB transport uses lossless gzip and Rift map textures use full-resolution lossless WebP.
 
-Original particle shaders are only partly reproduced: palette lookup, erosion, distortion and some emission behavior are incomplete. These visuals are not a 100% match to the League client. Four incoming skillshots and six mobility kits are implemented; the larger extracted mobility catalog is not a playable roster. Single-player only. Desktop WebGPU required; mobile gameplay is unvalidated. Browser-local records can be lost when site data is cleared.
+Spell visuals use original meshes, animated rigs, texture atlases and emitter recipes. The particle material handles distinct additive/alpha blends, scrolling multiply masks, palette replacement and erosion. Riven Q/E, Ahri R, Nidalee W, Sylas E/W, Ekko E/R, Yasuo Q/W/E and Flash/Ghost are connected to their cast phases; the four incoming skillshots use expanded original emitter sets. Mesh RGB no longer cancels out the authored particle colour; mesh alpha remains active.
+
+These visuals are not a 100% match to the League client. Palette packing/defaults, lookup-coordinate enums, some emission behavior and erosion remain adapter approximations. Scene distortion and effects requiring the owner's current skinned pose are not implemented. Four incoming skillshots and six mobility kits are implemented; the larger extracted mobility catalog is not a playable roster. Single-player only. Desktop WebGPU required; mobile gameplay is unvalidated. Browser-local records can be lost when site data is cleared. Source evidence and conversion provenance are retained in `docs/vfx-source`.
 
 ## Build and validation
 

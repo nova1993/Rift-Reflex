@@ -7,16 +7,20 @@ use bevy::{
 };
 use bevy::{
     light::{NotShadowCaster, NotShadowReceiver},
-    math::Affine2,
+    camera::visibility::NoFrustumCulling,
+    image::{ImageLoaderSettings,ImageSampler,ImageSamplerDescriptor,ImageAddressMode},
     prelude::*,
 };
 use serde::Deserialize;
+use crate::vfx_material::{VfxMaterial,VfxUniform};
 use std::{collections::HashMap, sync::Arc};
 
 #[derive(Clone, Deserialize, Default)]
 #[serde(default, rename_all = "camelCase")]
 struct Recipe {
     texture: String,
+    shader: serde_json::Value,
+    random_ranges: HashMap<String,Vec<Probability>>,
     league_y_up: bool,
     uv_scroll: [f32;2],
     primitive: String,
@@ -58,6 +62,14 @@ struct Recipe {
     birth_color_times: Vec<f32>,
     birth_color_values: Vec<[f32; 4]>,
 }
+#[derive(Clone,Deserialize,Default)]
+#[serde(default,rename_all="camelCase")]
+struct Probability{key_times:Vec<f32>,key_values:Vec<f32>}
+fn sample_table(table:&Probability,u:f32)->f32 {let values=table.key_values.iter().map(|v|[*v]).collect::<Vec<_>>();curve(&table.key_times,&values,[1.],u)[0]}
+fn randomized<const N:usize>(r:&Recipe,field:&str,value:[f32;N],u:[f32;N])->[f32;N]{std::array::from_fn(|i|value[i]*r.random_ranges.get(field).and_then(|tables|tables.get(i)).map(|t|sample_table(t,u[i])).unwrap_or(1.))}
+// Original shaders multiply authored values before their output gamma conversion.
+// Raw UNORM input is an adapter assumption; DDS SRV flags are not in the BIN.
+fn texture(server:&AssetServer,path:String)->Handle<Image>{server.load_with_settings(path,|s:&mut ImageLoaderSettings|{s.is_srgb=false;s.sampler=ImageSampler::Descriptor(ImageSamplerDescriptor{address_mode_u:ImageAddressMode::Repeat,address_mode_v:ImageAddressMode::Repeat,..default()});})}
 #[derive(Deserialize)]
 struct Manifest {
     champions: HashMap<String, HashMap<String, HashMap<String, Vec<Recipe>>>>,
@@ -67,12 +79,16 @@ struct Asset {
     texture: Handle<Image>,
     mesh: Handle<Mesh>,
     gltf: Option<Handle<Gltf>>,
+    multiply: Option<Handle<Image>>,
+    erosion: Option<Handle<Image>>,
+    palette: Option<Handle<Image>>,
+    gradient: Option<Handle<Image>>,
 }
 #[derive(Resource)]
 struct Bank {
     assets: Vec<Asset>,
     groups: HashMap<(usize, usize, String), Vec<usize>>,
-    materials: HashMap<(usize, u8, u32), Handle<StandardMaterial>>,
+    materials: HashMap<(usize, u8, u32,u8), Handle<VfxMaterial>>,
     seed: u32,
 }
 #[derive(Component)]
@@ -84,6 +100,7 @@ struct Emitter {
     age: f32,
     acc: f32,
     first: bool,
+    offset: Vec3,
     duration: f32,
 }
 #[derive(Component)]
@@ -97,6 +114,9 @@ struct Particle {
     follow: Option<Entity>,
     offset: Vec3,
     frame: u32,
+    birth_step: u8,
+    size: Vec3,
+    rotation: Vec3,
 }
 #[derive(Component)]
 struct Trail {
@@ -105,6 +125,7 @@ struct Trail {
     points: Vec<(Vec3, f32)>,
     clock: f32,
     mesh: Handle<Mesh>,
+    offset: Vec3,
 }
 #[derive(Component, Clone)]
 struct EffectRig {
@@ -151,7 +172,7 @@ pub fn setup(w: &mut World) {
         materials: HashMap::new(),
         seed: 789131,
     };
-    for (champ, name) in ["Jinx", "Vi", "Ekko", "Caitlyn", "Jayce", "Viktor", "Yasuo"]
+    for (champ, name) in ["Jinx", "Vi", "Ekko", "Caitlyn", "Jayce", "Viktor", "Yasuo", "Riven", "Ahri", "Nidalee", "Sylas", "Summoner"]
         .iter()
         .enumerate()
     {
@@ -168,13 +189,17 @@ pub fn setup(w: &mut World) {
                             let server = w.resource::<AssetServer>();
                             bank.assets.push(Asset {
                                 recipe: Arc::new(recipe.clone()),
-                                texture: server.load(recipe.texture.clone()),
+                                texture: texture(server,recipe.texture.clone()),
+                                multiply:recipe.shader.pointer("/multiply/texture").and_then(|v|v.as_str()).map(|p|texture(server,p.into())),
+                                erosion:recipe.shader.pointer("/erosion/texture").and_then(|v|v.as_str()).map(|p|texture(server,p.into())),
+                                palette:recipe.shader.pointer("/colorLookup/texture").and_then(|v|v.as_str()).map(|p|texture(server,p.into())),
+                                gradient:recipe.shader.pointer("/palette/texture").and_then(|v|v.as_str()).map(|p|texture(server,p.into())),
                                 mesh: recipe
                                     .mesh
                                     .as_ref()
                                     .map(|p| server.load(format!("{p}#Mesh0/Primitive0")))
                                     .unwrap_or_else(|| quad.clone()),
-                                gltf: if recipe.mesh_animated {
+                                gltf: if recipe.mesh_animated && !recipe.mesh.as_ref().is_some_and(|p|p.contains("caitlyn_base_qvfx")) {
                                     recipe.mesh.as_ref().map(|p| server.load(p.clone()))
                                 } else {
                                     None
@@ -200,7 +225,7 @@ pub fn setup(w: &mut World) {
         .map(|(i, _)| i)
         .collect();
     for id in ids {
-        let mat = material(w, id, 16, 0);
+        let mat = material(w, id, 16, 0, 8);
         let mesh = w.resource::<Bank>().assets[id].mesh.clone();
         w.spawn((
             Mesh3d(mesh),
@@ -208,6 +233,7 @@ pub fn setup(w: &mut World) {
             Transform::from_xyz(0., 0.55, 0.).with_scale(Vec3::splat(0.001)),
             NotShadowCaster,
             NotShadowReceiver,
+            NoFrustumCulling,
         ));
     }
 }
@@ -220,61 +246,38 @@ pub fn ready(w: &World, champ: usize) -> bool {
         .all(|i| {
             w.resource::<Assets<Image>>()
                 .contains(b.assets[*i].texture.id())
+                && [&b.assets[*i].multiply,&b.assets[*i].erosion,&b.assets[*i].palette,&b.assets[*i].gradient].into_iter().flatten().all(|h|w.resource::<Assets<Image>>().contains(h.id()))
                 && w.resource::<Assets<Mesh>>()
                     .contains(b.assets[*i].mesh.id())
         })
 }
-fn material(w: &mut World, id: usize, step: u8, frame: u32) -> Handle<StandardMaterial> {
-    if let Some(m) = w.resource::<Bank>().materials.get(&(id, step, frame)) {
-        return m.clone();
-    }
-    let b = w.resource::<Bank>();
-    let a = &b.assets[id];
-    let r = &a.recipe;
-    let t = step as f32 / 31.;
-    let c = curve(&r.color_times, &r.color_values, r.color, t);
-    let birth = curve(
-        &r.birth_color_times,
-        &r.birth_color_values,
-        r.birth_color,
-        t,
-    );
-    let gain = 1.;
-    let cols = r.atlas[0].max(0.01);
-    let rows = r.atlas[1].max(0.01);
-    let alpha = match r.source_blend_mode {
-        0 | 4 | 7 => AlphaMode::Add,
-        5 => AlphaMode::Premultiplied,
-        3 => AlphaMode::Opaque,
-        _ => AlphaMode::Blend,
-    };
-    let m = StandardMaterial {
-        base_color: Color::linear_rgba(
-            c[0] * birth[0] * gain,
-            c[1] * birth[1] * gain,
-            c[2] * birth[2] * gain,
-            (c[3] * birth[3]).clamp(0., 1.),
-        ),
-        base_color_texture: Some(a.texture.clone()),
-        alpha_mode: alpha,
-        unlit: true,
-        cull_mode: None,
-        double_sided: true,
-        uv_transform: Affine2::from_scale_angle_translation(
-            Vec2::new(1. / cols, 1. / rows),
-            0.,
-            Vec2::new(
-                (frame as f32 % cols) / cols + r.uv_scroll[0]*r.lifetime*t,
-                ((frame as f32 / cols).floor() % rows) / rows + r.uv_scroll[1]*r.lifetime*t,
-            ),
-        ),
-        ..default()
-    };
-    let handle = w.resource_mut::<Assets<StandardMaterial>>().add(m);
-    w.resource_mut::<Bank>()
-        .materials
-        .insert((id, step, frame), handle.clone());
-    handle
+fn material(w:&mut World,id:usize,step:u8,frame:u32,birth_step:u8)->Handle<VfxMaterial>{
+    let key=(id,step,frame,birth_step);if let Some(m)=w.resource::<Bank>().materials.get(&key){return m.clone();}
+    let a=&w.resource::<Bank>().assets[id];let r=&a.recipe;let t=step as f32/31.;let birth_t=birth_step as f32/15.;
+    let c=Vec4::from_array(curve(&r.color_times,&r.color_values,r.color,t));
+    let birth=Vec4::from_array(curve(&r.birth_color_times,&r.birth_color_values,r.birth_color,birth_t));
+    let num=|p:&str,f:f32|r.shader.pointer(p).and_then(|v|v.as_f64()).map(|v|v as f32).unwrap_or(f);
+    let cols=r.atlas[0].max(0.01);let rows=r.atlas[1].max(0.01);let age=t*r.lifetime;
+    let mut color=c*birth;
+    // Transparent original masks keep their authored RGB and alpha; additive
+    // sources use their actual ONE or SRC_ALPHA blend rather than premultiplication.
+    color.w=color.w.clamp(0.,1.);
+    let uv=Vec4::new(1./cols,1./rows,(frame as f32%cols)/cols+r.uv_scroll[0]*age,((frame as f32/cols).floor()%rows)/rows+r.uv_scroll[1]*age);
+    let drive=r.shader.pointer("/erosion/drive");let mut erosion_drive=num("/erosion/drive/constant",0.);
+    if let Some(d)=drive{if let (Some(ts),Some(vs))=(d["times"].as_array(),d["values"].as_array()){let ts=ts.iter().map(|x|x.as_f64().unwrap_or(0.)as f32).collect::<Vec<_>>();let vs=vs.iter().map(|x|[x.as_f64().unwrap_or(0.)as f32]).collect::<Vec<_>>();erosion_drive=curve(&ts,&vs,[erosion_drive],t)[0];}}
+    let m=VfxMaterial{params:VfxUniform{color,uv,
+        multiply_uv:Vec4::new(1.,1.,num("/multiply/data/birthUvScrollRateMult/constantValue/0",0.)*age,num("/multiply/data/birthUvScrollRateMult/constantValue/1",0.)*age),
+        flags:Vec4::new(f32::from(a.multiply.is_some()),f32::from(a.erosion.is_some()),f32::from(a.palette.is_some()),f32::from(a.gradient.is_some())),
+        erosion:Vec4::new(erosion_drive,num("/erosion/featherIn",0.1).max(0.01),0.,0.),
+        mixer:Vec4::new(num("/erosion/channelMixer/0",1.),num("/erosion/channelMixer/1",0.),num("/erosion/channelMixer/2",0.),num("/erosion/channelMixer/3",0.)),
+        // Lifetime lookup X and fixed Y are approximations until the original vertex enum is decoded.
+        lookup:Vec4::new(t*num("/colorLookup/scales/0",1.)+num("/colorLookup/offsets/0",0.),0.5,f32::from(r.mesh.is_some()),0.),
+        // Palette row packing and omitted defaults are adapter assumptions;
+        // RGB replacement / alpha preservation follows the original pixel shader.
+        palette_select:Vec4::new((num("/palette/data/paletteSelector/constantValue/0",0.)+0.5)/num("/palette/data/paletteCount",1.).max(1.),0.,num("/palette/data/paletteSelector/constantValue/1",0.),num("/palette/data/paletteSelector/constantValue/2",0.)),
+        palette_mix:Vec4::new(num("/palette/data/palleteSrcMixColor/constantValue/0",1.),num("/palette/data/palleteSrcMixColor/constantValue/1",0.),num("/palette/data/palleteSrcMixColor/constantValue/2",0.),num("/palette/data/palleteSrcMixColor/constantValue/3",0.))},
+        texture:a.texture.clone(),multiply:a.multiply.clone(),erosion:a.erosion.clone(),palette:a.palette.clone(),gradient:a.gradient.clone(),blend:r.source_blend_mode};
+    let h=w.resource_mut::<Assets<VfxMaterial>>().add(m);w.resource_mut::<Bank>().materials.insert(key,h.clone());h
 }
 pub fn emit(
     w: &mut World,
@@ -299,19 +302,21 @@ pub fn emit(
                     PrimitiveTopology::TriangleList,
                     RenderAssetUsages::MAIN_WORLD | RenderAssetUsages::RENDER_WORLD,
                 ));
-                let mat = material(w, id, 12, 0);
+                let mat = material(w, id, 12, 0, 8);
                 w.spawn((
                     Mesh3d(mesh.clone()),
                     MeshMaterial3d(mat),
                     Transform::default(),
                     NotShadowCaster,
                     NotShadowReceiver,
+            NoFrustumCulling,
                     Trail {
                         id,
                         follow,
                         points: vec![(pos, 0.)],
                         clock: 0.,
                         mesh,
+                        offset:w.get::<Transform>(follow).map(|t|pos-t.translation).unwrap_or(Vec3::ZERO),
                     },
                 ));
                 continue;
@@ -325,15 +330,20 @@ pub fn emit(
             age: 0.,
             acc: 0.,
             first: true,
+            offset:follow.and_then(|e|w.get::<Transform>(e)).map(|t|pos-t.translation).unwrap_or(Vec3::ZERO),
             duration,
         });
     }
 }
-fn spawn_particle(w: &mut World, id: usize, pos: Vec3, dir: Vec3, follow: Option<Entity>) {
+fn spawn_particle(w: &mut World, id: usize, pos: Vec3, dir: Vec3, follow: Option<Entity>,birth_step:u8) {
     let r = w.resource::<Bank>().assets[id].recipe.clone();
     let rot = if r.league_y_up {Quat::from_rotation_y(dir.x.atan2(dir.z))}else{Quat::from_rotation_arc(Vec3::Y, dir.normalize_or_zero())};
     let spread = Vec3::from_array(r.shape_offset) * 0.01;
     let offset = rot * (Vec3::from_array(r.offset) * 0.01 + spread);
+    let size=Vec3::from_array(randomized(&r,"birthScale0",r.size,[rand(w),rand(w),rand(w)]));
+    let rotation=Vec3::from_array(randomized(&r,"birthRotation0",r.rotation,[rand(w),rand(w),rand(w)]));
+    let velocity=randomized(&r,"birthVelocity",r.velocity,[rand(w),rand(w),rand(w)]);
+    let life=randomized(&r,"particleLifetime",[r.lifetime],[rand(w)])[0];
     let frame = if r.random_frame {
         (rand(w)
             * (r.atlas[0].floor() * r.atlas[1].floor())
@@ -342,7 +352,7 @@ fn spawn_particle(w: &mut World, id: usize, pos: Vec3, dir: Vec3, follow: Option
     } else {
         r.start_frame as u32
     };
-    let mat = material(w, id, 0, frame);
+    let mat = material(w, id, 0, frame, birth_step);
     let mesh = w.resource::<Bank>().assets[id].mesh.clone();
     let follow = if r.binding > 0.5 || r.local {
         follow
@@ -359,16 +369,17 @@ fn spawn_particle(w: &mut World, id: usize, pos: Vec3, dir: Vec3, follow: Option
             Transform::from_translation(pos + offset),
             NotShadowCaster,
             NotShadowReceiver,
+            NoFrustumCulling,
             Particle {
                 id,
                 age: 0.,
-                life: r.lifetime.clamp(0.08, 8.),
+                life: life.clamp(0.025,if follow.is_some(){1200.}else{8.}),
                 pos: pos + offset,
-                vel: rot * Vec3::from_array(r.velocity) * 0.01,
+                vel: rot * Vec3::from_array(velocity) * 0.01,
                 dir,
                 follow,
-                offset,
-                frame,
+                offset:follow.and_then(|e|w.get::<Transform>(e)).map(|tr|pos+offset-tr.translation).unwrap_or(offset),
+                frame,birth_step,size,rotation,
             },
         ))
         .id();
@@ -387,6 +398,7 @@ fn spawn_particle(w: &mut World, id: usize, pos: Vec3, dir: Vec3, follow: Option
     }
 }
 pub fn clear(w: &mut World) {
+    if let Some(mut bank)=w.get_resource_mut::<Bank>(){bank.materials.clear();}
     let ids: Vec<Entity> = w
         .query_filtered::<Entity, Or<(With<Emitter>, With<Particle>, With<Trail>)>>()
         .iter(w)
@@ -405,6 +417,12 @@ pub fn stop_bound(w: &mut World, parent: Entity) {
     for e in ids {
         w.entity_mut(e).despawn();
     }
+}
+pub fn stop_phase(w:&mut World,champ:usize,slot:usize,phase:&str,parent:Entity){
+    let ids=w.resource::<Bank>().groups.get(&(champ,slot,phase.into())).cloned().unwrap_or_default();
+    let emitters=w.query::<(Entity,&Emitter)>().iter(w).filter(|(_,e)|e.follow==Some(parent)&&ids.contains(&e.id)).map(|(e,_)|e).collect::<Vec<_>>();
+    let particles=w.query::<(Entity,&Particle)>().iter(w).filter(|(_,p)|p.follow==Some(parent)&&ids.contains(&p.id)).map(|(e,_)|e).collect::<Vec<_>>();
+    for e in emitters.into_iter().chain(particles){w.entity_mut(e).despawn();}
 }
 pub fn update(w: &mut World) {
     let g = w.resource::<crate::Game>();
@@ -471,8 +489,8 @@ pub fn update(w: &mut World) {
         .map(|(e, m)| (e, m.0))
         .collect();
     for (e, owner) in linked {
-        if let Some(mat) = w.get::<MeshMaterial3d<StandardMaterial>>(owner).cloned() {
-            w.entity_mut(e).insert(mat);
+        if let Some(mat) = w.get::<MeshMaterial3d<VfxMaterial>>(owner).cloned() {
+            w.entity_mut(e).remove::<MeshMaterial3d<StandardMaterial>>().insert(mat);
         }
     }
     let trails: Vec<Entity> = w.query_filtered::<Entity, With<Trail>>().iter(w).collect();
@@ -483,7 +501,7 @@ pub fn update(w: &mut World) {
         trail.clock += dt;
         let r = &recipes[trail.id];
         if let Some(parent) = w.get::<Transform>(trail.follow) {
-            let p = parent.translation;
+            let p = parent.translation+trail.offset;
             if trail
                 .points
                 .last()
@@ -546,7 +564,7 @@ pub fn update(w: &mut World) {
         e.age += dt;
         if let Some(parent) = e.follow {
             if let Some(t) = w.get::<Transform>(parent) {
-                e.pos = t.translation;
+                e.pos = t.translation + e.offset;
                 e.dir = if w.get::<crate::OriginalModel>(parent).is_some() {
                     -t.rotation * Vec3::Z
                 } else {
@@ -569,10 +587,10 @@ pub fn update(w: &mut World) {
             w.entity_mut(id).insert(e);
             continue;
         }
-        let burst = r.single || r.emission_mode == "burst";
+        let burst = r.single;
         let count = if burst {
             if e.first {
-                r.burst_count.clamp(1, 5)
+                r.burst_count.clamp(1, 48)
             } else {
                 0
             }
@@ -590,7 +608,7 @@ pub fn update(w: &mut World) {
             n
         };
         for _ in 0..count.min(budget) {
-            spawn_particle(w, e.id, e.pos, e.dir, e.follow);
+            spawn_particle(w, e.id, e.pos, e.dir, e.follow,((e.age/duration.max(0.01)).clamp(0.,1.)*15.) as u8);
             budget = budget.saturating_sub(1);
         }
         e.first = false;
@@ -632,7 +650,7 @@ pub fn update(w: &mut World) {
             p.vel += Vec3::from_array(r.acceleration) * dt * 0.01;
         }
         let scale = Vec3::from_array(curve(&r.scale_times, &r.scale_values, r.scale, t));
-        let size = Vec3::from_array(r.size);
+        let size = p.size;
         let size = if r.uniform_scale {
             Vec3::splat(size.x)
         } else {
@@ -643,10 +661,12 @@ pub fn update(w: &mut World) {
         } else {
             size * scale * 0.01
         };
-        let euler = (Vec3::from_array(r.rotation) + Vec3::from_array(r.angular_velocity) * p.age)
+        let euler = (p.rotation + Vec3::from_array(r.angular_velocity) * p.age)
             * std::f32::consts::PI
             / 180.;
-        let original = Quat::from_euler(EulerRot::XYZ, euler.x, euler.y, euler.z);
+        // Authored fixed-axis XYZ rotations: intrinsic XYZ reverses this order
+        // and sends the positive-height Wind Wall mesh below the terrain.
+        let original = Quat::from_euler(EulerRot::ZYX, euler.z, euler.y, euler.x);
         let axis = p.dir.normalize_or_zero();
         let normal = camera * Vec3::Z;
         let mut facing = (normal - axis * normal.dot(axis)).normalize_or_zero();
@@ -661,12 +681,12 @@ pub fn update(w: &mut World) {
         let rotation = if r.mesh.is_some() {
             if r.league_y_up {Quat::from_rotation_y(axis.x.atan2(axis.z))*original}else{Quat::from_rotation_arc(Vec3::Y, axis)*original}
         } else if r.ground {
-            Quat::from_rotation_x(-std::f32::consts::FRAC_PI_2) * Quat::from_rotation_z(euler.z)
+            Quat::from_rotation_y(axis.x.atan2(axis.z)) * if euler.length_squared()<0.001 {Quat::from_rotation_x(-std::f32::consts::FRAC_PI_2)}else{original}
         } else if r.primitive == "ribbon" {
             actual = Vec3::new((size.x * scale.x * 0.01).abs().clamp(0.06, 1.5), 0.9, 1.);
             aligned
         } else if r.primitive == "oriented" || r.primitive == "beam" {
-            aligned * Quat::from_rotation_z(euler.z)
+            Quat::from_rotation_y(axis.x.atan2(axis.z)) * original
         } else {
             camera * Quat::from_rotation_z(euler.z)
         };
@@ -680,7 +700,7 @@ pub fn update(w: &mut World) {
         } else {
             p.frame
         };
-        let mat = material(w, p.id, (t * 31.) as u8, frame);
+        let mat = material(w, p.id, (t * 31.) as u8, frame,p.birth_step);
         w.entity_mut(id).insert((
             Transform::from_translation(p.pos)
                 .with_rotation(rotation)
