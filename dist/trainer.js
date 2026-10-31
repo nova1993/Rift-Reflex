@@ -1,6 +1,6 @@
 import {createBootScreen} from './boot-screen.mjs';
 const bootScreen=createBootScreen();
-import {championDifficulty,difficultyOrder,difficultyStars} from './champion-difficulty.mjs';
+import {championDifficulty,difficultyStars} from './champion-difficulty.mjs';
 import {resultRankMarkup,resultActionMarkup} from './result-rank.mjs';
 import {mountVfxReview} from './vfx-review.mjs';
 import {mountResponsive} from './responsive.mjs';
@@ -38,7 +38,8 @@ const KITS = {
   10: { slots: [0, 1, 2], text: "Q: tornado · E: champion dash · W: wall" },
 };
 const MAPS = ["Summoner’s Rift", "Howling Abyss", "Magma Bridge (custom)"];
-const ORDER = difficultyOrder(NAMES);
+// Reference lobby order; stable engine IDs and all playable champions are preserved.
+const ORDER = [10,6,8,2,7,3,1,0,9,4,5];
 const DIFFICULTIES = ["NEWBIE", "STANDARD", "EXPERT", "MASTER"];
 const PATTERNS = [
   {
@@ -114,6 +115,7 @@ function save() {
   }
 }
 function send(cmd, arg = 0) {
+  if(cmd==='start' && features && !features.canLaunch())return;
   commands.push({ cmd, arg });
   if (commands.length > 10) commands.shift();
 }

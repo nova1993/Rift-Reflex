@@ -1,5 +1,7 @@
 # Project status — 2026-10-31
 
+Latest reference lobby: left training/right live champion composition, horizontal navigation, original League rank emblems/profile wings, sequential lock/checkmark carousel, real tier statistics, full champion paging and gray disabled Co-op. Existing Silver save preserved. Browser verified at 1920×1080, 1366×768 and 768×1024; focused progression/save tests and 255.82 MiB asset gate pass. See docs/RANKED_LOBBY_2026-10-31.md for evidence and limits. Local preview/private source only; public deployment unchanged.
+
 Latest correction: Infinite removed from the home menu and launch controls at the user's request. Challenges is the only selectable mode; saved records are retained and Co-op stays Coming Soon.
 
 Latest lobby and effects update: Practice Lab removed; playable Infinite survival with escalating 30-second waves and no rank awards; Co-op Coming Soon; original League fonts, interactive home states and a logo-led loading screen. Ekko R now rewinds through sampled history with original R trail/reticle assets, and Ghost has a fading movement wake. Local gameplay, desktop/tablet layouts, 50 native regressions, focused JS suites and the 255.51 MiB asset gate passed. See docs/LOBBY_INFINITE_2026-10-31.md. Public deployment unchanged.
