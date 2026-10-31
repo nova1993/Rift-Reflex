@@ -71,7 +71,7 @@ struct Recipe {
 #[derive(Clone,Deserialize,Default)]
 #[serde(default,rename_all="camelCase")]
 struct Probability{key_times:Vec<f32>,key_values:Vec<f32>}
-fn sample_table(table:&Probability,u:f32)->f32 {let values=table.key_values.iter().map(|v|[*v]).collect::<Vec<_>>();curve(&table.key_times,&values,[1.],u)[0]}
+fn sample_table(table:&Probability,u:f32)->f32 {crate::vfx_curves::scalar(&table.key_times,&table.key_values,1.,u)}
 fn randomized<const N:usize>(r:&Recipe,field:&str,value:[f32;N],u:[f32;N])->[f32;N]{std::array::from_fn(|i|value[i]*r.random_ranges.get(field).and_then(|tables|tables.get(i)).map(|t|sample_table(t,u[i])).unwrap_or(1.))}
 // Original shaders multiply authored values before their output gamma conversion.
 // Raw UNORM input is an adapter assumption; DDS SRV flags are not in the BIN.
@@ -101,7 +101,7 @@ struct Bank {
     solid_meshes: HashMap<AssetId<Mesh>,Handle<Mesh>>,
     seed: u32,
 }
-#[derive(Component)]
+#[derive(Component,Clone,Copy)]
 struct Emitter {
     id: usize,
     pos: Vec3,
@@ -113,7 +113,7 @@ struct Emitter {
     offset: Vec3,
     duration: f32,
 }
-#[derive(Component)]
+#[derive(Component,Clone,Copy)]
 struct Particle {
     id: usize,
     age: f32,
@@ -147,6 +147,10 @@ struct EffectRig {
 struct RigStarted;
 #[derive(Component)]
 struct RigMaterial(Entity);
+#[derive(Component)]
+struct EffectMeshChecked;
+#[derive(Component)]
+struct EffectPlayerChecked;
 fn curve<const N: usize>(
     times: &[f32],
     values: &[[f32; N]],
@@ -441,6 +445,7 @@ fn spawn_particle(w: &mut World, id: usize, pos: Vec3, dir: Vec3, follow: Option
             },
         ))
         .id();
+    if r.source_blend_mode==3{let solid=solid_material(w,id,0,birth_step);w.entity_mut(entity).remove::<MeshMaterial3d<VfxMaterial>>().insert(MeshMaterial3d(solid));}
     if let Some((scene, clip)) = scene {
         let (graph, nodes) = AnimationGraph::from_clips([clip]);
         let graph = w.resource_mut::<Assets<AnimationGraph>>().add(graph);
@@ -502,7 +507,7 @@ pub fn update(w: &mut World) {
         .map(|a| a.recipe.clone())
         .collect();
     let rig_children: Vec<Entity> = w
-        .query_filtered::<Entity, (With<Mesh3d>, Without<RigMaterial>, Without<Particle>)>()
+        .query_filtered::<Entity, (With<Mesh3d>, Without<EffectMeshChecked>, Without<Particle>)>()
         .iter(w)
         .collect();
     for entity in rig_children {
@@ -518,9 +523,12 @@ pub fn update(w: &mut World) {
                 break;
             }
         }
+        // Scene ownership is stable after spawning. Do not walk the entire
+        // terrain/champion mesh hierarchy again on every rendered frame.
+        w.entity_mut(entity).insert(EffectMeshChecked);
     }
     let players: Vec<Entity> = w
-        .query_filtered::<Entity, (With<AnimationPlayer>, Without<RigStarted>)>()
+        .query_filtered::<Entity, (With<AnimationPlayer>, Without<EffectPlayerChecked>)>()
         .iter(w)
         .collect();
     for entity in players {
@@ -540,6 +548,7 @@ pub fn update(w: &mut World) {
                 break;
             }
         }
+        w.entity_mut(entity).insert(EffectPlayerChecked);
     }
     let linked: Vec<_> = w
         .query::<(Entity, &RigMaterial)>()
@@ -625,7 +634,7 @@ pub fn update(w: &mut World) {
         .iter(w)
         .collect();
     for id in ids {
-        let Some(mut e) = w.entity_mut(id).take::<Emitter>() else {
+        let Some(mut e) = w.get::<Emitter>(id).copied() else {
             continue;
         };
         let r = &recipes[e.id];
@@ -691,7 +700,9 @@ pub fn update(w: &mut World) {
         .iter(w)
         .collect();
     for id in ids {
-        let Some(mut p) = w.entity_mut(id).take::<Particle>() else {
+        // Keep the entity in its archetype while integrating it. Removing and
+        // reinserting Particle used to move every live effect twice per frame.
+        let Some(mut p) = w.get::<Particle>(id).copied() else {
             continue;
         };
         p.age += dt;
@@ -704,8 +715,7 @@ pub fn update(w: &mut World) {
         if let Some(parent) = p.follow {
             if let Some(tr) = w.get::<Transform>(parent) {
                 if r.flight_frame {
-                    let values=r.binding_values.iter().map(|v|[*v]).collect::<Vec<_>>();
-                    let weight=curve(&r.binding_times,&values,[r.binding],t)[0].clamp(0.,1.);
+                    let weight=crate::vfx_curves::scalar(&r.binding_times,&r.binding_values,r.binding,t).clamp(0.,1.);
                     p.pos+=(tr.translation-p.anchor)*weight+p.vel*dt;
                     p.anchor=tr.translation;
                     p.vel+=crate::projectile_visuals::flight_frame(p.dir)*Vec3::from_array(r.acceleration)*dt*0.01;
@@ -778,15 +788,14 @@ pub fn update(w: &mut World) {
         } else {
             p.frame
         };
-        let mat = material(w, p.id, (t * 31.) as u8, frame,p.birth_step);
         let solid=if r.source_blend_mode==3 {Some(solid_material(w,p.id,(t*31.) as u8,p.birth_step))}else{None};
         w.entity_mut(id).insert((
             Transform::from_translation(p.pos)
                 .with_rotation(rotation)
                 .with_scale(actual),
-            MeshMaterial3d(mat),
             p,
         ));
-        if let Some(mat)=solid {w.entity_mut(id).remove::<MeshMaterial3d<VfxMaterial>>().insert(MeshMaterial3d(mat));}
+        if let Some(mat)=solid {w.entity_mut(id).insert(MeshMaterial3d(mat));}
+        else{let mat=material(w,p.id,(t*31.) as u8,frame,p.birth_step);w.entity_mut(id).insert(MeshMaterial3d(mat));}
     }
 }

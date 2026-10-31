@@ -16,6 +16,9 @@ mod encounter_rules;
 mod control_rules;
 mod boundary_rules;
 mod oracle;
+mod oracle_rules;
+mod vfx_curves;
+mod briar_rules;
 mod rules;
 mod vfx;
 include!("combat.rs");
@@ -70,6 +73,7 @@ struct Input {
     review_fixture:u8,
     camera_locked: bool,
     camera_hold: bool,
+    champion_highlight: bool,
     camera_pan: [f32;2],
     camera_point: Option<[f32;2]>,
     run_mode: String,
@@ -382,6 +386,7 @@ fn main() {
             (
                 update_models,
                 oracle::update_materials,
+                oracle::animate_device,
                 vfx::update,
                 league_vfx::update,
                 rift::animate,
@@ -395,6 +400,7 @@ fn setup(w: &mut World) {
     vfx::setup(w);
     league_vfx::setup(w);
     rift::setup(w);
+    oracle::setup(w);
     let cam = w
         .spawn((
             Camera3d::default(),
@@ -806,6 +812,10 @@ fn tick(w: &mut World) {
         let locked = g.mobility.control.immobile() || g.mobility.motion.is_some() || g.attack_windup.is_some() || (g.cast_timer > 0.18 && !g.cast_basic && !g.mobility.vi_charging);
         if locked {
             mv = Vec3::ZERO;
+        }
+        if g.mobility.control.fear>0.&&g.mobility.control.root<=0.&&g.mobility.control.stun<=0.{
+            mv=(g.pos-g.mobility.fear_origin).with_y(0.).normalize_or_zero()*0.65;
+            waypoint=None;g.target=None;g.path.clear();
         }
         let speed = g.stats.speed * if g.excited > 0. { 1.4 } else { 1. };
         g.velocity = mv * speed;

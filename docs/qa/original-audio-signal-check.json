@@ -1,0 +1,158 @@
+[
+  {
+    "clip": "ashe-r-cast",
+    "seconds": 1.47,
+    "peak": 0.033,
+    "rms": 0.0036
+  },
+  {
+    "clip": "ashe-r-impact",
+    "seconds": 4.0,
+    "peak": 0.664,
+    "rms": 0.0635
+  },
+  {
+    "clip": "ashe-r-travel",
+    "seconds": 2.75,
+    "peak": 0.551,
+    "rms": 0.0655
+  },
+  {
+    "clip": "briar-r-warning",
+    "seconds": 4.8,
+    "peak": 0.348,
+    "rms": 0.0369
+  },
+  {
+    "clip": "caitlyn-q-cast",
+    "seconds": 0.7,
+    "peak": 0.324,
+    "rms": 0.0312
+  },
+  {
+    "clip": "caitlyn-q-impact",
+    "seconds": 1.13,
+    "peak": 0.271,
+    "rms": 0.0405
+  },
+  {
+    "clip": "caitlyn-q-travel",
+    "seconds": 0.83,
+    "peak": 0.162,
+    "rms": 0.0269
+  },
+  {
+    "clip": "ezreal-q-cast",
+    "seconds": 0.93,
+    "peak": 0.317,
+    "rms": 0.0385
+  },
+  {
+    "clip": "ezreal-q-impact",
+    "seconds": 1.07,
+    "peak": 0.438,
+    "rms": 0.0695
+  },
+  {
+    "clip": "ezreal-q-travel",
+    "seconds": 1.64,
+    "peak": 0.396,
+    "rms": 0.0379
+  },
+  {
+    "clip": "jayce-q-cast",
+    "seconds": 1.0,
+    "peak": 0.614,
+    "rms": 0.0834
+  },
+  {
+    "clip": "jayce-q-impact",
+    "seconds": 1.74,
+    "peak": 0.409,
+    "rms": 0.0461
+  },
+  {
+    "clip": "jayce-q-travel",
+    "seconds": 1.02,
+    "peak": 0.372,
+    "rms": 0.0685
+  },
+  {
+    "clip": "jinx-r-cast",
+    "seconds": 0.57,
+    "peak": 0.426,
+    "rms": 0.1156
+  },
+  {
+    "clip": "jinx-r-impact",
+    "seconds": 4.82,
+    "peak": 0.424,
+    "rms": 0.0734
+  },
+  {
+    "clip": "jinx-r-travel",
+    "seconds": 6.23,
+    "peak": 0.177,
+    "rms": 0.0337
+  },
+  {
+    "clip": "jinx-w-cast",
+    "seconds": 0.86,
+    "peak": 0.337,
+    "rms": 0.0688
+  },
+  {
+    "clip": "jinx-w-impact",
+    "seconds": 2.23,
+    "peak": 0.331,
+    "rms": 0.0608
+  },
+  {
+    "clip": "jinx-w-travel",
+    "seconds": 1.59,
+    "peak": 0.184,
+    "rms": 0.0323
+  },
+  {
+    "clip": "lux-q-cast",
+    "seconds": 1.46,
+    "peak": 0.143,
+    "rms": 0.0146
+  },
+  {
+    "clip": "lux-q-impact",
+    "seconds": 3.23,
+    "peak": 0.419,
+    "rms": 0.035
+  },
+  {
+    "clip": "lux-q-travel",
+    "seconds": 2.41,
+    "peak": 0.382,
+    "rms": 0.0585
+  },
+  {
+    "clip": "morgana-q-cast",
+    "seconds": 1.94,
+    "peak": 0.34,
+    "rms": 0.0558
+  },
+  {
+    "clip": "morgana-q-impact",
+    "seconds": 3.74,
+    "peak": 0.452,
+    "rms": 0.0527
+  },
+  {
+    "clip": "morgana-q-travel",
+    "seconds": 2.1,
+    "peak": 0.41,
+    "rms": 0.0556
+  },
+  {
+    "clip": "sion-r-warning",
+    "seconds": 3.88,
+    "peak": 0.291,
+    "rms": 0.0863
+  }
+]

@@ -9,6 +9,7 @@ struct ControlEffect {entity:Entity,remaining:f32}
 #[derive(Default)]
 pub struct Mobility {
     pub control:control_rules::Control,control_effects:Vec<ControlEffect>,
+    pub fear_origin:Vec3,
     pub motion:Option<Motion>,pub lift:f32,pub ghost:f32,pub cougar:bool,
     pub remaining:u32,pub window:f32,pub recast:f32,pub sylas_recast:bool,
     pub q_stacks:u32,pub q_window:f32,pub targets:Vec<ChampionTarget>,pub walls:Vec<Wall>,
@@ -33,7 +34,7 @@ pub fn apply_control(w:&mut World,g:&mut Game,spell:usize,distance:f32){
     let seconds=g.mobility.control.apply(spell,1,distance);if seconds<=0.{return;}
     if g.mobility.vi_charging{release_charge(w,g,true);}
     stop_motion(g);g.mobility.cait_pending=None;g.mobility.lift=0.;g.velocity=Vec3::ZERO;g.moving=false;g.cast_timer=0.;
-    let anchor=art::root(w,g.pos);let (champ,slot,phase)=match spell{4=>(12,0,"impact"),5=>(13,0,"field"),8=>(6,0,"tornadoImpact"),10=>(17,3,"impact"),_=>(14,3,"impact")};
+    let anchor=art::root(w,g.pos);let (champ,slot,phase)=match spell{4=>(12,0,"impact"),5=>(13,0,"field"),8=>(6,0,"tornadoImpact"),9=>(16,3,"targetMark"),10=>(17,3,"impact"),_=>(14,3,"impact")};
     league_vfx::emit(w,champ,slot,phase,g.pos,g.dir,Some(anchor),seconds);
     g.mobility.control_effects.push(ControlEffect{entity:anchor,remaining:seconds});
 }
@@ -68,7 +69,7 @@ pub fn release_charge(w:&mut World,g:&mut Game,cancel:bool){
     g.events.push("mobility".into());note(g,"Vault Breaker released");
 }
 pub fn cast(w:&mut World,a:&Art,g:&mut Game,k:usize){
-    if g.mobility.control.blocks(g.player,k){note(g,if g.mobility.control.stun>0.{"Stunned — wait for the timer"}else{"Rooted — movement abilities are locked"});return;}
+    if g.mobility.control.blocks(g.player,k){note(g,if g.mobility.control.stun>0.{"Stunned — wait for the timer"}else if g.mobility.control.fear>0.{"Feared — wait for the timer"}else{"Rooted — movement abilities are locked"});return;}
     if g.player==1&&k==0&&g.mobility.vi_charging{release_charge(w,g,false);return;}
     if g.mobility.vi_charging&&k==5&&g.cd[5]<=0.{release_charge(w,g,true);}
     if k==5 {if g.cd[5]<=0.{stop_motion(g);g.mobility.lift=0.;}dodge::flash(w,a,g);return;}
@@ -136,4 +137,4 @@ pub fn tick(w:&mut World,g:&mut Game,dt:f32){
     if let Some(e)=g.mobility.echo{if let Some(mut tr)=w.get_mut::<Transform>(e){tr.translation=g.history.iter().rev().find(|p|p.0<=g.time-4.).map(|p|p.1).unwrap_or(g.pos)+Vec3::Y*0.1;}}
 }
 pub fn blocked(g:&mut Game,from:Vec3,to:Vec3,radius:f32)->bool {if g.mobility.walls.iter().any(|b|training_rules::wall_hit([from.x,from.z],[to.x,to.z],[b.pos.x,b.pos.z],[b.dir.x,b.dir.z],b.width/2.,radius+0.5)){g.mobility.blocked+=1;true}else{false}}
-pub fn state(g:&Game)->serde_json::Value{json!({"control":{"blockedSlots":(0..6).map(|k|g.mobility.control.blocks(g.player,k)).collect::<Vec<_>>(),"label":g.mobility.control.label(),"remaining":g.mobility.control.remaining(),"stunned":g.mobility.control.stun>0.},"viCharging":g.mobility.vi_charging,"viCharge":g.mobility.vi_charge,"viChargeFraction":training_rules::vi_charge_fraction(g.mobility.vi_charge),"player":g.player,"stage":training_rules::stage(g.time),"remaining":g.mobility.remaining,"window":g.mobility.window,"recast":g.mobility.recast,"sylasRecast":g.mobility.sylas_recast,"cougar":g.mobility.cougar,"ghost":g.mobility.ghost,"qStacks":g.mobility.q_stacks,"qWindow":g.mobility.q_window,"blocked":g.mobility.blocked,"uses":g.mobility.uses,"targetHits":g.mobility.target_hits,"targetLocks":g.mobility.targets.iter().map(|d|d.lock).collect::<Vec<_>>()})}
+pub fn state(g:&Game)->serde_json::Value{json!({"control":{"blockedSlots":(0..6).map(|k|g.mobility.control.blocks(g.player,k)).collect::<Vec<_>>(),"label":g.mobility.control.label(),"remaining":g.mobility.control.remaining(),"stunned":g.mobility.control.stun>0.,"feared":g.mobility.control.fear>0.},"viCharging":g.mobility.vi_charging,"viCharge":g.mobility.vi_charge,"viChargeFraction":training_rules::vi_charge_fraction(g.mobility.vi_charge),"player":g.player,"stage":training_rules::stage(g.time),"remaining":g.mobility.remaining,"window":g.mobility.window,"recast":g.mobility.recast,"sylasRecast":g.mobility.sylas_recast,"cougar":g.mobility.cougar,"ghost":g.mobility.ghost,"qStacks":g.mobility.q_stacks,"qWindow":g.mobility.q_window,"blocked":g.mobility.blocked,"uses":g.mobility.uses,"targetHits":g.mobility.target_hits,"targetLocks":g.mobility.targets.iter().map(|d|d.lock).collect::<Vec<_>>()})}

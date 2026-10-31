@@ -1,0 +1,2057 @@
+{
+  "textures": {
+    "assets/characters/briar/skins/base/particles/briar_base_r_target_flare.tex": {
+      "file": "textures/briar_base_r_target_flare-a95942.png",
+      "width": 128,
+      "height": 128,
+      "alphaMin": 255,
+      "alphaMax": 255,
+      "bytes": 4568,
+      "sourceWad": "Champions\\Briar.wad.client",
+      "sourceSha256": "83addc3755705b4755991a52f2f637b6f839b38534bb77cdb71c3e41643e8f8d",
+      "channelExtrema": [
+        [
+          0,
+          247
+        ],
+        [
+          0,
+          239
+        ],
+        [
+          0,
+          214
+        ],
+        [
+          255,
+          255
+        ]
+      ]
+    },
+    "assets/characters/briar/skins/base/particles/briar_base_r_erosionshapes01.tex": {
+      "file": "textures/briar_base_r_erosionshapes01-b50cfe.png",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 255,
+      "alphaMax": 255,
+      "bytes": 24501,
+      "sourceWad": "Champions\\Briar.wad.client",
+      "sourceSha256": "1129e317c149b9675d7561afc1caa58407a3e4b98e7a4924f87c4f3daa3f1bc0",
+      "channelExtrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          255,
+          255
+        ]
+      ]
+    },
+    "assets/characters/briar/skins/base/particles/briar_color-bombground.tex": {
+      "file": "textures/briar_color-bombground-7a8bfa.png",
+      "width": 64,
+      "height": 64,
+      "alphaMin": 255,
+      "alphaMax": 255,
+      "bytes": 286,
+      "sourceWad": "Champions\\Briar.wad.client",
+      "sourceSha256": "33508049903ee4f5a027affeab302d43ad59208f65bf1298b5e2a6a6de558e5a",
+      "channelExtrema": [
+        [
+          5,
+          247
+        ],
+        [
+          2,
+          142
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          255,
+          255
+        ]
+      ]
+    },
+    "assets/characters/briar/skins/base/particles/briar_r_groundtrail.tex": {
+      "file": "textures/briar_r_groundtrail-33e3d9.png",
+      "width": 512,
+      "height": 128,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "bytes": 73645,
+      "sourceWad": "Champions\\Briar.wad.client",
+      "sourceSha256": "e5048698807c8fbd3d247bcde8e00d7c377ecfccef4517d22d43a0896ba1b01c",
+      "channelExtrema": [
+        [
+          24,
+          90
+        ],
+        [
+          24,
+          89
+        ],
+        [
+          24,
+          82
+        ],
+        [
+          0,
+          255
+        ]
+      ]
+    },
+    "assets/characters/briar/skins/base/particles/aatrox_base_p_smokeerode.tex": {
+      "file": "textures/aatrox_base_p_smokeerode-8ecc06.png",
+      "width": 64,
+      "height": 64,
+      "alphaMin": 253,
+      "alphaMax": 255,
+      "bytes": 5106,
+      "sourceWad": "Champions\\Briar.wad.client",
+      "sourceSha256": "d502c1c112180e1886c304bfb0bb4330bbe4159a688799e756f82e830696f548",
+      "channelExtrema": [
+        [
+          16,
+          239
+        ],
+        [
+          12,
+          243
+        ],
+        [
+          16,
+          239
+        ],
+        [
+          253,
+          255
+        ]
+      ]
+    },
+    "assets/characters/briar/skins/base/particles/briar_base_e_tar_alpha1.tex": {
+      "file": "textures/briar_base_e_tar_alpha1-ed8d63.png",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "bytes": 35751,
+      "sourceWad": "Champions\\Briar.wad.client",
+      "sourceSha256": "414c5ef1f07927c495b8e60b35a16bae367d05eafa12f13e6f09e64ae67c5b13",
+      "channelExtrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ]
+    },
+    "assets/characters/briar/skins/base/particles/briar_base_r_cas_outline.tex": {
+      "file": "textures/briar_base_r_cas_outline-317476.png",
+      "width": 128,
+      "height": 64,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "bytes": 6444,
+      "sourceWad": "Champions\\Briar.wad.client",
+      "sourceSha256": "ecd294b71df7930542993ba78ee9f0823de9fcec56c931cca27addc63f87cf7f",
+      "channelExtrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ]
+    },
+    "assets/characters/briar/skins/base/particles/briar_base_r_smokeerode.tex": {
+      "file": "textures/briar_base_r_smokeerode-3ab2d9.png",
+      "width": 64,
+      "height": 64,
+      "alphaMin": 253,
+      "alphaMax": 255,
+      "bytes": 5106,
+      "sourceWad": "Champions\\Briar.wad.client",
+      "sourceSha256": "d502c1c112180e1886c304bfb0bb4330bbe4159a688799e756f82e830696f548",
+      "channelExtrema": [
+        [
+          16,
+          239
+        ],
+        [
+          12,
+          243
+        ],
+        [
+          16,
+          239
+        ],
+        [
+          253,
+          255
+        ]
+      ]
+    },
+    "assets/characters/briar/skins/base/particles/briar_base_e_energy_alpha1.tex": {
+      "file": "textures/briar_base_e_energy_alpha1-e69eeb.png",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 12,
+      "alphaMax": 255,
+      "bytes": 23001,
+      "sourceWad": "Champions\\Briar.wad.client",
+      "sourceSha256": "287770aaf11770134db64c4a68d85f1092b48d64c7e824a33adb3b77b9c5dd4e",
+      "channelExtrema": [
+        [
+          5,
+          255
+        ],
+        [
+          6,
+          255
+        ],
+        [
+          5,
+          255
+        ],
+        [
+          12,
+          255
+        ]
+      ]
+    },
+    "assets/characters/briar/skins/base/particles/lux_skin07_w_distort_rgba_2.tex": {
+      "file": "textures/lux_skin07_w_distort_rgba_2-c42750.png",
+      "width": 64,
+      "height": 64,
+      "alphaMin": 13,
+      "alphaMax": 255,
+      "bytes": 1461,
+      "sourceWad": "Champions\\Briar.wad.client",
+      "sourceSha256": "28268db10a221e2e82ac7defdf4e5e0aadd70a21a643453dd2043af62bcc79be",
+      "channelExtrema": [
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ],
+        [
+          13,
+          255
+        ]
+      ]
+    },
+    "assets/characters/briar/skins/base/particles/briar_base_r_groundsmoke.tex": {
+      "file": "textures/briar_base_r_groundsmoke-3efbbc.png",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "bytes": 21831,
+      "sourceWad": "Champions\\Briar.wad.client",
+      "sourceSha256": "0b630dda4a75692c833f5171fe92bebed0aa14537e9becd04610b98728b482d2",
+      "channelExtrema": [
+        [
+          178,
+          255
+        ],
+        [
+          179,
+          255
+        ],
+        [
+          178,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ]
+    },
+    "assets/characters/briar/skins/base/particles/briar_base_e_proj_secondary_alpha1.tex": {
+      "file": "textures/briar_base_e_proj_secondary_alpha1-026807.png",
+      "width": 128,
+      "height": 128,
+      "alphaMin": 0,
+      "alphaMax": 249,
+      "bytes": 22847,
+      "sourceWad": "Champions\\Briar.wad.client",
+      "sourceSha256": "b28f30de9660ad1c82c33a13043d2d802cf7862f5ad1a6759c129a45da8a1b8f",
+      "channelExtrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          249
+        ]
+      ]
+    },
+    "assets/characters/briar/skins/base/particles/briar_base_r_extradecal_alpha1.tex": {
+      "file": "textures/briar_base_r_extradecal_alpha1-378b78.png",
+      "width": 64,
+      "height": 64,
+      "alphaMin": 0,
+      "alphaMax": 254,
+      "bytes": 2897,
+      "sourceWad": "Champions\\Briar.wad.client",
+      "sourceSha256": "79f11bbc9090c438d8a87afe4d2623f413aa691d90fe34b1899f4c31e33427b7",
+      "channelExtrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          254
+        ]
+      ]
+    },
+    "assets/characters/briar/skins/base/particles/briar_base_fire.tex": {
+      "file": "textures/briar_base_fire-cb3baf.png",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "bytes": 43631,
+      "sourceWad": "Champions\\Briar.wad.client",
+      "sourceSha256": "f398fb935df26cc036c84f190fa0c7f567c541ddb0ac14f46392544c154ec175",
+      "channelExtrema": [
+        [
+          0,
+          206
+        ],
+        [
+          0,
+          20
+        ],
+        [
+          0,
+          35
+        ],
+        [
+          0,
+          255
+        ]
+      ]
+    },
+    "assets/characters/briar/skins/base/particles/briar_base_r_4x4_pink.tex": {
+      "file": "textures/briar_base_r_4x4_pink-b06e0a.png",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "bytes": 15799,
+      "sourceWad": "Champions\\Briar.wad.client",
+      "sourceSha256": "9c7406936849ca4eb9aea154a145b18c2909c16e7be36a5aa99f84e61a9bfbec",
+      "channelExtrema": [
+        [
+          0,
+          173
+        ],
+        [
+          0,
+          34
+        ],
+        [
+          0,
+          99
+        ],
+        [
+          0,
+          255
+        ]
+      ]
+    },
+    "assets/characters/briar/skins/base/particles/briar_base_colorhold.tex": {
+      "file": "textures/briar_base_colorhold-c979cd.png",
+      "width": 8,
+      "height": 8,
+      "alphaMin": 255,
+      "alphaMax": 255,
+      "bytes": 79,
+      "sourceWad": "Champions\\Briar.wad.client",
+      "sourceSha256": "bc06557b44402fee1498430bd4008df9598085f44b29fea2f02218473674b2f8",
+      "channelExtrema": [
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ]
+      ]
+    },
+    "assets/characters/briar/skins/base/particles/briar_base_gradient_color.tex": {
+      "file": "textures/briar_base_gradient_color-7b5655.png",
+      "width": 128,
+      "height": 128,
+      "alphaMin": 255,
+      "alphaMax": 255,
+      "bytes": 6146,
+      "sourceWad": "Champions\\Briar.wad.client",
+      "sourceSha256": "69b6865e7c23cdafff18ecfa140ae2ae0705f8d52388a410267c32fc061bb909",
+      "channelExtrema": [
+        [
+          24,
+          255
+        ],
+        [
+          0,
+          179
+        ],
+        [
+          27,
+          211
+        ],
+        [
+          255,
+          255
+        ]
+      ]
+    },
+    "assets/characters/briar/skins/base/particles/syndra_base_w_circle_normal.tex": {
+      "file": "textures/syndra_base_w_circle_normal-4df954.png",
+      "width": 128,
+      "height": 128,
+      "alphaMin": 0,
+      "alphaMax": 253,
+      "bytes": 11263,
+      "sourceWad": "Champions\\Briar.wad.client",
+      "sourceSha256": "9f7054552b0a1c69ee5e9f3f79d94461a109cf4a790d2e80482fc6d87cd86ca1",
+      "channelExtrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          253
+        ]
+      ]
+    },
+    "assets/characters/briar/skins/base/particles/briar_base_dissolve_cloudy.tex": {
+      "file": "textures/briar_base_dissolve_cloudy-e2e446.png",
+      "width": 128,
+      "height": 128,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "bytes": 33052,
+      "sourceWad": "Champions\\Briar.wad.client",
+      "sourceSha256": "1a881856c747dcab9794f260eb29386b5e7edd576d84ce5c0b4845fd5fff6278",
+      "channelExtrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ]
+    },
+    "assets/characters/briar/skins/base/particles/briar_base_e_charge_decal_alpha.tex": {
+      "file": "textures/briar_base_e_charge_decal_alpha-800458.png",
+      "width": 128,
+      "height": 128,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "bytes": 20566,
+      "sourceWad": "Champions\\Briar.wad.client",
+      "sourceSha256": "b518331581b6080b35c83d6b6529c20889a8015cb86b1ff9b5850e385ff4e133",
+      "channelExtrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ]
+    },
+    "assets/characters/briar/skins/base/particles/briar_base_r_groundflash.tex": {
+      "file": "textures/briar_base_r_groundflash-1e3c0d.png",
+      "width": 128,
+      "height": 128,
+      "alphaMin": 0,
+      "alphaMax": 247,
+      "bytes": 12141,
+      "sourceWad": "Champions\\Briar.wad.client",
+      "sourceSha256": "964520c936d67fcc03d705083c0f0c67d0cf0bcda8371ae651eb95559d85386f",
+      "channelExtrema": [
+        [
+          43,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          198
+        ],
+        [
+          0,
+          247
+        ]
+      ]
+    },
+    "assets/characters/briar/skins/base/particles/briar_base_r_fire_noise_bw.tex": {
+      "file": "textures/briar_base_r_fire_noise_bw-be1551.png",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 249,
+      "bytes": 81551,
+      "sourceWad": "Champions\\Briar.wad.client",
+      "sourceSha256": "dc1ac00e5b1f0e139b40eda16ede3ab6bf52d26b80e61fa035d883500abe9997",
+      "channelExtrema": [
+        [
+          0,
+          247
+        ],
+        [
+          0,
+          251
+        ],
+        [
+          0,
+          247
+        ],
+        [
+          0,
+          249
+        ]
+      ]
+    },
+    "assets/characters/briar/skins/base/particles/briar_base_r_explosion_horizontaledge_v2.tex": {
+      "file": "textures/briar_base_r_explosion_horizontaledge_v2-710e63.png",
+      "width": 256,
+      "height": 128,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "bytes": 11547,
+      "sourceWad": "Champions\\Briar.wad.client",
+      "sourceSha256": "7853cafa62f5ea449f7ffa4cea0b57f513361316cf4ace6e1b4aee09b2cef9b8",
+      "channelExtrema": [
+        [
+          0,
+          120
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          33
+        ],
+        [
+          0,
+          255
+        ]
+      ]
+    },
+    "assets/characters/briar/skins/base/particles/briar_base_r_circle_n.tex": {
+      "file": "textures/briar_base_r_circle_n-feed72.png",
+      "width": 128,
+      "height": 128,
+      "alphaMin": 0,
+      "alphaMax": 253,
+      "bytes": 11263,
+      "sourceWad": "Champions\\Briar.wad.client",
+      "sourceSha256": "9f7054552b0a1c69ee5e9f3f79d94461a109cf4a790d2e80482fc6d87cd86ca1",
+      "channelExtrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          253
+        ]
+      ]
+    },
+    "assets/characters/briar/skins/base/particles/briar_base_commonflare.tex": {
+      "file": "textures/briar_base_commonflare-fef749.png",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 255,
+      "alphaMax": 255,
+      "bytes": 27134,
+      "sourceWad": "Champions\\Briar.wad.client",
+      "sourceSha256": "caa2f0802fdb84c7edbd4e772f0df2ae869978bf8e2b045af0fb38e17696b721",
+      "channelExtrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          255,
+          255
+        ]
+      ]
+    },
+    "assets/characters/briar/skins/base/particles/briar_base_e_decal_ring_dissolve.tex": {
+      "file": "textures/briar_base_e_decal_ring_dissolve-67c2b5.png",
+      "width": 128,
+      "height": 128,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "bytes": 2552,
+      "sourceWad": "Champions\\Briar.wad.client",
+      "sourceSha256": "1b163b745de81199859804daa483cdf8557ac7549767fa1f1470336c572b2295",
+      "channelExtrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ]
+    },
+    "assets/characters/briar/skins/base/particles/briar_flame_trail_gradient.tex": {
+      "file": "textures/briar_flame_trail_gradient-de2c1b.png",
+      "width": 256,
+      "height": 64,
+      "alphaMin": 255,
+      "alphaMax": 255,
+      "bytes": 9021,
+      "sourceWad": "Champions\\Briar.wad.client",
+      "sourceSha256": "92d2b1756e408d048ece263fca23d8839061b9b868b6eeddbbc4b678d86aaa14",
+      "channelExtrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          255,
+          255
+        ]
+      ]
+    },
+    "assets/shared/particles/library/hiteffect/common_color-hold.tex": {
+      "file": "textures/common_color-hold-08a6a9.png",
+      "width": 8,
+      "height": 8,
+      "alphaMin": 255,
+      "alphaMax": 255,
+      "bytes": 79,
+      "sourceWad": "Champions\\Briar.wad.client",
+      "sourceSha256": "bc06557b44402fee1498430bd4008df9598085f44b29fea2f02218473674b2f8",
+      "channelExtrema": [
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ]
+      ]
+    },
+    "assets/characters/briar/skins/base/particles/briar_base_r_trail_sharpshapes.tex": {
+      "file": "textures/briar_base_r_trail_sharpshapes-08267e.png",
+      "width": 256,
+      "height": 128,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "bytes": 13722,
+      "sourceWad": "Champions\\Briar.wad.client",
+      "sourceSha256": "40e9d84481d8a816eeb016052a0df1dfb4cb5d4e6d61a002769a5f39a895ca09",
+      "channelExtrema": [
+        [
+          0,
+          156
+        ],
+        [
+          0,
+          24
+        ],
+        [
+          0,
+          74
+        ],
+        [
+          0,
+          255
+        ]
+      ]
+    },
+    "assets/characters/briar/skins/base/particles/briar_base_alpha_backdrop.tex": {
+      "file": "textures/briar_base_alpha_backdrop-eba51c.png",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "bytes": 34802,
+      "sourceWad": "Champions\\Briar.wad.client",
+      "sourceSha256": "ca49a6db81ab05bbef919cb8cdb24d22263dc26534bcde7062053d32d3cd61d7",
+      "channelExtrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ]
+    },
+    "assets/characters/briar/skins/base/particles/briar_base_r_berserktar_alpha1b.tex": {
+      "file": "textures/briar_base_r_berserktar_alpha1b-f985a2.png",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "bytes": 31469,
+      "sourceWad": "Champions\\Briar.wad.client",
+      "sourceSha256": "c0fa3d50302e4e13a6040670fbafdfc463a5056e399b92a774274753ea6403f4",
+      "channelExtrema": [
+        [
+          24,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          16,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ]
+    },
+    "assets/characters/briar/skins/base/particles/briar_r_groundtrail_crackdissolve.tex": {
+      "file": "textures/briar_r_groundtrail_crackdissolve-fd4c69.png",
+      "width": 256,
+      "height": 64,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "bytes": 28971,
+      "sourceWad": "Champions\\Briar.wad.client",
+      "sourceSha256": "7e7754cc29214ce91edc9acb33abbb18fa3f306ee5e2da0ec136c4729f71f01b",
+      "channelExtrema": [
+        [
+          0,
+          247
+        ],
+        [
+          0,
+          247
+        ],
+        [
+          0,
+          247
+        ],
+        [
+          0,
+          255
+        ]
+      ]
+    },
+    "assets/characters/briar/skins/base/particles/briar_r_distort_particlecolortexture.tex": {
+      "file": "textures/briar_r_distort_particlecolortexture-e95806.png",
+      "width": 64,
+      "height": 64,
+      "alphaMin": 13,
+      "alphaMax": 255,
+      "bytes": 1461,
+      "sourceWad": "Champions\\Briar.wad.client",
+      "sourceSha256": "28268db10a221e2e82ac7defdf4e5e0aadd70a21a643453dd2043af62bcc79be",
+      "channelExtrema": [
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ],
+        [
+          13,
+          255
+        ]
+      ]
+    },
+    "assets/characters/briar/skins/base/particles/generic_groundbaselayer.tex": {
+      "file": "textures/generic_groundbaselayer-773c15.png",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 221,
+      "bytes": 48157,
+      "sourceWad": "Champions\\Briar.wad.client",
+      "sourceSha256": "89cba8e37f2aee815d18cf86241a6601eceb87d73feaf71a8881c934d841b254",
+      "channelExtrema": [
+        [
+          0,
+          231
+        ],
+        [
+          0,
+          231
+        ],
+        [
+          0,
+          231
+        ],
+        [
+          0,
+          221
+        ]
+      ]
+    },
+    "assets/characters/briar/skins/base/particles/briar_r_orsparks.tex": {
+      "file": "textures/briar_r_orsparks-6c271b.png",
+      "width": 128,
+      "height": 128,
+      "alphaMin": 255,
+      "alphaMax": 255,
+      "bytes": 3898,
+      "sourceWad": "Champions\\Briar.wad.client",
+      "sourceSha256": "02283067ddf584ff03470f8641ce633b440cc05aad5b621f68ce2dacfd0add64",
+      "channelExtrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          198
+        ],
+        [
+          255,
+          255
+        ]
+      ]
+    },
+    "assets/characters/briar/skins/base/particles/briar_base_hiteffect_gradient_64.tex": {
+      "file": "textures/briar_base_hiteffect_gradient_64-02f405.png",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 255,
+      "alphaMax": 255,
+      "bytes": 3796,
+      "sourceWad": "Champions\\Briar.wad.client",
+      "sourceSha256": "dc9807463354d41df294a02ac43c982a0dc22988504a452c6b4362c1a4d4d358",
+      "channelExtrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          255,
+          255
+        ]
+      ]
+    },
+    "assets/characters/briar/skins/base/particles/shaco_skin08_z_nebula-erode.tex": {
+      "file": "textures/shaco_skin08_z_nebula-erode-96a318.png",
+      "width": 128,
+      "height": 128,
+      "alphaMin": 255,
+      "alphaMax": 255,
+      "bytes": 13696,
+      "sourceWad": "Champions\\Briar.wad.client",
+      "sourceSha256": "0933d0b81cfdc283749388d348293aa30ce0235d17feee373663740c0d66cd72",
+      "channelExtrema": [
+        [
+          24,
+          206
+        ],
+        [
+          24,
+          211
+        ],
+        [
+          24,
+          206
+        ],
+        [
+          255,
+          255
+        ]
+      ]
+    },
+    "assets/characters/briar/skins/base/particles/briar_base_e_mouth_charge_alpha5.tex": {
+      "file": "textures/briar_base_e_mouth_charge_alpha5-9f11ce.png",
+      "width": 128,
+      "height": 128,
+      "alphaMin": 0,
+      "alphaMax": 249,
+      "bytes": 1654,
+      "sourceWad": "Champions\\Briar.wad.client",
+      "sourceSha256": "848e188130f4039d0bbbde1f9f6dec0f59044b86ffe9fce60b934ce3f71f0486",
+      "channelExtrema": [
+        [
+          0,
+          249
+        ],
+        [
+          0,
+          249
+        ],
+        [
+          0,
+          249
+        ],
+        [
+          0,
+          249
+        ]
+      ]
+    },
+    "assets/characters/briar/skins/base/particles/briar_base_r_berserktar_alpha4.tex": {
+      "file": "textures/briar_base_r_berserktar_alpha4-0c2540.png",
+      "width": 32,
+      "height": 32,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "bytes": 785,
+      "sourceWad": "Champions\\Briar.wad.client",
+      "sourceSha256": "390b0133d1ccaa69d2eab36df583e0aa4e92808627f47e5419447500f06a8878",
+      "channelExtrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ]
+    },
+    "assets/characters/briar/skins/base/particles/briar_base_r_gem.tex": {
+      "file": "textures/briar_base_r_gem-2877a9.png",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 255,
+      "alphaMax": 255,
+      "bytes": 39574,
+      "sourceWad": "Champions\\Briar.wad.client",
+      "sourceSha256": "38863d1c4e4b92e1aba8097b85513b299c6460c109fcdc5bea8ac8f207a15f9e",
+      "channelExtrema": [
+        [
+          30,
+          255
+        ],
+        [
+          0,
+          105
+        ],
+        [
+          0,
+          156
+        ],
+        [
+          255,
+          255
+        ]
+      ]
+    },
+    "assets/characters/briar/skins/base/particles/briar_base_r_berserktar_alpha.tex": {
+      "file": "textures/briar_base_r_berserktar_alpha-6aa07a.png",
+      "width": 128,
+      "height": 128,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "bytes": 12524,
+      "sourceWad": "Champions\\Briar.wad.client",
+      "sourceSha256": "b68e2579e69d41929530d8f5626c844e09adfa258cc149c5331b7533c302f316",
+      "channelExtrema": [
+        [
+          8,
+          222
+        ],
+        [
+          0,
+          142
+        ],
+        [
+          0,
+          165
+        ],
+        [
+          0,
+          255
+        ]
+      ]
+    },
+    "assets/characters/briar/skins/base/particles/briar_base_e_mouth_charge_alpha7.tex": {
+      "file": "textures/briar_base_e_mouth_charge_alpha7-0b7b90.png",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "bytes": 1714,
+      "sourceWad": "Champions\\Briar.wad.client",
+      "sourceSha256": "0d4bd747f325ee82568b388d512234dc344ffd6ea28524fd8f317aa520ce7adf",
+      "channelExtrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ]
+    },
+    "assets/characters/briar/skins/base/particles/briar_base_e_mouth_charge_alpha4.tex": {
+      "file": "textures/briar_base_e_mouth_charge_alpha4-37709d.png",
+      "width": 128,
+      "height": 128,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "bytes": 31309,
+      "sourceWad": "Champions\\Briar.wad.client",
+      "sourceSha256": "3142e089a3bb2db1d5fef5d9c7b1860f7c7049ef08c049540d063d50a0fc3c73",
+      "channelExtrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ]
+    },
+    "assets/characters/briar/skins/base/particles/briar_base_r_tendrilgradient.tex": {
+      "file": "textures/briar_base_r_tendrilgradient-f1e394.png",
+      "width": 128,
+      "height": 128,
+      "alphaMin": 5,
+      "alphaMax": 255,
+      "bytes": 2524,
+      "sourceWad": "Champions\\Briar.wad.client",
+      "sourceSha256": "bdb85ba4fa837d8138a19ff783d1658497cba0df8569e24ea3dc12dae7aa971f",
+      "channelExtrema": [
+        [
+          79,
+          183
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          255
+        ]
+      ]
+    },
+    "assets/characters/briar/skins/base/particles/briar_base_r_dome.tex": {
+      "file": "textures/briar_base_r_dome-20dce4.png",
+      "width": 128,
+      "height": 128,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "bytes": 12210,
+      "sourceWad": "Champions\\Briar.wad.client",
+      "sourceSha256": "db3c5aaff1e08bdf0caa40d13ad52d18152972f2b1dacc934312fc216861064d",
+      "channelExtrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          247
+        ],
+        [
+          0,
+          233
+        ],
+        [
+          0,
+          255
+        ]
+      ]
+    },
+    "assets/characters/briar/skins/base/particles/briar_base_r_impact_novamask.tex": {
+      "file": "textures/briar_base_r_impact_novamask-360124.png",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "bytes": 34737,
+      "sourceWad": "Champions\\Briar.wad.client",
+      "sourceSha256": "8eab83bc65b8e010e9c5e9c293ba89fab5ff47a20872e334d85206b49bcdf4ec",
+      "channelExtrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ]
+    },
+    "assets/characters/briar/skins/base/particles/aura_self.tex": {
+      "file": "textures/aura_self-149b8e.png",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 254,
+      "bytes": 37650,
+      "sourceWad": "Champions\\Briar.wad.client",
+      "sourceSha256": "736c4711157ffc157872a7d19a484ec0d648fe8e6b77ccfb61a1ba7969aff914",
+      "channelExtrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          254
+        ]
+      ]
+    },
+    "assets/characters/briar/skins/base/particles/aurelionsol_base_q_fire_noise_bw.tex": {
+      "file": "textures/aurelionsol_base_q_fire_noise_bw-4ea257.png",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 249,
+      "bytes": 81551,
+      "sourceWad": "Champions\\Briar.wad.client",
+      "sourceSha256": "dc1ac00e5b1f0e139b40eda16ede3ab6bf52d26b80e61fa035d883500abe9997",
+      "channelExtrema": [
+        [
+          0,
+          247
+        ],
+        [
+          0,
+          251
+        ],
+        [
+          0,
+          247
+        ],
+        [
+          0,
+          249
+        ]
+      ]
+    },
+    "assets/characters/briar/skins/base/particles/briar_base_r_explosion_cf_v2.tex": {
+      "file": "textures/briar_base_r_explosion_cf_v2-e36139.png",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "bytes": 24629,
+      "sourceWad": "Champions\\Briar.wad.client",
+      "sourceSha256": "c2bccbade8eaf5a336e5913548868dff04eb1721836393925b4f3e5559c2899b",
+      "channelExtrema": [
+        [
+          0,
+          165
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          107
+        ],
+        [
+          0,
+          255
+        ]
+      ]
+    },
+    "assets/characters/briar/skins/base/particles/briar_base_r_aoe_smokeedge.tex": {
+      "file": "textures/briar_base_r_aoe_smokeedge-11c894.png",
+      "width": 512,
+      "height": 64,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "bytes": 27291,
+      "sourceWad": "Champions\\Briar.wad.client",
+      "sourceSha256": "55f3b4c9c875f550bfe27850a27e3dfd5274857af9de4d0ee571fdd148a9786f",
+      "channelExtrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ]
+    },
+    "assets/characters/briar/skins/base/particles/briar_base_r_runedecal_explosion.tex": {
+      "file": "textures/briar_base_r_runedecal_explosion-f798d1.png",
+      "width": 128,
+      "height": 128,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "bytes": 4403,
+      "sourceWad": "Champions\\Briar.wad.client",
+      "sourceSha256": "daec91c4be995cd431e39925cc6d53e3c7c2ae0a73c47a854c4cf1305dadd2b9",
+      "channelExtrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ]
+    },
+    "assets/characters/briar/skins/base/particles/briar_base_r_berserktar_alpha1.tex": {
+      "file": "textures/briar_base_r_berserktar_alpha1-0eaffe.png",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "bytes": 38044,
+      "sourceWad": "Champions\\Briar.wad.client",
+      "sourceSha256": "f54c6b99d7024f65296633e9fb8de74d7da7cffa4bb3c355067eecb4d638dbe1",
+      "channelExtrema": [
+        [
+          33,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          24,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ]
+    },
+    "assets/characters/briar/skins/base/particles/briar_base_r_explosion_horizontaledge_v2_dissolve.tex": {
+      "file": "textures/briar_base_r_explosion_horizontaledge_v2_dissolve-af8d19.png",
+      "width": 256,
+      "height": 128,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "bytes": 32010,
+      "sourceWad": "Champions\\Briar.wad.client",
+      "sourceSha256": "09e75e08a17805f472bc25a667927830820a62a6738066e4ed0156e4ca62e424",
+      "channelExtrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ]
+    },
+    "assets/characters/briar/skins/base/particles/briar_base_r_explosion_outline.tex": {
+      "file": "textures/briar_base_r_explosion_outline-a6bdfc.png",
+      "width": 256,
+      "height": 128,
+      "alphaMin": 0,
+      "alphaMax": 246,
+      "bytes": 22100,
+      "sourceWad": "Champions\\Briar.wad.client",
+      "sourceSha256": "7f6df3bbfc6f422f926796aaa321b7f647d04a166405182eacfbd362d90d1088",
+      "channelExtrema": [
+        [
+          0,
+          247
+        ],
+        [
+          0,
+          247
+        ],
+        [
+          0,
+          247
+        ],
+        [
+          0,
+          246
+        ]
+      ]
+    },
+    "assets/characters/briar/skins/base/particles/briar_base_r_runedecal.tex": {
+      "file": "textures/briar_base_r_runedecal-b2b072.png",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "bytes": 19807,
+      "sourceWad": "Champions\\Briar.wad.client",
+      "sourceSha256": "ae45fc228397ee6de7461d0522955ff39702cba3d263749bb66156cda9f7898f",
+      "channelExtrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ]
+    },
+    "assets/characters/briar/skins/base/particles/briar_base_r_energynoise.tex": {
+      "file": "textures/briar_base_r_energynoise-451056.png",
+      "width": 128,
+      "height": 128,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "bytes": 27992,
+      "sourceWad": "Champions\\Briar.wad.client",
+      "sourceSha256": "c69578cf6d507dfa0d208e5b83f768cb5b6bd0336432708a85cb032a75bec03a",
+      "channelExtrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ]
+    },
+    "assets/characters/briar/skins/base/particles/briar_base_p_color1.tex": {
+      "file": "textures/briar_base_p_color1-0e1e4f.png",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 255,
+      "alphaMax": 255,
+      "bytes": 21933,
+      "sourceWad": "Champions\\Briar.wad.client",
+      "sourceSha256": "de19d89176ce19061e197648a58b3445205a5803aaf7e95ccb64ee0a9fc9e687",
+      "channelExtrema": [
+        [
+          33,
+          255
+        ],
+        [
+          6,
+          243
+        ],
+        [
+          21,
+          156
+        ],
+        [
+          255,
+          255
+        ]
+      ]
+    }
+  },
+  "meshes": {
+    "assets/characters/briar/skins/base/particles/briar_base_r_centeredge.scb": {
+      "glb": "meshes/briar_base_r_centeredge-def107.glb",
+      "runtimeSupported": true,
+      "conversion": {
+        "vertices": 720,
+        "triangles": 240,
+        "originalVersion": [
+          3,
+          2
+        ],
+        "bounds": {
+          "min": [
+            -13.000000953674316,
+            -16.323610305786133,
+            -2.833923101425171
+          ],
+          "max": [
+            16.323619842529297,
+            13.00001049041748,
+            1.371010661125183
+          ]
+        },
+        "sourceName": "",
+        "hasVertexColors": true,
+        "note": "Original positions/UVs/colors and triangle geometry, generated flat normals. Use the emitter texture/material and scale. No coordinate recentering."
+      },
+      "bytes": 35568,
+      "sourceWad": "Champions\\Briar.wad.client",
+      "sourceSha256": "25b2447ba88bc31260c8b989a8ecb920bc2c4f7258eeff3a37bb7885bbf104f3"
+    },
+    "assets/characters/briar/skins/base/particles/fiddlesticks_base_p_sweeper_edge.scb": {
+      "glb": "meshes/fiddlesticks_base_p_sweeper_edge-3e5514.glb",
+      "runtimeSupported": true,
+      "conversion": {
+        "vertices": 960,
+        "triangles": 320,
+        "originalVersion": [
+          3,
+          2
+        ],
+        "bounds": {
+          "min": [
+            -74.62753295898438,
+            -5.040471296524629e-05,
+            -74.62753295898438
+          ],
+          "max": [
+            74.62744903564453,
+            6.754293441772461,
+            74.62747192382812
+          ]
+        },
+        "sourceName": "",
+        "hasVertexColors": true,
+        "note": "Original positions/UVs/colors and triangle geometry, generated flat normals. Use the emitter texture/material and scale. No coordinate recentering."
+      },
+      "bytes": 47092,
+      "sourceWad": "Champions\\Briar.wad.client",
+      "sourceSha256": "1d1eed797844a21154a9bee0e2b9e2af568932788c9ee34f4e9bfe72dd85d418"
+    },
+    "assets/characters/briar/skins/base/particles/briar_base_r_cas_shockwave.scb": {
+      "glb": "meshes/briar_base_r_cas_shockwave-3f9189.glb",
+      "runtimeSupported": true,
+      "conversion": {
+        "vertices": 480,
+        "triangles": 160,
+        "originalVersion": [
+          3,
+          2
+        ],
+        "bounds": {
+          "min": [
+            -163.04299926757812,
+            -66.61011505126953,
+            -163.04299926757812
+          ],
+          "max": [
+            163.75509643554688,
+            -0.1905202865600586,
+            163.75518798828125
+          ]
+        },
+        "sourceName": "",
+        "hasVertexColors": false,
+        "note": "Original positions/UVs/colors and triangle geometry, generated flat normals. Use the emitter texture/material and scale. No coordinate recentering."
+      },
+      "bytes": 24052,
+      "sourceWad": "Champions\\Briar.wad.client",
+      "sourceSha256": "9c2739a54f9407a3a1a4f2da4e4122bf3c2a5e578407ad0efdfaf93571836b72"
+    },
+    "assets/characters/briar/skins/base/particles/briar_base_r_groundrune.scb": {
+      "glb": "meshes/briar_base_r_groundrune-d9c533.glb",
+      "runtimeSupported": true,
+      "conversion": {
+        "vertices": 384,
+        "triangles": 128,
+        "originalVersion": [
+          3,
+          2
+        ],
+        "bounds": {
+          "min": [
+            0.0,
+            0.0,
+            -43.2768669128418
+          ],
+          "max": [
+            43.2768669128418,
+            0.0,
+            21.638439178466797
+          ]
+        },
+        "sourceName": "",
+        "hasVertexColors": false,
+        "note": "Original positions/UVs/colors and triangle geometry, generated flat normals. Use the emitter texture/material and scale. No coordinate recentering."
+      },
+      "bytes": 19392,
+      "sourceWad": "Champions\\Briar.wad.client",
+      "sourceSha256": "ee94e074cc7a1122bbf07b3c4b3c488af6694e57a746c7380e515cd5c3057741"
+    },
+    "assets/characters/briar/skins/base/particles/briar_base_e_mouth_polarcyl.scb": {
+      "glb": "meshes/briar_base_e_mouth_polarcyl-c1dd9d.glb",
+      "runtimeSupported": true,
+      "conversion": {
+        "vertices": 480,
+        "triangles": 160,
+        "originalVersion": [
+          3,
+          2
+        ],
+        "bounds": {
+          "min": [
+            -190.8212432861328,
+            -190.82122802734375,
+            11.899391174316406
+          ],
+          "max": [
+            190.82122802734375,
+            190.8212890625,
+            11.9030179977417
+          ]
+        },
+        "sourceName": "",
+        "hasVertexColors": false,
+        "note": "Original positions/UVs/colors and triangle geometry, generated flat normals. Use the emitter texture/material and scale. No coordinate recentering."
+      },
+      "bytes": 24044,
+      "sourceWad": "Champions\\Briar.wad.client",
+      "sourceSha256": "4f6254b0cff3feb6c87b6b5191ae216dfdcad76f1199231a86f41df330829750"
+    },
+    "assets/characters/briar/skins/base/particles/aurelionsol_skin01_r_comet_coremesh.scb": {
+      "glb": "meshes/aurelionsol_skin01_r_comet_coremesh-b19680.glb",
+      "runtimeSupported": true,
+      "conversion": {
+        "vertices": 900,
+        "triangles": 300,
+        "originalVersion": [
+          3,
+          2
+        ],
+        "bounds": {
+          "min": [
+            -17.353111267089844,
+            -17.25804901123047,
+            -60.0
+          ],
+          "max": [
+            17.353111267089844,
+            17.258058547973633,
+            2.37698749572246e-12
+          ]
+        },
+        "sourceName": "",
+        "hasVertexColors": true,
+        "note": "Original positions/UVs/colors and triangle geometry, generated flat normals. Use the emitter texture/material and scale. No coordinate recentering."
+      },
+      "bytes": 44200,
+      "sourceWad": "Champions\\Briar.wad.client",
+      "sourceSha256": "0b5cac8125a6f0c117c0f0e280b2496345b73d7b74fc3fd92a8ebd36aca17578"
+    },
+    "assets/characters/briar/skins/base/particles/briar_base_r_extradecal_dirplanes.scb": {
+      "glb": "meshes/briar_base_r_extradecal_dirplanes-f07a97.glb",
+      "runtimeSupported": true,
+      "conversion": {
+        "vertices": 480,
+        "triangles": 160,
+        "originalVersion": [
+          3,
+          2
+        ],
+        "bounds": {
+          "min": [
+            -195.90139770507812,
+            0.0,
+            -195.90139770507812
+          ],
+          "max": [
+            195.90139770507812,
+            78.87154388427734,
+            195.90139770507812
+          ]
+        },
+        "sourceName": "",
+        "hasVertexColors": false,
+        "note": "Original positions/UVs/colors and triangle geometry, generated flat normals. Use the emitter texture/material and scale. No coordinate recentering."
+      },
+      "bytes": 24032,
+      "sourceWad": "Champions\\Briar.wad.client",
+      "sourceSha256": "86dcac25ad9ee792cca7fda2b998aa35de93b1070f24cbe65b4c3f6e009cf689"
+    },
+    "assets/characters/briar/skins/base/particles/briar_base_r_comet_coremesh.scb": {
+      "glb": "meshes/briar_base_r_comet_coremesh-086e87.glb",
+      "runtimeSupported": true,
+      "conversion": {
+        "vertices": 900,
+        "triangles": 300,
+        "originalVersion": [
+          3,
+          2
+        ],
+        "bounds": {
+          "min": [
+            -17.353111267089844,
+            -17.25804901123047,
+            -60.0
+          ],
+          "max": [
+            17.353111267089844,
+            17.258058547973633,
+            2.37698749572246e-12
+          ]
+        },
+        "sourceName": "",
+        "hasVertexColors": true,
+        "note": "Original positions/UVs/colors and triangle geometry, generated flat normals. Use the emitter texture/material and scale. No coordinate recentering."
+      },
+      "bytes": 44200,
+      "sourceWad": "Champions\\Briar.wad.client",
+      "sourceSha256": "0b5cac8125a6f0c117c0f0e280b2496345b73d7b74fc3fd92a8ebd36aca17578"
+    },
+    "assets/characters/briar/skins/base/particles/briar_r_aoe_edge.scb": {
+      "glb": "meshes/briar_r_aoe_edge-77e2cf.glb",
+      "runtimeSupported": true,
+      "conversion": {
+        "vertices": 360,
+        "triangles": 120,
+        "originalVersion": [
+          3,
+          2
+        ],
+        "bounds": {
+          "min": [
+            -285.00018310546875,
+            0.0,
+            -285.0002746582031
+          ],
+          "max": [
+            285.0,
+            0.0,
+            285.0000915527344
+          ]
+        },
+        "sourceName": "",
+        "hasVertexColors": false,
+        "note": "Original positions/UVs/colors and triangle geometry, generated flat normals. Use the emitter texture/material and scale. No coordinate recentering."
+      },
+      "bytes": 18244,
+      "sourceWad": "Champions\\Briar.wad.client",
+      "sourceSha256": "5a1ff00038b1ca65c1437def11bd9f805212f771c4fc5700836136b2e62b173e"
+    },
+    "assets/characters/briar/skins/base/particles/briar_base_r_tendril.scb": {
+      "glb": "meshes/briar_base_r_tendril-097f52.glb",
+      "runtimeSupported": true,
+      "conversion": {
+        "vertices": 768,
+        "triangles": 256,
+        "originalVersion": [
+          3,
+          2
+        ],
+        "bounds": {
+          "min": [
+            -12.83882999420166,
+            -7.1305251121521,
+            -0.7348470687866211
+          ],
+          "max": [
+            14.554380416870117,
+            9.771759033203125,
+            22.94491958618164
+          ]
+        },
+        "sourceName": "",
+        "hasVertexColors": true,
+        "note": "Original positions/UVs/colors and triangle geometry, generated flat normals. Use the emitter texture/material and scale. No coordinate recentering."
+      },
+      "bytes": 37868,
+      "sourceWad": "Champions\\Briar.wad.client",
+      "sourceSha256": "bb40c233178b5d7f823f7cb744e8eb2e4240309a4128381428cfb2b6b1db7cad"
+    },
+    "assets/characters/briar/skins/base/particles/vex_base_w_praxis.scb": {
+      "glb": "meshes/vex_base_w_praxis-9fce6b.glb",
+      "runtimeSupported": true,
+      "conversion": {
+        "vertices": 480,
+        "triangles": 160,
+        "originalVersion": [
+          3,
+          2
+        ],
+        "bounds": {
+          "min": [
+            -163.04298400878906,
+            0.0,
+            -163.04298400878906
+          ],
+          "max": [
+            163.75509643554688,
+            0.0,
+            163.7552032470703
+          ]
+        },
+        "sourceName": "c:\\users\\bthompson\\perforce\\perflax01_1666\\bthompson_bthompson-1\\depot\\lol\\__main__\\devroot\\data\\characters\\xerath_override\\ski",
+        "hasVertexColors": true,
+        "note": "Original positions/UVs/colors and triangle geometry, generated flat normals. Use the emitter texture/material and scale. No coordinate recentering."
+      },
+      "bytes": 24020,
+      "sourceWad": "Champions\\Briar.wad.client",
+      "sourceSha256": "7312a539bc14302cbf7835ea973147f7776b6bfbe2f1b0789e5a0cee5e53908c"
+    },
+    "assets/characters/briar/skins/base/particles/briar_base_r_extradecal_polarcyl.scb": {
+      "glb": "meshes/briar_base_r_extradecal_polarcyl-57638d.glb",
+      "runtimeSupported": true,
+      "conversion": {
+        "vertices": 480,
+        "triangles": 160,
+        "originalVersion": [
+          3,
+          2
+        ],
+        "bounds": {
+          "min": [
+            -123.15299987792969,
+            0.0,
+            -123.15309143066406
+          ],
+          "max": [
+            123.15299987792969,
+            29.688129425048828,
+            123.15309143066406
+          ]
+        },
+        "sourceName": "",
+        "hasVertexColors": false,
+        "note": "Original positions/UVs/colors and triangle geometry, generated flat normals. Use the emitter texture/material and scale. No coordinate recentering."
+      },
+      "bytes": 24036,
+      "sourceWad": "Champions\\Briar.wad.client",
+      "sourceSha256": "286aa9f2ea5c640f32d479e458520e81a8991552b4d42ba03bafdc90386f6b7c"
+    },
+    "assets/characters/briar/skins/base/particles/briar_r_explosion_warpcenter.scb": {
+      "glb": "meshes/briar_r_explosion_warpcenter-169da0.glb",
+      "runtimeSupported": true,
+      "conversion": {
+        "vertices": 1200,
+        "triangles": 400,
+        "originalVersion": [
+          3,
+          2
+        ],
+        "bounds": {
+          "min": [
+            -13.256359100341797,
+            -14.019383430480957,
+            -1.9040042161941528
+          ],
+          "max": [
+            13.982341766357422,
+            12.75973129272461,
+            5.728690855022478e-10
+          ]
+        },
+        "sourceName": "",
+        "hasVertexColors": true,
+        "note": "Original positions/UVs/colors and triangle geometry, generated flat normals. Use the emitter texture/material and scale. No coordinate recentering."
+      },
+      "bytes": 58620,
+      "sourceWad": "Champions\\Briar.wad.client",
+      "sourceSha256": "f031ca2b898cd227e4043de58bd90493812c6360e0c3cf7c30840d60e9e0efa5"
+    },
+    "assets/characters/briar/skins/base/particles/briar_base_r_gem_shard1.scb": {
+      "glb": "meshes/briar_base_r_gem_shard1-cedeb1.glb",
+      "runtimeSupported": true,
+      "conversion": {
+        "vertices": 96,
+        "triangles": 32,
+        "originalVersion": [
+          3,
+          2
+        ],
+        "bounds": {
+          "min": [
+            -3.4795432090759277,
+            -6.097288131713867,
+            -3.4821388721466064
+          ],
+          "max": [
+            3.479543685913086,
+            6.097291946411133,
+            3.4821393489837646
+          ]
+        },
+        "sourceName": "",
+        "hasVertexColors": false,
+        "note": "Original positions/UVs/colors and triangle geometry, generated flat normals. Use the emitter texture/material and scale. No coordinate recentering."
+      },
+      "bytes": 5608,
+      "sourceWad": "Champions\\Briar.wad.client",
+      "sourceSha256": "f6bc8c1623ca6145fd344ff66778b5dc70d7340222d2f8a148e8d7e7867ca317"
+    },
+    "assets/characters/briar/skins/base/particles/gwen_base_w_birthcastmesh02.scb": {
+      "glb": "meshes/gwen_base_w_birthcastmesh02-36a730.glb",
+      "runtimeSupported": true,
+      "conversion": {
+        "vertices": 2880,
+        "triangles": 960,
+        "originalVersion": [
+          3,
+          2
+        ],
+        "bounds": {
+          "min": [
+            -201.16085815429688,
+            0.08920133113861084,
+            -201.16094970703125
+          ],
+          "max": [
+            201.1610107421875,
+            59.60409164428711,
+            201.16082763671875
+          ]
+        },
+        "sourceName": "",
+        "hasVertexColors": true,
+        "note": "Original positions/UVs/colors and triangle geometry, generated flat normals. Use the emitter texture/material and scale. No coordinate recentering."
+      },
+      "bytes": 139260,
+      "sourceWad": "Champions\\Briar.wad.client",
+      "sourceSha256": "fe7a390e78b2a3ae65bc3d3ffd724bf04755664f4642f92c28e9fbfd0dba3f2f"
+    }
+  },
+  "missing": [],
+  "errors": [],
+  "assetBytes": 1737917,
+  "systemCount": 5,
+  "emitterCount": 73
+}

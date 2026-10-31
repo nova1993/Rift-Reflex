@@ -1,0 +1,344 @@
+{
+  "adapter": "lossless WebP, identical decoded RGBA bytes",
+  "savedBytes": 991248,
+  "files": {
+    "vfx-enemies-expanded/textures/aatrox_base_p_smokeerode-8ecc06.png": "vfx-enemies-expanded/textures/aatrox_base_p_smokeerode-8ecc06.webp",
+    "vfx-enemies-expanded/textures/aura_self-149b8e.png": "vfx-enemies-expanded/textures/aura_self-149b8e.webp",
+    "vfx-enemies-expanded/textures/aurelionsol_base_q_fire_noise_bw-4ea257.png": "vfx-enemies-expanded/textures/aurelionsol_base_q_fire_noise_bw-4ea257.webp",
+    "vfx-enemies-expanded/textures/briar_base_dissolve_cloudy-e2e446.png": "vfx-enemies-expanded/textures/briar_base_dissolve_cloudy-e2e446.webp",
+    "vfx-enemies-expanded/textures/briar_base_e_charge_decal_alpha-800458.png": "vfx-enemies-expanded/textures/briar_base_e_charge_decal_alpha-800458.webp",
+    "vfx-enemies-expanded/textures/briar_base_e_decal_ring_dissolve-67c2b5.png": "vfx-enemies-expanded/textures/briar_base_e_decal_ring_dissolve-67c2b5.webp",
+    "vfx-enemies-expanded/textures/briar_base_e_mouth_charge_alpha4-37709d.png": "vfx-enemies-expanded/textures/briar_base_e_mouth_charge_alpha4-37709d.webp",
+    "vfx-enemies-expanded/textures/briar_base_e_mouth_charge_alpha5-9f11ce.png": "vfx-enemies-expanded/textures/briar_base_e_mouth_charge_alpha5-9f11ce.webp",
+    "vfx-enemies-expanded/textures/briar_base_e_mouth_charge_alpha7-0b7b90.png": "vfx-enemies-expanded/textures/briar_base_e_mouth_charge_alpha7-0b7b90.webp",
+    "vfx-enemies-expanded/textures/briar_base_e_proj_secondary_alpha1-026807.png": "vfx-enemies-expanded/textures/briar_base_e_proj_secondary_alpha1-026807.webp",
+    "vfx-enemies-expanded/textures/briar_base_fire-cb3baf.png": "vfx-enemies-expanded/textures/briar_base_fire-cb3baf.webp",
+    "vfx-enemies-expanded/textures/briar_base_gradient_color-7b5655.png": "vfx-enemies-expanded/textures/briar_base_gradient_color-7b5655.webp",
+    "vfx-enemies-expanded/textures/briar_base_hiteffect_gradient_64-02f405.png": "vfx-enemies-expanded/textures/briar_base_hiteffect_gradient_64-02f405.webp",
+    "vfx-enemies-expanded/textures/briar_base_p_color1-0e1e4f.png": "vfx-enemies-expanded/textures/briar_base_p_color1-0e1e4f.webp",
+    "vfx-enemies-expanded/textures/briar_base_r_aoe_smokeedge-11c894.png": "vfx-enemies-expanded/textures/briar_base_r_aoe_smokeedge-11c894.webp",
+    "vfx-enemies-expanded/textures/briar_base_r_berserktar_alpha-6aa07a.png": "vfx-enemies-expanded/textures/briar_base_r_berserktar_alpha-6aa07a.webp",
+    "vfx-enemies-expanded/textures/briar_base_r_berserktar_alpha1-0eaffe.png": "vfx-enemies-expanded/textures/briar_base_r_berserktar_alpha1-0eaffe.webp",
+    "vfx-enemies-expanded/textures/briar_base_r_berserktar_alpha1b-f985a2.png": "vfx-enemies-expanded/textures/briar_base_r_berserktar_alpha1b-f985a2.webp",
+    "vfx-enemies-expanded/textures/briar_base_r_berserktar_alpha4-0c2540.png": "vfx-enemies-expanded/textures/briar_base_r_berserktar_alpha4-0c2540.webp",
+    "vfx-enemies-expanded/textures/briar_base_r_dome-20dce4.png": "vfx-enemies-expanded/textures/briar_base_r_dome-20dce4.webp",
+    "vfx-enemies-expanded/textures/briar_base_r_energynoise-451056.png": "vfx-enemies-expanded/textures/briar_base_r_energynoise-451056.webp",
+    "vfx-enemies-expanded/textures/briar_base_r_explosion_cf_v2-e36139.png": "vfx-enemies-expanded/textures/briar_base_r_explosion_cf_v2-e36139.webp",
+    "vfx-enemies-expanded/textures/briar_base_r_explosion_horizontaledge_v2-710e63.png": "vfx-enemies-expanded/textures/briar_base_r_explosion_horizontaledge_v2-710e63.webp",
+    "vfx-enemies-expanded/textures/briar_base_r_explosion_horizontaledge_v2_dissolve-af8d19.png": "vfx-enemies-expanded/textures/briar_base_r_explosion_horizontaledge_v2_dissolve-af8d19.webp",
+    "vfx-enemies-expanded/textures/briar_base_r_explosion_outline-a6bdfc.png": "vfx-enemies-expanded/textures/briar_base_r_explosion_outline-a6bdfc.webp",
+    "vfx-enemies-expanded/textures/briar_base_r_extradecal_alpha1-378b78.png": "vfx-enemies-expanded/textures/briar_base_r_extradecal_alpha1-378b78.webp",
+    "vfx-enemies-expanded/textures/briar_base_r_fire_noise_bw-be1551.png": "vfx-enemies-expanded/textures/briar_base_r_fire_noise_bw-be1551.webp",
+    "vfx-enemies-expanded/textures/briar_base_r_groundflash-1e3c0d.png": "vfx-enemies-expanded/textures/briar_base_r_groundflash-1e3c0d.webp",
+    "vfx-enemies-expanded/textures/briar_base_r_impact_novamask-360124.png": "vfx-enemies-expanded/textures/briar_base_r_impact_novamask-360124.webp",
+    "vfx-enemies-expanded/textures/briar_base_r_runedecal-b2b072.png": "vfx-enemies-expanded/textures/briar_base_r_runedecal-b2b072.webp",
+    "vfx-enemies-expanded/textures/briar_base_r_runedecal_explosion-f798d1.png": "vfx-enemies-expanded/textures/briar_base_r_runedecal_explosion-f798d1.webp",
+    "vfx-enemies-expanded/textures/briar_base_r_smokeerode-3ab2d9.png": "vfx-enemies-expanded/textures/briar_base_r_smokeerode-3ab2d9.webp",
+    "vfx-enemies-expanded/textures/briar_base_r_target_flare-a95942.png": "vfx-enemies-expanded/textures/briar_base_r_target_flare-a95942.webp",
+    "vfx-enemies-expanded/textures/briar_base_r_tendrilgradient-f1e394.png": "vfx-enemies-expanded/textures/briar_base_r_tendrilgradient-f1e394.webp",
+    "vfx-enemies-expanded/textures/briar_color-bombground-7a8bfa.png": "vfx-enemies-expanded/textures/briar_color-bombground-7a8bfa.webp",
+    "vfx-enemies-expanded/textures/briar_flame_trail_gradient-de2c1b.png": "vfx-enemies-expanded/textures/briar_flame_trail_gradient-de2c1b.webp",
+    "vfx-enemies-expanded/textures/briar_r_distort_particlecolortexture-e95806.png": "vfx-enemies-expanded/textures/briar_r_distort_particlecolortexture-e95806.webp",
+    "vfx-enemies-expanded/textures/briar_r_groundtrail-33e3d9.png": "vfx-enemies-expanded/textures/briar_r_groundtrail-33e3d9.webp",
+    "vfx-enemies-expanded/textures/briar_r_groundtrail_crackdissolve-fd4c69.png": "vfx-enemies-expanded/textures/briar_r_groundtrail_crackdissolve-fd4c69.webp",
+    "vfx-enemies-expanded/textures/generic_groundbaselayer-773c15.png": "vfx-enemies-expanded/textures/generic_groundbaselayer-773c15.webp",
+    "vfx-enemies-expanded/textures/lux_skin07_w_distort_rgba_2-c42750.png": "vfx-enemies-expanded/textures/lux_skin07_w_distort_rgba_2-c42750.webp",
+    "vfx-enemies-expanded/textures/shaco_skin08_z_nebula-erode-96a318.png": "vfx-enemies-expanded/textures/shaco_skin08_z_nebula-erode-96a318.webp",
+    "vfx-original/textures/jinx-chomper-original-diffuse.png": "vfx-original/textures/jinx-chomper-original-diffuse.webp",
+    "vfx-expanded/textures/jinx_base_r_craterobsi-c7b6d2.png": "vfx-expanded/textures/jinx_base_r_craterobsi-c7b6d2.webp",
+    "vfx-mobility/textures/global_ss_flash_cloudpuff-0cdb3e.png": "vfx-mobility/textures/global_ss_flash_cloudpuff-0cdb3e.webp",
+    "vfx-mobility/textures/ahri_base_w_smoke_2x2-f05b4f.png": "vfx-mobility/textures/ahri_base_w_smoke_2x2-f05b4f.webp",
+    "vfx-mobility/textures/common_smoke_clouds_2x2-8f5cb0.png": "vfx-mobility/textures/common_smoke_clouds_2x2-8f5cb0.webp",
+    "vfx-mobility/textures/sylas_base_shackles_tx_cm-ecdf46.png": "vfx-mobility/textures/sylas_base_shackles_tx_cm-ecdf46.webp",
+    "vfx-yasuo/textures/common_0fluid-786e04.png": "vfx-yasuo/textures/common_0fluid-786e04.webp",
+    "vfx-original/textures/morgana_skin26_decal02c-ffdb32.png": "vfx-original/textures/morgana_skin26_decal02c-ffdb32.webp",
+    "vfx-original/textures/jinx_e_fire-573c96.png": "vfx-original/textures/jinx_e_fire-573c96.webp",
+    "vfx-expanded/textures/jinx_explosion_smoke-ee108b.png": "vfx-expanded/textures/jinx_explosion_smoke-ee108b.webp",
+    "vfx-original/textures/jinx_explosion_smoke-ee108b.png": "vfx-original/textures/jinx_explosion_smoke-ee108b.webp",
+    "vfx-expanded/textures/jinx_base_r_craterlava-f415ef.png": "vfx-expanded/textures/jinx_base_r_craterlava-f415ef.webp",
+    "vfx-enemies/textures/ashe_base_ba_erosionpack01-c88dd3.png": "vfx-enemies/textures/ashe_base_ba_erosionpack01-c88dd3.webp",
+    "vfx-expanded/textures/sion_base_sl_dust_01-f793a0.png": "vfx-expanded/textures/sion_base_sl_dust_01-f793a0.webp"
+  },
+  "decodedPixels": {
+    "vfx-enemies-expanded/textures/aatrox_base_p_smokeerode-8ecc06.webp": {
+      "width": 64,
+      "height": 64,
+      "rgbaSha256": "80b3b06cf209bcc21857a726add95c4d0d25ebd7e36ca15d0b8e4c792f418f11"
+    },
+    "vfx-enemies-expanded/textures/aura_self-149b8e.webp": {
+      "width": 256,
+      "height": 256,
+      "rgbaSha256": "f523ef27e38cf257ff3f007674d8fcd3a0206b926c6ae23c21cd1803f96aaee4"
+    },
+    "vfx-enemies-expanded/textures/aurelionsol_base_q_fire_noise_bw-4ea257.webp": {
+      "width": 256,
+      "height": 256,
+      "rgbaSha256": "9e82265b5a354562f4343f44d80df68c97fb846dc8c5f3d853c7c137770251e1"
+    },
+    "vfx-enemies-expanded/textures/briar_base_dissolve_cloudy-e2e446.webp": {
+      "width": 128,
+      "height": 128,
+      "rgbaSha256": "dfbaebca0f53b6bad29d1d845a0caf710d9d99c985ced25d601b288fea74dfdd"
+    },
+    "vfx-enemies-expanded/textures/briar_base_e_charge_decal_alpha-800458.webp": {
+      "width": 128,
+      "height": 128,
+      "rgbaSha256": "69d3acc4ffa99653c9dad0f0402eda77ebaa10ae702f5a3173e69e913187f48a"
+    },
+    "vfx-enemies-expanded/textures/briar_base_e_decal_ring_dissolve-67c2b5.webp": {
+      "width": 128,
+      "height": 128,
+      "rgbaSha256": "a8b30f534c883c28ee4194ec89bf3bfd74d9949ed39ab340c6940954ab472920"
+    },
+    "vfx-enemies-expanded/textures/briar_base_e_mouth_charge_alpha4-37709d.webp": {
+      "width": 128,
+      "height": 128,
+      "rgbaSha256": "360cf3628830f19ae01fa8164a31a78d1c06a97ba758f22a6a9fea1528662849"
+    },
+    "vfx-enemies-expanded/textures/briar_base_e_mouth_charge_alpha5-9f11ce.webp": {
+      "width": 128,
+      "height": 128,
+      "rgbaSha256": "505eca2f941a6ca96a3f1216ce764264721aa73053fe44020922edaa66e7b837"
+    },
+    "vfx-enemies-expanded/textures/briar_base_e_mouth_charge_alpha7-0b7b90.webp": {
+      "width": 256,
+      "height": 256,
+      "rgbaSha256": "9a8e9b493558643ee36145cf63f3e1804d0f06c026e067685e27671301e2f81f"
+    },
+    "vfx-enemies-expanded/textures/briar_base_e_proj_secondary_alpha1-026807.webp": {
+      "width": 128,
+      "height": 128,
+      "rgbaSha256": "939a31569b2d5e14ddf662f1e3a75f137ee04ff37494683f239f20e903b79972"
+    },
+    "vfx-enemies-expanded/textures/briar_base_fire-cb3baf.webp": {
+      "width": 256,
+      "height": 256,
+      "rgbaSha256": "89758cf5a3eb6197c11360d363f211ad8779670ba360c397155aad01596c6403"
+    },
+    "vfx-enemies-expanded/textures/briar_base_gradient_color-7b5655.webp": {
+      "width": 128,
+      "height": 128,
+      "rgbaSha256": "9691fec2819d5cb2814acb026d108d13ec74047661b7bb0cb690f28d87a5b4e2"
+    },
+    "vfx-enemies-expanded/textures/briar_base_hiteffect_gradient_64-02f405.webp": {
+      "width": 256,
+      "height": 256,
+      "rgbaSha256": "e6da435dd1e0ef1d42d0b83a1cc8bc77db2b588ed317aae806bc6696e4b34670"
+    },
+    "vfx-enemies-expanded/textures/briar_base_p_color1-0e1e4f.webp": {
+      "width": 256,
+      "height": 256,
+      "rgbaSha256": "b3f70fa92d8504f9b5d830f3d5194e64ac14ed798bc310471fa1029cf101af85"
+    },
+    "vfx-enemies-expanded/textures/briar_base_r_aoe_smokeedge-11c894.webp": {
+      "width": 512,
+      "height": 64,
+      "rgbaSha256": "de6565e964248e9163a2742a9dfa9ed4ef28de7941815aed33b07b9244271acd"
+    },
+    "vfx-enemies-expanded/textures/briar_base_r_berserktar_alpha-6aa07a.webp": {
+      "width": 128,
+      "height": 128,
+      "rgbaSha256": "6016bde4b1759dca7fb4d3c0c4f471fd94c3140f8298f0a616a93c66eb8d1fcc"
+    },
+    "vfx-enemies-expanded/textures/briar_base_r_berserktar_alpha1-0eaffe.webp": {
+      "width": 256,
+      "height": 256,
+      "rgbaSha256": "ae9686180cf9c134b1711cd454638fd826e476c78d50ef84eec27b6ad3fef8e0"
+    },
+    "vfx-enemies-expanded/textures/briar_base_r_berserktar_alpha1b-f985a2.webp": {
+      "width": 256,
+      "height": 256,
+      "rgbaSha256": "9ddaba2eb1f755d1f3611ca15835ac5b03faa696c370f6b8ac0b4cb8c97ca3cb"
+    },
+    "vfx-enemies-expanded/textures/briar_base_r_berserktar_alpha4-0c2540.webp": {
+      "width": 32,
+      "height": 32,
+      "rgbaSha256": "0593c926bdb6e3e95a43287deeac0ef90efe0a6fd12d37a6af25434b513a9844"
+    },
+    "vfx-enemies-expanded/textures/briar_base_r_dome-20dce4.webp": {
+      "width": 128,
+      "height": 128,
+      "rgbaSha256": "b35b59e8ad59615f584db133948bb858d6c61d204e338509e6cde30a3c203f36"
+    },
+    "vfx-enemies-expanded/textures/briar_base_r_energynoise-451056.webp": {
+      "width": 128,
+      "height": 128,
+      "rgbaSha256": "79910cadb5c0ebb536544cf1aa09e912788c530fd9da8ae28de7019e64585f6e"
+    },
+    "vfx-enemies-expanded/textures/briar_base_r_explosion_cf_v2-e36139.webp": {
+      "width": 256,
+      "height": 256,
+      "rgbaSha256": "8b03a8a521df5bfc77689443da8d172617b89a5224fafe3166df3b914747bbe7"
+    },
+    "vfx-enemies-expanded/textures/briar_base_r_explosion_horizontaledge_v2-710e63.webp": {
+      "width": 256,
+      "height": 128,
+      "rgbaSha256": "e7a2628655e957bd89ae04c441b82f1780a5255a41f6cec825f6cfb7dae5649d"
+    },
+    "vfx-enemies-expanded/textures/briar_base_r_explosion_horizontaledge_v2_dissolve-af8d19.webp": {
+      "width": 256,
+      "height": 128,
+      "rgbaSha256": "97ec938952979853a0383486a3fd3f9b5ed571ad2f1d4d338eaa3ff61d7fe7ee"
+    },
+    "vfx-enemies-expanded/textures/briar_base_r_explosion_outline-a6bdfc.webp": {
+      "width": 256,
+      "height": 128,
+      "rgbaSha256": "80f46c31c30d34026870f3657d7518fde58c71d12c7ae241d26754d5434e6401"
+    },
+    "vfx-enemies-expanded/textures/briar_base_r_extradecal_alpha1-378b78.webp": {
+      "width": 64,
+      "height": 64,
+      "rgbaSha256": "0b4ea96424bc28cf880c5728fa62f13355bbd91c76e7375fa9ffab1dd2be1bc1"
+    },
+    "vfx-enemies-expanded/textures/briar_base_r_fire_noise_bw-be1551.webp": {
+      "width": 256,
+      "height": 256,
+      "rgbaSha256": "9e82265b5a354562f4343f44d80df68c97fb846dc8c5f3d853c7c137770251e1"
+    },
+    "vfx-enemies-expanded/textures/briar_base_r_groundflash-1e3c0d.webp": {
+      "width": 128,
+      "height": 128,
+      "rgbaSha256": "8f69d4589a384bd89935f353e9ed9bcfa48c0402261629c0377948981ca2107c"
+    },
+    "vfx-enemies-expanded/textures/briar_base_r_impact_novamask-360124.webp": {
+      "width": 256,
+      "height": 256,
+      "rgbaSha256": "e257d9c2fbd6727e7948a99383884de0412612c83fd27594fd86abd50c28f496"
+    },
+    "vfx-enemies-expanded/textures/briar_base_r_runedecal-b2b072.webp": {
+      "width": 256,
+      "height": 256,
+      "rgbaSha256": "6d5da2409e1609883ecfb3b9c4f9c0c043cedeb2322a1cb825bb5cdfa6d1f4a3"
+    },
+    "vfx-enemies-expanded/textures/briar_base_r_runedecal_explosion-f798d1.webp": {
+      "width": 128,
+      "height": 128,
+      "rgbaSha256": "d869ac6507e1cf45d792c641ac386a4ef851fb35c78c05c1d4c37add922a1207"
+    },
+    "vfx-enemies-expanded/textures/briar_base_r_smokeerode-3ab2d9.webp": {
+      "width": 64,
+      "height": 64,
+      "rgbaSha256": "80b3b06cf209bcc21857a726add95c4d0d25ebd7e36ca15d0b8e4c792f418f11"
+    },
+    "vfx-enemies-expanded/textures/briar_base_r_target_flare-a95942.webp": {
+      "width": 128,
+      "height": 128,
+      "rgbaSha256": "ce2dfe8befd3dc33e6ae7f7eb65ea3b5614ffb3c86bd80d5c5843f079661f070"
+    },
+    "vfx-enemies-expanded/textures/briar_base_r_tendrilgradient-f1e394.webp": {
+      "width": 128,
+      "height": 128,
+      "rgbaSha256": "cf933980484eddb9c29ea0d7fcc69e47e212f1d768556f7e79ea13dffa69cef4"
+    },
+    "vfx-enemies-expanded/textures/briar_color-bombground-7a8bfa.webp": {
+      "width": 64,
+      "height": 64,
+      "rgbaSha256": "08f75c5359d1d68f0244260316e349d4ad3b2f9a004b90f9b8b8745a875d1bca"
+    },
+    "vfx-enemies-expanded/textures/briar_flame_trail_gradient-de2c1b.webp": {
+      "width": 256,
+      "height": 64,
+      "rgbaSha256": "6c3d4593d62bf7eae12d2a766dc875c6af2fc5b1779f519309a187b305976e4d"
+    },
+    "vfx-enemies-expanded/textures/briar_r_distort_particlecolortexture-e95806.webp": {
+      "width": 64,
+      "height": 64,
+      "rgbaSha256": "f5af360b0b7e442bea0c6e061c225d82f64197f927b592c563e1dd1ffd33f4c6"
+    },
+    "vfx-enemies-expanded/textures/briar_r_groundtrail-33e3d9.webp": {
+      "width": 512,
+      "height": 128,
+      "rgbaSha256": "d2b70d01d821550026145f83d17ba429d6368e33f7d425bb19c65489e8d3e8b0"
+    },
+    "vfx-enemies-expanded/textures/briar_r_groundtrail_crackdissolve-fd4c69.webp": {
+      "width": 256,
+      "height": 64,
+      "rgbaSha256": "3c8da9265575a2465039ef41a0d33d3792ea63bb9c90cbb3efe8542fa6416911"
+    },
+    "vfx-enemies-expanded/textures/generic_groundbaselayer-773c15.webp": {
+      "width": 256,
+      "height": 256,
+      "rgbaSha256": "712568b65fbdd8c5556f65a5347654a36ad7f0276a21b92e427305cfff7a19e2"
+    },
+    "vfx-enemies-expanded/textures/lux_skin07_w_distort_rgba_2-c42750.webp": {
+      "width": 64,
+      "height": 64,
+      "rgbaSha256": "f5af360b0b7e442bea0c6e061c225d82f64197f927b592c563e1dd1ffd33f4c6"
+    },
+    "vfx-enemies-expanded/textures/shaco_skin08_z_nebula-erode-96a318.webp": {
+      "width": 128,
+      "height": 128,
+      "rgbaSha256": "07a7942c6680cb8e40c17766c20930ab634b16cc9e69573665cc73a83e5bd11d"
+    },
+    "vfx-original/textures/jinx-chomper-original-diffuse.webp": {
+      "width": 1024,
+      "height": 512,
+      "rgbaSha256": "ff0bdd6e648b4340579ec043753a7ed2e3ae77a954aa6c5bfc332e6eceac349a"
+    },
+    "vfx-expanded/textures/jinx_base_r_craterobsi-c7b6d2.webp": {
+      "width": 512,
+      "height": 512,
+      "rgbaSha256": "a12b64a40164b21f3ef3a6cb921b8e5f7174dde5d549ff2d8e13926472d18f05"
+    },
+    "vfx-mobility/textures/global_ss_flash_cloudpuff-0cdb3e.webp": {
+      "width": 512,
+      "height": 512,
+      "rgbaSha256": "57d069ad389442b718af26973a5243a719c2886b8f82ed7fc885ecbcc286e8b8"
+    },
+    "vfx-mobility/textures/ahri_base_w_smoke_2x2-f05b4f.webp": {
+      "width": 512,
+      "height": 512,
+      "rgbaSha256": "ad70179fd3d0689490d6a6482341aff0ed25e68ed62751f2c007082db3570091"
+    },
+    "vfx-mobility/textures/common_smoke_clouds_2x2-8f5cb0.webp": {
+      "width": 512,
+      "height": 512,
+      "rgbaSha256": "022210b2d02c67107b0cd066a5a936be5285e972e39c0b4701af725d79ed44a5"
+    },
+    "vfx-mobility/textures/sylas_base_shackles_tx_cm-ecdf46.webp": {
+      "width": 256,
+      "height": 1024,
+      "rgbaSha256": "6a30c83248d88362bc076e1d14cb2d6314b8841edc93bbe403a381d42013b024"
+    },
+    "vfx-yasuo/textures/common_0fluid-786e04.webp": {
+      "width": 512,
+      "height": 512,
+      "rgbaSha256": "933d15c27de6daddd5530299bc11d100d17ebd4dd6a05246dcba9ea30cbcab4b"
+    },
+    "vfx-original/textures/morgana_skin26_decal02c-ffdb32.webp": {
+      "width": 512,
+      "height": 512,
+      "rgbaSha256": "da938de9b7657ac8d7b94a1fe2ad0ca95c3ea44deedb3d223f5c107caa9b8190"
+    },
+    "vfx-original/textures/jinx_e_fire-573c96.webp": {
+      "width": 128,
+      "height": 1024,
+      "rgbaSha256": "922ce92e03c10682f057cdf49558a2db24492863abbff574b211668dda5bffcb"
+    },
+    "vfx-expanded/textures/jinx_explosion_smoke-ee108b.webp": {
+      "width": 512,
+      "height": 512,
+      "rgbaSha256": "523bbc6823901374c57b5b41637dea0251e86949fb4823a0874646a63ece8f69"
+    },
+    "vfx-original/textures/jinx_explosion_smoke-ee108b.webp": {
+      "width": 512,
+      "height": 512,
+      "rgbaSha256": "523bbc6823901374c57b5b41637dea0251e86949fb4823a0874646a63ece8f69"
+    },
+    "vfx-expanded/textures/jinx_base_r_craterlava-f415ef.webp": {
+      "width": 512,
+      "height": 512,
+      "rgbaSha256": "a8e511793b8dc93cf69646b358f45ae909ae1920c1b2a38294516b114d241be8"
+    },
+    "vfx-enemies/textures/ashe_base_ba_erosionpack01-c88dd3.webp": {
+      "width": 512,
+      "height": 512,
+      "rgbaSha256": "395c57c28bac61169c5ed970de499c4893a76aea6ca56c5388d818ad24f387ac"
+    },
+    "vfx-expanded/textures/sion_base_sl_dust_01-f793a0.webp": {
+      "width": 512,
+      "height": 512,
+      "rgbaSha256": "8c6787a84c9327785dd315c2dbd1ae745f7518f9149adfa674a15b21afd4efff"
+    }
+  }
+}

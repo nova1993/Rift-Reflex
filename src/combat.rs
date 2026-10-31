@@ -857,6 +857,8 @@ fn update_camera(w: &mut World, g: &mut Game, inp: &Input, dt: f32) {
             tr.scale=if g.drill.is_some(){view_rules::SCALE}else{Vec3::ONE};
         }
         if let Some(mut camera)=w.get_mut::<Camera>(id){camera.invert_culling=g.drill.is_some();}
+        let camera_rotation=w.get::<Transform>(id).map_or(Quat::IDENTITY,|t|t.rotation);
+        oracle::highlight(w,g.pos,camera_rotation,g.mode==1&&g.resume_remaining==0.&&inp.champion_highlight);
         let ray = desired - target;
         let flat = Vec2::new(ray.x, ray.z);
         let len = flat.length_squared();

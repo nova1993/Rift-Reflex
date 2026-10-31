@@ -1,0 +1,68 @@
+{
+  "status": "exported",
+  "file": "Briar.glb.gz",
+  "bytes": 7248332,
+  "gzipBytes": 2642744,
+  "scale": 0.01,
+  "animations": [
+    {
+      "index": 0,
+      "name": "idle2",
+      "duration": 5.1666669845581055
+    },
+    {
+      "index": 1,
+      "name": "run1",
+      "duration": 0.9666666984558105
+    },
+    {
+      "index": 2,
+      "name": "spell4_cast_in",
+      "duration": 1.0666667222976685
+    },
+    {
+      "index": 3,
+      "name": "spell4_dash_enter",
+      "duration": 4.633333683013916
+    },
+    {
+      "index": 4,
+      "name": "spell4_dash_exit",
+      "duration": 0.6666666865348816
+    },
+    {
+      "index": 5,
+      "name": "spell4_exit_toidle",
+      "duration": 0.9000000357627869
+    }
+  ],
+  "materials": {
+    "Body": "briar_base_tx_cm.dds",
+    "ShacklePieces": "briar_base_weapon_tx_cm.dds",
+    "Crystal": "briar_base_weapon_tx_cm.dds",
+    "ShackleBlades": "briar_base_weapon_tx_cm.dds",
+    "FrenzyDaggers": "briar_base_weapon_tx_cm.dds",
+    "HeadBase": "briar_base_tx_cm.dds",
+    "HeadFrenzy": "briar_base_tx_cm.dds"
+  },
+  "skinCount": 1,
+  "meshBounds": {
+    "min": [
+      -118.6814956665039,
+      -0.11567460000514984,
+      -46.11042022705078
+    ],
+    "max": [
+      118.6814956665039,
+      204.7766876220703,
+      45.622779846191406
+    ]
+  },
+  "sourceWad": "C:\\Riot Games\\League of Legends\\Game\\DATA\\FINAL\\Champions\\Briar.wad.client",
+  "sourceMesh": "assets\\characters\\briar\\skins\\base\\briar_base.skn",
+  "hiddenMaterials": [
+    "HeadFrenzy",
+    "FrenzyDaggers"
+  ],
+  "skinScale": 1.149999976158142
+}

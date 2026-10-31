@@ -1,0 +1,26 @@
+{
+  "build": "local",
+  "renderSamples": 1861,
+  "windowSamples": 1800,
+  "windowSeconds": 24.94,
+  "averageFps": 72.2,
+  "frameMs": {
+    "p50": 13.3,
+    "p95": 13.4,
+    "p99": 26.7,
+    "max": 120
+  },
+  "framesOver50ms": 11,
+  "startupReadyMs": 26350,
+  "simHz": 60,
+  "viewport": [
+    1920,
+    1080
+  ],
+  "renderPixels": [
+    1920,
+    1080
+  ],
+  "dpr": 1,
+  "inputEvents": 0
+}

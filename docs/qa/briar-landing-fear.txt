@@ -1,0 +1,13 @@
+Browser tab: 10, Title: "Rift Reflex — League Dodge Trainer", URL: "http://127.0.0.1:4173/?vfx-review=1".
+The following is a diff from the previous accessibility tree with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.
+Removed element IDs: 101
+~			90 text 00:57
+~				26 button (disabled) E •••••, Help: Phase Dive
+~				29 button (disabled) R •••, Help: Chronobreak
+~				32 button (disabled) Cast Ghost
+~				34 button (disabled) Cast Flash
+~			99 text 1 / 8 HITS · FAIL ON 9
+~			100 text 0% DODGE RATE
++		101 text FEARED · 1.3s
++		102 text paused · awaiting cast · Audio: running · 26 clips · briar-r-warning · 3 cues · Briar feared 0.20s · Hits 1 · Fear 1.30s · Position -0.20, 0.13
+The focused UI element is 2 image Description: 3D game world, ID: game

@@ -138,7 +138,7 @@ function cue(kind) {
     o.stop(t + 0.1);
   } catch {}
 }
-const vfxReview=mountVfxReview(send,()=>showResult({...state,mode:'win',drill:{...state.drill,runMode:'release',tier:0,tierName:'Beginner',pattern:1,hits:2,dodged:24,best:16,reason:'All three locations cleared',encounterTime:60,score:2800,completedLocations:3}}),()=>originalAudio.status());
+const vfxReview=mountVfxReview(send,()=>showResult({...state,mode:'win',drill:{...state.drill,runMode:'release',tier:0,tierName:'Beginner',pattern:1,hits:2,dodged:24,best:16,reason:'All three locations cleared',encounterTime:60,score:2800,completedLocations:3}}),()=>originalAudio.status(),()=>{const d=diagnostics.snapshot();return {...d,inputEvents:d.inputEvents.length};},()=>{closeModal();return originalAudio.unlock();});
 const responsive=mountResponsive();
 let touchSteer=null;
 window.arcaneInput = () => {
@@ -413,7 +413,7 @@ window.arcaneState = (raw) => {
     }
     if (state.drill) updateHUD();
     features?.onState(state);
-    vfxReview?.state(state);
+    vfxReview?.state({...state,arena:saved.arena});
     originalAudio.volume=features?.profile.settings||{};
     if(previousMode==="play" && (state.mode!=="play" || state.resume>0)) originalAudio.stopAll();
     if(saved.sound) for(const event of state.events||[])originalAudio.event(event);

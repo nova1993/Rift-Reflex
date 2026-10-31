@@ -4,7 +4,7 @@
   "sourceMesh": "assets/characters/jinxmine/skins/base/jinxmine.skn",
   "sourceTexture": "assets/characters/jinx/skins/base/jinx_base_tx_cm.tex",
   "glb": "vfx-original/meshes/jinx-base-chomper.glb",
-  "texture": "vfx-original/textures/jinx-chomper-original-diffuse.png",
+  "texture": "vfx-original/textures/jinx-chomper-original-diffuse.webp",
   "skinScale": 1.1,
   "recommendedWorldScale": 0.011,
   "bounds": {

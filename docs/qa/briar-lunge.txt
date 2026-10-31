@@ -1,0 +1,91 @@
+Browser tab: 10, Title: "Rift Reflex — League Dodge Trainer", URL: "http://127.0.0.1:4173/?vfx-review=1".
+1 AXWebArea Rift Reflex — League Dodge Trainer, URL: 127.0.0.1:4173/?vfx-review=1
+	2 image Description: 3D game world, ID: game
+	3 container hud
+		4 container
+			5 text RIFT REFLEX
+			6 text ASSISTED PRACTICE · GUIDES ON
+		7 container
+			8 text ✦
+			9 text 0
+			10 text 00:57
+			11 button Description: Pause game, ID: pauseBtn
+		12 container
+			13 container champStats
+				14 text MOVE SPEED  340 DODGED  0 STREAK  0 BEST  0
+			15 image Description: Ekko, ID: hudPortrait
+			16 text 18
+			17 container abilities
+				18 button (disabled) — Q •••••, Help: Timewinder
+					19 text —
+					20 text Q
+					21 text •••••
+				22 button (disabled) — W •••••, Help: Parallel Convergence
+					23 text —
+					24 text W
+					25 text •••••
+				26 button E •••••, Help: Phase Dive
+					27 text E
+					28 text •••••
+				29 button R •••, Help: Chronobreak
+					30 text R
+					31 text •••
+				32 button Cast Ghost
+					33 text D
+				34 button Cast Flash
+					35 text F
+			36 text 1 / 8 HITS · FAIL ON 9
+			37 text 0% DODGE RATE
+		38 container
+			39 image Description: District minimap, ID: map
+			40 text Summoner’s Rift
+			41 checkbox Description: Toggle camera lock, Help: Unlock camera · Y, Value: 1, ID: cameraLock
+	42 container vfxReview
+		43 text VISUAL REVIEW · NO PROGRESS
+		44 pop up button (collapsed, settable) Description: Review enemy spell, Value: Briar R, Secondary Actions: Expand
+			45 menu
+				46 Jinx W
+				47 Caitlyn Q
+				48 Jayce Q
+				49 Jinx R
+				50 Lux Q
+				51 Morgana Q
+				52 Ashe R
+				53 Ezreal Q
+				54 Yasuo Q3
+				55 (selected) Briar R
+				56 Sion R
+		57 pop up button (collapsed, settable) Description: Review effect layers, Value: Complete effect, Secondary Actions: Expand
+			58 menu
+				59 (selected) Complete effect
+				60 Mesh only
+				61 Sprites only
+				62 Trails only
+				63 Animated mesh only
+				64 Static mesh only
+				65 Complete without bloom
+		66 pop up button (collapsed, settable) Description: Playback speed, Value: Real time, Secondary Actions: Expand
+			67 menu
+				68 (selected) Real time
+				69 Quarter speed
+		70 button Replay effect
+		71 checkbox (settable, integer) Description: Freeze in flight, Value: 0
+		72 text paused · awaiting cast · Audio: running · 26 clips · briar-r-warning · 1 cues · Briar lunging 0.22s · Hits 1 · Fear 0.00s · Position 0.24, 0.08
+		73 button Measure performance
+		74 container
+			75 button Baron route
+			76 button Dragon route
+			77 button Expire timer
+			78 button Preview rank reward
+		79 container
+			80 button Mid boundary
+			81 button Wall hop position
+			82 button Oracle brush
+		83 container
+			84 button Briar marked
+			85 button Briar lunging
+			86 button Briar feared
+			87 button Briar recovered
+		88 button Return to training menu
+
+The focused UI element is 2 image Description: 3D game world, ID: game

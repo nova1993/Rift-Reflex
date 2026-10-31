@@ -1,4 +1,10 @@
 #![allow(dead_code)]
+#[path="../../src/oracle_rules.rs"]
+mod oracle_rules;
+#[path="../../src/vfx_curves.rs"]
+mod vfx_curves;
+#[path="../../src/briar_rules.rs"]
+mod briar_rules;
 #[path="../../src/boundary_rules.rs"]
 mod boundary_rules;
 #[path="../../src/navigation.rs"]

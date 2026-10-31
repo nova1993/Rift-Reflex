@@ -1,0 +1,74 @@
+{
+  "sources": [
+    {
+      "path": "assets/items/3364/particles/global_trinket_greaterspotter.tex",
+      "wad": "Global.wad.client",
+      "sha256": "201ac6cc82fb7ef8f9df8abb2220b6b9965ca4e57544f900f1c0bba119dcf83f"
+    },
+    {
+      "path": "assets/items/3364/particles/global_trinket_spotter_corelaser.tex",
+      "wad": "Global.wad.client",
+      "sha256": "7b8df5c9cbc3b43ce151dd3455e513ac01c1292014872de9956b587ca96b805b"
+    },
+    {
+      "path": "assets/items/3364/particles/global_trinket_spotter_corelaser.scb",
+      "wad": "Global.wad.client",
+      "sha256": "780a0b38f06a06e76c7522aaa08281ca7c70b76ded35ea7414b356549a2f2e1c"
+    },
+    {
+      "path": "assets/items/3364/particles/global_trinket_greaterspotter.skl",
+      "wad": "Global.wad.client",
+      "sha256": "31076736c5f0dfbdfe098f13cd8079b121215236772e30d28257dac35ca0d79c"
+    },
+    {
+      "path": "assets/items/3364/particles/global_trinket_greaterspotter.anm",
+      "wad": "Global.wad.client",
+      "sha256": "07fc7f414f24f1f4596d213ff7c95d14af3ff75fe34da87a5409fe67ca89bf7d"
+    },
+    {
+      "path": "assets/items/3364/particles/global_trinket_greaterspotter.skn",
+      "wad": "Global.wad.client",
+      "sha256": "1efc9eb39141a3463464a2319324234b7ffb7a95291b926af32af9287c6bf5d8"
+    }
+  ],
+  "animationCount": 1,
+  "bounds": [
+    {
+      "min": [
+        -44.38557052612305,
+        -27.703750610351562,
+        -58.21455001831055
+      ],
+      "max": [
+        58.40353012084961,
+        80.10208129882812,
+        47.12253952026367
+      ]
+    }
+  ],
+  "beam": {
+    "vertices": 1224,
+    "triangles": 408,
+    "originalVersion": [
+      3,
+      2
+    ],
+    "bounds": {
+      "min": [
+        -141.64759826660156,
+        -145.53819274902344,
+        -139.7779998779297
+      ],
+      "max": [
+        141.64759826660156,
+        0.0,
+        142.28140258789062
+      ]
+    },
+    "sourceName": "",
+    "hasVertexColors": true,
+    "note": "Original positions/UVs/colors and triangle geometry, generated flat normals. Use the emitter texture/material and scale. No coordinate recentering.",
+    "adapter": "Omit unused all-zero vertex RGB from the PBR diffuse multiplier; preserve original positions and UVs."
+  },
+  "note": "Original vertices, rig, animation and diffuse; browser unlit material adapter."
+}

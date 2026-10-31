@@ -1,0 +1,7 @@
+Browser tab: 10, Title: "Rift Reflex — League Dodge Trainer", URL: "http://127.0.0.1:4173/?vfx-review=1".
+The following is a diff from the previous accessibility tree with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.
+~			91 text 00:55
+~			100 text 1 / 8 HITS · FAIL ON 9
+~			101 text 0% DODGE RATE
+~		102 text paused · awaiting cast · Audio: running · 26 clips · briar-r-warning · 3 cues · Briar idle 1.50s · Hits 1 · Fear 0.00s · Position -3.06, 0.44
+The focused UI element is 2 image Description: 3D game world, ID: game
