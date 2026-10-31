@@ -441,7 +441,7 @@ function drawMap() {
 function modal(type, title, body) {
   resetInput();
   modalType = type;
-  $("#modalCard").className = "";
+  $("#modalCard").className = `dialog-${type}`;
   $("#modalCard").innerHTML =
     `<button class="close-modal" data-action="close" aria-label="Close dialog">×</button><h2 id="modalTitle">${title}</h2>${body}`;
   $("#modal").hidden = false;
@@ -462,11 +462,14 @@ function showPause() {
 }
 function showResult() {
   const d = state.drill;
-  const preset=d.runMode==='practice'?`${PATTERNS[d.pattern].name} · ${DIFFICULTIES[d.difficulty]}`:`${d.tierName} · ${d.completedLocations}/3 locations cleared`;
+  const won=state.mode==='win',practice=d.runMode==='practice',rate=d.hits+d.dodged?accuracy(d):0;
+  const preset=practice?`${PATTERNS[d.pattern].name} · ${DIFFICULTIES[d.difficulty]}`:`${d.tierName} challenge`;
+  const locations=d.arena===0?['Mid lane','Baron pit','Dragon pit']:['Bridge entry','Mid bridge','Far bridge'];
+  const route=practice?'<p class="result-practice">Practice session · no rank change</p>':`<ol class="result-route" aria-label="Locations completed">${locations.map((name,i)=>`<li class="${i<d.completedLocations?'cleared':i===d.challengeStage?'current':''}"><span>${i<d.completedLocations?'✓':String(i+1).padStart(2,'0')}</span><b>${name}</b><small>${i<d.completedLocations?'Cleared':i===d.challengeStage?'Not cleared':'Not reached'}</small></li>`).join('')}</ol>`;
   modal(
     "result",
-    state.mode === "win" ? "LEVEL COMPLETE" : "STAGE NOT PASSED",
-    `<p class="dialog-intro">${NAMES[state.champ]} · ${esc(preset)} · ${time(d.encounterTime)}</p><div class="score-grid"><div><b>${d.score}</b><span>SCORE</span></div><div><b>${accuracy(d)}%</b><span>DODGE RATE</span></div><div><b>${d.best}</b><span>BEST STREAK</span></div><div><b>${d.hits}</b><span>HITS TAKEN</span></div></div><p class="dialog-intro">${d.dodged} qualified threats avoided · ${d.flashUses} Flashes used</p><p>${esc(d.reason || (d.hits>0?"Review your path before the hit. Try a shorter sidestep across the projectile direction.":"Keep using short clicks and vary your escape route."))}</p><div class="dialog-actions"><button class="primary" data-action="retry">TRY AGAIN</button><button data-action="menu">CHANGE DRILL</button></div>`,
+    won ? "Level complete" : "Run ended",
+    `<div class="result-identity"><img src="assets/${esc(champions[NAMES[state.champ]].portrait)}" alt="${NAMES[state.champ]}"><div><strong>${NAMES[state.champ]}</strong><span>${esc(preset)}</span></div><div class="result-duration"><strong>${time(d.encounterTime)}</strong><span>Combat time</span></div><span class="result-outcome ${won?'passed':''}">${won?'Passed':'Not passed'}</span></div>${route}<div class="result-performance"><div class="result-accuracy"><span class="metric-label">Dodge rate</span><strong>${d.hits+d.dodged?rate:'—'}<small>${d.hits+d.dodged?'%':''}</small></strong><div class="accuracy-track"><i style="width:${Math.max(0,Math.min(100,rate))}%"></i></div><p>${d.dodged} of ${d.dodged+d.hits} qualified threats avoided</p></div><dl class="result-stats"><div><dt>Score</dt><dd>${d.score.toLocaleString()}</dd></div><div><dt>Best streak</dt><dd>${d.best}</dd></div><div><dt>Hits taken</dt><dd>${d.hits}<small>${practice?'':` / ${d.hitLimit}`}</small></dd></div></dl></div><div class="result-insight ${won?'passed':''}"><span class="insight-mark" aria-hidden="true">${won?'✓':'!'}</span><div><strong>${esc(d.reason || (won?(practice?'Practice complete. Well played.':'Route complete. Well played.'):'Dodge-rate target not reached.'))}</strong><p>${won?'Your result has been recorded.':d.fatalHit?'Ashe’s arrow ends the run on impact. Watch her cast and move across its path.':'Review your movement, then try again with shorter sidesteps.'}</p></div></div><div class="result-footnote"><span>${d.flashUses} ${d.flashUses===1?'Flash':'Flashes'} used</span><span>${practice?'Practice results do not award rank.':`${d.completedLocations} of 3 locations cleared`}</span></div><div class="dialog-actions"><button class="primary" data-action="retry">Try again <span aria-hidden="true">→</span></button><button data-action="menu">Change drill</button></div>`,
   );
 }
 function showSettings() {

@@ -1,5 +1,14 @@
 # Verification — 31 October 2026
 
+## Home and session debrief redesign
+
+- Consolidated the top-right account area into one control containing the display name, earned training rank and its emblem. Removed duplicate header/sidebar RR marks and the Beginner RR from the selected-level control. Name and avatar editing remain inside the profile dialog; saved profile data and progression rules are unchanged.
+- Reworked home navigation, champion strip, challenge selection, route metrics, arena selector and primary action. Original Beaufort remains on champion identity; original Spiegel is used for interface headings, controls and statistics. Removed Georgia from dialog statistics and reduced competing frames, synthetic type weights and glows.
+- Results now show champion identity, combat duration, actual cleared/current/unreached locations, a prominent dodge rate, score/streak/hits and the real failure reason. Retry, change drill and movement review retain their existing actions. Empty-threat results show a dash rather than claiming a 100% dodge rate.
+- Browser: single profile control/visible home logo confirmed; profile and name editor open. Real practice and Beginner challenge failures rendered; the latter showed Mid cleared, Baron not cleared, Dragon not reached, 27% dodge rate and an Ashe R failure. The corrected champion portrait loaded. Computed result/title fonts are Spiegel; no horizontal dialog/home overflow was observed at the tested desktop sizes. No gameplay or WASM changes were needed.
+- JavaScript syntax, existing save/progression tests and packed-asset validation pass. Runtime payload is approximately 253.46 MiB. Public deployment remains unchanged.
+- Final browser follow-up: Try again restarted at zero hits with a fresh clock; Review movement opened the existing replay canvas and scrubber. Saved screenshots: qa/home-redesign.png and qa/results-redesign.png. This was desktop UI verification, not a complete mobile or gameplay-parity certification.
+
 ## Combined route, pit variants and lethal Ashe R
 
 - Challenge tiers now run Mid lane → Baron pit → Dragon pit as one level. The existing total combat duration is divided equally among the locations (Beginner: 20 seconds each), with normal walking between encounters. Hits, score and ability cooldowns carry across locations; only the completed route can produce a passing result. ARAM keeps equivalent entry/mid/far checkpoints.
