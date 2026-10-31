@@ -18,3 +18,7 @@ Not yet verified: actual speaker/global mix; every ability/level; all 33 stages 
 
 The source stays private. The public site is not updated by GitHub push. Public deployment is withheld because the acceptance checklist is incomplete.
 
+
+Final navigation follow-up: after fixing the minimap canvas-specific pointer-events override, both actual browser routes passed. In Beginner stage 3, Caitlyn walked from mid to the dragon pit and the alert switched TRAVEL to SURVIVE with 56 seconds left. In Iron stage 3, the same minimap/ground-command/held-Space sequence reached Baron and switched to SURVIVE with 56 seconds left. Space release retained unlocked mode; Iron displayed no red guides. These are route/phase checks, not claims that the full encounters were completed.
+
+GitHub initial source/history push completed to private nova1993/Rift-Reflex, main, checkpoint f8ef87731e196b049f294491c42bea1bcc2d147c. All historical Git blobs are below 50 MiB (largest 8.18 MiB), so Git LFS was not introduced and no paid LFS quota was consumed. Private status was verified with authenticated GitHub metadata. Runtime/source exposure remains separate.
