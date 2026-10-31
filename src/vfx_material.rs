@@ -30,8 +30,8 @@ pub struct VfxKey { blend: u8 }
 impl From<&VfxMaterial> for VfxKey {fn from(m:&VfxMaterial)->Self {Self{blend:m.blend}}}
 impl Material for VfxMaterial {
     fn fragment_shader()->ShaderRef {"shaders/league_vfx.wgsl".into()}
-    // All effect meshes use the forward transparent pass, including solid
-    // projectile parts. They do not participate in the world depth prepass.
+    // Soft particle layers use the transparent pass; solid projectile meshes
+    // are rendered with StandardMaterial and their original texture instead.
     fn alpha_mode(&self)->AlphaMode {AlphaMode::Blend}
     fn enable_prepass()->bool{false}
     fn enable_shadows()->bool{false}

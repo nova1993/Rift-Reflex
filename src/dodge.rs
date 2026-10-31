@@ -81,6 +81,7 @@ struct Threat {
 }
 struct Actor {entity:Entity,pos:Vec3,path:std::collections::VecDeque<Vec3>,spell:usize,next:f32,recovery:f32,known:Vec3,repath:f32}
 pub struct Drill {
+    review_spell: Option<usize>,
     pub milestones:dodge_rules::DodgeMilestones,
     pub run_mode:String,pub tier:usize,pub challenge_stage:usize,pub hit_limit:u32,
     pub objective:Vec3,pub phase:u8,pub phase_remaining:f32,pub encounter_time:f32,
@@ -154,7 +155,9 @@ pub fn start(w: &mut World, g: &mut Game, inp: &Input) {
     let boundary = if ranked {ring(w,objective,3.,Color::srgba(0.85,0.7,0.3,0.8))}else{art::root(w,g.pos)};
     let marker = ring(w, g.pos, 0.28, Color::srgba(0.28, 1., 0.52, 0.9));
     w.entity_mut(marker).insert(Visibility::Hidden);
+    league_vfx::review_layer(w,if !ranked && inp.review_spell.is_some(){inp.review_layer}else{0});
     g.drill = Some(Drill {
+        review_spell: if !ranked && inp.review_spell.is_some() {inp.review_spell.filter(|s|*s<SPELLS.len())}else{None},
         milestones:dodge_rules::DodgeMilestones::default(),run_mode:if ranked{inp.run_mode.clone()}else{"practice".into()},tier,challenge_stage,
         hit_limit:challenge_rules::HITS[tier],objective,phase:if ranked{0}else{1},phase_remaining:if ranked{travel}else{g.duration},encounter_time:0.,reached:!ranked,passed:false,reason:String::new(),outside:0.,completed_legs:0,actors:vec![],
         difficulty: if ranked{if tier==0{0}else if tier>=8{3}else if tier>=5{2}else{1}}else{inp.difficulty.min(3)},
@@ -166,7 +169,7 @@ pub fn start(w: &mut World, g: &mut Game, inp: &Input) {
         score: 0,
         casts: 0,
         last: "Get ready".into(),
-        next: 2.,
+        next: if inp.review_spell.is_some(){0.25}else{2.},
         flash_uses: 0,
         threats: vec![],
         ring: boundary,
@@ -328,14 +331,14 @@ pub fn tick(w: &mut World, _a: &Art, g: &mut Game, dt: f32) {
     }
     d.encounter_time+=dt;
     if d.actors.is_empty(){
-        let list=if d.pattern==0{vec![0,0]}else{(0..SPELLS.len()).filter(|&i|d.run_mode=="practice"||!SPELLS[i].practice_only).collect()};
+        let list=if let Some(spell)=d.review_spell{vec![spell]}else if d.pattern==0{vec![0,0]}else{(0..SPELLS.len()).filter(|&i|d.run_mode=="practice"||!SPELLS[i].practice_only).collect()};
         let count=list.len();
         for (i,index)in list.into_iter().enumerate(){let spell=SPELLS[index];let angle=i as f32/count as f32*PI*2.;
             let occupied:Vec<_>=d.actors.iter().map(|a|a.pos).collect();
             let p=if let Some(n)=&g.nav{let Some(p)=n.casting_position(g.pos,angle,&occupied)else{continue;};p}else{g.pos+Vec3::new(angle.cos(),0.,angle.sin())*8.};
             let entity=art::root(w,p);if let Some(model)=w.get_resource::<ModelBank>().and_then(|b|b.loaded[spell.model].clone()){attach_model(w,entity,model,spell.scale);}
             w.entity_mut(entity).insert(Caster{clip:spell.clip,idle:spell.idle,casting:false});
-            d.actors.push(Actor{entity,pos:p,path:Default::default(),spell:index,next:1.5+i as f32*0.8,recovery:0.,known:g.pos,repath:0.});
+            d.actors.push(Actor{entity,pos:p,path:Default::default(),spell:index,next:if d.review_spell.is_some(){0.25}else{1.5+i as f32*0.8},recovery:0.,known:g.pos,repath:0.});
             g.mobility.targets.push(training::ChampionTarget{entity,pos:p,lock:0.,airborne:0.,visible:true});
         }
         if d.actors.is_empty(){d.reason="Encounter unavailable at this location. Retry from the gold objective ring.".into();g.mode=4;g.drill=Some(d);return;}
@@ -419,8 +422,9 @@ pub fn tick(w: &mut World, _a: &Art, g: &mut Game, dt: f32) {
                 t.pos,
                 t.dir,
                 Some(t.entity),
-                3.,
+                16.,
             );
+            if t.spell_index==3 {league_vfx::emit(w,0,3,"rocketChild",t.pos,t.dir,Some(t.entity),16.);}
         }
         t.age += dt;
         let old = t.pos;
@@ -549,5 +553,5 @@ fn next_location(w:&mut World,g:&mut Game,d:&mut Drill){
     g.message=format!("Location cleared — continue to {}",challenge_rules::location(d.challenge_stage,g.arena));
 }
 pub fn state(g: &Game) -> serde_json::Value {
-    g.drill.as_ref().map(|d|json!({"casters":d.actors.iter().filter(|a|g.nav.as_ref().is_none_or(|n|n.visible(g.pos,a.pos))).map(|a|[a.pos.x,a.pos.z]).collect::<Vec<_>>(),"threats":d.threats.iter().filter(|t|t.released).map(|t|json!({"id":t.id,"pos":[t.pos.x,t.pos.z],"radius":t.spell.width,"direction":[t.dir.x,t.dir.z]})).collect::<Vec<_>>(),"runMode":d.run_mode,"tier":d.tier,"tierName":challenge_rules::TIERS[d.tier],"challengeStage":d.challenge_stage,"hitLimit":d.hit_limit,"fatalHit":false,"cleanDodges":d.milestones.clean,"jukeWindows":d.milestones.jukes,"completedLocations":d.completed_legs,"location":challenge_rules::location(d.challenge_stage,g.arena),"arena":g.arena,"rateTarget":challenge_rules::RATES[d.tier],"minimumThreats":challenge_rules::minimum_threats(d.tier),"objective":[d.objective.x,d.objective.z],"phase":d.phase,"remaining":d.phase_remaining,"encounterTime":d.encounter_time,"reached":d.reached,"passed":d.passed,"reason":d.reason,"outside":d.outside,"difficulty":d.difficulty,"pattern":d.pattern,"dodged":d.dodged,"hits":d.hits,"streak":d.streak,"best":d.best,"score":d.score,"casts":d.casts,"last":d.last,"flashUses":d.flash_uses,"next":d.next,"stage":training_rules::stage(g.time),"guides":training_rules::guides(d.difficulty)})).unwrap_or(serde_json::Value::Null)
+    g.drill.as_ref().map(|d|json!({"casters":d.actors.iter().filter(|a|g.nav.as_ref().is_none_or(|n|n.visible(g.pos,a.pos))).map(|a|[a.pos.x,a.pos.z]).collect::<Vec<_>>(),"visualReview":d.review_spell.is_some(),"threats":d.threats.iter().filter(|t|t.released).map(|t|json!({"id":t.id,"age":t.age,"spell":t.spell_index,"pos":[t.pos.x,t.pos.z],"radius":t.spell.width,"direction":[t.dir.x,t.dir.z]})).collect::<Vec<_>>(),"runMode":d.run_mode,"tier":d.tier,"tierName":challenge_rules::TIERS[d.tier],"challengeStage":d.challenge_stage,"hitLimit":d.hit_limit,"fatalHit":false,"cleanDodges":d.milestones.clean,"jukeWindows":d.milestones.jukes,"completedLocations":d.completed_legs,"location":challenge_rules::location(d.challenge_stage,g.arena),"arena":g.arena,"rateTarget":challenge_rules::RATES[d.tier],"minimumThreats":challenge_rules::minimum_threats(d.tier),"objective":[d.objective.x,d.objective.z],"phase":d.phase,"remaining":d.phase_remaining,"encounterTime":d.encounter_time,"reached":d.reached,"passed":d.passed,"reason":d.reason,"outside":d.outside,"difficulty":d.difficulty,"pattern":d.pattern,"dodged":d.dodged,"hits":d.hits,"streak":d.streak,"best":d.best,"score":d.score,"casts":d.casts,"last":d.last,"flashUses":d.flash_uses,"next":d.next,"stage":training_rules::stage(g.time),"guides":training_rules::guides(d.difficulty)})).unwrap_or(serde_json::Value::Null)
 }

@@ -10,6 +10,7 @@ function walk(dir){for(const e of fs.readdirSync(dir,{withFileTypes:true})){cons
 walk(dist);
 function exists(logical){return fs.existsSync(path.join(dist,logical))||!!packs[logical];}
 let bytes=0,largest=0,glbs=0,emitters=0;
+const skinnedEffects=new Set();
 for(const f of files){const size=fs.statSync(f).size;bytes+=size;largest=Math.max(largest,size);assert(size<25*1048576,`File too large: ${f}`);}
 assert(bytes<256*1048576,'Deployment exceeds expanded archive limit');
 for(const [logical,entry] of Object.entries(packs)){
@@ -18,6 +19,11 @@ for(const [logical,entry] of Object.entries(packs)){
   if(!logical.endsWith('.glb'))continue;
   glbs++;assert.equal(b.toString('ascii',0,4),'glTF',logical);assert.equal(b.readUInt32LE(8),b.length,logical);
   const j=JSON.parse(b.subarray(20,20+b.readUInt32LE(12)).toString());
+  if(logical.includes('/vfx-')&&j.skins?.length){
+    skinnedEffects.add(logical);
+    assert(j.scenes?.length&&j.animations?.length,`Effect needs its complete animated scene: ${logical}`);
+    for(const skin of j.skins)for(const joint of skin.joints)assert(j.nodes[joint],`Missing effect joint: ${logical}`);
+  }
   if(logical==='assets/rift/rift-chunk-06.glb'||logical==='assets/rift/rift-chunk-09.glb'){
     const active=j.scenes[j.scene||0].nodes.flatMap(i=>j.meshes[j.nodes[i].mesh]?.primitives.map(p=>j.materials[p.material]?.name)||[]);
     assert(active.every(n=>!/Baron_(Tunnel|Walled|Upgraded)_|DragonPit_Ocean_/i.test(n)),'Mutually exclusive pit variants must not cover the base entrance');
@@ -42,5 +48,6 @@ for(const [logical,entry] of Object.entries(packs)){
 const recipes=JSON.parse(fs.readFileSync(path.resolve('source-assets/runtime-recipes.json')));
 for(const champ of Object.values(recipes.champions))for(const spell of Object.values(champ))for(const phase of Object.values(spell))for(const recipe of phase){
   emitters++;for(const p of [recipe.texture,recipe.mesh,...Object.values(recipe.shader??{}).map(s=>s?.texture)].filter(Boolean))assert(exists('assets/'+p),`Missing VFX asset: ${p}`);
+  if(skinnedEffects.has('assets/'+recipe.mesh))assert(recipe.meshAnimated,`Joint-weighted effect must load its skeleton: ${recipe.mesh}`);
 }
 console.log(JSON.stringify({files:files.length,packedGlbs:glbs,effectEmitters:emitters,archiveMiB:+(bytes/1048576).toFixed(2),largestFileMiB:+(largest/1048576).toFixed(2)}));

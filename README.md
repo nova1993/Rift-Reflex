@@ -5,7 +5,7 @@
 Private source: https://github.com/nova1993/Rift-Reflex
 
 ## Run/build
-Run `node serve.mjs` and visit http://127.0.0.1:4173/. Runtime needs desktop WebGPU, keyboard and mouse, with no League installation, credentials, backend or paid API.
+Run `node serve.mjs` and visit http://127.0.0.1:4173/. Runtime needs WebGPU, with no League installation, credentials, backend or paid API. Desktop mouse/keyboard and touch controls are implemented; physical tablet compatibility and performance still need device testing.
 
 Rebuild with Rust wasm32-unknown-unknown, Node, and wasm-bindgen-cli 0.2.108 using `./build.ps1`. Bevy 0.18.1 and dependencies are pinned in Cargo.lock. CARGO_TARGET_DIR may point to another drive. `node pack-assets.mjs` packages new GLBs losslessly.
 
@@ -14,7 +14,9 @@ Only dist/ is hosted. source-assets/runtime-recipes.json is compiled into WASM. 
 ## Controls/content
 Right-click/hold moves; S stops. QWER aim at the cursor. D/Ghost and F/Flash can swap. Y or the minimap camera button toggles lock. Space temporarily follows; release preserves the chosen mode. Left-click minimap pans; edges scroll when unlocked; wheel zooms. Losing focus pauses, with a three-second safe resume.
 
-Eleven selectable champions: Yasuo, Riven, Sylas, Ekko, Ahri, Nidalee, Vi, Caitlyn, Jayce, Jinx, Viktor. The first eight have mobility kits; the last three are footwork-only. The 173-portrait catalogue disables 162 unfinished champions. Spell ranks respect levels 1-18, but some script-controlled dash durations/distances remain provisional. Targeted mobility requires original minion targets.
+On touch screens, tap/drag the world to move, then tap a spell to cast toward the last world touch. Hold/release Vi Q to charge. STOP cancels movement. Touch play keeps the camera following the champion. Menu framing adapts to desktop/landscape and scrolling portrait layouts while retaining the live champion and map.
+
+Eleven selectable champions: Yasuo, Riven, Sylas, Ekko, Ahri, Nidalee, Vi, Caitlyn, Jayce, Jinx, Viktor. The first eight have mobility kits; the last three are footwork-only. The 173-portrait catalogue disables 162 unfinished champions. Spell ranks respect levels 1-18, but some script-controlled dash durations/distances remain provisional. Targeted mobility uses enemy champion targets in range; there are no minions.
 
 Incoming testing spells: Jinx W/R, Caitlyn Q, Jayce cannon Q, Lux Q, Morgana Q, Ashe R with original cast/travel/impact audio. Sion/Briar warning sounds are inspectable; their full encounters are disabled. Ezreal, Ahri Charm, Xerath, Blitz, Thresh and Vel'Koz are staged, not enabled. Maps: original Summoner's Rift and Howling Abyss. Custom Magma Bridge is Coming Soon.
 
@@ -30,4 +32,4 @@ This adapter is not an exact League renderer/server recreation. See docs/IMPLEME
 
 Checks: node tests/progression.test.mjs; node tests/trainer-save.test.mjs; node tests/assets.test.mjs; rustc --test for src/challenge_rules.rs, src/training_rules.rs and tests/fixed_step.rs; WASM build and browser tests. The cadence harness tests primitives at 30/60/120/144, not full browser/client equivalence.
 
-Runtime approximately 253.41 MiB, against 256 MiB packaging limit; largest file approximately 8.18 MiB. Recheck before adding assets. GitHub pushes do not deploy the public site.
+Runtime approximately 254.38 MiB, against 256 MiB packaging limit; largest file approximately 8.20 MiB. Recheck before adding assets. GitHub pushes do not deploy the public site. See docs/VFX_FIX_2026-10-31.md for the shared projectile-rendering fix and local browser evidence.

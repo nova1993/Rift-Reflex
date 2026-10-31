@@ -3,6 +3,8 @@
 mod navigation;
 #[path="../../src/view_rules.rs"]
 mod view_rules;
+#[path="../../src/projectile_visuals.rs"]
+mod projectile_visuals;
 #[path="../../src/control_rules.rs"]
 mod control_rules;
 #[path="../../src/dodge_rules.rs"]

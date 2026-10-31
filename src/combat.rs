@@ -834,7 +834,7 @@ fn update_camera(w: &mut World, g: &mut Game, inp: &Input, dt: f32) {
                 if let Some(nav)=&g.nav{g.camera_focus.y=nav.height(g.camera_focus);}
             }
         }
-        let target=if g.drill.is_some(){g.camera_focus+Vec3::Y*0.6}else{g.pos+Vec3::Y*0.75};
+        let mut target=if g.drill.is_some(){g.camera_focus+Vec3::Y*0.6}else{g.pos+Vec3::Y*1.35};
         let pitch = if menu {
             (inp.pitch - 0.36).clamp(0.08, 1.1)
         } else {
@@ -843,7 +843,14 @@ fn update_camera(w: &mut World, g: &mut Game, inp: &Input, dt: f32) {
         let orbit = if menu { zoom * 0.38 } else { zoom };
         let dist = orbit * pitch.cos();
         let height = orbit * pitch.sin();
-        let desired = target + Vec3::new(yaw.sin() * dist, height, yaw.cos() * dist);
+        let mut desired = target + Vec3::new(yaw.sin() * dist, height, yaw.cos() * dist);
+        if menu {
+            let rotation=Transform::from_translation(desired).looking_at(target,Vec3::Y).rotation;
+            let center=inp.preview_center.map(|v|if v.is_finite(){v.clamp(-2.,2.)}else{0.});
+            let shift=-(rotation*Vec3::X)*center[0]*orbit*0.4142*inp.aspect.clamp(0.3,4.)
+                -(rotation*Vec3::Y)*center[1]*orbit*0.4142;
+            desired+=shift;target+=shift;
+        }
         if let Some(mut tr) = w.get_mut::<Transform>(id) {
             tr.translation = tr.translation.lerp(desired, 1. - (-dt * 22.).exp());
             *tr = tr.looking_at(target, Vec3::Y);

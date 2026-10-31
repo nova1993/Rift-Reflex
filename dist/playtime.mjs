@@ -21,7 +21,7 @@ export function formatPlaytime(value){
 export function createPlaytimeTracker(){
  let previous=0,champion='';
  return (playtime,state,name)=>{
-  if(state.mode==='menu'){previous=0;champion='';return 0;}
+  if(state.mode==='menu'||state.drill?.visualReview){previous=0;champion='';return 0;}
   if(!['play','paused','dead','win'].includes(state.mode)||!PLAYABLE_CHAMPIONS.includes(name)||!Number.isFinite(state.time))return 0;
   const time=Math.max(0,state.time);
   if(champion!==name||time<previous)previous=0;

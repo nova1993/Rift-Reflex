@@ -1,0 +1,1560 @@
+{
+  "source": "Characters/Jinx/Skins/Skin0/Particles/Jinx_Base_R_Rocket_Child",
+  "definition": {
+    "complexEmitterDefinitionData": [
+      {
+        "rate": {
+          "constantValue": 15.0,
+          "dynamics": {
+            "probabilityTables": [
+              {
+                "keyTimes": [
+                  0.0,
+                  1.0
+                ],
+                "keyValues": [
+                  0.5,
+                  1.0
+                ],
+                "__type": "VfxProbabilityTableData"
+              }
+            ],
+            "times": [
+              0.0
+            ],
+            "values": [
+              15.0
+            ],
+            "__type": "VfxAnimatedFloatVariableData"
+          },
+          "__type": "ValueFloat"
+        },
+        "particleLifetime": {
+          "constantValue": 0.25,
+          "__type": "ValueFloat"
+        },
+        "emitterName": "Rocket_Fire",
+        "disabled": true,
+        "bindWeight": {
+          "constantValue": 1.0,
+          "__type": "ValueFloat"
+        },
+        "SpawnShape": {
+          "emitOffset": [
+            0.0,
+            -100.0,
+            0.0
+          ],
+          "__type": "{ee39916f}"
+        },
+        "blendMode": 4,
+        "Color": {
+          "constantValue": [
+            1.0,
+            1.0,
+            1.0,
+            0.699999988079071
+          ],
+          "dynamics": {
+            "times": [
+              0.0,
+              0.20000000298023224,
+              1.0
+            ],
+            "values": [
+              [
+                1.0,
+                1.0,
+                1.0,
+                0.0
+              ],
+              [
+                1.0,
+                1.0,
+                1.0,
+                0.699999988079071
+              ],
+              [
+                1.0,
+                1.0,
+                1.0,
+                0.0
+              ]
+            ],
+            "__type": "VfxAnimatedColorVariableData"
+          },
+          "__type": "ValueColor"
+        },
+        "pass": 50,
+        "depthBiasFactors": [
+          -1.0,
+          -100.0
+        ],
+        "disableBackfaceCull": true,
+        "isDirectionOriented": 1,
+        "birthScale0": {
+          "constantValue": [
+            50.0,
+            250.0,
+            0.0
+          ],
+          "dynamics": {
+            "probabilityTables": [
+              {
+                "keyTimes": [
+                  0.0,
+                  0.800000011920929,
+                  1.0
+                ],
+                "keyValues": [
+                  0.75,
+                  1.0,
+                  1.25
+                ],
+                "__type": "VfxProbabilityTableData"
+              },
+              {
+                "__type": "VfxProbabilityTableData"
+              },
+              {
+                "__type": "VfxProbabilityTableData"
+              }
+            ],
+            "times": [
+              0.0
+            ],
+            "values": [
+              [
+                50.0,
+                250.0,
+                0.0
+              ]
+            ],
+            "__type": "VfxAnimatedVector3fVariableData"
+          },
+          "__type": "ValueVector3"
+        },
+        "scale0": {
+          "dynamics": {
+            "times": [
+              0.0,
+              1.0
+            ],
+            "values": [
+              [
+                1.0,
+                0.25,
+                0.0
+              ],
+              [
+                1.0,
+                1.0,
+                1.0
+              ]
+            ],
+            "__type": "VfxAnimatedVector3fVariableData"
+          },
+          "__type": "ValueVector3"
+        },
+        "texture": "ASSETS/Characters/Jinx/Skins/Base/Particles/Jinx_R_Rocket_Flare.tex",
+        "uvMode": 2,
+        "birthUvScrollRate": {
+          "constantValue": [
+            0.0,
+            -2.0
+          ],
+          "dynamics": {
+            "probabilityTables": [
+              {
+                "__type": "VfxProbabilityTableData"
+              },
+              {
+                "keyTimes": [
+                  0.0,
+                  1.0
+                ],
+                "keyValues": [
+                  1.0,
+                  2.0
+                ],
+                "__type": "VfxProbabilityTableData"
+              }
+            ],
+            "times": [
+              0.0
+            ],
+            "values": [
+              [
+                0.0,
+                -2.0
+              ]
+            ],
+            "__type": "VfxAnimatedVector2fVariableData"
+          },
+          "__type": "ValueVector2"
+        },
+        "birthUVOffset": {
+          "constantValue": [
+            1.0,
+            1.0
+          ],
+          "dynamics": {
+            "probabilityTables": [
+              {
+                "keyTimes": [
+                  0.0,
+                  1.0
+                ],
+                "keyValues": [
+                  0.0,
+                  1.0
+                ],
+                "__type": "VfxProbabilityTableData"
+              },
+              {
+                "keyTimes": [
+                  0.0,
+                  1.0
+                ],
+                "keyValues": [
+                  0.0,
+                  1.0
+                ],
+                "__type": "VfxProbabilityTableData"
+              }
+            ],
+            "times": [
+              0.0
+            ],
+            "values": [
+              [
+                1.0,
+                1.0
+              ]
+            ],
+            "__type": "VfxAnimatedVector2fVariableData"
+          },
+          "__type": "ValueVector2"
+        },
+        "__type": "VfxEmitterDefinitionData"
+      },
+      {
+        "rate": {
+          "constantValue": 40.0,
+          "__type": "ValueFloat"
+        },
+        "particleLifetime": {
+          "constantValue": 0.5,
+          "dynamics": {
+            "probabilityTables": [
+              {
+                "keyTimes": [
+                  0.0,
+                  1.0
+                ],
+                "keyValues": [
+                  0.25,
+                  1.5
+                ],
+                "__type": "VfxProbabilityTableData"
+              }
+            ],
+            "times": [
+              0.0
+            ],
+            "values": [
+              0.5
+            ],
+            "__type": "VfxAnimatedFloatVariableData"
+          },
+          "__type": "ValueFloat"
+        },
+        "particleLinger": 3.0,
+        "emitterName": "Add_Smoke",
+        "disabled": true,
+        "birthVelocity": {
+          "constantValue": [
+            0.0,
+            -1000.0,
+            0.0
+          ],
+          "__type": "ValueVector3"
+        },
+        "birthDrag": {
+          "constantValue": [
+            4.0,
+            4.0,
+            4.0
+          ],
+          "__type": "ValueVector3"
+        },
+        "bindWeight": {
+          "constantValue": 1.0,
+          "dynamics": {
+            "times": [
+              0.0,
+              1.0
+            ],
+            "values": [
+              1.0,
+              0.0
+            ],
+            "__type": "VfxAnimatedFloatVariableData"
+          },
+          "__type": "ValueFloat"
+        },
+        "SpawnShape": {
+          "emitOffset": [
+            0.0,
+            -10.0,
+            0.0
+          ],
+          "__type": "{ee39916f}"
+        },
+        "particleColorTexture": "ASSETS/Characters/Jinx/Skins/Base/Particles/Jinx_Base_R_Mis_AddSmoke.tex",
+        "blendMode": 4,
+        "pass": 40,
+        "isUniformScale": 1,
+        "isRandomStartFrame": 1,
+        "birthRotation0": {
+          "constantValue": [
+            360.0,
+            0.0,
+            0.0
+          ],
+          "dynamics": {
+            "probabilityTables": [
+              {
+                "keyTimes": [
+                  0.0,
+                  1.0
+                ],
+                "keyValues": [
+                  0.0,
+                  1.0
+                ],
+                "__type": "VfxProbabilityTableData"
+              },
+              {
+                "__type": "VfxProbabilityTableData"
+              },
+              {
+                "__type": "VfxProbabilityTableData"
+              }
+            ],
+            "times": [
+              0.0
+            ],
+            "values": [
+              [
+                360.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "__type": "VfxAnimatedVector3fVariableData"
+          },
+          "__type": "ValueVector3"
+        },
+        "birthRotationalVelocity0": {
+          "constantValue": [
+            30.0,
+            0.0,
+            0.0
+          ],
+          "dynamics": {
+            "probabilityTables": [
+              {
+                "keyTimes": [
+                  0.0,
+                  1.0
+                ],
+                "keyValues": [
+                  0.5,
+                  1.0
+                ],
+                "__type": "VfxProbabilityTableData"
+              },
+              {
+                "__type": "VfxProbabilityTableData"
+              },
+              {
+                "__type": "VfxProbabilityTableData"
+              }
+            ],
+            "times": [
+              0.0
+            ],
+            "values": [
+              [
+                30.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "__type": "VfxAnimatedVector3fVariableData"
+          },
+          "__type": "ValueVector3"
+        },
+        "birthScale0": {
+          "constantValue": [
+            75.0,
+            0.0,
+            0.0
+          ],
+          "dynamics": {
+            "probabilityTables": [
+              {
+                "keyTimes": [
+                  0.0,
+                  1.0
+                ],
+                "keyValues": [
+                  1.0,
+                  1.5
+                ],
+                "__type": "VfxProbabilityTableData"
+              },
+              {
+                "__type": "VfxProbabilityTableData"
+              },
+              {
+                "__type": "VfxProbabilityTableData"
+              }
+            ],
+            "times": [
+              0.0
+            ],
+            "values": [
+              [
+                75.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "__type": "VfxAnimatedVector3fVariableData"
+          },
+          "__type": "ValueVector3"
+        },
+        "scale0": {
+          "dynamics": {
+            "times": [
+              0.0,
+              0.20000000298023224,
+              1.0
+            ],
+            "values": [
+              [
+                0.10000000149011612,
+                0.10000000149011612,
+                0.10000000149011612
+              ],
+              [
+                1.0,
+                1.0,
+                1.0
+              ],
+              [
+                1.0,
+                1.0,
+                1.0
+              ]
+            ],
+            "__type": "VfxAnimatedVector3fVariableData"
+          },
+          "__type": "ValueVector3"
+        },
+        "texture": "ASSETS/Particles/Jinx_Explosion_Smoke.tex",
+        "numFrames": 4,
+        "texDiv": [
+          2.0,
+          2.0
+        ],
+        "__type": "VfxEmitterDefinitionData"
+      },
+      {
+        "rate": {
+          "constantValue": 50.0,
+          "dynamics": {
+            "probabilityTables": [
+              {
+                "keyTimes": [
+                  0.0,
+                  1.0
+                ],
+                "keyValues": [
+                  0.0,
+                  1.0
+                ],
+                "__type": "VfxProbabilityTableData"
+              }
+            ],
+            "times": [
+              0.0
+            ],
+            "values": [
+              50.0
+            ],
+            "__type": "VfxAnimatedFloatVariableData"
+          },
+          "__type": "ValueFloat"
+        },
+        "particleLifetime": {
+          "constantValue": 0.75,
+          "dynamics": {
+            "probabilityTables": [
+              {
+                "keyTimes": [
+                  0.0,
+                  1.0
+                ],
+                "keyValues": [
+                  0.25,
+                  1.5
+                ],
+                "__type": "VfxProbabilityTableData"
+              }
+            ],
+            "times": [
+              0.0
+            ],
+            "values": [
+              0.75
+            ],
+            "__type": "VfxAnimatedFloatVariableData"
+          },
+          "__type": "ValueFloat"
+        },
+        "particleLinger": 3.0,
+        "emitterName": "Smoke_Trail",
+        "disabled": true,
+        "birthVelocity": {
+          "constantValue": [
+            200.0,
+            -1000.0,
+            200.0
+          ],
+          "dynamics": {
+            "probabilityTables": [
+              {
+                "keyTimes": [
+                  0.0,
+                  1.0
+                ],
+                "keyValues": [
+                  -1.0,
+                  1.0
+                ],
+                "__type": "VfxProbabilityTableData"
+              },
+              {
+                "keyTimes": [
+                  0.0,
+                  1.0
+                ],
+                "keyValues": [
+                  0.6000000238418579,
+                  1.0
+                ],
+                "__type": "VfxProbabilityTableData"
+              },
+              {
+                "keyTimes": [
+                  0.0,
+                  1.0
+                ],
+                "keyValues": [
+                  -1.0,
+                  1.0
+                ],
+                "__type": "VfxProbabilityTableData"
+              }
+            ],
+            "times": [
+              0.0
+            ],
+            "values": [
+              [
+                200.0,
+                -1000.0,
+                200.0
+              ]
+            ],
+            "__type": "VfxAnimatedVector3fVariableData"
+          },
+          "__type": "ValueVector3"
+        },
+        "birthDrag": {
+          "constantValue": [
+            4.0,
+            5.0,
+            4.0
+          ],
+          "__type": "ValueVector3"
+        },
+        "blendMode": 1,
+        "Color": {
+          "constantValue": [
+            0.5,
+            0.20000000298023224,
+            0.30000001192092896,
+            1.0
+          ],
+          "dynamics": {
+            "times": [
+              0.0,
+              0.800000011920929,
+              1.0
+            ],
+            "values": [
+              [
+                0.5,
+                0.20000000298023224,
+                0.30000001192092896,
+                1.0
+              ],
+              [
+                0.25,
+                0.10000000149011612,
+                0.15000000596046448,
+                0.10000000149011612
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "__type": "VfxAnimatedColorVariableData"
+          },
+          "__type": "ValueColor"
+        },
+        "pass": 40,
+        "isUniformScale": 1,
+        "isRandomStartFrame": 1,
+        "birthRotation0": {
+          "constantValue": [
+            360.0,
+            0.0,
+            0.0
+          ],
+          "dynamics": {
+            "probabilityTables": [
+              {
+                "keyTimes": [
+                  0.0,
+                  1.0
+                ],
+                "keyValues": [
+                  0.0,
+                  1.0
+                ],
+                "__type": "VfxProbabilityTableData"
+              },
+              {
+                "__type": "VfxProbabilityTableData"
+              },
+              {
+                "__type": "VfxProbabilityTableData"
+              }
+            ],
+            "times": [
+              0.0
+            ],
+            "values": [
+              [
+                360.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "__type": "VfxAnimatedVector3fVariableData"
+          },
+          "__type": "ValueVector3"
+        },
+        "birthRotationalVelocity0": {
+          "constantValue": [
+            30.0,
+            0.0,
+            0.0
+          ],
+          "dynamics": {
+            "probabilityTables": [
+              {
+                "keyTimes": [
+                  0.0,
+                  1.0
+                ],
+                "keyValues": [
+                  0.5,
+                  1.0
+                ],
+                "__type": "VfxProbabilityTableData"
+              },
+              {
+                "__type": "VfxProbabilityTableData"
+              },
+              {
+                "__type": "VfxProbabilityTableData"
+              }
+            ],
+            "times": [
+              0.0
+            ],
+            "values": [
+              [
+                30.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "__type": "VfxAnimatedVector3fVariableData"
+          },
+          "__type": "ValueVector3"
+        },
+        "birthScale0": {
+          "constantValue": [
+            75.0,
+            0.0,
+            0.0
+          ],
+          "dynamics": {
+            "probabilityTables": [
+              {
+                "keyTimes": [
+                  0.0,
+                  1.0
+                ],
+                "keyValues": [
+                  1.0,
+                  1.5
+                ],
+                "__type": "VfxProbabilityTableData"
+              },
+              {
+                "__type": "VfxProbabilityTableData"
+              },
+              {
+                "__type": "VfxProbabilityTableData"
+              }
+            ],
+            "times": [
+              0.0
+            ],
+            "values": [
+              [
+                75.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "__type": "VfxAnimatedVector3fVariableData"
+          },
+          "__type": "ValueVector3"
+        },
+        "scale0": {
+          "dynamics": {
+            "times": [
+              0.0,
+              0.10000000149011612,
+              1.0
+            ],
+            "values": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "__type": "VfxAnimatedVector3fVariableData"
+          },
+          "__type": "ValueVector3"
+        },
+        "texture": "ASSETS/Particles/Jinx_Explosion_Smoke.tex",
+        "numFrames": 4,
+        "texDiv": [
+          2.0,
+          2.0
+        ],
+        "__type": "VfxEmitterDefinitionData"
+      },
+      {
+        "rate": {
+          "constantValue": 1.0,
+          "__type": "ValueFloat"
+        },
+        "particleLifetime": {
+          "constantValue": 0.15000000596046448,
+          "__type": "ValueFloat"
+        },
+        "particleLinger": 0.15000000596046448,
+        "lifetime": 1.0,
+        "isSingleParticle": 1,
+        "emitterName": "Flash",
+        "particleColorTexture": "ASSETS/Characters/Jinx/Skins/Base/Particles/Jinx_Q_Rocket_RGB.tex",
+        "pass": 10,
+        "meshRenderFlags": 0,
+        "isUniformScale": 1,
+        "birthScale0": {
+          "constantValue": [
+            250.0,
+            250.0,
+            250.0
+          ],
+          "__type": "ValueVector3"
+        },
+        "texture": "ASSETS/Shared/Particles/glow-soft.tex",
+        "__type": "VfxEmitterDefinitionData"
+      },
+      {
+        "rate": {
+          "constantValue": 60.0,
+          "__type": "ValueFloat"
+        },
+        "particleLifetime": {
+          "constantValue": 0.25,
+          "__type": "ValueFloat"
+        },
+        "particleLinger": 0.5,
+        "lifetime": 50.0,
+        "rateByVelocityFunction": {
+          "constantValue": [
+            0.10000000149011612,
+            40.0
+          ],
+          "__type": "ValueVector2"
+        },
+        "emitterName": "TrailBig",
+        "worldAcceleration": {
+          "dynamics": {
+            "probabilityTables": [
+              {
+                "__type": "VfxProbabilityTableData"
+              },
+              {
+                "keyTimes": [
+                  0.0,
+                  1.0
+                ],
+                "keyValues": [
+                  1.0,
+                  0.25
+                ],
+                "__type": "VfxProbabilityTableData"
+              },
+              {
+                "__type": "VfxProbabilityTableData"
+              }
+            ],
+            "times": [
+              0.0
+            ],
+            "values": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "__type": "VfxAnimatedVector3fVariableData"
+          },
+          "__type": "IntegratedValueVector3"
+        },
+        "SpawnShape": {
+          "emitOffset": [
+            0.0,
+            50.0,
+            0.0
+          ],
+          "__type": "{ee39916f}"
+        },
+        "primitive": {
+          "mTrail": {
+            "mMode": 1,
+            "mCutoff": 10000.0,
+            "mBirthTilingSize": {
+              "constantValue": [
+                45.0,
+                -1.0,
+                0.0
+              ],
+              "__type": "ValueVector3"
+            },
+            "mSmoothingMode": 1,
+            "mMaxAddedPerFrame": 30,
+            "__type": "VfxTrailDefinitionData"
+          },
+          "__type": "VfxPrimitiveCameraTrail"
+        },
+        "blendMode": 4,
+        "Color": {
+          "dynamics": {
+            "times": [
+              0.0,
+              0.10000000149011612,
+              0.5,
+              1.0
+            ],
+            "values": [
+              [
+                1.0,
+                0.5843137502670288,
+                0.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.364705890417099,
+                0.0,
+                1.0
+              ],
+              [
+                1.0,
+                0.23137255012989044,
+                0.0,
+                0.4901960790157318
+              ],
+              [
+                1.0,
+                0.16470588743686676,
+                0.0,
+                0.0
+              ]
+            ],
+            "__type": "VfxAnimatedColorVariableData"
+          },
+          "__type": "ValueColor"
+        },
+        "pass": 42,
+        "alphaRef": 0,
+        "depthBiasFactors": [
+          -1.0,
+          -100.0
+        ],
+        "disableBackfaceCull": true,
+        "birthRotation0": {
+          "constantValue": [
+            90.0,
+            0.0,
+            90.0
+          ],
+          "__type": "ValueVector3"
+        },
+        "birthScale0": {
+          "constantValue": [
+            160.0,
+            160.0,
+            160.0
+          ],
+          "__type": "ValueVector3"
+        },
+        "scale0": {
+          "dynamics": {
+            "times": [
+              0.0,
+              0.3499999940395355,
+              1.0
+            ],
+            "values": [
+              [
+                0.5,
+                0.5,
+                0.5
+              ],
+              [
+                1.0,
+                1.0,
+                1.0
+              ],
+              [
+                0.20000000298023224,
+                0.20000000298023224,
+                0.20000000298023224
+              ]
+            ],
+            "__type": "VfxAnimatedVector3fVariableData"
+          },
+          "__type": "ValueVector3"
+        },
+        "texture": "ASSETS/Characters/Jinx/Skins/Base/Particles/VelKoz_Skin_02_Trail_Soft_SG_2.tex",
+        "texDiv": [
+          10.0,
+          1.0
+        ],
+        "emitterUvScrollRate": [
+          -1.2000000476837158,
+          0.0
+        ],
+        "__type": "VfxEmitterDefinitionData"
+      },
+      {
+        "timeBeforeFirstEmission": 1.0,
+        "rate": {
+          "constantValue": 100.0,
+          "__type": "ValueFloat"
+        },
+        "particleLifetime": {
+          "constantValue": 0.6000000238418579,
+          "__type": "ValueFloat"
+        },
+        "particleLinger": 0.6000000238418579,
+        "lifetime": 10.0,
+        "rateByVelocityFunction": {
+          "constantValue": [
+            0.10000000149011612,
+            40.0
+          ],
+          "__type": "ValueVector2"
+        },
+        "emitterName": "TrailBig_Boost",
+        "disabled": true,
+        "worldAcceleration": {
+          "dynamics": {
+            "probabilityTables": [
+              {
+                "__type": "VfxProbabilityTableData"
+              },
+              {
+                "keyTimes": [
+                  0.0,
+                  1.0
+                ],
+                "keyValues": [
+                  1.0,
+                  0.25
+                ],
+                "__type": "VfxProbabilityTableData"
+              },
+              {
+                "__type": "VfxProbabilityTableData"
+              }
+            ],
+            "times": [
+              0.0
+            ],
+            "values": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "__type": "VfxAnimatedVector3fVariableData"
+          },
+          "__type": "IntegratedValueVector3"
+        },
+        "primitive": {
+          "mTrail": {
+            "mMode": 1,
+            "mCutoff": 10000.0,
+            "mBirthTilingSize": {
+              "constantValue": [
+                45.0,
+                -1.0,
+                0.0
+              ],
+              "__type": "ValueVector3"
+            },
+            "mSmoothingMode": 1,
+            "mMaxAddedPerFrame": 30,
+            "__type": "VfxTrailDefinitionData"
+          },
+          "__type": "VfxPrimitiveCameraTrail"
+        },
+        "birthColor": {
+          "constantValue": [
+            1.0,
+            1.0,
+            1.0,
+            0.6500037908554077
+          ],
+          "dynamics": {
+            "times": [
+              0.0,
+              0.10000000149011612,
+              0.800000011920929,
+              1.0
+            ],
+            "values": [
+              [
+                1.0,
+                1.0,
+                1.0,
+                0.0
+              ],
+              [
+                1.0,
+                1.0,
+                1.0,
+                0.6500037908554077
+              ],
+              [
+                1.0,
+                1.0,
+                1.0,
+                0.6500037908554077
+              ],
+              [
+                1.0,
+                1.0,
+                1.0,
+                0.0
+              ]
+            ],
+            "__type": "VfxAnimatedColorVariableData"
+          },
+          "__type": "ValueColor"
+        },
+        "Color": {
+          "dynamics": {
+            "times": [
+              0.0,
+              0.20000000298023224,
+              0.5,
+              1.0
+            ],
+            "values": [
+              [
+                1.0,
+                0.5843137502670288,
+                0.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.364705890417099,
+                0.0,
+                1.0
+              ],
+              [
+                1.0,
+                0.4000000059604645,
+                0.0,
+                0.4901960790157318
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+              ]
+            ],
+            "__type": "VfxAnimatedColorVariableData"
+          },
+          "__type": "ValueColor"
+        },
+        "pass": -100,
+        "alphaRef": 0,
+        "disableBackfaceCull": true,
+        "birthRotation0": {
+          "constantValue": [
+            90.0,
+            0.0,
+            90.0
+          ],
+          "__type": "ValueVector3"
+        },
+        "birthScale0": {
+          "constantValue": [
+            130.0,
+            130.0,
+            130.0
+          ],
+          "__type": "ValueVector3"
+        },
+        "scale0": {
+          "dynamics": {
+            "times": [
+              0.0,
+              0.10000000149011612,
+              1.0
+            ],
+            "values": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                1.0,
+                1.0,
+                1.0
+              ],
+              [
+                0.800000011920929,
+                0.800000011920929,
+                0.800000011920929
+              ]
+            ],
+            "__type": "VfxAnimatedVector3fVariableData"
+          },
+          "__type": "ValueVector3"
+        },
+        "texture": "ASSETS/Characters/Jinx/Skins/Base/Particles/VelKoz_Skin_02_Trail_Soft_SG_2.tex",
+        "texDiv": [
+          10.0,
+          1.0
+        ],
+        "emitterUvScrollRate": [
+          -1.2000000476837158,
+          0.0
+        ],
+        "__type": "VfxEmitterDefinitionData"
+      },
+      {
+        "rate": {
+          "constantValue": 100.0,
+          "__type": "ValueFloat"
+        },
+        "particleLifetime": {
+          "constantValue": 0.4000000059604645,
+          "__type": "ValueFloat"
+        },
+        "particleLinger": 0.5,
+        "lifetime": 50.0,
+        "rateByVelocityFunction": {
+          "constantValue": [
+            0.10000000149011612,
+            40.0
+          ],
+          "__type": "ValueVector2"
+        },
+        "emitterName": "Trail_Blend",
+        "SpawnShape": {
+          "emitOffset": [
+            0.0,
+            75.0,
+            0.0
+          ],
+          "__type": "{ee39916f}"
+        },
+        "primitive": {
+          "mTrail": {
+            "mMode": 1,
+            "mCutoff": 10000.0,
+            "mBirthTilingSize": {
+              "constantValue": [
+                25.0,
+                -1.0,
+                0.0
+              ],
+              "__type": "ValueVector3"
+            },
+            "mSmoothingMode": 1,
+            "mMaxAddedPerFrame": 30,
+            "__type": "VfxTrailDefinitionData"
+          },
+          "__type": "VfxPrimitiveCameraTrail"
+        },
+        "blendMode": 1,
+        "Color": {
+          "constantValue": [
+            0.7529411911964417,
+            0.7058823704719543,
+            0.6470588445663452,
+            1.0
+          ],
+          "dynamics": {
+            "times": [
+              0.0,
+              0.15000000596046448,
+              0.5,
+              1.0
+            ],
+            "values": [
+              [
+                0.7529411911964417,
+                0.412456750869751,
+                0.0,
+                0.0
+              ],
+              [
+                0.7529411911964417,
+                0.462283730506897,
+                0.16747404634952545,
+                1.0
+              ],
+              [
+                0.3463518023490906,
+                0.33882567286491394,
+                0.3235343396663666,
+                1.0
+              ],
+              [
+                0.10925028473138809,
+                0.1190311387181282,
+                0.14209918677806854,
+                0.0
+              ]
+            ],
+            "__type": "VfxAnimatedColorVariableData"
+          },
+          "__type": "ValueColor"
+        },
+        "pass": 40,
+        "alphaRef": 0,
+        "depthBiasFactors": [
+          -1.0,
+          -100.0
+        ],
+        "disableBackfaceCull": true,
+        "birthRotation0": {
+          "constantValue": [
+            90.0,
+            0.0,
+            90.0
+          ],
+          "__type": "ValueVector3"
+        },
+        "birthScale0": {
+          "constantValue": [
+            100.0,
+            70.0,
+            70.0
+          ],
+          "__type": "ValueVector3"
+        },
+        "scale0": {
+          "dynamics": {
+            "times": [
+              0.0,
+              0.20000000298023224,
+              1.0
+            ],
+            "values": [
+              [
+                0.5,
+                0.30000001192092896,
+                0.30000001192092896
+              ],
+              [
+                0.4000000059604645,
+                0.6000000238418579,
+                0.6000000238418579
+              ],
+              [
+                1.0,
+                1.0,
+                1.0
+              ]
+            ],
+            "__type": "VfxAnimatedVector3fVariableData"
+          },
+          "__type": "ValueVector3"
+        },
+        "texture": "ASSETS/Characters/Jinx/Skins/Base/Particles/Nidalee_Skin09_R_Trail.tex",
+        "texDiv": [
+          14.0,
+          1.0
+        ],
+        "emitterUvScrollRate": [
+          -1.0,
+          0.0
+        ],
+        "__type": "VfxEmitterDefinitionData"
+      },
+      {
+        "rate": {
+          "constantValue": 100.0,
+          "__type": "ValueFloat"
+        },
+        "particleLifetime": {
+          "constantValue": 0.4000000059604645,
+          "__type": "ValueFloat"
+        },
+        "particleLinger": 0.5,
+        "lifetime": 50.0,
+        "rateByVelocityFunction": {
+          "constantValue": [
+            0.10000000149011612,
+            40.0
+          ],
+          "__type": "ValueVector2"
+        },
+        "emitterName": "Trail_Blend1",
+        "SpawnShape": {
+          "emitOffset": [
+            0.0,
+            75.0,
+            0.0
+          ],
+          "__type": "{ee39916f}"
+        },
+        "primitive": {
+          "mTrail": {
+            "mMode": 1,
+            "mCutoff": 10000.0,
+            "mBirthTilingSize": {
+              "constantValue": [
+                25.0,
+                -1.0,
+                0.0
+              ],
+              "__type": "ValueVector3"
+            },
+            "mSmoothingMode": 1,
+            "mMaxAddedPerFrame": 30,
+            "__type": "VfxTrailDefinitionData"
+          },
+          "__type": "VfxPrimitiveCameraTrail"
+        },
+        "blendMode": 4,
+        "Color": {
+          "constantValue": [
+            0.7529411911964417,
+            0.7058823704719543,
+            0.6470588445663452,
+            1.0
+          ],
+          "dynamics": {
+            "times": [
+              0.0,
+              0.15000000596046448,
+              0.4000000059604645,
+              0.75,
+              1.0
+            ],
+            "values": [
+              [
+                0.7529411911964417,
+                0.41245678067207336,
+                0.0,
+                0.0
+              ],
+              [
+                0.7529411911964417,
+                0.17716263234615326,
+                0.0,
+                1.0
+              ],
+              [
+                0.7529411911964417,
+                0.04982699081301689,
+                0.005074971355497837,
+                1.0
+              ],
+              [
+                0.05610150098800659,
+                0.06643598526716232,
+                0.19284890592098236,
+                1.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "__type": "VfxAnimatedColorVariableData"
+          },
+          "__type": "ValueColor"
+        },
+        "pass": 41,
+        "alphaRef": 0,
+        "alphaErosionDefinition": {
+          "erosionDriveCurve": {
+            "dynamics": {
+              "times": [
+                0.0,
+                1.0
+              ],
+              "values": [
+                0.0,
+                1.0
+              ],
+              "__type": "VfxAnimatedFloatVariableData"
+            },
+            "__type": "ValueFloat"
+          },
+          "erosionMapName": "ASSETS/Characters/Jinx/Skins/Base/Particles/Nidalee_Skin09_R_Trail.tex",
+          "__type": "VfxAlphaErosionDefinitionData"
+        },
+        "depthBiasFactors": [
+          -1.0,
+          -100.0
+        ],
+        "disableBackfaceCull": true,
+        "birthRotation0": {
+          "constantValue": [
+            90.0,
+            0.0,
+            90.0
+          ],
+          "__type": "ValueVector3"
+        },
+        "birthScale0": {
+          "constantValue": [
+            100.0,
+            70.0,
+            70.0
+          ],
+          "__type": "ValueVector3"
+        },
+        "scale0": {
+          "dynamics": {
+            "times": [
+              0.0,
+              0.20000000298023224,
+              1.0
+            ],
+            "values": [
+              [
+                0.5,
+                0.30000001192092896,
+                0.30000001192092896
+              ],
+              [
+                0.4000000059604645,
+                0.6000000238418579,
+                0.6000000238418579
+              ],
+              [
+                1.0,
+                1.0,
+                1.0
+              ]
+            ],
+            "__type": "VfxAnimatedVector3fVariableData"
+          },
+          "__type": "ValueVector3"
+        },
+        "texture": "ASSETS/Characters/Jinx/Skins/Base/Particles/Nidalee_Skin09_R_Trail.tex",
+        "texDiv": [
+          14.0,
+          1.0
+        ],
+        "__type": "VfxEmitterDefinitionData"
+      }
+    ],
+    "visibilityRadius": 10000.0,
+    "particleName": "Jinx_Base_R_Rocket_Child",
+    "particlePath": "Characters/Jinx/Skins/Skin0/Particles/Jinx_Base_R_Rocket_Child",
+    "flags": 199,
+    "objectPath": "Characters/Jinx/Skins/Skin0/Particles/Jinx_Base_R_Rocket_Child",
+    "__type": "VfxSystemDefinitionData"
+  },
+  "enabledEmitters": [
+    "Flash",
+    "TrailBig",
+    "Trail_Blend",
+    "Trail_Blend1"
+  ],
+  "textures": [
+    "textures/glow-soft-1136d9.png",
+    "textures/jinx_q_rocket_rgb-7db0ec.png",
+    "textures/nidalee_skin09_r_trail-08822a.png",
+    "textures/velkoz_skin_02_trail_soft_sg_2-900b83.png"
+  ]
+}

@@ -18,6 +18,9 @@ assert.equal(profile.playtime.champions.Yasuo,17,'restarting a run starts a new 
 assert.equal(profile.playtime.champions.Riven,50,'champion time accumulates independently');
 sample('play',NaN);sample('play',200,'../../invalid');
 const before=structuredClone(profile.playtime);
+track(profile.playtime,{mode:'play',time:100,drill:{visualReview:true}},'Caitlyn');
+track(profile.playtime,{mode:'paused',time:100,drill:{visualReview:true}},'Caitlyn');
+assert.deepEqual(profile.playtime,before,'visual inspection must not add playtime or played champions');
 for(let i=0;i<85;i++)profile=applyResult(profile,{...oldRecord,id:'new-'+i});
 assert.equal(profile.records.length,80);
 assert.deepEqual(profile.playtime,before,'record trimming and result recording must not lose or double-count lifetime time');

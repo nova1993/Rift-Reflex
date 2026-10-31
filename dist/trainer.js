@@ -1,3 +1,5 @@
+import {mountVfxReview} from './vfx-review.mjs';
+import {mountResponsive} from './responsive.mjs';
 import {frameMarkup} from './frame.mjs';
 import {createDiagnostics} from './diagnostics.mjs';
 const diagnostics=createDiagnostics();
@@ -121,6 +123,7 @@ function send(cmd, arg = 0) {
 function resetInput() {
   keys.clear();
   rightHeld = false;
+  touchSteer = null;
   menuDrag = null;
   target = null;
 }
@@ -141,6 +144,9 @@ function cue(kind) {
     o.stop(t + 0.1);
   } catch {}
 }
+const vfxReview=mountVfxReview(send);
+const responsive=mountResponsive();
+let touchSteer=null;
 window.arcaneInput = () => {
   if (
     rightHeld &&
@@ -176,13 +182,16 @@ window.arcaneInput = () => {
       : 0,
     yaw: state?.mode === "menu" || !state ? yaw : Math.PI,
     pitch: state?.mode === "menu" || !state ? pitch : 1.02,
-    zoom: state?.mode === "menu" || !state ? 10.3 : saved.zoom,
+    zoom: state?.mode === "menu" || !state ? responsive.preview().zoom : saved.zoom,
+    preview_center:responsive.preview().preview_center,
     aim,
     target,
     auto: false,
     quality: saved.quality,
     aspect: innerWidth / innerHeight,
     ...(features?.input(keys)||{}),
+    ...(responsive.touch()?{camera_locked:true,camera_pan:[0,0]}:{}),
+    ...(vfxReview?.input()||{}),
     ...command,
   };
   target = null;
@@ -285,9 +294,16 @@ function prepareHUD() {
           "</kbd></button>",
       )
       .join("");
-  $$("#abilities [data-slot]").forEach(
-    (b) => (b.onclick = () => send("cast", +b.dataset.slot)),
-  );
+  $$("#abilities [data-slot]").forEach(b=>{
+    const charge=+b.dataset.slot===0&&state?.champ===1;
+    b.onclick=()=>{if(!charge)send('cast',+b.dataset.slot);};
+    if(charge){
+      let held=false;
+      b.onpointerdown=e=>{if(b.disabled)return;e.preventDefault();held=true;b.setPointerCapture(e.pointerId);send('cast',0);};
+      const release=()=>{if(held){held=false;send('release_charge');}};
+      b.onpointerup=release;b.onpointercancel=release;b.onlostpointercapture=release;
+    }
+  });
   $("#runHint").innerHTML =
     "<b>RIGHT-CLICK</b> move · hold to steer<br><b>Q W E R</b> champion · <b>D</b> Ghost · <b>F</b> Flash<br><b>S</b> stop · <b>Esc</b> pause · Wheel zoom";
   $("#questTracker").hidden = false;
@@ -374,9 +390,9 @@ window.arcaneState = (raw) => {
         }
         if (["pause", "settings"].includes(modalType)) closeModal();
       }
-      if (state.mode === "paused" && !modalType) showPause();
+      if (state.mode === "paused" && !modalType && !vfxReview) showPause();
       if (["win", "dead"].includes(state.mode) && state.drill) {
-        if (!recorded) {
+        if (!recorded && !state.drill.visualReview) {
           const d = state.drill;
           saved.records.unshift({
             champ: state.champ,
@@ -403,6 +419,7 @@ window.arcaneState = (raw) => {
     }
     if (state.drill) updateHUD();
     features?.onState(state);
+    vfxReview?.state(state);
     originalAudio.volume=features?.profile.settings||{};
     if(previousMode==="play" && (state.mode!=="play" || state.resume>0)) originalAudio.stopAll();
     if(saved.sound) for(const event of state.events||[])originalAudio.event(event);
@@ -623,7 +640,7 @@ document.addEventListener("visibilitychange", () => {
 });
 const ui = (e) =>
   !!e.target.closest(
-    "button,input,select,label,a,#modal,.panel,.hero-card,header,footer,#joystick,.minimap",
+    "button,input,select,label,a,#modal,.panel,.hero-card,header,footer,#joystick,.minimap,#touchControls,#vfxReview",
   );
 const cursor = (e) => [
   (e.clientX / innerWidth) * 2 - 1,
@@ -634,11 +651,13 @@ document.addEventListener("contextmenu", (e) => {
 });
 document.addEventListener("pointerdown", (e) => {
   if (ui(e) || modalType) return;
+  if(e.pointerType==='touch'&&state?.mode==='menu')return;
   aim = cursor(e);
   $("#game").focus();
-  if (state?.mode === "play" && e.button === 2) {
+  if (state?.mode === "play" && (e.button === 2 || e.pointerType==='touch')) {
     e.preventDefault();
     rightHeld = true;
+    if(e.pointerType==='touch')touchSteer=e.pointerId;
     target = aim;
     lastSteer = performance.now();
     $("#game").setPointerCapture(e.pointerId);
@@ -648,6 +667,7 @@ document.addEventListener("pointerdown", (e) => {
   }
 });
 document.addEventListener("pointermove", (e) => {
+  if(touchSteer!==null&&e.pointerType==='touch'&&e.pointerId!==touchSteer)return;
   if (!ui(e) || rightHeld) aim = cursor(e);
   if (menuDrag) {
     yaw -= (e.clientX - menuDrag.x) * 0.004;
@@ -659,7 +679,7 @@ document.addEventListener("pointermove", (e) => {
   }
 });
 document.addEventListener("pointerup", (e) => {
-  if (e.button === 2) rightHeld = false;
+  if (e.button === 2 || e.pointerId===touchSteer) {rightHeld = false;touchSteer=null;}
   menuDrag = null;
   if ($("#game").hasPointerCapture(e.pointerId))
     $("#game").releasePointerCapture(e.pointerId);
@@ -678,7 +698,8 @@ document.addEventListener(
 $("#touchFlash").onclick = () => send("cast", 5);
 async function showAudioLibrary(){try{await originalAudio.unlock();const families=['jinx-w','caitlyn-q','jayce-q','jinx-r','lux-q','morgana-q','ashe-r'];modal('audio-test','ORIGINAL SPELL AUDIO','<p>Cast, travel and impact cues from the pinned client. Full Sion/Briar encounters remain unavailable.</p>'+families.map(n=>'<div class="record"><b>'+n.toUpperCase().replace('-',' ')+'</b>'+['cast','travel','impact'].map(p=>'<button data-sound="'+n+'-'+p+'">'+p+'</button>').join('')+'</div>').join('')+'<button data-sound="sion-r-warning">SION R WARNING</button><button data-sound="briar-r-warning">BRIAR R WARNING</button>');document.querySelectorAll('[data-sound]').forEach(b=>b.onclick=()=>{originalAudio.stopAll();originalAudio.play(b.dataset.sound);});}catch(e){modal('audio','AUDIO UNAVAILABLE','<p>'+esc(e.message)+'</p>');}}
 features=mountTrainer({saved,names:NAMES,portrait:i=>champions[NAMES[i]]?"assets/"+champions[NAMES[i]].portrait:"assets/champion-Yasuo.png",kits:KITS,send,renderMenu,modal,closeModal,mapSource,getState:()=>state,records:showRecords,settings:showSettings,audioTest:showAudioLibrary,diagnostics:()=>{const d=diagnostics.snapshot();modal("diagnostics","LOCAL PERFORMANCE",'<pre id="performanceReport">'+esc(JSON.stringify({...d,inputEvents:d.inputEvents.length},null,2))+'</pre><p>Visible-page render timings, including effects. Not a live League parity benchmark.</p>');}});
-if(matchMedia('(pointer:coarse)').matches&&!matchMedia('(any-pointer:fine)').matches){const notice=document.createElement('div');notice.className='compatibility';notice.textContent='Rift Reflex needs a keyboard and mouse for play. You can browse champions here; open this page on a desktop to train.';document.body.append(notice);$("#startBtn").style.display='none';}
+const touchBar=document.createElement('div');touchBar.id='touchControls';touchBar.innerHTML='<span>Tap / drag to move · spells aim toward your last touch</span><button type="button">STOP</button>';document.querySelector('#hud').append(touchBar);
+touchBar.querySelector('button').onclick=()=>{rightHeld=false;touchSteer=null;target=null;send('stop');};
 async function boot() {
   window.addEventListener('asset-progress',e=>{if(!ready)$('#bootText').textContent=`Preparing originals · ${e.detail.loaded} files decoded · ${Math.round(e.detail.decodedBytes/1048576)} MB`;});
   window.addEventListener('asset-error',e=>{$('#boot').hidden=false;$('#bootText').textContent='An original asset could not load: '+e.detail.file;$('#retryBoot').hidden=false;});

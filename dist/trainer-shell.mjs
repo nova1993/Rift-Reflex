@@ -138,7 +138,7 @@ export function mountTrainer(api){
    }
    if(s.mode==='play'&&s.time<lastSample){replay=[];lastSample=-1;runId=Date.now().toString(36);}
    if(s.mode==='play'&&s.time-lastSample>=0.095){lastSample=s.time;replay.push({time:s.time,pos:s.pos,target:s.moveTarget,events:s.events,threats:d.threats||[]});if(replay.length>300)replay.shift();}
-   if(['win','dead'].includes(s.mode)){
+   if(['win','dead'].includes(s.mode)&&!d.visualReview){
     const id=runId+':'+s.time;if(seenResult===id)return;seenResult=id;
     profile=applyResult(profile,{id,arena:d.arena,milestones:{cleanDodges:d.cleanDodges,jukeWindows:d.jukeWindows},profile:profileMode,patch:PATCH,champion:api.names[s.champ],tier:d.tier,stage:d.challengeStage,hits:d.hits,dodged:d.dodged,best:d.best,seconds:d.encounterTime,passed:d.passed,fatalHit:d.fatalHit,completedLocations:d.completedLocations,practice:d.runMode==='practice',objective:d.reached,preset:d.runMode==='practice'?'assisted-level'+s.level:'level6-route-v1',date:new Date().toISOString()});write();
     if($('#resultRank'))$('#resultRank').innerHTML=(profile.rank?'<img src="'+rankImage(profile.rank)+'" alt="">':'')+'<strong>'+TIERS[profile.rank]+'</strong>';

@@ -10,6 +10,7 @@ mod vfx_material;
 mod rift;
 mod navigation;
 mod view_rules;
+mod projectile_visuals;
 mod control_rules;
 mod rules;
 mod vfx;
@@ -45,6 +46,7 @@ struct Input {
     pitch: f32,
     aim: Option<[f32; 2]>,
     zoom: f32,
+    preview_center: [f32;2],
     auto: bool,
     target: Option<[f32; 2]>,
     aspect: f32,
@@ -58,6 +60,8 @@ struct Input {
     progression: bool,
     arena: usize,
     review_speed: Option<f32>,
+    review_spell: Option<usize>,
+    review_layer: u8,
     camera_locked: bool,
     camera_hold: bool,
     camera_pan: [f32;2],

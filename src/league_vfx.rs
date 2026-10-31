@@ -22,6 +22,9 @@ struct Recipe {
     shader: serde_json::Value,
     random_ranges: HashMap<String,Vec<Probability>>,
     league_y_up: bool,
+    flight_frame: bool,
+    reverse_mesh: bool,
+    disabled: bool,
     uv_scroll: [f32;2],
     primitive: String,
     mesh: Option<String>,
@@ -59,6 +62,8 @@ struct Recipe {
     scale_values: Vec<[f32; 3]>,
     color_times: Vec<f32>,
     color_values: Vec<[f32; 4]>,
+    binding_times: Vec<f32>,
+    binding_values: Vec<f32>,
     birth_color_times: Vec<f32>,
     birth_color_values: Vec<[f32; 4]>,
 }
@@ -86,9 +91,13 @@ struct Asset {
 }
 #[derive(Resource)]
 struct Bank {
+    review_layer: u8,
     assets: Vec<Asset>,
     groups: HashMap<(usize, usize, String), Vec<usize>>,
     materials: HashMap<(usize, u8, u32,u8), Handle<VfxMaterial>>,
+    solids: HashMap<(usize,u8,u8),Handle<StandardMaterial>>,
+    solid_textures: HashMap<AssetId<Image>,Handle<Image>>,
+    solid_meshes: HashMap<AssetId<Mesh>,Handle<Mesh>>,
     seed: u32,
 }
 #[derive(Component)]
@@ -117,6 +126,7 @@ struct Particle {
     birth_step: u8,
     size: Vec3,
     rotation: Vec3,
+    anchor: Vec3,
 }
 #[derive(Component)]
 struct Trail {
@@ -167,9 +177,13 @@ pub fn setup(w: &mut World) {
     .expect("validated League recipes");
     let quad = w.resource_mut::<Assets<Mesh>>().add(Rectangle::new(1., 1.));
     let mut bank = Bank {
+        review_layer: 0,
         assets: vec![],
         groups: HashMap::new(),
         materials: HashMap::new(),
+        solids: HashMap::new(),
+        solid_textures: HashMap::new(),
+        solid_meshes: HashMap::new(),
         seed: 789131,
     };
     for (champ, name) in ["Jinx", "Vi", "Ekko", "Caitlyn", "Jayce", "Viktor", "Yasuo", "Riven", "Ahri", "Nidalee", "Sylas", "Summoner", "Lux", "Morgana", "Ashe"]
@@ -182,7 +196,7 @@ pub fn setup(w: &mut World) {
                     for (phase, recipes) in phases {
                         let mut ids = vec![];
                         for recipe in recipes {
-                            if recipe.texture.is_empty() {
+                            if recipe.texture.is_empty() || recipe.disabled {
                                 continue;
                             }
                             let id = bank.assets.len();
@@ -199,7 +213,7 @@ pub fn setup(w: &mut World) {
                                     .as_ref()
                                     .map(|p| server.load(format!("{p}#Mesh0/Primitive0")))
                                     .unwrap_or_else(|| quad.clone()),
-                                gltf: if recipe.mesh_animated && !recipe.mesh.as_ref().is_some_and(|p|p.contains("caitlyn_base_qvfx")) {
+                                gltf: if recipe.mesh_animated {
                                     recipe.mesh.as_ref().map(|p| server.load(p.clone()))
                                 } else {
                                     None
@@ -249,6 +263,7 @@ pub fn ready(w: &World, champ: usize) -> bool {
                 && [&b.assets[*i].multiply,&b.assets[*i].erosion,&b.assets[*i].palette,&b.assets[*i].gradient].into_iter().flatten().all(|h|w.resource::<Assets<Image>>().contains(h.id()))
                 && w.resource::<Assets<Mesh>>()
                     .contains(b.assets[*i].mesh.id())
+                && b.assets[*i].gltf.as_ref().is_none_or(|h|w.resource::<AssetServer>().is_loaded_with_dependencies(h.id()))
         })
 }
 fn material(w:&mut World,id:usize,step:u8,frame:u32,birth_step:u8)->Handle<VfxMaterial>{
@@ -258,7 +273,7 @@ fn material(w:&mut World,id:usize,step:u8,frame:u32,birth_step:u8)->Handle<VfxMa
     let birth=Vec4::from_array(curve(&r.birth_color_times,&r.birth_color_values,r.birth_color,birth_t));
     let num=|p:&str,f:f32|r.shader.pointer(p).and_then(|v|v.as_f64()).map(|v|v as f32).unwrap_or(f);
     let cols=r.atlas[0].max(0.01);let rows=r.atlas[1].max(0.01);let age=t*r.lifetime;
-    let mut color=c*birth;
+    let mut color=if r.primitive=="ribbon" {Vec4::ONE}else{c*birth};
     // Transparent original masks keep their authored RGB and alpha; additive
     // sources use their actual ONE or SRC_ALPHA blend rather than premultiplication.
     color.w=color.w.clamp(0.,1.);
@@ -279,6 +294,29 @@ fn material(w:&mut World,id:usize,step:u8,frame:u32,birth_step:u8)->Handle<VfxMa
         texture:a.texture.clone(),multiply:a.multiply.clone(),erosion:a.erosion.clone(),palette:a.palette.clone(),gradient:a.gradient.clone(),blend:r.source_blend_mode};
     let h=w.resource_mut::<Assets<VfxMaterial>>().add(m);w.resource_mut::<Bank>().materials.insert(key,h.clone());h
 }
+fn solid_material(w:&mut World,id:usize,step:u8,birth_step:u8)->Handle<StandardMaterial>{
+    let key=(id,step,birth_step);
+    if let Some(h)=w.resource::<Bank>().solids.get(&key){return h.clone();}
+    let a=&w.resource::<Bank>().assets[id];let r=&a.recipe;
+    let c=Vec4::from_array(curve(&r.color_times,&r.color_values,r.color,step as f32/31.))*Vec4::from_array(curve(&r.birth_color_times,&r.birth_color_values,r.birth_color,birth_step as f32/15.));
+    let source=a.texture.clone();
+    let texture=if let Some(h)=w.resource::<Bank>().solid_textures.get(&source.id()){h.clone()}else{
+        let Some(mut image)=w.resource::<Assets<Image>>().get(&source).cloned() else{return Handle::default();};
+        image.texture_descriptor.format=image.texture_descriptor.format.add_srgb_suffix();
+        let h=w.resource_mut::<Assets<Image>>().add(image);w.resource_mut::<Bank>().solid_textures.insert(source.id(),h.clone());h
+    };
+    let m=StandardMaterial {base_color:Color::srgb(c.x,c.y,c.z),base_color_texture:Some(texture),unlit:true,cull_mode:None,alpha_mode:AlphaMode::Opaque,..default()};
+    let h=w.resource_mut::<Assets<StandardMaterial>>().add(m);w.resource_mut::<Bank>().solids.insert(key,h.clone());h
+}
+fn solid_mesh(w:&mut World,source:&Handle<Mesh>)->Handle<Mesh>{
+    if let Some(h)=w.resource::<Bank>().solid_meshes.get(&source.id()){return h.clone();}
+    let Some(mesh)=w.resource::<Assets<Mesh>>().get(source) else{return source.clone();};
+    if mesh.attribute(Mesh::ATTRIBUTE_COLOR).is_none(){return source.clone();}
+    // SCB RGB is auxiliary effect data, not a material tint. Keep original
+    // geometry, UVs and skin weights; use the emitter colour and texture.
+    let mut mesh=mesh.clone();mesh.remove_attribute(Mesh::ATTRIBUTE_COLOR);
+    let h=w.resource_mut::<Assets<Mesh>>().add(mesh);w.resource_mut::<Bank>().solid_meshes.insert(source.id(),h.clone());h
+}
 pub fn emit(
     w: &mut World,
     champ: usize,
@@ -296,6 +334,9 @@ pub fn emit(
         .cloned()
         .unwrap_or_default();
     for id in ids {
+        let bank=w.resource::<Bank>();let recipe=&bank.assets[id].recipe;
+        let visible=match bank.review_layer {1=>recipe.mesh.is_some(),2=>recipe.mesh.is_none()&&recipe.primitive!="ribbon",3=>recipe.primitive=="ribbon",4=>recipe.mesh_animated,5=>recipe.mesh.is_some()&&!recipe.mesh_animated,_=>true};
+        if !visible {continue;}
         if w.resource::<Bank>().assets[id].recipe.primitive == "ribbon" {
             if let Some(follow) = follow {
                 let mesh = w.resource_mut::<Assets<Mesh>>().add(Mesh::new(
@@ -316,7 +357,11 @@ pub fn emit(
                         points: vec![(pos, 0.)],
                         clock: 0.,
                         mesh,
-                        offset:w.get::<Transform>(follow).map(|t|pos-t.translation).unwrap_or(Vec3::ZERO),
+                        offset:w.get::<Transform>(follow).map(|t|pos-t.translation).unwrap_or(Vec3::ZERO)
+                            + if w.resource::<Bank>().assets[id].recipe.flight_frame {
+                                let r=&w.resource::<Bank>().assets[id].recipe;
+                                crate::projectile_visuals::flight_frame(dir)*(Vec3::from_array(r.offset)+Vec3::from_array(r.shape_offset))*0.01
+                            } else {Vec3::ZERO},
                     },
                 ));
                 continue;
@@ -335,9 +380,17 @@ pub fn emit(
         });
     }
 }
+pub fn review_layer(w:&mut World,layer:u8){
+    w.resource_mut::<Bank>().review_layer=layer;
+    let cameras=w.query_filtered::<Entity,With<Camera3d>>().iter(w).collect::<Vec<_>>();
+    for camera in cameras {
+        if layer==6 {w.entity_mut(camera).remove::<bevy::post_process::bloom::Bloom>();}
+        else {w.entity_mut(camera).insert(bevy::post_process::bloom::Bloom {intensity:0.12,..bevy::post_process::bloom::Bloom::NATURAL});}
+    }
+}
 fn spawn_particle(w: &mut World, id: usize, pos: Vec3, dir: Vec3, follow: Option<Entity>,birth_step:u8) {
     let r = w.resource::<Bank>().assets[id].recipe.clone();
-    let rot = if r.league_y_up {Quat::from_rotation_y(dir.x.atan2(dir.z))}else{Quat::from_rotation_arc(Vec3::Y, dir.normalize_or_zero())};
+    let rot = if r.flight_frame {crate::projectile_visuals::flight_frame(dir)}else if r.league_y_up {Quat::from_rotation_y(dir.x.atan2(dir.z))}else{Quat::from_rotation_arc(Vec3::Y, dir.normalize_or_zero())};
     let spread = Vec3::from_array(r.shape_offset) * 0.01;
     let offset = rot * (Vec3::from_array(r.offset) * 0.01 + spread);
     let size=Vec3::from_array(randomized(&r,"birthScale0",r.size,[rand(w),rand(w),rand(w)]));
@@ -353,8 +406,9 @@ fn spawn_particle(w: &mut World, id: usize, pos: Vec3, dir: Vec3, follow: Option
         r.start_frame as u32
     };
     let mat = material(w, id, 0, frame, birth_step);
-    let mesh = w.resource::<Bank>().assets[id].mesh.clone();
-    let follow = if r.binding > 0.5 || r.local {
+    let source_mesh = w.resource::<Bank>().assets[id].mesh.clone();
+    let mesh=if r.source_blend_mode==3 {solid_mesh(w,&source_mesh)}else{source_mesh};
+    let follow = if r.binding > if r.flight_frame {0.}else{0.5} || r.local {
         follow
     } else {
         None
@@ -363,6 +417,8 @@ fn spawn_particle(w: &mut World, id: usize, pos: Vec3, dir: Vec3, follow: Option
     let scene = gltf
         .and_then(|h| w.resource::<Assets<Gltf>>().get(&h))
         .and_then(|g| Some((g.scenes.first()?.clone(), g.animations.first()?.clone())));
+    // Never submit joint-weighted geometry without its skin and joint hierarchy.
+    if r.mesh_animated && scene.is_none() {return;}
     let entity = w
         .spawn((
             MeshMaterial3d(mat),
@@ -379,7 +435,7 @@ fn spawn_particle(w: &mut World, id: usize, pos: Vec3, dir: Vec3, follow: Option
                 dir,
                 follow,
                 offset:follow.and_then(|e|w.get::<Transform>(e)).map(|tr|pos+offset-tr.translation).unwrap_or(offset),
-                frame,birth_step,size,rotation,
+                frame,birth_step,size,rotation,anchor:follow.and_then(|e|w.get::<Transform>(e)).map(|t|t.translation).unwrap_or(pos),
             },
         ))
         .id();
@@ -398,7 +454,7 @@ fn spawn_particle(w: &mut World, id: usize, pos: Vec3, dir: Vec3, follow: Option
     }
 }
 pub fn clear(w: &mut World) {
-    if let Some(mut bank)=w.get_resource_mut::<Bank>(){bank.materials.clear();}
+    if let Some(mut bank)=w.get_resource_mut::<Bank>(){bank.materials.clear();bank.solids.clear();}
     let ids: Vec<Entity> = w
         .query_filtered::<Entity, Or<(With<Emitter>, With<Particle>, With<Trail>)>>()
         .iter(w)
@@ -489,6 +545,15 @@ pub fn update(w: &mut World) {
         .map(|(e, m)| (e, m.0))
         .collect();
     for (e, owner) in linked {
+        if let Some(p)=w.get::<Particle>(owner) {
+            if recipes[p.id].source_blend_mode==3 {
+                let (id,step,birth)=(p.id,((p.age/p.life).clamp(0.,1.)*31.)as u8,p.birth_step);
+                let mat=solid_material(w,id,step,birth);
+                if let Some(mesh)=w.get::<Mesh3d>(e).map(|m|m.0.clone()) {let mesh=solid_mesh(w,&mesh);w.entity_mut(e).insert(Mesh3d(mesh));}
+                w.entity_mut(e).remove::<MeshMaterial3d<VfxMaterial>>().insert((MeshMaterial3d(mat),NotShadowCaster,NotShadowReceiver));
+                continue;
+            }
+        }
         if let Some(mat) = w.get::<MeshMaterial3d<VfxMaterial>>(owner).cloned() {
             w.entity_mut(e).remove::<MeshMaterial3d<StandardMaterial>>().insert(mat);
         }
@@ -536,7 +601,8 @@ pub fn update(w: &mut World) {
                 vertices.push((p + side * width * sign).to_array());
                 normals.push((camera * Vec3::Z).to_array());
                 uv.push([i as f32 / (trail.points.len() - 1).max(1) as f32, v]);
-                colors.push([1., 1., 1., 1. - age]);
+                let color=Vec4::from_array(curve(&r.color_times,&r.color_values,r.color,age))*Vec4::from_array(r.birth_color);
+                colors.push(color.to_array());
             }
             if i > 0 {
                 let j = i as u32 * 2;
@@ -601,7 +667,7 @@ pub fn update(w: &mut World) {
                 * if r.primitive == "ribbon" {
                     30.
                 } else {
-                    r.rate.clamp(0., 55.)
+                    r.rate.clamp(0., 160.)
                 };
             let n = e.acc as usize;
             e.acc -= n as f32;
@@ -635,7 +701,13 @@ pub fn update(w: &mut World) {
         let t = (p.age / p.life).clamp(0., 1.);
         if let Some(parent) = p.follow {
             if let Some(tr) = w.get::<Transform>(parent) {
-                p.pos = tr.translation + p.offset;
+                if r.flight_frame {
+                    let values=r.binding_values.iter().map(|v|[*v]).collect::<Vec<_>>();
+                    let weight=curve(&r.binding_times,&values,[r.binding],t)[0].clamp(0.,1.);
+                    p.pos+=(tr.translation-p.anchor)*weight+p.vel*dt;
+                    p.anchor=tr.translation;
+                    p.vel+=crate::projectile_visuals::flight_frame(p.dir)*Vec3::from_array(r.acceleration)*dt*0.01;
+                }else{p.pos = tr.translation + p.offset;}
                 p.dir = if w.get::<crate::OriginalModel>(parent).is_some() {
                     -tr.rotation * Vec3::Z
                 } else {
@@ -647,7 +719,7 @@ pub fn update(w: &mut World) {
             }
         } else {
             p.pos += p.vel * dt;
-            p.vel += Vec3::from_array(r.acceleration) * dt * 0.01;
+            p.vel += if r.flight_frame {crate::projectile_visuals::flight_frame(p.dir)*Vec3::from_array(r.acceleration)*dt*0.01}else{Vec3::from_array(r.acceleration) * dt * 0.01};
         }
         let scale = Vec3::from_array(curve(&r.scale_times, &r.scale_values, r.scale, t));
         let size = p.size;
@@ -679,16 +751,16 @@ pub fn update(w: &mut World) {
             facing,
         ));
         let rotation = if r.mesh.is_some() {
-            if r.league_y_up {Quat::from_rotation_y(axis.x.atan2(axis.z))*original}else{Quat::from_rotation_arc(Vec3::Y, axis)*original}
+            if r.flight_frame {crate::projectile_visuals::mesh_rotation(if r.reverse_mesh{-axis}else{axis},p.rotation,Vec3::from_array(r.angular_velocity)*p.age)}else if r.league_y_up {Quat::from_rotation_y(axis.x.atan2(axis.z))*original}else{Quat::from_rotation_arc(Vec3::Y, axis)*original}
         } else if r.ground {
             Quat::from_rotation_y(axis.x.atan2(axis.z)) * if euler.length_squared()<0.001 {Quat::from_rotation_x(-std::f32::consts::FRAC_PI_2)}else{original}
         } else if r.primitive == "ribbon" {
             actual = Vec3::new((size.x * scale.x * 0.01).abs().clamp(0.06, 1.5), 0.9, 1.);
             aligned
         } else if r.primitive == "oriented" || r.primitive == "beam" {
-            Quat::from_rotation_y(axis.x.atan2(axis.z)) * original
+            if r.flight_frame {crate::projectile_visuals::flight_frame(axis)*original}else{Quat::from_rotation_y(axis.x.atan2(axis.z)) * original}
         } else {
-            camera * Quat::from_rotation_z(euler.z)
+            camera * Quat::from_rotation_z(if r.league_y_up {euler.x} else {euler.z})
         };
         if r.mesh.is_none() {
             actual.z = 1.;
@@ -701,6 +773,7 @@ pub fn update(w: &mut World) {
             p.frame
         };
         let mat = material(w, p.id, (t * 31.) as u8, frame,p.birth_step);
+        let solid=if r.source_blend_mode==3 {Some(solid_material(w,p.id,(t*31.) as u8,p.birth_step))}else{None};
         w.entity_mut(id).insert((
             Transform::from_translation(p.pos)
                 .with_rotation(rotation)
@@ -708,5 +781,6 @@ pub fn update(w: &mut World) {
             MeshMaterial3d(mat),
             p,
         ));
+        if let Some(mat)=solid {w.entity_mut(id).remove::<MeshMaterial3d<VfxMaterial>>().insert(MeshMaterial3d(mat));}
     }
 }
