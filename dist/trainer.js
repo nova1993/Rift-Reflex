@@ -1,3 +1,5 @@
+import {createBootScreen} from './boot-screen.mjs';
+const bootScreen=createBootScreen();
 import {championDifficulty,difficultyOrder,difficultyStars} from './champion-difficulty.mjs';
 import {resultRankMarkup,resultActionMarkup} from './result-rank.mjs';
 import {mountVfxReview} from './vfx-review.mjs';
@@ -310,7 +312,7 @@ function updateHUD() {
   const d = state.drill;
   if (!d) return;
   $("#kills").textContent = d.score;
-  $("#timer").textContent = d.phase===0&&d.tier===0?'GET READY':time(Math.max(0,d.remaining));
+  $("#timer").textContent = d.runMode==='infinite'?time(d.encounterTime):d.phase===0&&d.tier===0?'GET READY':time(Math.max(0,d.remaining));
   $("#hpText").textContent = `${d.hits} / ${d.hitLimit} HITS · FAIL ON ${d.hitLimit+1}`;
   $("#hpFill").style.width = `${Math.max(0,100-d.hits/d.hitLimit*100)}%`;
   $("#manaText").textContent = `${accuracy(d)}% DODGE RATE`;
@@ -318,7 +320,7 @@ function updateHUD() {
   $("#xpFill").style.width =
     Math.min(100, (state.time / state.duration) * 100) + "%";
   $("#bossCountdown").textContent =
-    (d.runMode==="practice" ? "ASSISTED PRACTICE" : d.tierName.toUpperCase()+" · LOCATION "+(d.challengeStage+1)+" / 3") + (d.guides?" · GUIDES ON":"");
+    (d.runMode==='infinite'?'INFINITE · WAVE '+d.wave+' · '+d.tierName.toUpperCase():d.runMode==="practice" ? "ASSISTED PRACTICE" : d.tierName.toUpperCase()+" · LOCATION "+(d.challengeStage+1)+" / 3") + (d.guides?" · GUIDES ON":"");
   $("#champStats").innerHTML =
     `<span>MOVE SPEED <b>${Math.round(state.stats.speed * 100)}</b></span><span>DODGED <b>${d.dodged}</b></span><span>STREAK <b>${d.streak}</b></span><span>BEST <b>${d.best}</b></span>`;
   $("#questTracker").innerHTML =
@@ -368,9 +370,9 @@ window.arcaneState = (raw) => {
     document.body.dataset.mode = state.mode;
     $("#startBtn").title=state.trainingReady?"":"Loading original training assets…";
     if (state.mode === "menu") $("#startBtn").disabled = !state.trainingReady;
-    if (state.modelReady && !ready) {
+    if (state.trainingReady && !ready) {
       ready = true;
-      $("#boot").hidden = true;
+      bootScreen.finish();
       renderMenu();
     }
     $("#menu").hidden = state.mode !== "menu";
@@ -451,7 +453,7 @@ function drawMap() {
   ctx.beginPath();
   ctx.arc(x, y, 3, 0, Math.PI * 2);
   ctx.fill();
-  if(state.drill?.objective&&state.drill.runMode!=="practice"){const p=state.drill.objective;ctx.strokeStyle="#f9c758";ctx.lineWidth=2;ctx.beginPath();ctx.arc((p[0]+75)/148*180,(1-(p[1]+75)/148)*180,5,0,Math.PI*2);ctx.stroke();}
+  if(state.drill?.objective&&!['practice','infinite'].includes(state.drill.runMode)){const p=state.drill.objective;ctx.strokeStyle="#f9c758";ctx.lineWidth=2;ctx.beginPath();ctx.arc((p[0]+75)/148*180,(1-(p[1]+75)/148)*180,5,0,Math.PI*2);ctx.stroke();}
 }
 function modal(type, title, body) {
   resetInput();
@@ -480,15 +482,15 @@ function showPause() {
   );
 }
 function showResult(result=state) {
-  const d=result.drill,won=result.mode==='win',practice=d.runMode==='practice',rate=d.hits+d.dodged?accuracy(d):0;
-  modal('result',won?'STAGE COMPLETE':'STAGE NOT PASSED',
-    '<p class="result-subtitle">'+NAMES[state.champ]+' <i>•</i> '+esc(d.tierName)+' <i>•</i> '+esc(PATTERNS[d.pattern].name)+(practice?' Practice':' Footwork')+'</p>'+
+  const d=result.drill,won=result.mode==='win',practice=d.runMode==='practice',infinite=d.runMode==='infinite',rate=d.hits+d.dodged?accuracy(d):0;
+  modal('result',infinite?'RUN COMPLETE':won?'STAGE COMPLETE':'STAGE NOT PASSED',
+    '<p class="result-subtitle">'+NAMES[state.champ]+' <i>•</i> '+esc(d.tierName)+' <i>•</i> '+esc(PATTERNS[d.pattern].name)+(infinite?' Infinite':practice?' Practice':' Footwork')+'</p>'+
     '<div class="result-reason '+(won?'passed':'')+'"><span aria-hidden="true">'+(won?'◇':'⚠')+'</span>'+esc(d.reason||(won?'Training complete':'Dodge goal not reached'))+'</div>'+
     '<div class="result-metrics">'+["<svg viewBox=\"0 0 32 32\" aria-hidden=\"true\"><path d=\"m17 3 8 3-5 12 7 5-3 5H8l-2-4 10-8Z M7 24h16 M11 8l-5 2 M9 14l-5 3\"/></svg>","<svg viewBox=\"0 0 32 32\" aria-hidden=\"true\"><path d=\"M18 2c3 8-5 10-2 15 2-1 4-4 4-7 7 5 9 11 5 16-5 7-17 4-18-3-1-6 3-9 5-12-1 7 1 9 3 8-5-7 0-10 3-17Z\"/></svg>","<svg viewBox=\"0 0 32 32\" aria-hidden=\"true\"><path d=\"m5 3 10 10-3 3L3 6Z M19 16l10 10-3 3-10-10 M29 3 19 13l-3-3L26 1Z M13 19 3 29l-2-3 10-10 M8 19l5 5 M18 13l6 5\"/></svg>"].map((icon,i)=>[icon,[rate+'%',d.best,d.hits][i],['Dodge rate','Best streak','Hits taken'][i]]).map(([icon,value,label])=>'<div><span class="metric-symbol" aria-hidden="true">'+icon+'</span><b>'+value+'</b><small>'+label+'</small></div>').join('')+'</div>'+
     '<div class="result-tip"><span aria-hidden="true"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M11 23h10 M12 27h8 M13 30h6 M11 20C1 8 9 2 16 2s15 6 5 18v3H11Z"/></svg></span>'+(won?'Keep your clicks controlled as the pressure rises.':'Try shorter sidesteps against straight skillshots.')+'</div>'+
     '<div class="dialog-actions">'+resultActionMarkup(d,won,result!==state||d.visualReview)+'<button data-action="menu">CHANGE DRILL</button></div>'+
     '<div class="result-earned">'+resultRankMarkup(d,won,features.profile.rank)+'</div>'+
-    '<div class="result-extra"><span>'+time(d.encounterTime)+' · '+d.score.toLocaleString()+' score'+(practice?' · Practice':' · '+d.completedLocations+'/3 locations cleared')+'</span></div>');
+    '<div class="result-extra"><span>'+time(d.encounterTime)+' · '+d.score.toLocaleString()+' score'+(infinite?' · Wave '+d.wave:practice?' · Practice':' · '+d.completedLocations+'/3 locations cleared')+'</span></div>');
 }
 function showSettings() {
   if (state?.mode === "play") send("pause");
@@ -701,9 +703,9 @@ features=mountTrainer({saved,names:NAMES,portrait:i=>champions[NAMES[i]]?"assets
 const touchBar=document.createElement('div');touchBar.id='touchControls';touchBar.innerHTML='<span>Tap / drag to move · spells aim toward your last touch</span><button type="button">STOP</button>';document.querySelector('#hud').append(touchBar);
 touchBar.querySelector('button').onclick=()=>{rightHeld=false;touchSteer=null;target=null;send('stop');};
 async function boot() {
-  window.addEventListener('asset-progress',e=>{if(!ready)$('#bootText').textContent=`Preparing originals · ${e.detail.loaded} files decoded · ${Math.round(e.detail.decodedBytes/1048576)} MB`;});
-  window.addEventListener('asset-error',e=>{$('#boot').hidden=false;$('#bootText').textContent='An original asset could not load: '+e.detail.file;$('#retryBoot').hidden=false;});
-  setTimeout(()=>{if(!ready){$('#bootText').textContent='Loading is taking longer than expected. Check your connection, then retry.';$('#retryBoot').hidden=false;}},90000);
+  window.addEventListener('asset-progress',e=>bootScreen.assets(e.detail));
+  window.addEventListener('asset-error',e=>bootScreen.fail('An original asset could not load. Please retry.',e.detail.file));
+  setTimeout(()=>{if(!ready)bootScreen.slow();},90000);
   try {
     if (!navigator.gpu)
       throw Error(
@@ -712,12 +714,8 @@ async function boot() {
     await installAssetPacks();
     champions = await fetch("assets/champions.json").then((r) => r.json());
     renderMenu();
-    $("#bootText").textContent = "Loading the training engine…";
-    const r = await fetch("pkg/arcane_survivors_bg.wasm.gz");
-    if (!r.ok) throw Error("Engine download failed. Please reload.");
-    const bytes = await r.arrayBuffer();
-    $("#bootProgress").style.width = "75%";
-    $("#bootText").textContent = "Preparing original Rift and champion assets…";
+    const bytes=await bootScreen.download('pkg/arcane_survivors_bg.wasm.gz');
+    bootScreen.phase('Preparing the Rift','Original champions, terrain and spell effects');
     const expanded = await new Response(
       new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip")),
     ).arrayBuffer();
@@ -726,8 +724,7 @@ async function boot() {
     send("select");
   } catch (e) {
     console.error(e);
-    $("#bootText").textContent = e.message;
-    $("#retryBoot").hidden = false;
+    bootScreen.fail(e.message);
   }
 }
 boot();

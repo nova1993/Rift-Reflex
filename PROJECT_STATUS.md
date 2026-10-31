@@ -1,5 +1,7 @@
 # Project status — 2026-10-31
 
+Latest lobby and effects update: Practice Lab removed; playable Infinite survival with escalating 30-second waves and no rank awards; Co-op Coming Soon; original League fonts, interactive home states and a logo-led loading screen. Ekko R now rewinds through sampled history with original R trail/reticle assets, and Ghost has a fading movement wake. Local gameplay, desktop/tablet layouts, 50 native regressions, focused JS suites and the 255.51 MiB asset gate passed. See docs/LOBBY_INFINITE_2026-10-31.md. Public deployment unchanged.
+
 Latest champion selection update: all eleven playable champions have 1–5 dodge-difficulty stars, a short kit-based reason, and easiest-to-hardest order in both home carousel and catalogue. These describe the current trainer kits, not official League difficulty or earned training rank. Local browser checks passed at 1280×720 and 768×1024, including champion switching, catalogue search/filter and retained Silver profile rank. JavaScript syntax, rating coverage/order and asset gate passed. See docs/CHAMPION_DIFFICULTY_2026-10-31.md. Public deployment unchanged.
 
 Latest Oracle correction: one activation at the left mid-river bush entrance and one at the right, in either order. Re-entry and pit arrivals do not activate it; no ARAM Oracle. Exact original navigation brush regions are used, with red enemy highlights maintained on entry. All 48 native tests, release build and asset gate passed. See docs/ORACLE_MID_BRUSHES_2026-10-31.md.

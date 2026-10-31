@@ -4,6 +4,8 @@ mod dodge_rules;
 mod challenge_rules;
 mod training;
 mod training_rules;
+mod infinite_rules;
+mod rewind_rules;
 mod environment;
 mod league_vfx;
 mod vfx_material;
@@ -809,7 +811,7 @@ fn tick(w: &mut World) {
                 }
             }
         }
-        let locked = g.mobility.control.immobile() || g.mobility.motion.is_some() || g.attack_windup.is_some() || (g.cast_timer > 0.18 && !g.cast_basic && !g.mobility.vi_charging);
+        let locked = g.mobility.rewind.is_some() || g.mobility.control.immobile() || g.mobility.motion.is_some() || g.attack_windup.is_some() || (g.cast_timer > 0.18 && !g.cast_basic && !g.mobility.vi_charging);
         if locked {
             mv = Vec3::ZERO;
         }
@@ -847,6 +849,9 @@ fn tick(w: &mut World) {
             g.history.remove(0);
         }
         if g.drill.is_some() {
+            let mobility_review=g.drill.as_ref().filter(|d|d.review).map_or(0,|d|d.mobility_review);
+            if mobility_review==5&&g.player==2&&g.time>=4.5&&g.cd[3]<=0.{g.aim=Some(g.pos+Vec3::X*10.);training::cast(w,&a,&mut g,3);}
+            if mobility_review==6&&g.cd[4]<=0.{training::cast(w,&a,&mut g,4);}
             if inp.cmd=="release_charge" {training::release_charge(w,&mut g,false);}
             if inp.cmd=="cancel_charge" {training::release_charge(w,&mut g,true);}
             if inp.cmd == "cast" {

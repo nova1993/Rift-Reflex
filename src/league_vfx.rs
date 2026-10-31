@@ -135,6 +135,7 @@ struct Trail {
     follow: Entity,
     points: Vec<(Vec3, f32)>,
     clock: f32,
+    duration:f32,
     mesh: Handle<Mesh>,
     offset: Vec3,
 }
@@ -361,6 +362,7 @@ pub fn emit(
                         follow,
                         points: vec![(pos, 0.)],
                         clock: 0.,
+                        duration:duration.max(0.05),
                         mesh,
                         offset:w.get::<Transform>(follow).map(|t|pos-t.translation).unwrap_or(Vec3::ZERO)
                             + if w.resource::<Bank>().assets[id].recipe.flight_frame {
@@ -471,6 +473,9 @@ pub fn clear(w: &mut World) {
     }
 }
 pub fn stop_bound(w: &mut World, parent: Entity) {
+    let emitters:Vec<_>=w.query::<(Entity,&Emitter)>().iter(w).filter(|(_,e)|e.follow==Some(parent)).map(|(id,_)|id).collect();
+    for id in emitters{w.entity_mut(id).despawn();}
+    for mut trail in w.query::<&mut Trail>().iter_mut(w){if trail.follow==parent{trail.duration=trail.clock;}}
     let ids: Vec<Entity> = w
         .query::<(Entity, &Particle)>()
         .iter(w)
@@ -486,6 +491,7 @@ pub fn stop_phase(w:&mut World,champ:usize,slot:usize,phase:&str,parent:Entity){
     let emitters=w.query::<(Entity,&Emitter)>().iter(w).filter(|(_,e)|e.follow==Some(parent)&&ids.contains(&e.id)).map(|(e,_)|e).collect::<Vec<_>>();
     let particles=w.query::<(Entity,&Particle)>().iter(w).filter(|(_,p)|p.follow==Some(parent)&&ids.contains(&p.id)).map(|(e,_)|e).collect::<Vec<_>>();
     for e in emitters.into_iter().chain(particles){w.entity_mut(e).despawn();}
+    for mut trail in w.query::<&mut Trail>().iter_mut(w){if trail.follow==parent&&ids.contains(&trail.id){trail.duration=trail.clock;}}
 }
 pub fn update(w: &mut World) {
     let g = w.resource::<crate::Game>();
@@ -576,7 +582,7 @@ pub fn update(w: &mut World) {
         };
         trail.clock += dt;
         let r = &recipes[trail.id];
-        if let Some(parent) = w.get::<Transform>(trail.follow) {
+        if let Some(parent) = w.get::<Transform>(trail.follow).filter(|_|trail.clock<=trail.duration) {
             let p = parent.translation+trail.offset;
             if trail
                 .points
@@ -590,7 +596,7 @@ pub fn update(w: &mut World) {
         trail
             .points
             .retain(|(_, t)| trail.clock - t < r.lifetime.clamp(0.08, 1.5));
-        if trail.points.len() < 2 && w.get::<Transform>(trail.follow).is_none() {
+        if trail.points.len() < 2 && (trail.clock>trail.duration || w.get::<Transform>(trail.follow).is_none()) {
             w.entity_mut(e).despawn();
             continue;
         }
@@ -607,13 +613,13 @@ pub fn update(w: &mut World) {
             let side = direction.cross(camera * Vec3::Z).normalize_or_zero();
             let age = ((trail.clock - time) / r.lifetime.max(0.08)).min(1.);
             let s = curve(&r.scale_times, &r.scale_values, r.scale, age);
-            let width = (r.size[0] * s[0] * 0.005).abs().min(3.);
+            let width = (r.size[0] * s[0] * 0.005).abs().min(3.)*(1.-age).sqrt();
             for (sign, v) in [(-1., 0.), (1., 1.)] {
                 vertices.push((p + side * width * sign).to_array());
                 normals.push((camera * Vec3::Z).to_array());
                 uv.push([i as f32 / (trail.points.len() - 1).max(1) as f32, v]);
                 let color=Vec4::from_array(curve(&r.color_times,&r.color_values,r.color,age))*Vec4::from_array(r.birth_color);
-                colors.push(color.to_array());
+                colors.push((color*Vec4::new(1.,1.,1.,1.-age)).to_array());
             }
             if i > 0 {
                 let j = i as u32 * 2;
@@ -665,9 +671,12 @@ pub fn update(w: &mut World) {
             continue;
         }
         let burst = r.single;
+        // Enrich small authored particles only. Do not duplicate mesh cores,
+        // enlarge hit silhouettes, or raise the global 1,400-particle budget.
+        let detail=if r.mesh.is_none()&&r.primitive!="ribbon"&&r.rate>=5. {1.25}else{1.};
         let count = if burst {
             if e.first {
-                r.burst_count.clamp(1, 48)
+                ((r.burst_count as f32*detail).ceil() as usize).clamp(1, 48)
             } else {
                 0
             }
@@ -678,7 +687,7 @@ pub fn update(w: &mut World) {
                 * if r.primitive == "ribbon" {
                     30.
                 } else {
-                    r.rate.clamp(0., 160.)
+                    (r.rate*detail).clamp(0., 160.)
                 };
             let n = e.acc as usize;
             e.acc -= n as f32;

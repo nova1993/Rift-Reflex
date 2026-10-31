@@ -19,6 +19,16 @@ struct ActorAnimation {
 struct ActiveAnimation(usize, u32);
 #[derive(Component)]
 struct OriginalModel;
+#[derive(Component)]
+struct TemporalEcho {moving:bool,material:Handle<StandardMaterial>}
+#[derive(Component)]
+struct EchoMaterialChecked;
+fn spawn_temporal_echo(w:&mut World,pos:Vec3)->Option<Entity>{
+    let model=w.get_resource::<ModelBank>()?.loaded[2].clone()?;
+    let material=w.resource_mut::<Assets<StandardMaterial>>().add(StandardMaterial{base_color:Color::srgba(0.18,0.66,1.,0.32),emissive:LinearRgba::new(0.08,0.35,0.6,1.),unlit:true,alpha_mode:AlphaMode::Blend,cull_mode:None,..default()});
+    let root=w.spawn((Transform::from_translation(pos),Visibility::Hidden,TemporalEcho{moving:false,material})).id();
+    attach_model(w,root,model,0.011);Some(root)
+}
 fn attach_model(w: &mut World, owner: Entity, model: LoadedModel, scale: f32) {
     let children = w
         .get::<Children>(owner)
@@ -37,6 +47,8 @@ fn attach_model(w: &mut World, owner: Entity, model: LoadedModel, scale: f32) {
     w.entity_mut(owner).add_child(child).insert(OriginalModel);
 }
 fn update_models(w: &mut World) {
+    let meshes:Vec<_>=w.query_filtered::<Entity,(With<MeshMaterial3d<StandardMaterial>>,Without<EchoMaterialChecked>)>().iter(w).collect();
+    for e in meshes{let mut cursor=e;for _ in 0..30{if let Some(echo)=w.get::<TemporalEcho>(cursor){let mat=echo.material.clone();w.entity_mut(e).insert((MeshMaterial3d(mat),bevy::light::NotShadowCaster,bevy::light::NotShadowReceiver));break;}if let Some(parent)=w.get::<ChildOf>(cursor){cursor=parent.parent();}else{break;}}w.entity_mut(e).insert(EchoMaterialChecked);}
         let names = [
             "Jinx",
             "Vi",
@@ -153,7 +165,7 @@ fn update_models(w: &mut World) {
                 w.entity_mut(a.owner).insert(Visibility::Inherited);
             }
             let trainer = w.get::<dodge::Caster>(a.owner).map(|c|(c.clip,c.idle,c.casting));
-            let mut desired = if let Some((clip,idle,casting))=trainer {if casting {clip}else{idle}} else if hero {
+            let mut desired = if let Some(echo)=w.get::<TemporalEcho>(a.owner){if echo.moving{2}else{1}}else if let Some((clip,idle,casting))=trainer {if casting {clip}else{idle}} else if hero {
                 if g.cast_timer > 0. {
                     g.cast_clip
                 } else {

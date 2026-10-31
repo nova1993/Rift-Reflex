@@ -13,7 +13,7 @@ export function cleanProfile(v={},mode=BUILD_MODE){
  const completed=Array.from({length:11},(_,i)=>integer(v.completed?.[i],0,7));
  let rank=0;while(rank<10&&completed[rank]===7)rank++;
  if(mode==='testing'){completed.fill(0);rank=0;}
- const records=Array.isArray(v.records)?v.records.filter(r=>r&&r.patch===PATCH&&typeof r.champion==='string'&&Number.isFinite(r.hits)&&Number.isFinite(r.dodged)&&r.profile===mode).slice(0,80).map(r=>({id:String(r.id||'').slice(0,60),patch:PATCH,profile:mode,champion:r.champion.slice(0,40),tier:integer(r.tier,0,10),stage:integer(r.stage,0,2),hits:integer(r.hits,0,1000),dodged:integer(r.dodged,0,10000),best:integer(r.best,0,10000),seconds:Math.max(0,Math.min(360,Number(r.seconds)||0)),passed:r.passed===true,fatalHit:r.fatalHit===true,completedLocations:integer(r.completedLocations,0,3),practice:r.practice===true,date:String(r.date||'').slice(0,30),preset:String(r.preset||'').slice(0,80)})):[];
+ const records=Array.isArray(v.records)?v.records.filter(r=>r&&r.patch===PATCH&&typeof r.champion==='string'&&Number.isFinite(r.hits)&&Number.isFinite(r.dodged)&&r.profile===mode).slice(0,80).map(r=>({id:String(r.id||'').slice(0,60),patch:PATCH,profile:mode,champion:r.champion.slice(0,40),tier:integer(r.tier,0,10),stage:integer(r.stage,0,2),hits:integer(r.hits,0,1000),dodged:integer(r.dodged,0,10000),best:integer(r.best,0,10000),infinite:r.infinite===true,seconds:Math.max(0,Math.min(r.infinite===true?86400:360,Number(r.seconds)||0)),passed:r.passed===true,fatalHit:r.fatalHit===true,completedLocations:integer(r.completedLocations,0,3),practice:r.practice===true,date:String(r.date||'').slice(0,30),preset:String(r.preset||'').slice(0,80)})):[];
  const playtime=cleanPlaytime(v.playtime,records);
  const settings=v.settings&&typeof v.settings==='object'?v.settings:{};
  const bounded=(k,lo,hi,d)=>Number.isFinite(settings[k])?Math.max(lo,Math.min(hi,settings[k])):d;
@@ -29,7 +29,7 @@ export function applyResult(profile,result){
   p.achievements.jukes+=result.arena===0?integer(result.milestones.jukeWindows,0,2000):0;
  }
  p.records.unshift(r);p.records=p.records.slice(0,80);
- if(p.profile!=='testing'&&!r.practice&&r.passed&&!r.fatalHit&&r.tier<=p.rank&&r.seconds>=TIMES[r.tier]&&r.hits<=LIMITS[r.tier]&&r.dodged+r.hits>=8+Math.floor(r.tier/2)&&r.dodged*100>=RATES[r.tier]*(r.dodged+r.hits)&&result.objective===true&&(result.preset==='level6-normal'||result.preset==='level6-route-v1'&&r.completedLocations===3))p.completed[r.tier]|=result.preset==='level6-route-v1'?7:1<<r.stage;
+ if(p.profile!=='testing'&&!r.practice&&!r.infinite&&r.passed&&!r.fatalHit&&r.tier<=p.rank&&r.seconds>=TIMES[r.tier]&&r.hits<=LIMITS[r.tier]&&r.dodged+r.hits>=8+Math.floor(r.tier/2)&&r.dodged*100>=RATES[r.tier]*(r.dodged+r.hits)&&result.objective===true&&(result.preset==='level6-normal'||result.preset==='level6-route-v1'&&r.completedLocations===3))p.completed[r.tier]|=result.preset==='level6-route-v1'?7:1<<r.stage;
  return cleanProfile(p,p.profile);
 }
 export function readProfile(storage,mode){try{

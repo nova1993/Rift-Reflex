@@ -5,6 +5,7 @@ pub struct ChampionTarget { pub entity:Entity,pub pos:Vec3,pub lock:f32,pub airb
 pub struct Wall { entity:Entity,pub pos:Vec3,pub dir:Vec3,pub width:f32,life:f32 }
 pub struct Tornado {entity:Entity,pos:Vec3,dir:Vec3,life:f32,hits:Vec<usize>}
 pub struct Net {entity:Entity,pos:Vec3,dir:Vec3,life:f32}
+pub struct Rewind {history:Vec<(f32,Vec3,f32)>,start:f32,age:f32}
 struct ControlEffect {entity:Entity,remaining:f32}
 #[derive(Default)]
 pub struct Mobility {
@@ -15,6 +16,7 @@ pub struct Mobility {
     pub q_stacks:u32,pub q_window:f32,pub targets:Vec<ChampionTarget>,pub walls:Vec<Wall>,
     tornadoes:Vec<Tornado>,pub blocked:u32,pub uses:u32,pub start_level:u32,pub progression:bool,
     pub target_hits:u32,pub echo:Option<Entity>,
+    pub rewind:Option<Rewind>,
     pub vi_charging:bool,pub vi_charge:f32,nets:Vec<Net>,cait_pending:Option<(f32,Vec3)>,
 }
 pub fn visual(g:&Game)->usize {match g.player {6=>11,7=>12,8=>if g.mobility.cougar{13}else{15},9=>14,10=>16,_=>g.champ}}
@@ -27,7 +29,7 @@ pub fn start(w:&mut World,g:&mut Game,inp:&Input){
     g.level=inp.champion_level.clamp(1,18);g.rank=training_rules::ranks(g.player,g.level);
     g.mobility.start_level=g.level;g.mobility.progression=inp.progression;g.mobility.cougar=g.player==8;
     g.stats.speed=base_speed(g.player);
-    if g.player==2 {let e=ring(w,g.pos,0.5,Color::srgba(0.2,1.,0.9,0.45));g.mobility.echo=Some(e);}
+    if g.player==2 {g.mobility.echo=spawn_temporal_echo(w,g.pos);}
 }
 pub fn clear(w:&mut World,g:&mut Game){for e in g.mobility.control_effects.drain(..){league_vfx::stop_bound(w,e.entity);despawn(w,e.entity);}g.mobility.control=default();for t in g.mobility.nets.drain(..){despawn(w,t.entity);}g.mobility.targets.clear();for t in g.mobility.walls.drain(..){despawn(w,t.entity);}for t in g.mobility.tornadoes.drain(..){despawn(w,t.entity);}if let Some(e)=g.mobility.echo.take(){despawn(w,e);}}
 pub fn apply_control(w:&mut World,g:&mut Game,spell:usize,distance:f32){
@@ -43,7 +45,6 @@ pub fn tick_control(w:&mut World,g:&mut Game,dt:f32){
     for effect in &mut g.mobility.control_effects {effect.remaining-=dt;if let Some(mut t)=w.get_mut::<Transform>(effect.entity){t.translation=g.pos;}}
     let mut i=0;while i<g.mobility.control_effects.len(){if g.mobility.control_effects[i].remaining<=0.{let e=g.mobility.control_effects.swap_remove(i);league_vfx::stop_bound(w,e.entity);despawn(w,e.entity);}else{i+=1;}}
 }
-fn ring(w:&mut World,p:Vec3,r:f32,c:Color)->Entity {let mesh=w.resource_mut::<Assets<Mesh>>().add(Annulus::new((r-0.06).max(0.01),r));let mat=w.resource_mut::<Assets<StandardMaterial>>().add(StandardMaterial{base_color:c,unlit:true,alpha_mode:AlphaMode::Blend,cull_mode:None,..default()});w.spawn((Mesh3d(mesh),MeshMaterial3d(mat),Transform::from_translation(p+Vec3::Y*0.1).with_rotation(Quat::from_rotation_x(-PI/2.)),Visibility::default())).id()}
 fn direction(g:&Game)->Vec3 {(g.aim.unwrap_or(g.pos+g.dir)-g.pos).with_y(0.).normalize_or_zero()}
 fn target(g:&Game,range:f32,locked:bool)->Option<usize>{let aim=g.aim?;g.mobility.targets.iter().enumerate().filter(|(_,d)|d.visible&&(!locked||d.lock<=0.)&&(d.pos-g.pos).with_y(0.).length()<=range&&(d.pos-aim).with_y(0.).length()<1.7).min_by(|(_,a),(_,b)|(a.pos-aim).length_squared().total_cmp(&(b.pos-aim).length_squared())).map(|(i,_)|i)}
 fn animate(g:&mut Game,clip:usize,duration:f32,dir:Vec3){g.cast_clip=clip;g.cast_timer=duration;g.cast_basic=false;g.cast_dir=dir;g.dir=dir;g.anim_serial+=1;}
@@ -72,8 +73,9 @@ pub fn cast(w:&mut World,a:&Art,g:&mut Game,k:usize){
     if g.mobility.control.blocks(g.player,k){note(g,if g.mobility.control.stun>0.{"Stunned — wait for the timer"}else if g.mobility.control.fear>0.{"Feared — wait for the timer"}else{"Rooted — movement abilities are locked"});return;}
     if g.player==1&&k==0&&g.mobility.vi_charging{release_charge(w,g,false);return;}
     if g.mobility.vi_charging&&k==5&&g.cd[5]<=0.{release_charge(w,g,true);}
+    if g.mobility.rewind.is_some(){return;}
     if k==5 {if g.cd[5]<=0.{stop_motion(g);g.mobility.lift=0.;}dodge::flash(w,a,g);return;}
-    if k==4 {if g.cd[4]<=0.{g.cd[4]=240.;g.mobility.ghost=10.;if let Some(h)=g.hero.as_ref().map(|h|h.root){league_vfx::emit(w,11,1,"field",g.pos,g.dir,Some(h),10.);}g.events.push("cast4".into());note(g,"Ghost · 10 seconds");}return;}
+    if k==4 {if g.cd[4]<=0.{g.cd[4]=240.;g.mobility.ghost=10.;if let Some(h)=g.hero.as_ref().map(|h|h.root){league_vfx::emit(w,11,1,"field",g.pos,g.dir,Some(h),10.);league_vfx::emit(w,11,1,"trail",g.pos+Vec3::Y*0.65,g.dir,Some(h),10.);}g.events.push("cast4".into());note(g,"Ghost · 10 seconds");}return;}
     if k>3||g.rank[k]==0 {note(g,"Ability is not learned at this champion level");return;}
     let recast=(g.player==6&&k==0||g.player==7&&k==3)&&g.mobility.remaining>0&&g.mobility.window>0.;
     let sylas=g.player==9&&k==2&&g.mobility.sylas_recast&&g.mobility.window>0.;
@@ -93,7 +95,7 @@ pub fn cast(w:&mut World,a:&Art,g:&mut Game,k:usize){
         (9,1)=>{let Some(i)=target(g,4.,false)else{note(g,"Kingslayer needs an enemy champion within range");return;};g.cd[1]=cd(g,1,&[12.,10.5,9.,7.5,6.]);dash(g,g.mobility.targets[i].pos,0.25,0.,2);},
         (9,2)=>{if sylas{let hit=g.mobility.targets.iter().enumerate().filter(|(_,t)|{let d=(t.pos-g.pos).with_y(0.);t.visible&&d.dot(dir)>0.&&d.dot(dir)<8.5&&(d-dir*d.dot(dir)).length()<0.65}).min_by(|(_,a),(_,b)|(a.pos-g.pos).length_squared().total_cmp(&(b.pos-g.pos).length_squared())).map(|(i,_)|i);g.mobility.sylas_recast=false;if let Some(i)=hit{dash(g,g.mobility.targets[i].pos,0.4,0.,5);}else{animate(g,4,0.3,dir);note(g,"Abduct missed — aim the chain at an enemy champion");}}else{g.cd[2]=cd(g,2,&[13.,12.,11.,10.,9.]);g.mobility.sylas_recast=true;g.mobility.window=3.5;g.mobility.recast=0.4;dash(g,g.pos+dir*4.,0.3,0.,7);}},
         (2,2)=>{if ekko{let Some(i)=target(g,4.25,false)else{note(g,"Phase Dive blink needs an enemy champion");return;};let old=g.pos;g.pos=dodge::constrain(g,g.mobility.targets[i].pos);if let Some(d)=&mut g.drill{d.previous=g.pos;}g.mobility.remaining=0;league_vfx::emit(w,2,2,"missile",old,dir,None,0.2);animate(g,5,0.25,dir);}else{g.cd[2]=cd(g,2,&[9.,8.5,8.,7.5,7.]);g.mobility.remaining=1;g.mobility.window=3.;g.mobility.recast=0.35;dash(g,g.pos+dir*3.5,0.3,0.,5);}},
-        (2,3)=>{if g.time<4.{note(g,"Chronobreak needs four seconds of position history");return;}league_vfx::emit(w,2,3,"cast",g.pos,dir,None,0.4);let p=g.history.iter().rev().find(|h|h.0<=g.time-4.).map(|h|h.1).unwrap_or(g.pos);g.cd[3]=cd(g,3,&[110.,80.,50.]);g.pos=p;g.invul=0.5;g.target=None;g.path.clear();if let Some(d)=&mut g.drill{d.previous=p;}animate(g,6,0.5,dir);league_vfx::emit(w,2,3,"field",p,dir,None,0.8);league_vfx::emit(w,2,3,"impact",p,dir,None,0.5);},
+        (2,3)=>{if g.time<4.{note(g,"Chronobreak needs four seconds of position history");return;}g.cd[3]=cd(g,3,&[110.,80.,50.]);g.invul=0.65;g.target=None;g.path.clear();stop_motion(g);g.mobility.rewind=Some(Rewind{history:g.history.clone(),start:g.time,age:0.});animate(g,6,0.65,dir);if let Some(h)=g.hero.as_ref().map(|h|h.root){league_vfx::emit(w,2,3,"rewind",g.pos+Vec3::Y*0.8,dir,Some(h),0.5);}},
         (10,2)=>{let Some(i)=target(g,4.75,true)else{note(g,"E needs a fresh enemy champion in range");return;};let d=(g.mobility.targets[i].pos-g.pos).with_y(0.).normalize_or_zero();g.cd[2]=cd(g,2,&[0.5,0.4,0.3,0.2,0.1]);g.mobility.targets[i].lock=cd(g,2,&[10.,9.,8.,7.,6.]);dash(g,g.pos+d*4.75,4.75/7.5,0.,10);},
         (10,1)=>{g.cd[1]=cd(g,1,&[25.,23.,21.,19.,17.]);let width=cd(g,1,&[3.2,3.9,4.6,5.3,6.]);let p=g.pos+dir*1.4;let e=art::root(w,p);w.entity_mut(e).insert(Transform::from_translation(p).with_rotation(Quat::from_rotation_arc(Vec3::Y,dir)));let phase=match g.rank[1]{2=>"rank2",3=>"rank3",4=>"rank4",5=>"rank5",_=>"field"};league_vfx::emit(w,6,1,phase,p,dir,Some(e),4.);g.mobility.walls.push(Wall{entity:e,pos:p,dir,width,life:4.});animate(g,8,0.25,dir);},
         (10,0)=>{g.cd[0]=4.;let empowered=g.mobility.q_stacks==2;let spinning=g.mobility.motion.is_some();let mut hit=false;for t in &mut g.mobility.targets {let d=(t.pos-g.pos).with_y(0.);if if spinning{d.length()<2.4}else{d.dot(dir)>0.&&d.dot(dir)<4.5&&(d-dir*d.dot(dir)).length()<0.6}{hit=true;g.mobility.target_hits+=1;if empowered{t.airborne=1.;}}}if empowered{g.mobility.q_stacks=0;g.mobility.q_window=0.;if !spinning{let e=art::root(w,g.pos);w.entity_mut(e).insert(Transform::from_translation(g.pos).with_rotation(Quat::from_rotation_arc(Vec3::Y,dir)));league_vfx::emit(w,6,0,"missile",g.pos,dir,Some(e),11./12.);g.mobility.tornadoes.push(Tornado{entity:e,pos:g.pos,dir,life:11./12.,hits:vec![]});}}else if hit{g.mobility.q_stacks+=1;g.mobility.q_window=6.;}animate(g,if spinning{6}else if empowered{7}else{3+(g.mobility.q_stacks%2)as usize},0.25,dir);g.mobility.uses+=1;},
@@ -121,6 +123,14 @@ pub fn cast(w:&mut World,a:&Art,g:&mut Game,k:usize){
     g.events.push("mobility".into());
 }
 pub fn tick(w:&mut World,g:&mut Game,dt:f32){
+    if let Some(mut rewind)=g.mobility.rewind.take(){
+        rewind.age=(rewind.age+dt).min(0.5);
+        let before=g.pos;
+        g.pos=rewind_rules::sample(&rewind.history,rewind.start-4.*rewind.age/0.5).unwrap_or(g.pos);
+        g.velocity=(g.pos-before).with_y(0.)/dt.max(0.0001);g.invul=g.invul.max(0.1);g.target=None;g.path.clear();
+        if let Some(d)=&mut g.drill{d.previous=g.pos;}
+        if rewind.age<0.5 {g.mobility.rewind=Some(rewind);}else{league_vfx::emit(w,2,3,"field",g.pos,g.dir,None,0.7);league_vfx::emit(w,2,3,"impact",g.pos,g.dir,None,0.5);g.velocity=Vec3::ZERO;}
+    }
     if g.mobility.control.immobile(){stop_motion(g);g.mobility.cait_pending=None;}
     if let Some((left,dir))=g.mobility.cait_pending.take(){if left>dt{g.mobility.cait_pending=Some((left-dt,dir));}else{let pos=g.pos+Vec3::Y;let e=art::root(w,pos);w.entity_mut(e).insert(Transform::from_translation(pos).with_rotation(Quat::from_rotation_arc(Vec3::Y,dir)));league_vfx::emit(w,3,2,"missile",pos,dir,Some(e),0.5);g.mobility.nets.push(Net{entity:e,pos,dir,life:8./16.});let serial=g.anim_serial;dash(g,g.pos-dir*3.9,0.26,0.,5);g.anim_serial=serial;g.cast_dir=dir;}}
     if g.mobility.vi_charging{g.mobility.vi_charge+=dt;g.cast_timer=0.17;g.cast_dir=direction(g);let clip=if g.mobility.vi_charge<0.25{7}else if g.moving{9}else{8};if g.cast_clip!=clip{g.cast_clip=clip;g.anim_serial+=1;}if g.mobility.vi_charge>=6.{release_charge(w,g,true);}}
@@ -134,7 +144,13 @@ pub fn tick(w:&mut World,g:&mut Game,dt:f32){
     for d in &mut g.mobility.targets{d.lock=(d.lock-dt).max(0.);d.airborne=(d.airborne-dt).max(0.);}
     for t in &mut g.mobility.walls {t.life-=dt;}let mut i=0;while i<g.mobility.walls.len(){if g.mobility.walls[i].life<=0.{let t=g.mobility.walls.swap_remove(i);despawn(w,t.entity);}else{i+=1;}}
     for t in &mut g.mobility.tornadoes{t.life-=dt;let old=t.pos;t.pos+=t.dir*12.*dt;if let Some(mut tr)=w.get_mut::<Transform>(t.entity){tr.translation=t.pos;}for (i,d) in g.mobility.targets.iter_mut().enumerate(){if !t.hits.contains(&i)&&dodge_rules::swept_hit([d.pos.x,d.pos.z],[d.pos.x,d.pos.z],[old.x,old.z],[t.pos.x,t.pos.z],0.8){d.airborne=1.;league_vfx::emit(w,6,0,"tornadoImpact",d.pos, t.dir,None,0.4);t.hits.push(i);g.mobility.target_hits+=1;}}}let mut i=0;while i<g.mobility.tornadoes.len(){if g.mobility.tornadoes[i].life<=0.{let t=g.mobility.tornadoes.swap_remove(i);despawn(w,t.entity);}else{i+=1;}}
-    if let Some(e)=g.mobility.echo{if let Some(mut tr)=w.get_mut::<Transform>(e){tr.translation=g.history.iter().rev().find(|p|p.0<=g.time-4.).map(|p|p.1).unwrap_or(g.pos)+Vec3::Y*0.1;}}
+    if let Some(e)=g.mobility.echo{
+        let p=rewind_rules::sample(&g.history,g.time-4.).unwrap_or(g.pos);
+        let visible=g.time>=4.&&g.cd[3]<=0.&&g.mobility.rewind.is_none()&&(p-g.pos).with_y(0.).length()>0.65;let mut moving=false;
+        if let Some(mut tr)=w.get_mut::<Transform>(e){let d=(p-tr.translation).with_y(0.);moving=d.length_squared()>0.0001;if moving{tr.rotation=Quat::from_rotation_y((-d.x).atan2(-d.z));}tr.translation=p;}
+        if let Some(mut echo)=w.get_mut::<TemporalEcho>(e){echo.moving=moving;}
+        w.entity_mut(e).insert(if visible{Visibility::Inherited}else{Visibility::Hidden});
+    }
 }
 pub fn blocked(g:&mut Game,from:Vec3,to:Vec3,radius:f32)->bool {if g.mobility.walls.iter().any(|b|training_rules::wall_hit([from.x,from.z],[to.x,to.z],[b.pos.x,b.pos.z],[b.dir.x,b.dir.z],b.width/2.,radius+0.5)){g.mobility.blocked+=1;true}else{false}}
 pub fn state(g:&Game)->serde_json::Value{json!({"control":{"blockedSlots":(0..6).map(|k|g.mobility.control.blocks(g.player,k)).collect::<Vec<_>>(),"label":g.mobility.control.label(),"remaining":g.mobility.control.remaining(),"stunned":g.mobility.control.stun>0.,"feared":g.mobility.control.fear>0.},"viCharging":g.mobility.vi_charging,"viCharge":g.mobility.vi_charge,"viChargeFraction":training_rules::vi_charge_fraction(g.mobility.vi_charge),"player":g.player,"stage":training_rules::stage(g.time),"remaining":g.mobility.remaining,"window":g.mobility.window,"recast":g.mobility.recast,"sylasRecast":g.mobility.sylas_recast,"cougar":g.mobility.cougar,"ghost":g.mobility.ghost,"qStacks":g.mobility.q_stacks,"qWindow":g.mobility.q_window,"blocked":g.mobility.blocked,"uses":g.mobility.uses,"targetHits":g.mobility.target_hits,"targetLocks":g.mobility.targets.iter().map(|d|d.lock).collect::<Vec<_>>()})}

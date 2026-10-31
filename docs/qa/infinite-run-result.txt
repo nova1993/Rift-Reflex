@@ -1,0 +1,41 @@
+- generic "3D game world"
+- main:
+  - link "Rift Reflex home":
+    - /url: "#"
+    - generic: RIFT REFLEX
+  - button "Summoner, Silver training rank. Open profile":
+    - generic: Summoner
+    - generic: Silver
+    - generic: ⌄
+  - complementary "Main navigation":
+    - button "Play":
+      - generic: Play
+    - button "Champions":
+      - generic: Champions
+    - button "Achievements":
+      - generic: Achievements
+    - button "Records":
+      - generic: Records
+    - button "Settings":
+      - generic: Settings
+- dialog "RUN COMPLETE":
+  - button "Close dialog": ×
+  - heading "RUN COMPLETE" [level=2]
+  - paragraph: Ekko • Iron • Mixed Infinite
+  - generic: ⚠
+  - text: Hit limit exceeded — 9 / 8
+  - generic: 40%
+  - generic: Dodge rate
+  - generic: "3"
+  - generic: Best streak
+  - generic: "9"
+  - generic: Hits taken
+  - text: Try shorter sidesteps against straight skillshots.
+  - button "TRY AGAIN"
+  - button "CHANGE DRILL"
+  - text: EARNED RANK
+  - img "Silver rank"
+  - strong: Silver
+  - generic: 00:44 · 700 score · Wave 2
+  - button "Review movement ↗"
+  - text: ◆

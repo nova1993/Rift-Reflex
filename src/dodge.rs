@@ -87,6 +87,7 @@ struct Actor {entity:Entity,pos:Vec3,path:std::collections::VecDeque<Vec3>,spell
 struct BriarPursuit {caster:Entity,marker:Entity,age:f32,launched:bool,flight:f32,duration:f32}
 pub struct Drill {
     pub review:bool,
+    pub mobility_review:u8,
     route:Vec<Vec3>,
     pub enraged:bool,
     review_spell: Option<usize>,
@@ -144,11 +145,12 @@ fn ring(w: &mut World, pos: Vec3, radius: f32, color: Color) -> Entity {
 pub fn start(w: &mut World, g: &mut Game, inp: &Input) {
     g.expedition = false;
     g.message.clear();
-    let ranked=inp.run_mode!="practice"&&!inp.run_mode.is_empty();
+    let infinite=inp.run_mode=="infinite";
+    let ranked=!infinite&&inp.run_mode!="practice"&&!inp.run_mode.is_empty();
     let tier=challenge_rules::tier(inp.tier);
     if ranked&&!challenge_rules::allowed(if inp.run_mode=="testing"{"testing"}else{"release"},tier,inp.earned_rank){g.mode=0;g.message="Complete the previous tier first".into();return;}
     g.seed=if inp.seed==0{65712}else{inp.seed};
-    g.duration = if ranked{challenge_rules::TIMES[tier]}else{inp.duration.clamp(30.,180.)};
+    g.duration = if infinite{infinite_rules::WAVE_SECONDS}else if ranked{challenge_rules::TIMES[tier]}else{inp.duration.clamp(30.,180.)};
     g.stats.speed = 3.5;
     g.stats.hp = 5.;
     g.hp = 5.;
@@ -158,10 +160,11 @@ pub fn start(w: &mut World, g: &mut Game, inp: &Input) {
     if let Some(nav) = &g.nav {
         nav.snap(&mut g.pos);
     }
-    if ranked{g.level=6;g.rank=training_rules::ranks(g.player,6);g.mobility.progression=false;}
+    if ranked||infinite{g.level=6;g.rank=training_rules::ranks(g.player,6);g.mobility.progression=false;}
     let challenge_stage=0;
     let point=challenge_rules::objective(challenge_stage,g.arena);
     let mut objective=Vec3::new(point[0],0.,point[1]);
+    if infinite{objective=g.pos;}
     let mut travel=15.;
     if let Some(nav)=&g.nav{nav.snap(&mut objective);let route=nav.path(g.pos,objective);if route.is_empty()&&(objective-g.pos).with_y(0.).length()>3.{g.mode=0;g.message="Objective route unavailable; choose another arena".into();return;}let mut p=g.pos;let mut length=0.;for q in route{length+=(q-p).with_y(0.).length();p=q;}travel=(length/training::base_speed(g.player)*1.6+8.).max(15.);}
     let boundary = if ranked {ring(w,objective,3.,Color::srgba(0.85,0.7,0.3,0.8))}else{art::root(w,g.pos)};
@@ -169,6 +172,7 @@ pub fn start(w: &mut World, g: &mut Game, inp: &Input) {
     w.entity_mut(marker).insert(Visibility::Hidden);
     league_vfx::review_layer(w,if !ranked && inp.review_spell.is_some(){inp.review_layer}else{0});
     g.drill = Some(Drill {
+        mobility_review:0,
         scanner:oracle::spawn(w),
         sweeper:oracle_rules::Sweeper::default(),
         pursuits:vec![],
@@ -176,8 +180,8 @@ pub fn start(w: &mut World, g: &mut Game, inp: &Input) {
         review:!ranked&&(inp.review_spell.is_some()||inp.review_route>0),
         enraged:false,
         review_spell: if !ranked && inp.review_spell.is_some() {inp.review_spell.filter(|s|*s<SPELLS.len())}else{None},
-        milestones:dodge_rules::DodgeMilestones::default(),run_mode:if ranked{inp.run_mode.clone()}else{"practice".into()},tier,challenge_stage,
-        hit_limit:challenge_rules::HITS[tier],objective,phase:if ranked{0}else{1},phase_remaining:if ranked{travel}else{g.duration},encounter_time:0.,reached:!ranked,passed:false,reason:String::new(),outside:0.,completed_legs:0,actors:vec![],
+        milestones:dodge_rules::DodgeMilestones::default(),run_mode:if ranked||infinite{inp.run_mode.clone()}else{"practice".into()},tier,challenge_stage,
+        hit_limit:if infinite{infinite_rules::HIT_ALLOWANCE}else{challenge_rules::HITS[tier]},objective,phase:if ranked{0}else{1},phase_remaining:if ranked{travel}else{g.duration},encounter_time:0.,reached:!ranked,passed:false,reason:String::new(),outside:0.,completed_legs:0,actors:vec![],
         difficulty: if ranked{if tier==0{0}else if tier>=8{3}else if tier>=5{2}else{1}}else{inp.difficulty.min(3)},
         pattern: inp.pattern.min(2),
         dodged: 0,
@@ -343,6 +347,7 @@ fn spawn(w: &mut World, g: &mut Game, d: &mut Drill, _offset: f32) -> bool {
 }
 pub fn tick(w: &mut World, _a: &Art, g: &mut Game, dt: f32) {
     let Some(mut d) = g.drill.take() else { return };
+    if d.mobility_review>0{if g.time>=if d.mobility_review==5{4.8}else{0.8}{g.mode=3;}d.previous=g.pos;g.drill=Some(d);return;}
     let sweep=d.sweeper.update(dt,g.arena==0,g.nav.as_ref().and_then(|n|n.mid_river_brush(g.pos)));
     oracle::tick(w,d.scanner,g.pos,g.time,sweep);
     if d.run_mode!="practice"{
@@ -421,7 +426,8 @@ pub fn tick(w: &mut World, _a: &Art, g: &mut Game, dt: f32) {
         if (d.pattern == 2 || (d.tier>=5 && d.encounter_time>=10. && d.casts%3==0)) && pressure(&d)<limit {
             cast=spawn(w, g, &mut d, PI)||cast;
         }
-        d.next = if cast{(encounter_rules::interval(d.tier,d.encounter_time,d.phase==0)/encounter_rules::pressure(d.enraged)).max(0.08)}else{0.15};
+        let endless_pressure=if d.run_mode=="infinite"{infinite_rules::pressure(d.encounter_time)}else{1.};
+        d.next = if cast{(encounter_rules::interval(d.tier,d.encounter_time,d.phase==0)/encounter_rules::pressure(d.enraged)/endless_pressure).max(0.08)}else{0.15};
     }
     for t in &mut d.threats {
         t.delay -= dt;
@@ -554,6 +560,15 @@ pub fn tick(w: &mut World, _a: &Art, g: &mut Game, dt: f32) {
         g.moving = false;
         g.events.push("death".into());
     } else if g.mode!=4 && d.phase==1 && d.outside==0. && d.phase_remaining<=0. && d.pursuits.is_empty() {
+        if d.run_mode=="infinite"{
+            // Resolve existing flight before changing rosters; no hits or cooldowns reset.
+            if pressure(&d)>0{d.previous=g.pos;g.drill=Some(d);return;}
+            clear_encounter(w,g,&mut d);d.completed_legs+=1;d.tier=infinite_rules::tier(d.tier,infinite_rules::WAVE_SECONDS);
+            d.difficulty=if d.tier==0{0}else if d.tier>=8{3}else if d.tier>=5{2}else{1};
+            d.phase_remaining=infinite_rules::WAVE_SECONDS;d.next=1.2;
+            g.message=format!("Wave {} · {} pressure",d.completed_legs+1,challenge_rules::TIERS[d.tier]);
+            d.previous=g.pos;g.drill=Some(d);return;
+        }
         // Global missiles may still be visible far beyond the player at a
         // checkpoint. Credit those already passed before clearing the scene.
         let mut resolved=0;
@@ -670,11 +685,14 @@ pub fn review_fixture(w:&mut World,g:&mut Game,fixture:u8){
   d.run_mode="practice".into();
  }else{g.pos=d.objective;d.run_mode="review".into();d.reached=true;}
  if let Some(nav)=&g.nav{nav.snap(&mut g.pos);nav.snap(&mut d.objective);}
- d.center=g.pos;d.previous=g.pos;d.route=vec![g.pos,d.objective];g.camera_focus=g.pos;g.target=None;g.path.clear();g.velocity=Vec3::ZERO;if (fixture==3||fixture==4)&&g.arena==0{g.target=Some(d.objective);if let Some(nav)=&g.nav{g.path=nav.path(g.pos,d.objective);}}g.drill=Some(d);
+ if fixture==5||fixture==6{d.mobility_review=fixture;d.run_mode="practice".into();g.level=6;g.rank=training_rules::ranks(g.player,6);}
+ if let Some(hero)=g.hero.as_ref(){if let Some(mut transform)=w.get_mut::<Transform>(hero.root){transform.translation=g.pos;}}d.center=g.pos;d.previous=g.pos;d.route=vec![g.pos,d.objective];g.camera_focus=g.pos;g.target=None;g.path.clear();g.velocity=Vec3::ZERO;if (fixture==3||fixture==4)&&g.arena==0{g.target=Some(d.objective);if let Some(nav)=&g.nav{g.path=nav.path(g.pos,d.objective);}}if fixture==5||fixture==6{let target=constrain(g,g.pos+Vec3::new(9.,0.,-9.));g.target=Some(target);g.aim=Some(target);if let Some(nav)=&g.nav{g.path=nav.path(g.pos,target);}}g.drill=Some(d);
 }
 pub fn state(g: &Game) -> serde_json::Value {
     g.drill.as_ref().map(|d|{
         let mut state=json!({"oracleRemaining":d.sweeper.remaining,"oracleUsed":d.sweeper.used,"casters":d.actors.iter().filter(|a|g.nav.as_ref().is_none_or(|n|n.visible(g.pos,a.pos))).map(|a|[a.pos.x,a.pos.z]).collect::<Vec<_>>(),"enraged":d.enraged,"pressure":encounter_rules::pressure(d.enraged),"visualReview":d.review,"threats":d.threats.iter().filter(|t|t.released).map(|t|json!({"id":t.id,"age":t.age,"spell":t.spell_index,"pos":[t.pos.x,t.pos.z],"radius":t.spell.width,"direction":[t.dir.x,t.dir.z]})).collect::<Vec<_>>(),"runMode":d.run_mode,"tier":d.tier,"tierName":challenge_rules::TIERS[d.tier],"challengeStage":d.challenge_stage,"hitLimit":d.hit_limit,"fatalHit":false,"cleanDodges":d.milestones.clean,"jukeWindows":d.milestones.jukes,"completedLocations":d.completed_legs,"location":challenge_rules::location(d.challenge_stage,g.arena),"arena":g.arena,"rateTarget":challenge_rules::RATES[d.tier],"minimumThreats":challenge_rules::minimum_threats(d.tier),"objective":[d.objective.x,d.objective.z],"phase":d.phase,"remaining":d.phase_remaining,"encounterTime":d.encounter_time,"reached":d.reached,"passed":d.passed,"reason":d.reason,"outside":d.outside,"difficulty":d.difficulty,"pattern":d.pattern,"dodged":d.dodged,"hits":d.hits,"streak":d.streak,"best":d.best,"score":d.score,"casts":d.casts,"last":d.last,"flashUses":d.flash_uses,"next":d.next,"stage":training_rules::stage(g.time),"guides":training_rules::guides(d.difficulty)});
+        state["wave"]=json!(d.completed_legs+1);
+        state["mobilityReview"]=json!(d.mobility_review);
         state["briarTime"]=json!(d.pursuits.first().map_or(briar_rules::FEAR_SECONDS-g.mobility.control.fear,|p|if p.launched{p.flight}else{p.age}));
         state["briarPhase"]=json!(if d.pursuits.iter().any(|p|p.launched){"lunging"}else if !d.pursuits.is_empty(){"marked"}else if g.mobility.control.fear>0.{"feared"}else{"idle"});
         state

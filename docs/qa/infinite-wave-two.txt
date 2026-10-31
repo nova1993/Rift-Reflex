@@ -1,0 +1,48 @@
+- generic "3D game world"
+- paragraph: RIFT REFLEX
+- generic: INFINITE · WAVE 2 · IRON
+- generic: ✦ 590
+- generic: 00:36
+- button "Pause game": Ⅱ
+- status: Wave 2 · Iron pressure
+- generic: MOVE SPEED 340
+- generic: DODGED 5
+- generic: STREAK 0
+- generic: BEST 3
+- img "Ekko"
+- generic: "6"
+- button "— Q •••" [disabled]:
+  - generic: —
+  - generic: Q
+  - generic: •••
+- button "— W •" [disabled]:
+  - generic: —
+  - generic: W
+  - generic: •
+- button "E •":
+  - generic: E
+  - generic: •
+- button "93 R •" [disabled]:
+  - generic: "93"
+  - generic: R
+  - generic: •
+- button "Cast Ghost" [disabled]:
+  - generic: "220"
+  - generic: D
+- button "Cast Flash":
+  - generic: F
+- generic: 6 / 8 HITS · FAIL ON 9
+- generic: 45% DODGE RATE
+- generic "District minimap"
+- generic: Summoner’s Rift
+- button "Toggle camera lock" [pressed]:
+  - generic: "Y"
+- dialog "TRAINING PAUSED":
+  - button "Close dialog" [active]: ×
+  - heading "TRAINING PAUSED" [level=2]
+  - paragraph: Take a breath. The timer and missiles are paused.
+  - button "RESUME"
+  - button "RESTART DRILL"
+  - button "SETTINGS"
+  - button "TRAINING MENU"
+  - text: ◆

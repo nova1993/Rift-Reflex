@@ -1,6 +1,6 @@
 import {TIERS} from './progression.mjs';
 export function resultRank(drill,won,earned){
- const advancing=won&&drill.runMode!=='practice';
+ const advancing=won&&['release','release-preview','testing'].includes(drill.runMode);
  const rank=advancing?Math.min(10,Math.max(0,drill.tier)+1):earned;
  return {rank,name:TIERS[rank],label:advancing?(drill.tier>=10?'HIGHEST RANK':'NEXT RANK'):'EARNED RANK',image:rank?`assets/ui-original/ranks/${TIERS[rank].toLowerCase()}.png`:''};
 }

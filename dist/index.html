@@ -13,19 +13,17 @@
     />
     <title>Rift Reflex — League Dodge Trainer</title>
     <link rel="icon" href="assets/rr-logo.svg" />
-    <link rel="stylesheet" href="style.css" /><link rel="stylesheet" href="reflex.css" /><link rel="stylesheet" href="home.css" /><link rel="stylesheet" href="responsive.css" /><link rel="stylesheet" href="champion-difficulty.css" />
+    <link rel="stylesheet" href="style.css" /><link rel="stylesheet" href="reflex.css" /><link rel="stylesheet" href="home.css" /><link rel="stylesheet" href="responsive.css" /><link rel="stylesheet" href="champion-difficulty.css" /><link rel="stylesheet" href="lobby-polish.css" /><link rel="preload" href="assets/fonts/spiegel-regular.otf" as="font" type="font/otf" crossorigin /><link rel="preload" href="assets/fonts/beaufortforlol-medium.otf" as="font" type="font/otf" crossorigin />
   </head>
   <body>
     <canvas id="game" tabindex="0" aria-label="3D game world"></canvas>
     <div id="vignette"></div>
-    <div id="boot">
-      <div class="emblem"><img src="assets/rr-logo.svg" alt="RR" width="64"></div>
-      <p class="eyebrow">SUMMONER’S RIFT</p>
-      <h1>RIFT<br /><span>REFLEX</span></h1>
-      <p id="bootText">Loading the Rift engine…</p>
+    <div id="boot" role="status" aria-live="polite">
+      <div class="boot-mark"><img src="assets/rr-logo.svg" alt="Rift Reflex" width="104" height="112"></div>
+      <h1>RIFT REFLEX</h1><p id="bootText">Preparing your session</p>
       <div class="loading-track"><i id="bootProgress"></i></div>
-      <small id="bootDetail">Loading original game assets</small
-      ><button id="retryBoot" hidden>RELOAD</button>
+      <small id="bootDetail">Loading the training engine</small>
+      <button id="retryBoot" hidden>RETRY LOADING</button>
     </div>
     <main id="menu" hidden>
       <header>

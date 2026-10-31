@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {applyResult,cleanProfile,exportProfile,importProfile,PATCH} from '../dist/progression.mjs';
+import {resultRank,nextTier} from '../dist/result-rank.mjs';
+import {objectiveHud} from '../dist/objective-hud.mjs';
+const profile=cleanProfile({},'release');
+const result={id:'endless-1',profile:'release',patch:PATCH,champion:'Ekko',tier:0,stage:0,hits:2,dodged:2000,best:150,seconds:3600,passed:true,completedLocations:3,infinite:true,practice:false,preset:'infinite-v1',objective:true};
+const saved=applyResult(profile,result);
+assert.equal(saved.rank,0,'Infinite cannot promote, even if passed is accidentally true');
+assert.equal(saved.records[0].seconds,3600,'Long survival records retain their real duration');
+assert.equal(importProfile(exportProfile(saved),'release').records[0].infinite,true);
+assert.equal(applyResult(profile,{...result,preset:'level6-route-v1'}).rank,0,'Infinite flag prevents promotion even with a challenge preset');
+assert.equal(resultRank({runMode:'infinite',tier:5},true,3).rank,3);
+assert.equal(nextTier({runMode:'infinite',tier:5},true),null);
+assert.equal(objectiveHud({runMode:'infinite',arena:0,phase:1,challengeStage:0,outside:0},'play').hidden,true);
+assert.equal(objectiveHud({runMode:'infinite',arena:0,phase:1,challengeStage:0,outside:1},'play').hidden,false,'Return warning still works in Infinite');
+assert.equal(cleanProfile({records:[{...result,infinite:false,practice:true}]},'release').records[0].seconds,360,'Legacy records retain their validation bounds');
+console.log('Infinite: isolated progression, long-session saves, result rank and boundary HUD passed');

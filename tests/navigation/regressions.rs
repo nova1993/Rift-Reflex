@@ -1,4 +1,8 @@
 #![allow(dead_code)]
+#[path="../../src/infinite_rules.rs"]
+mod infinite_rules;
+#[path="../../src/rewind_rules.rs"]
+mod rewind_rules;
 #[path="../../src/oracle_rules.rs"]
 mod oracle_rules;
 #[path="../../src/vfx_curves.rs"]
