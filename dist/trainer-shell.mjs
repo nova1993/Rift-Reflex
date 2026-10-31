@@ -12,10 +12,10 @@ export function mountTrainer(api){
  header.append(el('div',{class:'profile-summary'},'<button id="avatarButton" aria-label="Change local avatar"><img id="profileAvatar" src="assets/rr-logo.svg" alt=""></button><button id="displayName" title="Edit display name">Summoner</button><button id="rankProfile" aria-label="Open earned-rank profile"><img id="earnedBadge" src="assets/rr-logo.svg" alt="Beginner"></button>'));
  const nav=el('aside',{class:'home-rail'},'<img src="assets/rr-logo.svg" alt="RR"><button data-shell="home" class="active">◇<span>TRAINING</span></button><button data-shell="champions">♟<span>CHAMPIONS</span></button><button data-shell="arenas">◈<span>ARENAS</span></button><button data-shell="records">▥<span>RECORDS</span></button><button data-shell="settings">⚙<span>SETTINGS</span></button>');
  $('#menu').append(nav);$('.champion-panel .eyebrow').textContent='YOUR CHAMPION';$('.champion-panel h2').textContent='';
- $('.location-panel .eyebrow').textContent='YOUR NEXT SESSION';$('.location-panel h2').textContent='READY TO TRAIN';
+ $('.location-panel .eyebrow').textContent='YOUR NEXT SESSION';$('.location-panel h2').textContent='Your next session';
  $('.location-panel').prepend(el('div',{class:'build-status'},'<span id="buildModeLabel">TESTING · NO RANK AWARDS</span><select id="saveMode" aria-label="Save profile"><option value="testing">Testing</option><option value="release-preview">Release preview · isolated</option></select>'));
  if(BUILD_MODE==='release')$('#saveMode').innerHTML='<option value="release">Release</option><option value="release-preview">Release preview · isolated</option>';
- const mode=el('div',{class:'training-kind'},'<button data-kind="challenge" class="selected">CHALLENGES</button><button data-kind="practice">PRACTICE LAB</button>');
+ const mode=el('div',{class:'training-kind'},'<button data-kind="challenge" class="selected">Challenges</button><button data-kind="practice">Practice lab</button>');
  $('.location-panel h2').after(mode);
  mode.after(el('button',{id:'tierPicker',class:'tier-picker','data-shell':'tiers'},''));
  $('#tierPicker').after(el('div',{id:'stagePicker',class:'stage-picker'},''));
@@ -29,6 +29,7 @@ export function mountTrainer(api){
  $('.minimap').append(el('button',{id:'cameraLock',class:'camera-lock','aria-label':'Toggle camera lock',title:'Camera lock · Y'},'<img id="cameraLockImage" alt=""><span>Y</span>'));
  $('#hud').append(el('div',{id:'objectiveAlert',class:'objective-alert',hidden:''},'<div class="objective-ornament"><img id="objectivePortrait" alt=""></div><span id="objectivePhase"></span><strong id="objectiveClock"></strong><small id="objectiveInstruction"></small>'));
  $('#hud').append(el('div',{id:'resumeCountdown',hidden:''}));
+ $('#hud').append(el('div',{id:'crowdControl',role:'status',hidden:''}));
  document.body.append(el('input',{id:'avatarFile',type:'file',accept:'image/png,image/jpeg,image/webp',hidden:''}));
  document.body.append(el('input',{id:'profileImport',type:'file',accept:'application/json,.json',hidden:''}));
  $('#runHint').hidden=true;
@@ -88,6 +89,8 @@ export function mountTrainer(api){
   input(keys){const p=cameraPoint;cameraPoint=null;const margin=16,active=api.getState()?.mode==='play';return {camera_locked:profile.settings.locked,camera_hold:keys.has(profile.settings.followKey),camera_point:p,camera_pan:active&&!overUI?[((mouse[0]>innerWidth-margin?1:0)-(mouse[0]<margin?1:0))*profile.settings.edgeSpeed*profile.settings.cameraSensitivity,((mouse[1]<margin?1:0)-(mouse[1]>innerHeight-margin?1:0))*profile.settings.edgeSpeed*profile.settings.cameraSensitivity]:[0,0],run_mode:kind==='practice'?'practice':profileMode,tier,challenge_stage:stage,earned_rank:profile.rank,seed:65712+tier*137+stage*19};},
   onState(s){
    if(s.mode==='menu')return;const d=s.drill;if(!d)return;
+   const cc=s.mobility?.control,ccLabel=$('#crowdControl');ccLabel.hidden=!(cc?.remaining>0)||!['play','paused'].includes(s.mode);
+   if(!ccLabel.hidden){ccLabel.textContent=`${cc.label} · ${cc.remaining.toFixed(1)}s`;ccLabel.dataset.kind=cc.stunned?'stun':'root';const p=s.controlScreen||[0,0];ccLabel.style.left=(50+p[0]/(innerWidth/innerHeight)*50)+'%';ccLabel.style.top=(50-p[1]*50)+'%';}
    const countdown=$('#resumeCountdown');countdown.hidden=!(s.resume>0);countdown.textContent=s.resume>0?`RESUMING ${Math.ceil(s.resume)}`:'';
    const objective=$('#objectiveAlert');objective.hidden=d.runMode==='practice'||!['play','paused'].includes(s.mode);
    if(!objective.hidden){const boss=d.challengeStage===2?(d.tier%2?'baron':'dragon'):'dragon';$('#objectivePortrait').src=`assets/ui-original/bosses/${boss}-circle.png`;$('#objectivePhase').textContent=d.phase===0?'TRAVEL':'SURVIVE';$('#objectiveClock').textContent=Math.ceil(d.remaining)+'s';$('#objectiveInstruction').textContent=d.outside>0?'Return to the encounter':d.phase===0?(d.challengeStage===2?`Reach ${boss} pit`:'Reach the marked location'):'Complete the marked encounter';objective.classList.toggle('urgent',d.remaining<=5||d.outside>0);}

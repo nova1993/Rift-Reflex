@@ -173,7 +173,7 @@ window.arcaneInput = () => {
     mz: active
       ? Number(keys.has("ArrowDown")) - Number(keys.has("ArrowUp"))
       : 0,
-    yaw: state?.mode === "menu" || !state ? yaw : -Math.PI / 2,
+    yaw: state?.mode === "menu" || !state ? yaw : Math.PI,
     pitch: state?.mode === "menu" || !state ? pitch : 1.02,
     zoom: state?.mode === "menu" || !state ? 15 : saved.zoom,
     aim,
@@ -335,7 +335,7 @@ function updateHUD() {
       : remaining >= 10
         ? Math.ceil(remaining)
         : remaining.toFixed(1);
-    b.disabled = !learned || remaining > 0.05;
+    b.disabled = !learned || remaining > 0.05 || !!state.mobility.control?.blockedSlots?.[i];
     b.classList.toggle("recast", !!recast);
     const r = b.querySelector(".spell-rank");
     if (r) r.textContent = state.ranks[i] ? "•".repeat(state.ranks[i]) : "";

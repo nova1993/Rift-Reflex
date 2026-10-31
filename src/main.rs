@@ -8,6 +8,9 @@ mod environment;
 mod league_vfx;
 mod vfx_material;
 mod rift;
+mod navigation;
+mod view_rules;
+mod control_rules;
 mod rules;
 mod vfx;
 include!("combat.rs");
@@ -706,6 +709,7 @@ fn tick(w: &mut World) {
         g.buff = (g.buff - dt).max(0.);
         g.invul = (g.invul - dt).max(0.);
         g.hurt = (g.hurt - dt).max(0.);
+        training::tick_control(w,&mut g,dt);
         g.shield = (g.shield - dt * 5.).max(0.);
         g.mana = (g.mana + dt * 8.).min(400.);
         if g.inventory.contains(&3083) && g.hurt <= 0. {
@@ -726,8 +730,7 @@ fn tick(w: &mut World) {
         }
         if let Some(t) = inp.target {
             if let Some(cam) = g.camera.and_then(|c| w.get::<Transform>(c)) {
-                let d = cam.rotation
-                    * Vec3::new(t[0] * inp.aspect.max(0.4) * 0.4142, t[1] * 0.4142, -1.);
+                let d = view_rules::ray(cam.rotation, cam.scale, t, inp.aspect);
                 if d.y < -0.05 {
                     g.target = if let Some(nav) = &g.nav {
                         nav.ray(cam.translation, d)
@@ -748,8 +751,7 @@ fn tick(w: &mut World) {
             }
         }
         if let (Some(t), Some(cam)) = (inp.aim, g.camera.and_then(|c| w.get::<Transform>(c))) {
-            let d =
-                cam.rotation * Vec3::new(t[0] * inp.aspect.max(0.4) * 0.4142, t[1] * 0.4142, -1.);
+            let d = view_rules::ray(cam.rotation, cam.scale, t, inp.aspect);
             if d.y < -0.05 {
                 g.aim = if let Some(nav) = &g.nav {
                     nav.ray(cam.translation, d)
@@ -764,7 +766,8 @@ fn tick(w: &mut World) {
         if mv.length_squared() > 0.01 {
             g.target = None;
             g.path.clear();
-            mv = Quat::from_rotation_y(inp.yaw) * mv.normalize_or_zero();
+            mv = if g.drill.is_some() {Vec3::new(inp.mx,0.,-inp.mz).normalize_or_zero()}
+                else {Quat::from_rotation_y(inp.yaw) * mv.normalize_or_zero()};
         } else {
             while g
                 .path
@@ -784,7 +787,7 @@ fn tick(w: &mut World) {
                 }
             }
         }
-        let locked = g.mobility.motion.is_some() || g.attack_windup.is_some() || (g.cast_timer > 0.18 && !g.cast_basic && !g.mobility.vi_charging);
+        let locked = g.mobility.control.immobile() || g.mobility.motion.is_some() || g.attack_windup.is_some() || (g.cast_timer > 0.18 && !g.cast_basic && !g.mobility.vi_charging);
         if locked {
             mv = Vec3::ZERO;
         }

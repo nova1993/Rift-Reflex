@@ -1,4 +1,5 @@
 /target/
+/tests/navigation/target/
 dist/pkg/*.wasm
 /.openai/*.tar*
 *.log

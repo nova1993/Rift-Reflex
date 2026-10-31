@@ -86,8 +86,8 @@
   "Morgana": {
     "status": "exported",
     "file": "Morgana.glb.gz",
-    "bytes": 3786840,
-    "gzipBytes": 1148702,
+    "bytes": 3787712,
+    "gzipBytes": 1155916,
     "scale": 0.01,
     "animations": [
       {
@@ -138,7 +138,7 @@
       "flower"
     ],
     "skinScale": 1.3200000524520874,
-    "sha256": "7f25304a0c02dc2c280ac70d6fda10f9d08270cab195431f5e905c59832feedf",
+    "sha256": "57860c1773a49b994da4396d79bde7015ac005aac80fa02abb4763e36fead2aa",
     "sourceFiles": [
       {
         "path": "assets/characters/morgana/skins/base/morgana.skl",
@@ -192,7 +192,8 @@
       "Q": 2,
       "Qwinddown": 3
     },
-    "animationSourceNotes": "Spell1 is direction-parametric; staged Spell1_0 is correct only when facing cast target. Original also has +/-45,+/-90,+/-135,+/-179 variants. Original cast VFX on l_hand and ground loc. Wings diffuse restored using normalized StaticMaterialDef source. Dynamic wing gradient/bloom/path modifiers not reconstructed."
+    "animationSourceNotes": "Spell1 is direction-parametric; staged Spell1_0 is correct only when facing cast target. Original also has +/-45,+/-90,+/-135,+/-179 variants. Original cast VFX on l_hand and ground loc. Wings diffuse restored using normalized StaticMaterialDef source. Dynamic wing gradient/bloom/path modifiers not reconstructed.",
+    "materialCorrection": "Normalized unsigned-byte white must be 255, not 1. Source-hidden wings_open and flower excluded; original diffuse textures and animations preserved."
   },
   "Ashe": {
     "status": "exported",

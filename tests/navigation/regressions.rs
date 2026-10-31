@@ -1,0 +1,94 @@
+#![allow(dead_code)]
+#[path="../../src/navigation.rs"]
+mod navigation;
+#[path="../../src/view_rules.rs"]
+mod view_rules;
+#[path="../../src/control_rules.rs"]
+mod control_rules;
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use bevy::prelude::*;
+    fn nav()->navigation::Navigation {
+        serde_json::from_str(include_str!("../../dist/assets/rift/navigation.json")).unwrap()
+    }
+    fn camera()->Quat {
+        let position=Vec3::new(view_rules::YAW.sin()*8.,14.,view_rules::YAW.cos()*8.);
+        let back=position.normalize();let right=Vec3::Y.cross(back).normalize();let up=back.cross(right);
+        Quat::from_mat3(&Mat3::from_cols(right,up,back))
+    }
+    #[test]
+    fn four_landmarks_match_minimap_quadrants() {
+        for (name,p,right,up) in [
+            ("Baron",Vec3::new(-24.93,0.,29.71),false,true),
+            ("Dragon",Vec3::new(23.376738,0.,-31.022388),true,false),
+            ("Blue base",Vec3::new(-60.,0.,-60.),false,false),
+            ("Red base",Vec3::new(60.,0.,60.),true,true),
+        ] {
+            let q=view_rules::view_point(camera(),view_rules::SCALE,p);
+            assert_eq!(q.x>0.,right,"{name} horizontal");assert_eq!(q.y>0.,up,"{name} vertical");
+        }
+    }
+    #[test]
+    fn mouse_rays_round_trip_and_preserve_screen_directions() {
+        let rotation=camera();
+        for ndc in [[-0.7,0.6],[0.6,-0.7],[0.,0.]] {
+            let ray=view_rules::ray(rotation,view_rules::SCALE,ndc,16./9.);
+            let q=view_rules::view_point(rotation,view_rules::SCALE,ray*12.);
+            assert!((q.x/(-q.z*0.4142)/(16./9.)-ndc[0]).abs()<0.0001);
+            assert!((q.y/(-q.z*0.4142)-ndc[1]).abs()<0.0001);
+        }
+        let center=view_rules::ray(rotation,view_rules::SCALE,[0.,0.],1.);
+        assert!(view_rules::ray(rotation,view_rules::SCALE,[0.8,0.],1.).x>center.x);
+        assert!(view_rules::ray(rotation,view_rules::SCALE,[0.,0.8],1.).z>center.z);
+    }
+    #[test]
+    fn both_pits_support_seven_visible_reachable_casters_at_arrival() {
+        let nav=nav();
+        for mut pit in [Vec3::new(23.376738,0.,-31.022388),Vec3::new(-24.93,0.,29.71)] {
+            nav.snap(&mut pit);
+            // Cover the entire 3-unit arrival trigger, not just its center.
+            for offset in [Vec3::ZERO,Vec3::X*2.8,Vec3::NEG_X*2.8,Vec3::Z*2.8,Vec3::NEG_Z*2.8] {
+                let mut arrival=pit+offset;nav.snap(&mut arrival);
+                let mut occupied=vec![];
+                for i in 0..7 {
+                    let p=nav.casting_position(arrival,i as f32/7.*std::f32::consts::TAU,&occupied).expect("pit must provide a fair cast position");
+                    assert!(nav.visible(p,arrival)&&nav.visible(arrival,p));
+                    assert!(nav.line_clear(p,arrival));assert!(!nav.path(p,arrival).is_empty());
+                    occupied.push(p);
+                }
+            }
+        }
+    }
+    #[test]
+    fn casters_can_reposition_from_old_wall_occluded_spawns() {
+        let nav=nav();let mut checked=0;
+        for mut target in [Vec3::new(23.376738,0.,-31.022388),Vec3::new(-24.93,0.,29.71)] {
+            nav.snap(&mut target);
+            for i in 0..7 {
+                let angle=i as f32/7.*std::f32::consts::TAU;
+                let mut old=target+Vec3::new(angle.cos(),0.,angle.sin())*10.;nav.snap(&mut old);
+                if nav.visible(old,target)&&nav.visible(target,old){continue;}
+                let goal=nav.casting_position(target,angle,&[]).unwrap();
+                assert!(!nav.path(old,goal).is_empty(),"occluded caster must be able to approach");checked+=1;
+            }
+        }
+        assert!(checked>=4,"regression must exercise blocked pit-wall spawns");
+    }
+    #[test]
+    fn pit_casters_have_separate_destinations_between_casts() {
+        let nav=nav();let mut center=Vec3::new(23.376738,0.,-31.022388);nav.snap(&mut center);
+        let mut positions=vec![];
+        for i in 0..7{positions.push(nav.casting_position(center,i as f32/7.*std::f32::consts::TAU,&positions).unwrap());}
+        let before=positions.clone();
+        for i in 0..7 {
+            let others:Vec<_>=positions.iter().enumerate().filter(|(j,_)|*j!=i).map(|(_,p)|*p).collect();
+            let mut reserved=others.clone();reserved.push(positions[i]);
+            positions[i]=nav.casting_position(center,i as f32/7.*std::f32::consts::TAU+1.,&reserved).unwrap();
+            assert!(others.iter().all(|p|(*p-positions[i]).with_y(0.).length()>=2.19));
+            assert!(!nav.path(before[i],positions[i]).is_empty());
+        }
+        assert!(positions.iter().zip(before).filter(|(a,b)|(**a-*b).with_y(0.).length()>1.).count()>=5);
+    }
+}

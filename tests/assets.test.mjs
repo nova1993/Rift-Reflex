@@ -18,6 +18,14 @@ for(const [logical,entry] of Object.entries(packs)){
   if(!logical.endsWith('.glb'))continue;
   glbs++;assert.equal(b.toString('ascii',0,4),'glTF',logical);assert.equal(b.readUInt32LE(8),b.length,logical);
   const j=JSON.parse(b.subarray(20,20+b.readUInt32LE(12)).toString());
+  if(logical==='assets/models/Morgana.glb'){
+    const bin=b.subarray(28+b.readUInt32LE(12));
+    for(const mesh of j.meshes)for(const p of mesh.primitives){
+      assert(!['wings_open','flower'].includes(j.materials[p.material].name),'Morgana source-hidden submesh is visible');
+      const a=j.accessors[p.attributes.COLOR_0],v=j.bufferViews[a.bufferView];
+      for(let i=0;i<a.count;i++)for(let c=0;c<4;c++)assert.equal(bin[(v.byteOffset||0)+(a.byteOffset||0)+i*(v.byteStride||4)+c],255,'Morgana vertex colors darken original textures');
+    }
+  }
   assert(!(j.extensionsRequired??[]).includes('EXT_texture_webp'),`Use Bevy image loading, not unsupported glTF WebP extension: ${logical}`);
   for(const ref of [...(j.images??[]),...(j.buffers??[])])if(ref.uri&&!ref.uri.startsWith('data:')){
     const dep=path.posix.normalize(path.posix.join(path.posix.dirname(logical),decodeURIComponent(ref.uri)));

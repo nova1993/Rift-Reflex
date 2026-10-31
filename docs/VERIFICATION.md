@@ -1,5 +1,21 @@
 # Verification — 31 October 2026
 
+## Pit, caster, crowd-control and home follow-up
+
+- Corrected the League-coordinate handedness at the camera, retaining original terrain/navigation coordinates. Camera culling, picking, aiming, arrow keys, edge panning and HUD projection use the same orientation. Regression tests check Baron northwest, Dragon southeast, blue base southwest, red base northeast and pointer projection roundtrips.
+- Caster spawning requires a clear walkable segment and mutual visibility. Occluded casters pursue a usable firing position, reserve separate destinations, and continue moving until an actual cast locks their windup. A caster cannot pick its own current location as its next patrol destination. The director checks other ready casters when one angle has no safe dodge route.
+- Both real-browser mid-to-pit routes switched TRAVEL to SURVIVE and displayed incoming casts. Dragon trials produced qualified dodges and ended at the hit allowance, not an empty-encounter timeout. These were regression checks, not successful full-stage/promotion certification.
+- Morgana's normalized unsigned-byte vertex colors were all 1 rather than 255, darkening the original textures to 1/255 brightness. Corrected that stream and excluded the source-hidden wings_open/flower submeshes. Purple body textures visibly render in the actual browser. The repair script preserves embedded textures, rig and animation binary data.
+- Implemented root/stun timers, victim-bound effect anchors and a status countdown. Roots block walking, movement abilities and Flash; stun blocks actions. Pause freezes the timers; expiry removes only that control's effect anchor. Overlapping controls use the longer remaining duration rather than accumulating or shortening it. The encounter safety guard accounts for the immobile interval.
+- Lux's 2-second root, Morgana's rank-1 2-second root and Ashe's 1–3.5-second bounds come from the captured client data. Ashe distance interpolation and nuanced per-champion crowd-control interactions remain trainer approximations, not verified server parity. Riot describes distance-dependent stun at https://www.leagueoflegends.com/en-us/champions/ashe/ .
+- Home typography now uses actual Beaufort regular/medium and Spiegel regular/semibold weights. Removed synthetic bold headings and enlarged tiny labels; adjusted card spacing, tabs and champion labels.
+- Final browser check: Crossfire displayed ROOTED with 1.8 seconds remaining and an attached effect. Caitlyn E and Flash were disabled while Ghost remained enabled; after resume, the root disappeared and E/Flash became available again. The run deliberately took hits and ended at the hit allowance. Home at 959×851 has no horizontal overflow; computed heading font is Beaufort, weight 500. Screenshots: qa/home-typography.png and qa/rooted.png.
+- Nine native tests using production navigation, view and control code pass. Node asset/progression/save checks and WASM release build pass. Runtime payload: 1,684 files, approximately 253.43 MiB.
+
+Run the additional native checks with `cargo test --manifest-path tests/navigation/Cargo.toml --lib`, using a workspace scratch CARGO_TARGET_DIR to keep build output out of the source tree.
+
+Public publication remains withheld under the existing release gates.
+
 Actual checks:
 - Rust WASM release compiled. One unused fake_cast helper warning; fake casts are disabled.
 - Native Rust: 7 swept-collision/movement/cadence tests, 4 challenge tests, 7 ability/rank/pressure helper tests pass. The fake-cast helper test does not prove a runtime encounter.

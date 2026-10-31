@@ -828,7 +828,7 @@ fn update_camera(w: &mut World, g: &mut Game, inp: &Input, dt: f32) {
             if inp.camera_locked || inp.camera_hold {g.camera_focus=g.pos;}
             else {
                 if let Some(p)=inp.camera_point {g.camera_focus.x=p[0].clamp(-74.,73.);g.camera_focus.z=p[1].clamp(-74.,73.);}
-                let right=Vec3::new(yaw.cos(),0.,-yaw.sin());let up=Vec3::new(-yaw.sin(),0.,-yaw.cos());
+                let right=Vec3::X;let up=Vec3::Z;
                 g.camera_focus+=(right*inp.camera_pan[0]+up*inp.camera_pan[1])*dt;
                 g.camera_focus.x=g.camera_focus.x.clamp(-74.,73.);g.camera_focus.z=g.camera_focus.z.clamp(-74.,73.);
                 if let Some(nav)=&g.nav{g.camera_focus.y=nav.height(g.camera_focus);}
@@ -847,7 +847,9 @@ fn update_camera(w: &mut World, g: &mut Game, inp: &Input, dt: f32) {
         if let Some(mut tr) = w.get_mut::<Transform>(id) {
             tr.translation = tr.translation.lerp(desired, 1. - (-dt * 22.).exp());
             *tr = tr.looking_at(target, Vec3::Y);
+            tr.scale=if g.drill.is_some(){view_rules::SCALE}else{Vec3::ONE};
         }
+        if let Some(mut camera)=w.get_mut::<Camera>(id){camera.invert_culling=g.drill.is_some();}
         let ray = desired - target;
         let flat = Vec2::new(ray.x, ray.z);
         let len = flat.length_squared();
@@ -879,7 +881,7 @@ fn publish(w: &World, g: &mut Game) {
     let camera = g.camera.and_then(|e| w.get::<Transform>(e));
     let project = |p: Vec3| -> [f32; 2] {
         if let Some(c) = camera {
-            let q = c.rotation.inverse() * (p - c.translation);
+            let q = view_rules::view_point(c.rotation, c.scale, p - c.translation);
             if q.z >= -0.1 {
                 return [-5., -5.];
             }
@@ -916,6 +918,6 @@ fn publish(w: &World, g: &mut Game) {
         .find(|e| e.boss)
         .map(|e| json!({"hp":e.hp.max(0.),"max":e.max}));
     let s = g.stats;
-    send_state(&json!({"moveTarget":g.target.map(|t|[t.x,t.z]),"camera":[g.camera_focus.x,g.camera_focus.z],"resume":g.resume_remaining,"drill":dodge::state(g),"mobility":training::state(g),"expedition":g.expedition,"explored":g.explored,"bonuses":g.bonuses,"mode":(["menu","play","upgrade","paused","dead","win"][g.mode as usize]),"champ":g.player,"zone":g.zone,"build":g.build,"time":g.time,"duration":g.duration,"hp":g.hp,"maxhp":s.hp,"mana":g.mana,"shield":g.shield,"level":g.level,"xp":g.xp,"need":g.need(),"kills":g.kills,"gold":g.gold,"ranks":g.rank,"cooldowns":g.cd,"items":g.inventory,"choices":g.choices,"stats":{"ad":s.ad,"ap":s.ap,"armor":s.armor,"mr":s.mr,"haste":s.haste,"crit":s.crit,"lethality":s.lethality,"speed":s.speed},"pos":[g.pos.x,g.pos.z],"enemies":enemies,"bars":bars,"numbers":nums,"boss":boss,"rocket":g.rocket,"hammer":g.hammer,"message":g.message,"events":g.events,"trainingReady":g.model_ready&&training::effects_ready(w,g)&&dodge::ready(w)&&rift::ready(w),"modelReady":g.model_ready && training::effects_ready(w,g) && (g.zone!=5 || rift::ready(w))}).to_string());
+    send_state(&json!({"controlScreen":project(g.pos+Vec3::Y*2.8),"moveTarget":g.target.map(|t|[t.x,t.z]),"camera":[g.camera_focus.x,g.camera_focus.z],"resume":g.resume_remaining,"drill":dodge::state(g),"mobility":training::state(g),"expedition":g.expedition,"explored":g.explored,"bonuses":g.bonuses,"mode":(["menu","play","upgrade","paused","dead","win"][g.mode as usize]),"champ":g.player,"zone":g.zone,"build":g.build,"time":g.time,"duration":g.duration,"hp":g.hp,"maxhp":s.hp,"mana":g.mana,"shield":g.shield,"level":g.level,"xp":g.xp,"need":g.need(),"kills":g.kills,"gold":g.gold,"ranks":g.rank,"cooldowns":g.cd,"items":g.inventory,"choices":g.choices,"stats":{"ad":s.ad,"ap":s.ap,"armor":s.armor,"mr":s.mr,"haste":s.haste,"crit":s.crit,"lethality":s.lethality,"speed":s.speed},"pos":[g.pos.x,g.pos.z],"enemies":enemies,"bars":bars,"numbers":nums,"boss":boss,"rocket":g.rocket,"hammer":g.hammer,"message":g.message,"events":g.events,"trainingReady":g.model_ready&&training::effects_ready(w,g)&&dodge::ready(w)&&rift::ready(w),"modelReady":g.model_ready && training::effects_ready(w,g) && (g.zone!=5 || rift::ready(w))}).to_string());
     g.events.clear();
 }

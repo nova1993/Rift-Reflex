@@ -1,0 +1,82 @@
+/* The original font files already ship with the game. Use their real weights
+   instead of synthesizing bold from the medium face or falling back to Georgia. */
+@font-face{font-family:Beaufort;src:url('assets/fonts/beaufortforlol-regular.otf') format('opentype');font-weight:400;font-display:swap}
+@font-face{font-family:Beaufort;src:url('assets/fonts/beaufortforlol-medium.otf') format('opentype');font-weight:500;font-display:swap}
+@font-face{font-family:Spiegel;src:url('assets/fonts/spiegel-semibold.otf') format('opentype');font-weight:600;font-display:swap}
+#menu,#modalCard{font-family:Spiegel,Arial,sans-serif;font-synthesis:none;-webkit-font-smoothing:antialiased}
+#menu h1,#menu h2,#menu h3,#menu .brand,#modalCard h2,#modalCard h3{font-family:Beaufort,serif;font-weight:500;letter-spacing:.025em}
+#menu button,#menu select,#menu small,#menu p,#menu .kit-description,#menu .pass-rules{font-family:Spiegel,Arial,sans-serif;font-synthesis:none}
+#menu{background:linear-gradient(90deg,#020b14bb 0%,#020b1420 38%,#020b1433 60%,#020b14d9 100%)}
+#menu header{height:72px;background:#05111ce8;border-bottom-color:#c8aa6e33;padding:12px 24px}
+#menu header .brand{font-size:21px;letter-spacing:.09em;font-weight:500}
+#menu header .brand img{display:none}
+#menu .profile-summary{gap:14px}
+#menu #displayName{font-size:14px!important;font-weight:400;letter-spacing:0}
+#menu .home-rail{gap:10px;background:#030d17ef;border-right-color:#c8aa6e33}
+#menu .home-rail>img{width:42px;height:42px;margin:0 0 20px}
+#menu .home-rail button{font-family:Spiegel,sans-serif;font-size:22px;gap:9px;padding:16px 2px}
+#menu .home-rail button span{font-size:11px;letter-spacing:0;font-weight:400;text-transform:none}
+#menu .menu-grid{top:92px!important;bottom:46px!important}
+#menu .hero-info{right:410px;bottom:132px}
+#menu .hero-card{padding:26px 26px 22px!important;background:linear-gradient(transparent,#020b14db)!important}
+#menu .hero-card h1{font-family:Beaufort,serif;font-weight:500;font-size:clamp(44px,4.7vw,70px)!important;line-height:1.04;letter-spacing:.025em;margin:8px 0 16px!important;color:#f0e6d2;text-shadow:0 2px 15px #0008}
+#menu .hero-card>.eyebrow{font-size:12px!important;letter-spacing:.14em!important;font-weight:400;color:#b6bec4}
+#menu .kit-description{font-size:14px!important;color:#c8d2db;line-height:1.55}
+#menu .menu-spells{gap:10px!important}
+#menu .menu-spells .incoming-icon{width:42px!important;height:42px!important;border-color:#b59b6370}
+#menu .champion-panel{right:410px;height:116px!important;padding:12px!important;background:#06121de8!important;border-color:#c8aa6e40!important;box-shadow:none!important}
+#menu #champions{gap:8px!important}
+#menu .champion-button{flex-basis:70px!important;min-width:70px!important;gap:7px!important;padding:3px!important}
+#menu .champion-button b{font:500 12px/1.1 Spiegel,Arial,sans-serif!important;letter-spacing:0!important;text-transform:capitalize}
+#menu .champion-button img{border:1px solid #687681;width:52px!important;height:52px!important}
+#menu .champion-button.selected{box-shadow:none!important;background:linear-gradient(transparent,#c8aa6e15)!important}
+#menu .champion-button.selected img{border:2px solid #c8aa6e;box-shadow:0 0 10px #c8aa6e35}
+#menu .location-panel{width:384px!important;padding:24px!important;gap:16px!important;background:linear-gradient(145deg,#0a1d2cf7,#04101bfa)!important;border-color:#c8aa6e55!important;box-shadow:0 12px 40px #0005!important}
+#menu .location-panel>.eyebrow{display:none}
+#menu .location-panel h2{font-family:Beaufort,serif;font-size:28px!important;font-weight:500;letter-spacing:.015em!important;text-transform:none;margin:0 0 2px!important;color:#e7dcc4}
+#menu .build-status{padding-bottom:12px;border-bottom-color:#c8aa6e22}
+#menu .build-status span{font-size:10px;letter-spacing:.04em;color:#90a5b7;font-weight:400}
+#menu .build-status select{font-size:12px!important;min-width:105px;background:transparent;color:#b5c9d7}
+#menu .training-kind{gap:0;border-bottom:1px solid #c8aa6e33}
+#menu .training-kind button{min-height:44px;padding:10px 4px;font-size:14px;font-weight:600;border:0!important;border-bottom:2px solid transparent!important;background:transparent;color:#8c9eae;box-shadow:none!important;text-transform:none}
+#menu .training-kind button.selected{color:#e6d8b6;border-bottom-color:#c8aa6e!important;background:linear-gradient(transparent,#c8aa6e0a)}
+#menu .tier-picker{min-height:76px;padding:8px 14px;border-color:#c8aa6e44;background:#091a28;font:500 26px/1.2 Beaufort,serif;color:#e5d6b5}
+#menu .tier-picker img{width:58px;height:58px}
+#menu .tier-picker small{font:400 11px/1.6 Spiegel,sans-serif;letter-spacing:.06em;color:#8aa3b5}
+#menu .tier-picker b,#menu .arena-picker b{font:400 18px Spiegel,sans-serif;color:#8fa4b4}
+#menu .stage-picker{gap:6px}
+#menu .stage-picker button{font:400 12px/1.35 Spiegel,sans-serif;min-height:42px;padding:8px 4px;border-color:#314352;background:#071521}
+#menu .stage-picker button.selected{background:#0e2a37;color:#ddf4f4;border-color:#57929b!important;box-shadow:none!important}
+#menu .pass-rules{font-size:13px;line-height:1.6;gap:8px;color:#a9bccb}
+#menu .pass-rules b{font-weight:600;color:#d3dfe6}
+#menu .pass-rules small{font-size:11px;color:#8196a7}
+#menu .arena-picker{min-height:72px;font:500 15px Spiegel,sans-serif;border-color:#354c5a;background:#071622;color:#ccdce5}
+#menu .arena-picker img{width:80px;height:70px}
+#menu .location-panel #startBtn{min-height:56px;border-color:#c8aa6e;background:linear-gradient(#123d4b,#092632);box-shadow:inset 0 0 0 2px #05141c;font:600 16px Spiegel,sans-serif;letter-spacing:.05em;text-transform:none;color:#eee5d2}
+#menu .location-panel #startBtn:hover{background:linear-gradient(#1d5262,#0d3444);border-color:#eed6a0}
+#menu footer{font-size:10px!important;height:36px;color:#8296a5;letter-spacing:.015em!important}
+#modalCard h2{font-size:28px;letter-spacing:.02em;font-weight:500}
+#modalCard .tier-grid small,#modalCard .pass-rules,#modalCard .shell-settings label{font-family:Spiegel,Arial,sans-serif}
+#crowdControl{position:absolute;z-index:12;transform:translate(-50%,-100%);padding:5px 12px;border:1px solid #c29bfa88;border-radius:3px;background:#211335dd;color:#edddff;font:600 13px Spiegel,Arial,sans-serif;letter-spacing:.04em;white-space:nowrap;pointer-events:none;text-shadow:0 1px 3px #000}
+#crowdControl[data-kind=stun]{background:#132b40e8;border-color:#93dfff88;color:#d8f6ff}
+@media(max-width:1100px){
+ #menu .location-panel{width:340px!important;padding:20px!important;gap:14px!important}
+ #menu .hero-info,#menu .champion-panel{right:356px}
+ #menu .hero-card{padding:18px!important}
+ #menu .hero-card h1{font-size:44px!important}
+ #menu .location-panel h2{font-size:26px!important}
+ #menu .home-rail button span{font-size:10px}
+ #menu header .brand{font-size:18px;letter-spacing:.06em}
+}
+@media(max-height:760px) and (min-width:721px){
+ #menu .location-panel{gap:10px!important;padding:18px!important}
+ #menu .tier-picker{min-height:66px}#menu .tier-picker img{height:46px;width:46px}
+ #menu .pass-rules{font-size:12px;line-height:1.45}
+ #menu .location-panel #startBtn{min-height:50px}
+}
+@media(max-width:720px){
+ #menu .hero-info,#menu .champion-panel{right:0}
+ #menu .hero-info{bottom:auto}#menu .location-panel{width:100%!important;min-height:580px;padding:22px!important}
+ #menu .hero-card h1{font-size:42px!important}#menu header .brand{font-size:18px}
+ #menu .menu-grid{top:auto!important;bottom:auto!important}
+}

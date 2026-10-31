@@ -1,7 +1,7 @@
 use super::*;
 pub const CENTER: Vec3 = Vec3::new(0.239, 0.533, 0.078);
 pub fn center(g:&Game)->Vec3{if g.arena==0{CENTER}else{Vec3::new(-19.715886,if g.arena==1{-1.84242}else{-1.84715},-19.56009)}}
-pub const CAMERA_YAW: f32 = -std::f32::consts::FRAC_PI_2;
+pub const CAMERA_YAW: f32 = view_rules::YAW;
 #[derive(Component)]
 pub struct Caster {
     pub clip: usize,
@@ -78,7 +78,7 @@ struct Threat {
     blocked: bool,
     eligible: bool,
 }
-struct Actor {entity:Entity,pos:Vec3,path:std::collections::VecDeque<Vec3>,spell:usize,next:f32,recovery:f32,known:Vec3}
+struct Actor {entity:Entity,pos:Vec3,path:std::collections::VecDeque<Vec3>,spell:usize,next:f32,recovery:f32,known:Vec3,repath:f32}
 pub struct Drill {
     pub run_mode:String,pub tier:usize,pub challenge_stage:usize,pub hit_limit:u32,
     pub objective:Vec3,pub phase:u8,pub phase_remaining:f32,pub encounter_time:f32,
@@ -151,7 +151,7 @@ pub fn start(w: &mut World, g: &mut Game, inp: &Input) {
     else if challenge_stage==1{Vec3::new(-8.,0.,10.)}else{Vec3::new(12.,0.,-14.)};
     let mut travel=15.;
     if let Some(nav)=&g.nav{nav.snap(&mut objective);let route=nav.path(g.pos,objective);if route.is_empty()&&(objective-g.pos).with_y(0.).length()>3.{g.mode=0;g.message="Objective route unavailable; choose another arena".into();return;}let mut p=g.pos;let mut length=0.;for q in route{length+=(q-p).with_y(0.).length();p=q;}travel=(length/training::base_speed(g.player)*1.6+8.).max(15.);}
-    let boundary = art::root(w,g.pos);
+    let boundary = if ranked {ring(w,objective,3.,Color::srgba(0.85,0.7,0.3,0.8))}else{art::root(w,g.pos)};
     let marker = ring(w, g.pos, 0.28, Color::srgba(0.28, 1., 0.52, 0.9));
     w.entity_mut(marker).insert(Visibility::Hidden);
     g.drill = Some(Drill {
@@ -208,7 +208,7 @@ pub fn click(w: &mut World, g: &mut Game, target: Vec3) {
     }
 }
 pub fn flash(w: &mut World, _a: &Art, g: &mut Game) {
-    if g.cd[5] > 0. {
+    if g.cd[5] > 0. || g.mobility.control.immobile() {
         return;
     }
     let old = g.pos;
@@ -236,7 +236,7 @@ fn safe_route(g:&Game,d:&Drill,origin:Vec3,dir:Vec3,spell:Spell)->bool {
     // Evaluate committed paths, never rotate an existing shot toward the player.
     (0..16).any(|i|{let angle=i as f32*PI/8.;let velocity=Vec3::new(angle.cos(),0.,angle.sin())*g.stats.speed;
         let mut previous=g.pos;
-        for step in 1..=30{let time=step as f32/30.;let next=g.pos+velocity*time;
+        for step in 1..=30{let time=step as f32/30.;let next=g.pos+velocity*(time-g.mobility.control.remaining()).max(0.);
             if g.nav.as_ref().is_some_and(|n|!n.line_clear(previous,next)){return false;}
             for (o,v,speed,width,delay) in std::iter::once((origin,dir,spell.speed,spell.width,spell.windup)).chain(d.threats.iter().filter(|t|!t.hit&&!t.cancelled).map(|t|(t.pos,t.dir,t.spell.speed,t.spell.width,t.delay.max(0.)))){
                 if time<delay{continue;}let old=o+v*speed*((time-1./30.)-delay).max(0.);let shot=o+v*speed*(time-delay).max(0.);
@@ -245,10 +245,11 @@ fn safe_route(g:&Game,d:&Drill,origin:Vec3,dir:Vec3,spell:Spell)->bool {
         }true
     })
 }
-fn spawn(w: &mut World, g: &mut Game, d: &mut Drill, _offset: f32) {
-    let Some(actor_index)=d.actors.iter().enumerate().filter(|(_,a)|a.next<=0.&&a.recovery<=0.&&(a.pos-g.pos).with_y(0.).length()<12.5&&(a.pos-g.pos).with_y(0.).length()>4.&&g.nav.as_ref().is_none_or(|n|n.visible(a.pos,g.pos)&&n.visible(g.pos,a.pos))).min_by(|(_,a),(_,b)|a.next.total_cmp(&b.next)).map(|(i,_)|i)else{return;};
-    let proposed=&d.actors[actor_index];let s=SPELLS[proposed.spell];let aim=(g.pos+if d.difficulty>=2{g.velocity*0.12}else{Vec3::ZERO}-proposed.pos).with_y(0.).normalize_or_zero();
-    if !safe_route(g,d,proposed.pos,aim,s){return;}
+fn spawn(w: &mut World, g: &mut Game, d: &mut Drill, _offset: f32) -> bool {
+    let mut ready:Vec<_>=d.actors.iter().enumerate().filter(|(_,a)|a.next<=0.&&a.recovery<=0.&&(a.pos-g.pos).with_y(0.).length()<12.5&&(a.pos-g.pos).with_y(0.).length()>4.&&g.nav.as_ref().is_none_or(|n|n.visible(a.pos,g.pos)&&n.visible(g.pos,a.pos))).map(|(i,_)|i).collect();
+    ready.sort_by(|&a,&b|d.actors[a].next.total_cmp(&d.actors[b].next));
+    // One unsafe angle must not starve every other ready caster.
+    let Some(actor_index)=ready.into_iter().find(|&i|{let a=&d.actors[i];let aim=(g.pos+if d.difficulty>=2{g.velocity*0.12}else{Vec3::ZERO}-a.pos).with_y(0.).normalize_or_zero();safe_route(g,d,a.pos,aim,SPELLS[a.spell])})else{return false;};
     let actor=&mut d.actors[actor_index];let index=actor.spell;let spell=SPELLS[index];let origin=actor.pos;let caster=actor.entity;
     let prediction=if d.difficulty>=2{g.velocity*0.12}else{Vec3::ZERO};let dir=(g.pos+prediction-origin).with_y(0.).normalize_or_zero();
     actor.next=if d.run_mode=="practice"{3.}else{spell.cooldown};actor.recovery=spell.windup+0.5;actor.path.clear();
@@ -315,36 +316,58 @@ fn spawn(w: &mut World, g: &mut Game, d: &mut Drill, _offset: f32) {
     });
     d.casts += 1;
     d.last = spell.name.into();
+    true
 }
 pub fn tick(w: &mut World, _a: &Art, g: &mut Game, dt: f32) {
     let Some(mut d) = g.drill.take() else { return };
     d.phase_remaining=(d.phase_remaining-dt).max(0.);
     if d.phase==0 {
         if (g.pos-d.objective).with_y(0.).length()<3. {d.reached=true;d.phase=1;d.phase_remaining=g.duration;d.center=g.pos;d.next=1.5;training::move_targets(w,g,d.objective);g.events.push("objective".into());}
-        else if d.phase_remaining<=0.{d.reason="Objective travel deadline missed".into();g.mode=4;}
+        else if d.phase_remaining<=0.{d.reason=if d.challenge_stage==2{format!("Did not reach {} pit before the travel timer ended",if d.tier%2==0{"Dragon"}else{"Baron"})}else{"Did not reach the gold objective ring before the travel timer ended".into()};g.mode=4;}
         d.previous=g.pos;g.drill=Some(d);return;
     }
     d.encounter_time+=dt;
     if d.actors.is_empty(){
         let list=if d.pattern==0{vec![0,0]}else{(0..SPELLS.len()).filter(|&i|d.run_mode=="practice"||!SPELLS[i].practice_only).collect()};
         let count=list.len();
-        for (i,index)in list.into_iter().enumerate(){let spell=SPELLS[index];let angle=i as f32/count as f32*PI*2.;let mut p=g.pos+Vec3::new(angle.cos(),0.,angle.sin())*10.;if let Some(n)=&g.nav{n.snap(&mut p);}
+        for (i,index)in list.into_iter().enumerate(){let spell=SPELLS[index];let angle=i as f32/count as f32*PI*2.;
+            let occupied:Vec<_>=d.actors.iter().map(|a|a.pos).collect();
+            let p=if let Some(n)=&g.nav{let Some(p)=n.casting_position(g.pos,angle,&occupied)else{continue;};p}else{g.pos+Vec3::new(angle.cos(),0.,angle.sin())*8.};
             let entity=art::root(w,p);if let Some(model)=w.get_resource::<ModelBank>().and_then(|b|b.loaded[spell.model].clone()){attach_model(w,entity,model,spell.scale);}
             w.entity_mut(entity).insert(Caster{clip:spell.clip,idle:spell.idle,casting:false});
-            d.actors.push(Actor{entity,pos:p,path:Default::default(),spell:index,next:1.5+i as f32*0.8,recovery:0.,known:g.pos});
+            d.actors.push(Actor{entity,pos:p,path:Default::default(),spell:index,next:1.5+i as f32*0.8,recovery:0.,known:g.pos,repath:0.});
         }
+        if d.actors.is_empty(){d.reason="Encounter unavailable at this location. Retry from the gold objective ring.".into();g.mode=4;g.drill=Some(d);return;}
     }
-    for actor in &mut d.actors{
+    let actor_count=d.actors.len();
+    for index in 0..actor_count{
+        let peers:Vec<_>=d.actors.iter().enumerate().filter(|(i,_)|*i!=index).map(|(_,a)|a.pos).collect();
+        let mut reserved:Vec<_>=d.actors.iter().enumerate().filter(|(i,_)|*i!=index).map(|(_,a)|a.path.back().copied().unwrap_or(a.pos)).collect();
+        let actor=&mut d.actors[index];
         let visible=g.nav.as_ref().is_none_or(|n|n.visible(g.pos,actor.pos));
         w.entity_mut(actor.entity).insert(if visible{Visibility::Visible}else{Visibility::Hidden});
         if g.nav.as_ref().is_none_or(|n|n.visible(actor.pos,g.pos)){actor.known=g.pos;}
-        actor.next-=dt;actor.recovery=(actor.recovery-dt).max(0.);let spell=SPELLS[actor.spell];
+        actor.next-=dt;actor.recovery=(actor.recovery-dt).max(0.);actor.repath=(actor.repath-dt).max(0.);let spell=SPELLS[actor.spell];
         if actor.recovery<=0.{
-            if actor.path.is_empty()&&((actor.pos-actor.known).with_y(0.).length()>11.||actor.next>3.){
-                let angle=g.rand()*PI*2.;let mut goal=actor.known+Vec3::new(angle.cos(),0.,angle.sin())*8.;
-                if let Some(n)=&g.nav{n.snap(&mut goal);actor.path=n.path(actor.pos,goal);}
+            let range=(actor.pos-actor.known).with_y(0.).length();
+            let can_cast=range>4.&&range<12.5&&visible&&g.nav.as_ref().is_none_or(|n|n.visible(actor.pos,actor.known));
+            // Keep moving while waiting for the director. Only the actual cast
+            // windup/recovery locks a caster in place. Reserve separate sectors
+            // and destinations so everyone cannot collapse onto the same gap.
+            if actor.repath<=0.&&(!can_cast||actor.path.is_empty()){
+                actor.repath=0.9;
+                let heading=index as f32/actor_count as f32*PI*2.+d.encounter_time*0.10;
+                if let Some(n)=&g.nav{
+                    if can_cast{reserved.push(actor.pos);}
+                    if let Some(goal)=n.casting_position(actor.known,heading,&reserved){actor.path=n.path(actor.pos,goal);}
+                    else if !can_cast{actor.path=n.path(actor.pos,actor.known);}
+                }
             }
-            if let Some(goal)=actor.path.front().copied(){let delta=(goal-actor.pos).with_y(0.);if delta.length()<0.08{actor.path.pop_front();}else{let next=actor.pos+delta.normalize_or_zero()*dt*3.3;actor.pos=if let Some(n)=&g.nav{n.slide(actor.pos,next)}else{next};if let Some(mut tr)=w.get_mut::<Transform>(actor.entity){tr.translation=actor.pos;tr.rotation=Quat::from_rotation_y((-delta.x).atan2(-delta.z));}}}
+            if let Some(goal)=actor.path.front().copied(){let delta=(goal-actor.pos).with_y(0.);if delta.length()<0.08{actor.path.pop_front();}else{
+                let separation=peers.iter().fold(Vec3::ZERO,|push,p|{let away=(actor.pos-*p).with_y(0.);let distance=away.length();push+away.normalize_or_zero()*(1.7-distance).max(0.)*2.});
+                let velocity=(delta.normalize_or_zero()*3.3+separation).clamp_length_max(3.3);
+                let next=actor.pos+velocity*dt;actor.pos=if let Some(n)=&g.nav{n.slide(actor.pos,next)}else{next};if let Some(mut tr)=w.get_mut::<Transform>(actor.entity){tr.translation=actor.pos;tr.rotation=Quat::from_rotation_y((-velocity.x).atan2(-velocity.z));}
+            }}
             if let Some(mut c)=w.get_mut::<Caster>(actor.entity){c.casting=false;c.idle=if actor.path.is_empty(){spell.idle}else{spell.run};}
         }
     }
@@ -358,11 +381,11 @@ pub fn tick(w: &mut World, _a: &Art, g: &mut Game, dt: f32) {
         w.entity_mut(d.marker).insert(Visibility::Hidden);
     }
     if d.next <= 0. && d.phase_remaining > 3. && d.threats.len()<if d.run_mode=="practice"{4}else{challenge_rules::CONCURRENT[d.tier]} {
-        spawn(w, g, &mut d, 0.);
+        let mut cast=spawn(w, g, &mut d, 0.);
         if (d.pattern == 2 || (d.difficulty>=2 && training_rules::stage(d.encounter_time)>=8 && d.casts%3==0)) && d.threats.len()<if d.run_mode=="practice"{4}else{challenge_rules::CONCURRENT[d.tier]} {
-            spawn(w, g, &mut d, PI);
+            cast=spawn(w, g, &mut d, PI)||cast;
         }
-        d.next = training_rules::interval(d.difficulty,training_rules::stage(g.time));
+        d.next = if cast{training_rules::interval(d.difficulty,training_rules::stage(d.encounter_time))}else{0.15};
     }
     for t in &mut d.threats {
         t.delay -= dt;
@@ -421,7 +444,9 @@ pub fn tick(w: &mut World, _a: &Art, g: &mut Game, dt: f32) {
             g.events.push("hurt".into());
             g.events.push(format!("impact{}:{}",t.spell_index,t.id));
             d.last = format!("Hit by {}", t.spell.name);
-            league_vfx::emit(
+            training::apply_control(w,g,t.spell_index,(t.pos-t.origin).with_y(0.).length());
+            // Lux/Ashe use a victim-bound impact; Morgana also has a bind field.
+            if ![4,6].contains(&t.spell_index){league_vfx::emit(
                 w,
                 t.spell.champ,
                 t.spell.slot,
@@ -430,7 +455,7 @@ pub fn tick(w: &mut World, _a: &Art, g: &mut Game, dt: f32) {
                 t.dir,
                 None,
                 0.,
-            );
+            );}
         }
     }
     let mut i = 0;
