@@ -1,10 +1,14 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {cleanProfile,applyResult,readProfile,exportProfile,importProfile,TIERS,TIMES,LIMITS,RATES,PATCH} from '../dist/progression.mjs';
-import {tierAvailable,tierCompleted,tierRequirement,progressionMessage,rankWindow} from '../dist/lobby-ranks.mjs';
+import {tierAvailable,tierCompleted,tierRequirement,progressionMessage,rankWindow,rankImage} from '../dist/lobby-ranks.mjs';
 import {PROFILE_CRESTS} from '../dist/profile-crest-assets.mjs';
 const result=(tier,extra={})=>({id:`rank-test-${tier}`,profile:'release',patch:PATCH,champion:'Jinx',tier,stage:2,hits:0,dodged:40,best:40,seconds:TIMES[tier],passed:true,practice:false,objective:true,preset:'level6-route-v1',completedLocations:3,...extra});
 let p=cleanProfile({},'release');
+assert.equal(TIERS[0],'Copper');
+assert.equal(rankImage(0),'assets/copper-rank.webp');
+for(let i=0;i<TIERS.length;i++)assert(fs.existsSync('dist/'+rankImage(i)));
+assert.equal(tierRequirement(1),'Complete Copper to unlock Iron.');
 for(let tier=0;tier<TIERS.length;tier++){
  assert.equal(p.rank,tier);
  for(let i=0;i<TIERS.length;i++){assert.equal(tierAvailable(p,i),i<=tier);assert.equal(tierCompleted(p,i),i<tier);}

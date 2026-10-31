@@ -1,3 +1,4 @@
+import {TIERS} from './progression.mjs';
 import {createBootScreen} from './boot-screen.mjs';
 const bootScreen=createBootScreen();
 import {championDifficulty,difficultyStars} from './champion-difficulty.mjs';
@@ -143,7 +144,7 @@ function cue(kind) {
     o.stop(t + 0.1);
   } catch {}
 }
-const vfxReview=mountVfxReview(send,()=>showResult({...state,mode:'win',drill:{...state.drill,runMode:'release',tier:0,tierName:'Beginner',pattern:1,hits:2,dodged:24,best:16,reason:'All three locations cleared',encounterTime:60,score:2800,completedLocations:3}}),()=>originalAudio.status(),()=>{const d=diagnostics.snapshot();return {...d,inputEvents:d.inputEvents.length};},()=>{closeModal();return originalAudio.unlock();});
+const vfxReview=mountVfxReview(send,()=>showResult({...state,mode:'win',drill:{...state.drill,runMode:'release',tier:0,tierName:'Copper',pattern:1,hits:2,dodged:24,best:16,reason:'All three locations cleared',encounterTime:60,score:2800,completedLocations:3}}),()=>originalAudio.status(),()=>{const d=diagnostics.snapshot();return {...d,inputEvents:d.inputEvents.length};},()=>{closeModal();return originalAudio.unlock();});
 const responsive=mountResponsive();
 let touchSteer=null;
 window.arcaneInput = () => {
@@ -322,7 +323,7 @@ function updateHUD() {
   $("#xpFill").style.width =
     Math.min(100, (state.time / state.duration) * 100) + "%";
   $("#bossCountdown").textContent =
-    (d.runMode==='infinite'?'INFINITE · WAVE '+d.wave+' · '+d.tierName.toUpperCase():d.runMode==="practice" ? "ASSISTED PRACTICE" : d.tierName.toUpperCase()+" · LOCATION "+(d.challengeStage+1)+" / 3") + (d.guides?" · GUIDES ON":"");
+    (d.runMode==='infinite'?'INFINITE · WAVE '+d.wave+' · '+(TIERS[d.tier]||d.tierName).toUpperCase():d.runMode==="practice" ? "ASSISTED PRACTICE" : (TIERS[d.tier]||d.tierName).toUpperCase()+" · LOCATION "+(d.challengeStage+1)+" / 3") + (d.guides?" · GUIDES ON":"");
   $("#champStats").innerHTML =
     `<span>MOVE SPEED <b>${Math.round(state.stats.speed * 100)}</b></span><span>DODGED <b>${d.dodged}</b></span><span>STREAK <b>${d.streak}</b></span><span>BEST <b>${d.best}</b></span>`;
   $("#questTracker").innerHTML =
@@ -462,9 +463,11 @@ function modal(type, title, body) {
   modalType = type;
   const section=({result:"records",records:"records",achievements:"achievements",catalogue:"champions",settings:"settings"})[type]||"home";
   document.querySelectorAll(".home-rail button").forEach(b=>b.classList.toggle("active",b.dataset.shell===section));
-  $("#modalCard").className = `dialog-${type}`;
+  const scrollable = !["result", "achievements"].includes(type);
+  $("#modalCard").className = `dialog-${type}${scrollable ? " scroll-dialog" : ""}`;
+  const content = `<h2 id="modalTitle">${title}</h2>${body}`;
   $("#modalCard").innerHTML =
-    `<button class="close-modal" data-action="close" aria-label="Close dialog">×</button><h2 id="modalTitle">${title}</h2>${body}`;
+    `<button class="close-modal" data-action="close" aria-label="Close dialog">×</button>${scrollable ? `<div class="dialog-scroll" tabindex="0" aria-label="Dialog content">${content}</div>` : content}`;
   $("#modalCard").insertAdjacentHTML("beforeend",frameMarkup);
   $("#modal").hidden = false;
   $("#modalCard button")?.focus();
@@ -486,7 +489,7 @@ function showPause() {
 function showResult(result=state) {
   const d=result.drill,won=result.mode==='win',practice=d.runMode==='practice',infinite=d.runMode==='infinite',rate=d.hits+d.dodged?accuracy(d):0;
   modal('result',infinite?'RUN COMPLETE':won?'STAGE COMPLETE':'STAGE NOT PASSED',
-    '<p class="result-subtitle">'+NAMES[state.champ]+' <i>•</i> '+esc(d.tierName)+' <i>•</i> '+esc(PATTERNS[d.pattern].name)+(infinite?' Infinite':practice?' Practice':' Footwork')+'</p>'+
+    '<p class="result-subtitle">'+NAMES[state.champ]+' <i>•</i> '+esc(TIERS[d.tier]||d.tierName)+' <i>•</i> '+esc(PATTERNS[d.pattern].name)+(infinite?' Infinite':practice?' Practice':' Footwork')+'</p>'+
     '<div class="result-reason '+(won?'passed':'')+'"><span aria-hidden="true">'+(won?'◇':'⚠')+'</span>'+esc(d.reason||(won?'Training complete':'Dodge goal not reached'))+'</div>'+
     '<div class="result-metrics">'+["<svg viewBox=\"0 0 32 32\" aria-hidden=\"true\"><path d=\"m17 3 8 3-5 12 7 5-3 5H8l-2-4 10-8Z M7 24h16 M11 8l-5 2 M9 14l-5 3\"/></svg>","<svg viewBox=\"0 0 32 32\" aria-hidden=\"true\"><path d=\"M18 2c3 8-5 10-2 15 2-1 4-4 4-7 7 5 9 11 5 16-5 7-17 4-18-3-1-6 3-9 5-12-1 7 1 9 3 8-5-7 0-10 3-17Z\"/></svg>","<svg viewBox=\"0 0 32 32\" aria-hidden=\"true\"><path d=\"m5 3 10 10-3 3L3 6Z M19 16l10 10-3 3-10-10 M29 3 19 13l-3-3L26 1Z M13 19 3 29l-2-3 10-10 M8 19l5 5 M18 13l6 5\"/></svg>"].map((icon,i)=>[icon,[rate+'%',d.best,d.hits][i],['Dodge rate','Best streak','Hits taken'][i]]).map(([icon,value,label])=>'<div><span class="metric-symbol" aria-hidden="true">'+icon+'</span><b>'+value+'</b><small>'+label+'</small></div>').join('')+'</div>'+
     '<div class="result-tip"><span aria-hidden="true"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M11 23h10 M12 27h8 M13 30h6 M11 20C1 8 9 2 16 2s15 6 5 18v3H11Z"/></svg></span>'+(won?'Keep your clicks controlled as the pressure rises.':'Try shorter sidesteps against straight skillshots.')+'</div>'+

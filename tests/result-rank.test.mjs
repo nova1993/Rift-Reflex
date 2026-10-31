@@ -8,7 +8,7 @@ for(let tier=0;tier<=10;tier++){
  assert.match(resultRankMarkup({tier,runMode:'release'},true,tier),new RegExp(r.name+' rank'));
 }
 assert.equal(resultRank({tier:5,runMode:'practice'},true,2).rank,2);
-assert.equal(resultRank({tier:4,runMode:'release'},false,0).image,'');
+assert.equal(resultRank({tier:4,runMode:'release'},false,0).image,'assets/copper-rank.webp');
 assert.equal(resultRank({tier:0,runMode:'release'},true,1).rank,1,'post-promotion repaint cannot advance the reward twice');
 console.log('Next-rank rewards: every tier, original assets, practice, failure and post-promotion repaint pass');
 for(let tier=0;tier<10;tier++){

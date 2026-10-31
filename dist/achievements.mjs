@@ -1,3 +1,4 @@
+import {rankImage} from './lobby-ranks.mjs';
 import {TIERS} from './progression.mjs';
 import {formatPlaytime,playtimeTotal} from './playtime.mjs';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -16,7 +17,7 @@ export function mountAchievements({modal,getProfile,portrait}){
   const content=document.querySelector('#trainingAchievements');if(!content)return;
   const profile=getProfile(),played=Object.entries(profile.playtime.champions).sort((a,b)=>b[1]-a[1]),rank=TIERS[profile.rank];
   content.innerHTML=`<div class="training-overview">
-   <div class="training-stat"><small>EARNED RANK</small><strong>${profile.rank?'<img src="assets/ui-original/ranks/'+rank.toLowerCase()+'.png" alt="">':''}${rank}</strong></div>
+   <div class="training-stat"><small>EARNED RANK</small><strong><img src="${rankImage(profile.rank)}" alt="">${rank}</strong></div>
    <div class="training-stat"><small>TIME PLAYED</small><strong>${formatPlaytime(playtimeTotal(profile.playtime))}</strong></div>
    <div class="training-stat"><small>CHAMPIONS PLAYED</small><strong>${played.length}</strong></div>
   </div><div class="achievement-section-heading"><h3>DODGING ACHIEVEMENTS</h3><span>${catalogue.filter(c=>achievementProgress(c,profile).earned).length} / ${catalogue.length} earned</span></div>

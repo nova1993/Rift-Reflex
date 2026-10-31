@@ -1,6 +1,6 @@
 import {cleanPlaytime} from './playtime.mjs';
 export const PATCH='16.21';
-export const TIERS=['Beginner','Iron','Bronze','Silver','Gold','Platinum','Emerald','Diamond','Master','Grandmaster','Challenger'];
+export const TIERS=['Copper','Iron','Bronze','Silver','Gold','Platinum','Emerald','Diamond','Master','Grandmaster','Challenger'];
 export const TIMES=[60,60,60,75,75,90,90,90,105,105,120];
 export const LIMITS=[8,7,6,6,5,5,4,4,3,3,2];
 export const RATES=[60,65,70,75,80,82,85,88,90,92,95];

@@ -1,5 +1,7 @@
 # Project status — 2026-10-31
 
+Latest UI polish: all eleven smaller champions visible together in a fitted panel; Copper starter tier with the user-supplied chick emblem; compact Challenges heading; stationary dialog frames, modern records/playtime cards, browser autosave without file controls, and inline crest name editing. Existing Silver progress, avatar and fourteen records preserved. Desktop/tablet browser checks, six focused Node suites and 255.86 MiB asset gate pass. See docs/MENU_PROFILE_POLISH_2026-10-31.md. Public hosting unchanged.
+
 Latest reference lobby: left training/right live champion composition, horizontal navigation, original League rank emblems/profile wings, sequential lock/checkmark carousel, real tier statistics, full champion paging and gray disabled Co-op. Existing Silver save preserved. Browser verified at 1920×1080, 1366×768 and 768×1024; focused progression/save tests and 255.82 MiB asset gate pass. See docs/RANKED_LOBBY_2026-10-31.md for evidence and limits. Local preview/private source only; public deployment unchanged.
 
 Latest correction: Infinite removed from the home menu and launch controls at the user's request. Challenges is the only selectable mode; saved records are retained and Co-op stays Coming Soon.
