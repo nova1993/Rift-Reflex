@@ -32,6 +32,32 @@ mod tests {
         serde_json::from_str(include_str!("../../dist/assets/rift/navigation.json")).unwrap()
     }
     #[test]
+    fn oracle_uses_only_the_two_original_mid_brush_regions_at_entry() {
+        let nav=nav();let mut cells=[0;2];let mut excluded=0;
+        for i in 0..nav.width*nav.height{let p=nav.point(i);
+            if let Some(side)=nav.mid_river_brush(p){assert!(nav.in_brush(p));cells[side]+=1;}
+            else if nav.in_brush(p){excluded+=1;}
+        }
+        assert_eq!(cells,[110,105]);assert!(excluded>100);
+        let mut sweep=oracle_rules::Sweeper::default();
+        for (side,seed) in navigation::Navigation::MID_BRUSH_SEEDS.iter().enumerate(){
+            let start=Vec3::new(0.239,0.,0.078);let end=Vec3::new(seed[0],0.,seed[1]);
+            assert_eq!(nav.mid_river_brush(start),None);
+            let path=nav.path(start,end);assert!(!path.is_empty());let mut last=start;let mut entered=false;
+            for waypoint in path{let steps=(last.distance(waypoint)/0.1).ceil()as usize;
+                for i in 1..=steps{let p=last.lerp(waypoint,i as f32/steps as f32);let brush=nav.mid_river_brush(p);
+                    if brush==Some(side)&&!entered{assert!(sweep.update(0.,true,brush));assert!(sweep.used[side]);assert_eq!(sweep.remaining,8.);entered=true;}
+                    else{sweep.update(0.03,true,brush);}
+                }last=waypoint;
+            }assert!(entered);sweep.update(9.,true,None);
+        }
+        assert_eq!(sweep.used,[true,true]);
+        for point in [challenge_rules::objective(1,0),challenge_rules::objective(2,0)]{
+            assert_eq!(nav.mid_river_brush(Vec3::new(point[0],0.,point[1])),None);
+            assert!(!sweep.update(0.,true,None));
+        }
+    }
+    #[test]
     fn original_rift_has_a_valid_short_wall_jump_near_mid() {
         let nav=nav();let center=Vec3::new(0.239,0.533,0.078);
         let mut points:Vec<_>=(0..nav.width*nav.height).map(|i|nav.point(i)).filter(|p|(*p-center).with_y(0.).length()<18.).collect();

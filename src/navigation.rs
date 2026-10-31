@@ -53,6 +53,25 @@ mod hop_tests {
     }
 }
 impl Navigation {
+    // Seeds are verified inside the two connected mid-river brush regions of
+    // the original map11 nav grid. Match the full region, not a rough rectangle.
+    pub const MID_BRUSH_SEEDS:[[f32;2];2]=[[-12.261049,8.577558],[11.738951,-10.922442]];
+    pub fn mid_river_brush(&self,pos:Vec3)->Option<usize>{
+        let labels=self.brush_labels();let region=labels[self.index(pos)?];
+        if region==0{return None;}
+        Self::MID_BRUSH_SEEDS.iter().position(|p|self.index(Vec3::new(p[0],0.,p[1])).is_some_and(|i|labels[i]==region))
+    }
+    fn brush_labels(&self)->&[usize]{
+        self.brush_regions.get_or_init(||{
+            let mut labels=vec![0;self.flags.len()];let mut region=0;
+            for i in 0..labels.len(){if labels[i]!=0||self.flags[i]&1==0{continue;}region+=1;labels[i]=region;let mut queue=vec![i];
+                while let Some(j)=queue.pop(){let x=j%self.width;let z=j/self.width;
+                    for (dx,dz) in [(-1,0),(1,0),(0,-1),(0,1)]{let nx=x as isize+dx;let nz=z as isize+dz;if nx<0||nz<0||nx>=self.width as isize||nz>=self.height as isize{continue;}let k=nz as usize*self.width+nx as usize;if labels[k]==0&&self.flags[k]&1!=0{labels[k]=region;queue.push(k);}}
+                }
+            }labels
+        })
+    }
+
     pub fn in_brush(&self,pos:Vec3)->bool{self.index(pos).is_some_and(|i|self.flags[i]&1!=0)}
     pub fn near_brush(&self,pos:Vec3,radius:f32)->bool{
         let Some(i)=self.index(pos)else{return false;};let x=i%self.width;let z=i/self.width;
@@ -82,14 +101,7 @@ impl Navigation {
     pub fn visible(&self, from:Vec3, to:Vec3) -> bool {
         if (to-from).with_y(0.).length()>13.5{return false;}
         let (Some(a),Some(b))=(self.index(from),self.index(to))else{return false;};
-        let regions=self.brush_regions.get_or_init(||{
-            let mut labels=vec![0;self.flags.len()];let mut region=0;
-            for i in 0..labels.len(){if labels[i]!=0||self.flags[i]&1==0{continue;}region+=1;labels[i]=region;let mut queue=vec![i];
-                while let Some(j)=queue.pop(){let x=j%self.width;let z=j/self.width;
-                    for (dx,dz) in [(-1,0),(1,0),(0,-1),(0,1)]{let nx=x as isize+dx;let nz=z as isize+dz;if nx<0||nz<0||nx>=self.width as isize||nz>=self.height as isize{continue;}let k=nz as usize*self.width+nx as usize;if labels[k]==0&&self.flags[k]&1!=0{labels[k]=region;queue.push(k);}}
-                }
-            }labels
-        });
+        let regions=self.brush_labels();
         if regions[b]!=0&&regions[a]!=regions[b]{return false;}
         let steps=((to-from).with_y(0.).length()/0.2).ceil().max(1.)as usize;
         (0..=steps).all(|i|self.index(from.lerp(to,i as f32/steps as f32)).is_some_and(|j|self.flags[j]&2==0||self.flags[j]&64!=0))

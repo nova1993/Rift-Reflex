@@ -1,0 +1,29 @@
+Browser tab: 11, Title: "Rift Reflex — League Dodge Trainer", URL: "http://127.0.0.1:4173/?vfx-review=1".
+The following is a diff from the previous accessibility tree with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.
+Removed element IDs: 5, 8-9, 13, 15, 23-24, 59
++			77 text ASSISTED PRACTICE · GUIDES ON
++			78 text 0
++			79 text 00:58
++				80 text MOVE SPEED  340 DODGED  0 STREAK  0 BEST  0
++			81 text 18
+~				17 button Q •••••, Help: Vault Breaker
++					82 text Q
++					83 text •••••
+~				18 button (disabled) — W •••••, Help: Denting Blows
++					84 text —
++					85 text W
++					86 text •••••
+~				19 button (disabled) — E •••••, Help: Relentless Force
++					87 text —
++					88 text E
++					89 text •••••
+~				20 button (disabled) — R •••, Help: Cease and Desist
++					90 text —
++					91 text R
++					92 text •••
++					93 text D
++					94 text F
++			95 text 0 / 8 HITS · FAIL ON 9
++			96 text 100% DODGE RATE
++		97 text paused · awaiting cast · Audio: running · 26 clips · none · 0 cues · Position -11.87, 8.58 · Combat 58.35s · Outside 0.00s · Oracle 7.6s · Used 1/2
+The focused UI element is 1 image Description: 3D game world, ID: game

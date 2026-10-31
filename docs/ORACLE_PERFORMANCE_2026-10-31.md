@@ -1,5 +1,9 @@
 # Oracle Lens, champion locator and gameplay checks
 
+> Oracle trigger locations were subsequently corrected to the two mid-river bush
+> entrances. See `ORACLE_MID_BRUSHES_2026-10-31.md`; the route-trigger description
+> and route-counter evidence below describe the earlier version.
+
 ## Changes
 
 - Exported the original Oracle Lens device, skeleton, animation, diffuse, core

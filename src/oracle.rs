@@ -33,7 +33,7 @@ pub fn spawn(w:&mut World)->Entity{
  let light=w.spawn((Mesh3d(beam),MeshMaterial3d(beam_mat),Transform::from_xyz(0.,2.8,0.).with_scale(Vec3::new(0.012,0.018,0.012)),bevy::light::NotShadowCaster)).id();
  w.spawn((Transform::default(),Visibility::Hidden,Scanner{radar})).add_children(&[radar,body,light]).id()
 }
-pub fn detected(nav:Option<&Navigation>,from:Vec3,to:Vec3)->bool{nav.is_some_and(|n|n.in_brush(to)&&(to-from).with_y(0.).length()<=7.5&&!n.visible(from,to))}
+pub fn detected(nav:Option<&Navigation>,from:Vec3,to:Vec3)->bool{nav.is_some_and(|n|n.in_brush(to)&&(to-from).with_y(0.).length()<=7.5)}
 pub fn tick(w:&mut World,entity:Entity,pos:Vec3,time:f32,enabled:bool){
  w.entity_mut(entity).insert(if enabled{Visibility::Visible}else{Visibility::Hidden});
  if let Some(mut tr)=w.get_mut::<Transform>(entity){tr.translation=pos;}

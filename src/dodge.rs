@@ -343,8 +343,7 @@ fn spawn(w: &mut World, g: &mut Game, d: &mut Drill, _offset: f32) -> bool {
 }
 pub fn tick(w: &mut World, _a: &Art, g: &mut Game, dt: f32) {
     let Some(mut d) = g.drill.take() else { return };
-    let arrived=d.phase==0&&(g.pos-d.objective).with_y(0.).length()<3.;
-    let sweep=d.sweeper.update(dt,g.arena==0,d.challenge_stage,d.phase==0,arrived,g.nav.as_ref().is_some_and(|n|n.in_brush(g.pos)));
+    let sweep=d.sweeper.update(dt,g.arena==0,g.nav.as_ref().and_then(|n|n.mid_river_brush(g.pos)));
     oracle::tick(w,d.scanner,g.pos,g.time,sweep);
     if d.run_mode!="practice"{
         d.outside=boundary_rules::boundary_time(d.outside,boundary_rules::allowed(g.pos,d.objective,d.phase,&d.route),dt);
@@ -637,7 +636,6 @@ fn spawn_ambushes(w:&mut World,g:&mut Game,d:&mut Drill){
 }
 fn next_location(w:&mut World,g:&mut Game,d:&mut Drill){
     clear_encounter(w,g,d);
-    d.sweeper.begin_leg(g.nav.as_ref().is_some_and(|n|n.in_brush(g.pos)));
     d.challenge_stage=d.completed_legs;d.phase=0;d.enraged=false;d.reached=false;d.outside=0.;d.next=1.5;
     let point=challenge_rules::objective(d.challenge_stage,g.arena);d.objective=Vec3::new(point[0],0.,point[1]);
     let mut length=(d.objective-g.pos).with_y(0.).length();
@@ -662,17 +660,17 @@ pub fn review_fixture(w:&mut World,g:&mut Game,fixture:u8){
  let p=challenge_rules::objective(0,g.arena);d.objective=Vec3::new(p[0],0.,p[1]);
  if fixture==2{
   g.pos=Vec3::new(-0.2610498,0.43791,5.0775585);g.aim=Some(g.pos+Vec3::new(-0.9238795,0.,0.3826834)*10.);d.run_mode="practice".into();
- }else if fixture==3&&g.arena==0{
-  d.sweeper.update(0.,true,1,false,true,false);
-  if let Some(nav)=g.nav.as_ref(){'outer:for x in -32..32{for z in -32..32{let mut target=Vec3::new(x as f32*0.5,0.,z as f32*0.5);target.y=nav.height(target);if !nav.in_brush(target)||!nav.line_clear(target,target){continue;}
-   for turn in 0..16{let angle=turn as f32/16.*PI*2.;let mut from=target+Vec3::new(angle.cos(),0.,angle.sin())*6.;from.y=nav.height(from);
-    if !nav.in_brush(from)&&nav.line_clear(from,target)&&!nav.visible(from,target){g.pos=from;let spell=SPELLS[1];let entity=art::root(w,target);if let Some(model)=w.get_resource::<ModelBank>().and_then(|b|b.loaded[spell.model].clone()){attach_model(w,entity,model,spell.scale);}w.entity_mut(entity).insert(Caster{clip:spell.clip,idle:spell.idle,casting:false});d.actors.push(Actor{entity,pos:target,path:Default::default(),spell:1,next:1000.,recovery:1000.,known:from,repath:1000.});g.mobility.targets.push(training::ChampionTarget{entity,pos:target,lock:0.,airborne:0.,visible:false});break 'outer;}
+ }else if (fixture==3||fixture==4)&&g.arena==0{
+  if let Some(nav)=g.nav.as_ref(){
+   let seed=navigation::Navigation::MID_BRUSH_SEEDS[(fixture-3)as usize];let mut target=Vec3::new(seed[0],0.,seed[1]);target.y=nav.height(target);d.objective=target;
+   for turn in 0..32{let angle=turn as f32/32.*PI*2.;let mut from=target+Vec3::new(angle.cos(),0.,angle.sin())*6.;from.y=nav.height(from);
+    if !nav.in_brush(from)&&nav.line_clear(from,target)&&!nav.visible(from,target){g.pos=from;let spell=SPELLS[1];let entity=art::root(w,target);if let Some(model)=w.get_resource::<ModelBank>().and_then(|b|b.loaded[spell.model].clone()){attach_model(w,entity,model,spell.scale);}w.entity_mut(entity).insert(Caster{clip:spell.clip,idle:spell.idle,casting:false});d.actors.push(Actor{entity,pos:target,path:Default::default(),spell:1,next:1000.,recovery:1000.,known:from,repath:1000.});g.mobility.targets.push(training::ChampionTarget{entity,pos:target,lock:0.,airborne:0.,visible:false});break;}
    }
-  }}}
+  }
   d.run_mode="practice".into();
  }else{g.pos=d.objective;d.run_mode="review".into();d.reached=true;}
  if let Some(nav)=&g.nav{nav.snap(&mut g.pos);nav.snap(&mut d.objective);}
- d.center=g.pos;d.previous=g.pos;d.route=vec![g.pos,d.objective];g.camera_focus=g.pos;g.target=None;g.path.clear();g.velocity=Vec3::ZERO;g.drill=Some(d);
+ d.center=g.pos;d.previous=g.pos;d.route=vec![g.pos,d.objective];g.camera_focus=g.pos;g.target=None;g.path.clear();g.velocity=Vec3::ZERO;if (fixture==3||fixture==4)&&g.arena==0{g.target=Some(d.objective);if let Some(nav)=&g.nav{g.path=nav.path(g.pos,d.objective);}}g.drill=Some(d);
 }
 pub fn state(g: &Game) -> serde_json::Value {
     g.drill.as_ref().map(|d|{
