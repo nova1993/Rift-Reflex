@@ -1,8 +1,24 @@
 # Rift Reflex
 
-**Local release-profile checkpoint.** The normal menu no longer exposes Test Mode. The public deployment is unchanged.
+**Live on Cloudflare Pages:** https://rift-reflex.pages.dev/
+
+The latest difficulty/rendering build is published there. The older `arcane-survivors-em.magicboxdz.chatgpt.site` deployment is separate and unchanged. The normal menu does not expose Test Mode.
 
 Private source: https://github.com/nova1993/Rift-Reflex
+
+## Publish to Cloudflare Pages
+
+The free Pages project `rift-reflex` serves the committed `dist/` directly. No server, paid runtime or Rust build is required on Cloudflare. `wrangler.jsonc` records the output directory. After signing into an account with Pages deployment access, run:
+
+```sh
+npx wrangler@4.156.0 pages deploy dist --project-name rift-reflex --branch main
+```
+
+On the original Windows workstation, the separate Pages login uses `XDG_CONFIG_HOME=%LOCALAPPDATA%\RiftReflex\cloudflare`; other projects' saved Wrangler credentials were not replaced. Set that environment variable when using this login. No credentials belong in the repository.
+
+This is Direct Upload. GitHub pushes alone do not redeploy; run the command above after changes. Only `dist/` becomes public. The first publication used game commit `4e9051853be15d30bee685b82cb83588b9a9c106` and deployment `0873bef2`.
+
+Saves are browser/origin-local. The public domain has its own profile; localhost progress remains on localhost and is not silently transferred. A WebGPU-capable browser is required.
 
 ## Run/build
 Run `node serve.mjs` and visit http://127.0.0.1:4173/. Runtime needs WebGPU, with no League installation, credentials, backend or paid API. Desktop mouse/keyboard and touch controls are implemented; physical tablet compatibility and performance still need device testing.
@@ -21,9 +37,9 @@ Eleven selectable champions: Yasuo, Riven, Sylas, Ekko, Ahri, Nidalee, Vi, Caitl
 Incoming spells: Jinx W/R, Caitlyn Q, Jayce cannon Q, Lux Q, Morgana Q, Ashe R, Ezreal Q, Yasuo Q3, Briar R and Sion R. Eight families have original cast/travel/impact audio; Briar and Sion use their original warning audio. Yasuo Q3 audio is not yet integrated. Briar's follow-up hunt and Sion steering are not simulated. Ahri Charm, Xerath, Blitz, Thresh and Vel'Koz remain staged. Maps: original Summoner's Rift and Howling Abyss. Custom Magma Bridge is Coming Soon.
 
 ## Progress and saves
-Eleven tiers. Each challenge is one continuous Mid → Baron → Dragon run; all three encounters must pass to promote. Challenges start at Beginner and unlock earned tiers. Practice Lab has been removed. Challenges is the only selectable mode; Infinite has been removed from the menu and launch controls. Existing survival records remain readable. Co-op is Coming Soon. Enemy rosters, prediction, repositioning and simultaneous pressure increase with tier. Both pit routes contain ambushes. At 00:00 the exact supplied pit artwork displays a red timer and the director switches immediately to 11× scheduling pressure (+1000%), up to twelve ambushers and eight concurrent approaching threats. Spell speeds and windups remain unchanged; difficulty is not a measured win-probability multiplier. Overtime persists through that pit and resets for the next objective. Only Beginner/Newbie has red guides. Internal visual-review fixtures never promote. Fake casts remain disabled until authentic cancellation is implemented.
+Eleven tiers. Each challenge is one continuous Mid → Baron → Dragon run; all three encounters must pass to promote. Challenges start at Copper and unlock earned tiers. Practice Lab has been removed. Challenges is the only selectable mode; Infinite has been removed from the menu and launch controls. Existing survival records remain readable. Co-op is Coming Soon. Enemy rosters, prediction, repositioning and simultaneous pressure increase with tier. Both pit routes contain ambushes. At 00:00 the exact supplied pit artwork displays a red timer and the director switches immediately to 11× scheduling pressure (+1000%), up to twelve ambushers and eight concurrent approaching threats. Spell speeds and windups remain unchanged; difficulty is not a measured win-probability multiplier. Overtime persists through that pit and resets for the next objective. Only Copper has red guides. Internal visual-review fixtures never promote. Fake casts remain disabled until authentic cancellation is implemented.
 
-Hit allowances are inclusive; only pre-qualified threats earn dodges. Bounded replay stores 30 seconds of position/target/event/hitbox samples at 10Hz, not a deterministic full replay. Local name/avatar/settings and validated import/export/reset are implemented. Legacy testing ranks remain separate; name, avatar, settings, achievements and playtime migrate only when no release profile exists. Local progress is editable, not a trusted leaderboard.
+Hit allowances are inclusive; only pre-qualified threats earn dodges. Bounded replay stores 30 seconds of position/target/event/hitbox samples at 10Hz, not a deterministic full replay. Name, avatar, settings and progress save automatically in the browser; manual save-file controls are removed from the normal UI. Legacy testing ranks remain separate; name, avatar, settings, achievements and playtime migrate only when no release profile exists. Local progress is editable, not a trusted leaderboard.
 
 ## Original assets and gates
 Installed patch 16.21.829.8620; Data Dragon 16.21.1. Installation is read-only. Original meshes, textures, rigs, clips, fonts and particle resources are preserved. The user states they are a League developer and authorize asset use; this is not independently verified. Riot assets remain Riot's property; no endorsement or guaranteed rank improvement is claimed.
@@ -32,7 +48,7 @@ This adapter is not an exact League renderer/server recreation. See docs/IMPLEME
 
 Checks: node tests/progression.test.mjs; node tests/trainer-save.test.mjs; node tests/assets.test.mjs; rustc --test for src/challenge_rules.rs, src/training_rules.rs and tests/fixed_step.rs; WASM build and browser tests. The cadence harness tests primitives at 30/60/120/144, not full browser/client equivalence.
 
-Runtime approximately 255.51 MiB, against 256 MiB packaging limit; largest file approximately 8.20 MiB. Recheck before adding assets. GitHub pushes do not deploy the public site. See docs/VFX_FIX_2026-10-31.md for the shared projectile-rendering fix and local browser evidence.
+Runtime approximately 255.87 MiB, against the original Sites 256 MiB packaging limit; largest file approximately 8.32 MiB. Recheck before adding assets. GitHub pushes do not deploy the public site. See docs/VFX_FIX_2026-10-31.md for the shared projectile-rendering fix and local browser evidence.
 
 Latest route, rank, Wind Wall and ultimate work: docs/ENCOUNTER_UPDATE_2026-10-31.md.
 

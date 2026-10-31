@@ -3,3 +3,5 @@
 dist/pkg/*.wasm
 /.openai/*.tar*
 *.log
+/.wrangler/
+/node_modules/
