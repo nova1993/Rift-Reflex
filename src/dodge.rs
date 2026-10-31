@@ -320,7 +320,7 @@ fn spawn(w: &mut World, g: &mut Game, d: &mut Drill, _offset: f32) -> bool {
 }
 pub fn tick(w: &mut World, _a: &Art, g: &mut Game, dt: f32) {
     let Some(mut d) = g.drill.take() else { return };
-    d.phase_remaining=(d.phase_remaining-dt).max(0.);
+    if d.phase!=0||dodge_rules::travel_is_timed(d.tier){d.phase_remaining=(d.phase_remaining-dt).max(0.);}
     if d.phase==0 {
         if (g.pos-d.objective).with_y(0.).length()<3. {d.reached=true;d.phase=1;d.phase_remaining=g.duration;d.center=g.pos;d.next=1.5;training::move_targets(w,g,d.objective);g.events.push("objective".into());}
         else if d.phase_remaining<=0.{d.reason=if d.challenge_stage==2{format!("Did not reach {} pit before the travel timer ended",if d.tier%2==0{"Dragon"}else{"Baron"})}else{"Did not reach the gold objective ring before the travel timer ended".into()};g.mode=4;}
@@ -380,9 +380,12 @@ pub fn tick(w: &mut World, _a: &Art, g: &mut Game, dt: f32) {
     if d.marker_time <= 0. {
         w.entity_mut(d.marker).insert(Visibility::Hidden);
     }
-    if d.next <= 0. && d.phase_remaining > 3. && d.threats.len()<if d.run_mode=="practice"{4}else{challenge_rules::CONCURRENT[d.tier]} {
+    let player=[g.pos.x,g.pos.z];
+    let pressure=|d:&Drill|d.threats.iter().filter(|t|!t.hit&&!t.cancelled&&(!t.released||dodge_rules::approaching(player,[t.pos.x,t.pos.z],[t.dir.x,t.dir.z],t.spell.width+0.45))).count();
+    let limit=if d.run_mode=="practice"{4}else{challenge_rules::CONCURRENT[d.tier]};
+    if d.next <= 0. && d.phase_remaining > 3. && pressure(&d)<limit {
         let mut cast=spawn(w, g, &mut d, 0.);
-        if (d.pattern == 2 || (d.difficulty>=2 && training_rules::stage(d.encounter_time)>=8 && d.casts%3==0)) && d.threats.len()<if d.run_mode=="practice"{4}else{challenge_rules::CONCURRENT[d.tier]} {
+        if (d.pattern == 2 || (d.difficulty>=2 && training_rules::stage(d.encounter_time)>=8 && d.casts%3==0)) && pressure(&d)<limit {
             cast=spawn(w, g, &mut d, PI)||cast;
         }
         d.next = if cast{training_rules::interval(d.difficulty,training_rules::stage(d.encounter_time))}else{0.15};

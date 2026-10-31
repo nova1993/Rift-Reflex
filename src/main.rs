@@ -509,6 +509,8 @@ fn reset(
     g.stage = Some(stage);
     g.obstacles = obs;
     g.hero = Some(art::person(w, &a, g.champ, false, 0));
+    // Never render the legacy block placeholder while the original GLB loads.
+    w.entity_mut(g.hero.as_ref().unwrap().root).insert(Visibility::Hidden);
     w.resource_mut::<ClearColor>().0 = if g.zone == 5 {
         Color::srgb(0.14, 0.23, 0.28)
     } else {

@@ -1,5 +1,17 @@
 /* The original font files already ship with the game. Use their real weights
    instead of synthesizing bold from the medium face or falling back to Georgia. */
+.objective-alert{width:330px;display:grid;grid-template-columns:44px 1fr auto;gap:10px 12px;align-items:center;padding:12px 15px;background:linear-gradient(110deg,#061923f5,#091a23e8)!important;border:1px solid #c8aa6e66;border-top:2px solid #c8aa6e;box-shadow:0 6px 22px #0005;text-align:left;text-shadow:none;color:#f0e6cc}
+.objective-symbol{width:44px;height:44px;display:grid;place-items:center;border-right:1px solid #c8aa6e44;padding-right:10px}
+.objective-symbol svg{width:34px;height:34px;fill:none;stroke:#c8aa6e;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.objective-copy>span{font:500 19px Beaufort,serif;display:block;color:#f0e6cc}
+.objective-copy strong{font:600 10px Spiegel,Arial,sans-serif;letter-spacing:.09em;color:#72cad2;line-height:1.5;margin-top:3px}
+.objective-copy small{font:12px Spiegel,Arial,sans-serif;color:#a5b9c2;margin-top:2px;white-space:nowrap}
+#objectiveClock{font:600 24px Spiegel,Arial,sans-serif;color:#efe4cc}
+#objectiveMove{grid-column:1/-1;pointer-events:auto;text-align:left;font:600 11px Spiegel,Arial,sans-serif;letter-spacing:.06em;padding:8px 10px;background:#12323b;border:1px solid #62a2ab77;color:#c7eef0;cursor:pointer}
+#objectiveMove span{float:right}#objectiveMove:hover{background:#1d4650;border-color:#85d2da}
+#objectiveMove[hidden]{display:none}.objective-alert.urgent{border-color:#df805f}
+#menu .model-status{font:500 13px Spiegel,Arial,sans-serif!important;letter-spacing:.02em;opacity:1;color:#cae7ea;padding:9px 14px;background:#061923d9;border-left:2px solid #79bdc4;top:12px;left:12px;transform:none}
+#menu .model-status[hidden]{display:none!important}
 @font-face{font-family:Beaufort;src:url('assets/fonts/beaufortforlol-regular.otf') format('opentype');font-weight:400;font-display:swap}
 @font-face{font-family:Beaufort;src:url('assets/fonts/beaufortforlol-medium.otf') format('opentype');font-weight:500;font-display:swap}
 @font-face{font-family:Spiegel;src:url('assets/fonts/spiegel-semibold.otf') format('opentype');font-weight:600;font-display:swap}

@@ -296,7 +296,7 @@ function updateHUD() {
   const d = state.drill;
   if (!d) return;
   $("#kills").textContent = d.score;
-  $("#timer").textContent = time(Math.max(0,d.remaining));
+  $("#timer").textContent = d.phase===0&&d.tier===0?'GET READY':time(Math.max(0,d.remaining));
   $("#hpText").textContent = `${d.hits} / ${d.hitLimit} HITS · FAIL ON ${d.hitLimit+1}`;
   $("#hpFill").style.width = `${Math.max(0,100-d.hits/d.hitLimit*100)}%`;
   $("#manaText").textContent = `${accuracy(d)}% DODGE RATE`;
@@ -362,9 +362,9 @@ window.arcaneState = (raw) => {
     $("#menu").hidden = state.mode !== "menu";
     $("#hud").hidden = state.mode === "menu";
     document.body.classList.toggle("playing", state.mode !== "menu");
-    $("#modelStatus").textContent = state.modelReady
-      ? "ORIGINAL CHAMPIONS · LEAGUE-STYLE MOVEMENT"
-      : "Loading original champion assets…";
+    const previewLoading=!state.modelReady||state.champ!==saved.champ;
+    $("#modelStatus").hidden=!previewLoading;
+    $("#modelStatus").textContent = `Loading ${NAMES[saved.champ]}…`;
     if (lastMode !== state.mode) {
       if (state.mode === "play") {
         if (["menu", "win", "dead", ""].includes(lastMode)) {
@@ -462,10 +462,11 @@ function showPause() {
 }
 function showResult() {
   const d = state.drill;
+  const preset=d.runMode==='practice'?`${PATTERNS[d.pattern].name} · ${DIFFICULTIES[d.difficulty]}`:`${d.tierName} · ${['Technique','Crossfire','Pit finale'][d.challengeStage]}`;
   modal(
     "result",
     state.mode === "win" ? "STAGE COMPLETE" : "STAGE NOT PASSED",
-    `<p class="dialog-intro">${NAMES[state.champ]} · ${PATTERNS[d.pattern].name} · ${DIFFICULTIES[d.difficulty]} · ${time(state.time)}</p><div class="score-grid"><div><b>${d.score}</b><span>SCORE</span></div><div><b>${accuracy(d)}%</b><span>DODGE RATE</span></div><div><b>${d.best}</b><span>BEST STREAK</span></div><div><b>${d.hits}</b><span>HITS TAKEN</span></div></div><p class="dialog-intro">${d.dodged} qualified threats avoided · ${d.flashUses} Flashes used</p><p>${esc(d.reason || (d.hits>0?"Review your path before the hit. Try a shorter sidestep across the projectile direction.":"Keep using short clicks and vary your escape route."))}</p><div class="dialog-actions"><button class="primary" data-action="retry">TRY AGAIN</button><button data-action="menu">CHANGE DRILL</button></div>`,
+    `<p class="dialog-intro">${NAMES[state.champ]} · ${esc(preset)} · ${time(d.encounterTime)}</p><div class="score-grid"><div><b>${d.score}</b><span>SCORE</span></div><div><b>${accuracy(d)}%</b><span>DODGE RATE</span></div><div><b>${d.best}</b><span>BEST STREAK</span></div><div><b>${d.hits}</b><span>HITS TAKEN</span></div></div><p class="dialog-intro">${d.dodged} qualified threats avoided · ${d.flashUses} Flashes used</p><p>${esc(d.reason || (d.hits>0?"Review your path before the hit. Try a shorter sidestep across the projectile direction.":"Keep using short clicks and vary your escape route."))}</p><div class="dialog-actions"><button class="primary" data-action="retry">TRY AGAIN</button><button data-action="menu">CHANGE DRILL</button></div>`,
   );
 }
 function showSettings() {

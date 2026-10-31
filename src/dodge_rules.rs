@@ -1,5 +1,11 @@
 // Collision is swept in relative space: neither a fast missile nor a moving
 // player can tunnel through the other between two rendered frames.
+pub fn approaching(player:[f32;2], shot:[f32;2], direction:[f32;2], radius:f32)->bool {
+    // A global missile keeps its original lifetime/VFX, but stops occupying an
+    // encounter pressure slot once it has safely passed the player.
+    (player[0]-shot[0])*direction[0]+(player[1]-shot[1])*direction[1]>=-radius-1.
+}
+pub fn travel_is_timed(tier:usize)->bool {tier>0}
 pub fn swept_hit(
     player_from: [f32; 2],
     player_to: [f32; 2],
@@ -33,6 +39,17 @@ pub fn step_toward(from: [f32; 2], target: [f32; 2], distance: f32) -> [f32; 2] 
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn global_shot_behind_player_does_not_block_new_casts() {
+        assert!(approaching([0.,0.],[-8.,0.],[1.,0.],1.3));
+        assert!(approaching([0.,0.],[1.,0.],[1.,0.],1.3));
+        assert!(!approaching([0.,0.],[4.,0.],[1.,0.],1.3));
+        assert!(!approaching([0.,0.],[0.,-4.],[0.,-1.],1.3));
+    }
+    #[test]
+    fn beginner_travel_is_not_a_hidden_failure_timer() {
+        assert!(!travel_is_timed(0));assert!(travel_is_timed(1));
+    }
     #[test]
     fn fast_shot_crosses_player_between_frames() {
         assert!(swept_hit([0., 0.], [0., 0.], [-2., 0.], [2., 0.], 0.5));

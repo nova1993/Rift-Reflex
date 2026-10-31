@@ -3,7 +3,13 @@ const $=s=>document.querySelector(s);
 const el=(tag,attrs={},html='')=>{const n=document.createElement(tag);for(const[k,v]of Object.entries(attrs))n.setAttribute(k,v);n.innerHTML=html;return n;};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function mountTrainer(api){
- let cursorScale=-1;
+ let cursorScale=-1,travelTarget=null,travelFollow=false;
+ const objectivePaths={
+  dragon:'M7 33 2 15l16 7 7-17 7 12 8-12 6 17 16-7-5 18-13-4-4 12 8 8-16 10-16-10 8-8-4-12Z M25 29l7 5 7-5 M32 34v10 M26 48h12',
+  baron:'M12 45 8 12l13 13 11-20 11 20 13-13-4 33-20 14Z M21 35l6 4 M43 35l-6 4 M25 49h14',
+  lane:'M13 54 30 9h20L33 54Z M22 54 39 9 M10 54h27 M27 9h27',
+  river:'M10 12c32-9 47 7 25 19S11 50 53 52 M10 23c20-6 25-2 15 4S0 60 53 62'
+ };
  let profileMode=BUILD_MODE,profile=readProfile(localStorage,profileMode),kind='challenge',tier=0,stage=0,roster=[],uiAssets={},replay=[],lastSample=-1,runId='',seenResult='',cameraPoint=null,mouse=[0,0],overUI=false;
  const write=()=>{try{localStorage.setItem('rift-reflex-v4-'+profileMode,JSON.stringify(profile));}catch{$('#saveStatus').textContent='Storage full or unavailable — export your save.';}updateProfile();};
  const rankImage=rank=>rank===0?'assets/rr-logo.svg':`assets/ui-original/ranks/${TIERS[rank].toLowerCase()}.png`;
@@ -27,14 +33,15 @@ export function mountTrainer(api){
  $('.hero-card .muted')?.remove();$('#zoneIntel').hidden=true;
  $('#menu footer').firstElementChild.textContent='RIFT REFLEX · UNOFFICIAL FAN TRAINER';
  $('.minimap').append(el('button',{id:'cameraLock',class:'camera-lock','aria-label':'Toggle camera lock',title:'Camera lock · Y'},'<img id="cameraLockImage" alt=""><span>Y</span>'));
- $('#hud').append(el('div',{id:'objectiveAlert',class:'objective-alert',hidden:''},'<div class="objective-ornament"><img id="objectivePortrait" alt=""></div><span id="objectivePhase"></span><strong id="objectiveClock"></strong><small id="objectiveInstruction"></small>'));
+ $('#hud').append(el('div',{id:'objectiveAlert',class:'objective-alert',hidden:''},'<div class="objective-symbol"><svg viewBox="0 0 64 64" aria-hidden="true"><path id="objectiveSymbol"></path></svg></div><div class="objective-copy"><span id="objectiveTitle"></span><strong id="objectivePhase"></strong><small id="objectiveInstruction"></small></div><b id="objectiveClock"></b><button id="objectiveMove" type="button">MOVE TO MARKER <span>↗</span></button>'));
+ $('#objectiveMove').onclick=()=>{const s=api.getState();if(s?.mode==='play'&&s.drill?.phase===0){travelTarget=s.drill.objective;travelFollow=true;}};
  $('#hud').append(el('div',{id:'resumeCountdown',hidden:''}));
  $('#hud').append(el('div',{id:'crowdControl',role:'status',hidden:''}));
  document.body.append(el('input',{id:'avatarFile',type:'file',accept:'image/png,image/jpeg,image/webp',hidden:''}));
  document.body.append(el('input',{id:'profileImport',type:'file',accept:'application/json,.json',hidden:''}));
  $('#runHint').hidden=true;
  if(api.saved.arena===2)api.saved.arena=0;
- $('#modelStatus').style.display='none';
+ $('#modelStatus').setAttribute('role','status');
  const applySettings=()=>{document.documentElement.style.setProperty('--hud-scale',profile.settings.hudScale);document.documentElement.style.setProperty('--cursor-scale',profile.settings.cursorSize);$('#cameraLock').setAttribute('aria-pressed',String(profile.settings.locked));if(cursorScale!==profile.settings.cursorSize){cursorScale=profile.settings.cursorSize;const pointer=new Image();pointer.onload=()=>{const scale=cursorScale/4,c=document.createElement('canvas');c.width=c.height=Math.round(128*scale);c.getContext('2d').drawImage(pointer,0,0,c.width,c.height);document.querySelector('#game').style.cursor='url('+c.toDataURL()+') '+Math.round(8*scale)+' '+Math.round(8*scale)+', default';};pointer.src='assets/ui-original/cursors/hover_precise.png';}$('#cameraLock').title=(profile.settings.locked?'Unlock':'Lock')+' camera · '+profile.settings.lockKey.replace('Key','');const icon=profile.settings.locked?'camera-locked':'camera-unlocked';$('#cameraLockImage').src=`assets/ui-original/camera/${profile.settings.locked?'locked':'unlocked'}-default.png`;};
  function updateProfile(){$('#displayName').textContent=profile.name;$('#profileAvatar').src=profile.avatar||'assets/rr-logo.svg';$('#earnedBadge').src=rankImage(profile.rank);$('#earnedBadge').alt=TIERS[profile.rank];$('#rankProfile').title=`Earned training rank: ${TIERS[profile.rank]}${profile.mastered?' · mastered':''}`;applySettings();}
  function render(){
@@ -86,14 +93,23 @@ export function mountTrainer(api){
  return {
   render,settingsHtml,rankImage,records(){const records=profile.records;api.modal("records","TRAINING RECORDS",`<p>${esc(profileMode)} profile · patch ${PATCH}. Different presets are listed separately.</p>${records.map(x=>`<div class="record"><b>${esc(x.champion)}</b><span>${TIERS[x.tier]} · Stage ${x.stage+1}<br>${esc(x.preset)} · ${x.practice?"Practice":x.passed?"Passed":"Not passed"}</span><strong>${x.dodged}/${x.dodged+x.hits} avoided</strong></div>`).join("")||"<p>No records in this profile.</p>"}`);},get profile(){return profile;},get kind(){return kind;},
   keySlot(slot){return slot>=4&&profile.settings.swap?9-slot:slot;},
-  input(keys){const p=cameraPoint;cameraPoint=null;const margin=16,active=api.getState()?.mode==='play';return {camera_locked:profile.settings.locked,camera_hold:keys.has(profile.settings.followKey),camera_point:p,camera_pan:active&&!overUI?[((mouse[0]>innerWidth-margin?1:0)-(mouse[0]<margin?1:0))*profile.settings.edgeSpeed*profile.settings.cameraSensitivity,((mouse[1]<margin?1:0)-(mouse[1]>innerHeight-margin?1:0))*profile.settings.edgeSpeed*profile.settings.cameraSensitivity]:[0,0],run_mode:kind==='practice'?'practice':profileMode,tier,challenge_stage:stage,earned_rank:profile.rank,seed:65712+tier*137+stage*19};},
+  input(keys){const p=cameraPoint;cameraPoint=null;const destination=travelTarget;travelTarget=null;const margin=16,active=api.getState()?.mode==='play';return {world_target:active?destination:null,camera_locked:profile.settings.locked,camera_hold:keys.has(profile.settings.followKey)||travelFollow,camera_point:p,camera_pan:active&&!overUI&&!travelFollow?[((mouse[0]>innerWidth-margin?1:0)-(mouse[0]<margin?1:0))*profile.settings.edgeSpeed*profile.settings.cameraSensitivity,((mouse[1]<margin?1:0)-(mouse[1]>innerHeight-margin?1:0))*profile.settings.edgeSpeed*profile.settings.cameraSensitivity]:[0,0],run_mode:kind==='practice'?'practice':profileMode,tier,challenge_stage:stage,earned_rank:profile.rank,seed:65712+tier*137+stage*19};},
   onState(s){
-   if(s.mode==='menu')return;const d=s.drill;if(!d)return;
+   if(s.mode==='menu'){travelFollow=false;travelTarget=null;return;}const d=s.drill;if(!d)return;if(d.phase!==0)travelFollow=false;
    const cc=s.mobility?.control,ccLabel=$('#crowdControl');ccLabel.hidden=!(cc?.remaining>0)||!['play','paused'].includes(s.mode);
    if(!ccLabel.hidden){ccLabel.textContent=`${cc.label} · ${cc.remaining.toFixed(1)}s`;ccLabel.dataset.kind=cc.stunned?'stun':'root';const p=s.controlScreen||[0,0];ccLabel.style.left=(50+p[0]/(innerWidth/innerHeight)*50)+'%';ccLabel.style.top=(50-p[1]*50)+'%';}
    const countdown=$('#resumeCountdown');countdown.hidden=!(s.resume>0);countdown.textContent=s.resume>0?`RESUMING ${Math.ceil(s.resume)}`:'';
    const objective=$('#objectiveAlert');objective.hidden=d.runMode==='practice'||!['play','paused'].includes(s.mode);
-   if(!objective.hidden){const boss=d.challengeStage===2?(d.tier%2?'baron':'dragon'):'dragon';$('#objectivePortrait').src=`assets/ui-original/bosses/${boss}-circle.png`;$('#objectivePhase').textContent=d.phase===0?'TRAVEL':'SURVIVE';$('#objectiveClock').textContent=Math.ceil(d.remaining)+'s';$('#objectiveInstruction').textContent=d.outside>0?'Return to the encounter':d.phase===0?(d.challengeStage===2?`Reach ${boss} pit`:'Reach the marked location'):'Complete the marked encounter';objective.classList.toggle('urgent',d.remaining<=5||d.outside>0);}
+   if(!objective.hidden){
+    const key=d.challengeStage===2?(d.tier%2?'baron':'dragon'):d.challengeStage===1?'river':'lane',title={dragon:'Dragon pit',baron:'Baron pit',river:'River crossfire',lane:'Mid lane'}[key],travel=d.phase===0;
+    const units=Math.ceil(Math.hypot(s.pos[0]-d.objective[0],s.pos[1]-d.objective[1])*100);
+    $('#objectiveSymbol').setAttribute('d',objectivePaths[key]);$('#objectiveTitle').textContent=title;
+    $('#objectivePhase').textContent=travel?'REACH THE GOLD RING':'SURVIVE';
+    $('#objectiveClock').textContent=travel&&d.tier===0?'':Math.ceil(d.remaining)+'s';
+    $('#objectiveInstruction').textContent=d.outside>0?'Return to the encounter':travel?`${units} units away${d.tier===0?' · no travel time limit':''}`:'Dodge incoming skillshots';
+    $('#objectiveMove').hidden=!travel;$('#objectiveMove').disabled=s.mode!=='play';
+    objective.classList.toggle('urgent',(!travel||d.tier>0)&&d.remaining<=5||d.outside>0);
+   }
    if(s.mode==='play'&&s.time<lastSample){replay=[];lastSample=-1;runId=Date.now().toString(36);}
    if(s.mode==='play'&&s.time-lastSample>=0.095){lastSample=s.time;replay.push({time:s.time,pos:s.pos,target:s.moveTarget,events:s.events,threats:d.threats||[]});if(replay.length>300)replay.shift();}
    if(['win','dead'].includes(s.mode)){

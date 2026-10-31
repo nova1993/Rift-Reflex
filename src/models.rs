@@ -69,6 +69,9 @@ fn update_models(w: &mut World) {
         if bank.loaded[i].is_some() {
             continue;
         }
+        if !w.resource::<AssetServer>().is_loaded_with_dependencies(bank.handles[i].id()) {
+            continue;
+        }
         let loaded = w
             .resource::<Assets<Gltf>>()
             .get(&bank.handles[i])
@@ -86,10 +89,13 @@ fn update_models(w: &mut World) {
     let mut g = w.remove_resource::<Game>().unwrap();
     let visual = training::visual(&g);
     if g.visual_champ != visual {
+        g.model_ready = false;
+        if let Some(hero)=&g.hero {w.entity_mut(hero.root).insert(Visibility::Hidden);}
         if let (Some(hero), Some(model)) = (&g.hero, bank.loaded[visual].clone()) {
             let scale = if visual>=11 {if visual==14 {0.011}else if visual==16 {0.0093}else{0.01}} else {[0.0102, 0.0105, 0.011, 0.0102, 0.01, 0.009][g.champ]};
+            // Preview framing only; Riven's gameplay size and collision stay intact.
+            let scale=scale*if g.mode==0&&g.player==6{1.28}else{1.};
             attach_model(w, hero.root, model, scale);
-            g.model_ready = true;
             g.visual_champ = visual;
         }
     }
@@ -144,6 +150,12 @@ fn update_models(w: &mut World) {
         }
         if let Some(a) = actor {
             let hero = g.hero.as_ref().is_some_and(|h| h.root == a.owner);
+            // Reveal after the scene and its animation graph have had a frame
+            // to initialize, rather than flashing the bind pose on attachment.
+            if hero && g.visual_champ==visual && w.get::<ActiveAnimation>(id).is_some() {
+                g.model_ready=true;
+                w.entity_mut(a.owner).insert(Visibility::Inherited);
+            }
             let trainer = w.get::<dodge::Caster>(a.owner).map(|c|(c.clip,c.idle,c.casting));
             let mut desired = if let Some((clip,idle,casting))=trainer {if casting {clip}else{idle}} else if hero {
                 if g.cast_timer > 0. {

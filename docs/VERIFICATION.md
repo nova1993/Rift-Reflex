@@ -1,5 +1,15 @@
 # Verification — 31 October 2026
 
+## Beginner arrival and champion loading follow-up
+
+- The former dragon portrait was incorrectly shown during all three stages. Replaced it with compact stage-specific lane, river, dragon and Baron symbols, location names and distance to the actual objective. Move to marker uses the normal terrain pathfinder and temporarily follows the player; it does not teleport or start the encounter remotely.
+- Beginner travel is untimed and labelled GET READY. The full 60-second survival timer begins only inside the gold arrival ring. Higher-tier travel deadlines are retained. Result summaries identify the actual tier/stage and exclude travel from survival time.
+- Global missiles previously occupied the single Beginner pressure slot until full range/16 seconds, even after leaving the player. Passed missiles now release that slot while preserving their original visual lifetime, movement and collision.
+- Legacy block-character placeholders are hidden. Original model dependencies and an initialized animation frame must be ready before revealing the champion. Riven's menu-only scale increased 28%; gameplay size and hitbox are unchanged.
+- Browser champion switching visibly renders the original Viktor and enlarged Riven models, with a loading status while remaining assets initialize. No block placeholder was seen in these checks. Screenshot: qa/riven-preview-followup.png.
+- Browser: Riven walked from mid to Dragon pit using Move to marker; SURVIVE started with seven visible casters, progressing through 3 hits at 54 seconds remaining and 10 dodges at 24 seconds remaining. The normal result appeared at the ninth hit, with 14 qualified dodges. This verifies arrival, active encounter and result flow, not a successful stage/promotion.
+- Seventeen native production-code navigation, view, CC, collision and pressure tests pass. WASM build, Node syntax, asset, progression and save checks pass. Payload is approximately 253.44 MiB, 1,684 files. Screenshot: qa/dragon-encounter-followup.png.
+
 ## Pit, caster, crowd-control and home follow-up
 
 - Corrected the League-coordinate handedness at the camera, retaining original terrain/navigation coordinates. Camera culling, picking, aiming, arrow keys, edge panning and HUD projection use the same orientation. Regression tests check Baron northwest, Dragon southeast, blue base southwest, red base northeast and pointer projection roundtrips.

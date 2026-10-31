@@ -5,6 +5,8 @@ mod navigation;
 mod view_rules;
 #[path="../../src/control_rules.rs"]
 mod control_rules;
+#[path="../../src/dodge_rules.rs"]
+mod dodge_rules;
 
 #[cfg(test)]
 mod tests {
