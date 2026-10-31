@@ -45,10 +45,29 @@ fn attach_model(w: &mut World, owner: Entity, model: LoadedModel, scale: f32) {
         ))
         .id();
     w.entity_mut(owner).add_child(child).insert(OriginalModel);
+    if w.get::<TemporalEcho>(owner).is_none() {
+        crate::render_quality::attach_contact(w, owner);
+    }
 }
 fn update_models(w: &mut World) {
     let meshes:Vec<_>=w.query_filtered::<Entity,(With<MeshMaterial3d<StandardMaterial>>,Without<EchoMaterialChecked>)>().iter(w).collect();
-    for e in meshes{let mut cursor=e;for _ in 0..30{if let Some(echo)=w.get::<TemporalEcho>(cursor){let mat=echo.material.clone();w.entity_mut(e).insert((MeshMaterial3d(mat),bevy::light::NotShadowCaster,bevy::light::NotShadowReceiver));break;}if let Some(parent)=w.get::<ChildOf>(cursor){cursor=parent.parent();}else{break;}}w.entity_mut(e).insert(EchoMaterialChecked);}
+    for e in meshes {
+        let Some(material)=w.get::<MeshMaterial3d<StandardMaterial>>(e)
+            .and_then(|m|w.resource::<Assets<StandardMaterial>>().get(&m.0)) else {continue;};
+        // Original terrain/champions already have baked lighting. Rendering
+        // these unlit meshes into cascaded shadow maps cannot shade them and
+        // needlessly redraws the entire Rift. Contact shadows ground actors.
+        if material.unlit {w.entity_mut(e).insert((bevy::light::NotShadowCaster,bevy::light::NotShadowReceiver));}
+        let mut cursor=e;
+        for _ in 0..30 {
+            if let Some(echo)=w.get::<TemporalEcho>(cursor) {
+                let mat=echo.material.clone();
+                w.entity_mut(e).insert((MeshMaterial3d(mat),bevy::light::NotShadowCaster,bevy::light::NotShadowReceiver));break;
+            }
+            if let Some(parent)=w.get::<ChildOf>(cursor){cursor=parent.parent();}else{break;}
+        }
+        w.entity_mut(e).insert(EchoMaterialChecked);
+    }
         let names = [
             "Jinx",
             "Vi",

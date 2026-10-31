@@ -60,6 +60,7 @@ pub fn update_materials(w:&mut World){
  for (root,reveal) in changes{
   let mut pending=vec![root];let mut meshes=vec![];
   while let Some(entity)=pending.pop(){
+   if w.get::<crate::render_quality::ContactShadow>(entity).is_some(){continue;}
    if let Some(children)=w.get::<Children>(entity){pending.extend(children.iter());}
    if let Some(material)=w.get::<MeshMaterial3d<StandardMaterial>>(entity){meshes.push((entity,material.0.clone()));}
   }

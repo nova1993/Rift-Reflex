@@ -15,6 +15,8 @@ pub struct Rift {
 struct Structure(Handle<Gltf>);
 #[derive(Component)]
 struct AnimatedStructure;
+#[derive(Component)]
+struct NonStructureAnimation;
 #[derive(Deserialize)]
 struct Structures {
     models: std::collections::HashMap<String, Building>,
@@ -117,7 +119,7 @@ pub fn ready(w: &World) -> bool {
 }
 pub fn animate(w: &mut World) {
     let players: Vec<Entity> = w
-        .query_filtered::<Entity, (With<AnimationPlayer>, Without<AnimatedStructure>)>()
+        .query_filtered::<Entity, (With<AnimationPlayer>, Without<AnimatedStructure>, Without<NonStructureAnimation>)>()
         .iter(w)
         .collect();
     for id in players {
@@ -143,6 +145,7 @@ pub fn animate(w: &mut World) {
             if let Some(parent) = w.get::<ChildOf>(cursor) {
                 cursor = parent.parent();
             } else {
+                w.entity_mut(id).insert(NonStructureAnimation);
                 break;
             }
         }

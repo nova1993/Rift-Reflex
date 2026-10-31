@@ -62,6 +62,18 @@ mod tests {
         }
     }
     #[test]
+    fn both_river_routes_supply_separate_real_brush_ambushes(){
+        let nav=nav();
+        for stage in 1..=2{let a=challenge_rules::objective(stage-1,0);let b=challenge_rules::objective(stage,0);
+            let mut from=Vec3::new(a[0],0.,a[1]);let mut to=Vec3::new(b[0],0.,b[1]);nav.snap(&mut from);nav.snap(&mut to);
+            let route:Vec<_>=std::iter::once(from).chain(nav.path(from,to)).collect();let mut occupied=vec![];
+            for i in 0..7{let anchor=route[(route.len()-1)*(i+1)/8];if let Some(p)=nav.brush_ambush_position(&route,anchor,&occupied){
+                assert!(nav.in_brush(p));assert!(nav.line_clear(p,p));assert!(occupied.iter().all(|q: &Vec3|(*q-p).with_y(0.).length()>=1.64));
+                assert!(route.iter().any(|q|(*q-p).with_y(0.).length()<12.&&nav.visible(p,*q)&&nav.line_clear(p,*q)));occupied.push(p);
+            }}assert!(occupied.len()>=5,"route {stage} needs enough separate bush positions: {}",occupied.len());
+        }
+    }
+    #[test]
     fn original_rift_has_a_valid_short_wall_jump_near_mid() {
         let nav=nav();let center=Vec3::new(0.239,0.533,0.078);
         let mut points:Vec<_>=(0..nav.width*nav.height).map(|i|nav.point(i)).filter(|p|(*p-center).with_y(0.).length()<18.).collect();

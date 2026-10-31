@@ -311,23 +311,32 @@ function prepareHUD() {
   $("#questTracker").hidden = false;
   $("#bossBar").hidden = true;
 }
+// The simulation keeps publishing at 60 Hz; unchanged HUD markup need not be
+// destroyed and rebuilt on every tick (especially the full spell/target panel).
+const hudMarkup = new WeakMap();
+function setHudMarkup(element, markup) {
+  if (hudMarkup.get(element) === markup) return;
+  element.innerHTML = markup;
+  hudMarkup.set(element, markup);
+}
+let lastMapDraw = 0;
 function updateHUD() {
   const d = state.drill;
   if (!d) return;
   $("#kills").textContent = d.score;
   $("#timer").textContent = d.runMode==='infinite'?time(d.encounterTime):d.phase===0&&d.tier===0?'GET READY':time(Math.max(0,d.remaining));
   $("#hpText").textContent = `${d.hits} / ${d.hitLimit} HITS · FAIL ON ${d.hitLimit+1}`;
-  $("#hpFill").style.width = `${Math.max(0,100-d.hits/d.hitLimit*100)}%`;
+  $("#hpFill").style.width = `${Math.max(0,100-d.hits/(d.hitLimit+1)*100)}%`;
   $("#manaText").textContent = `${accuracy(d)}% DODGE RATE`;
   $("#manaFill").style.width = accuracy(d) + "%";
   $("#xpFill").style.width =
     Math.min(100, (state.time / state.duration) * 100) + "%";
   $("#bossCountdown").textContent =
     (d.runMode==='infinite'?'INFINITE · WAVE '+d.wave+' · '+(TIERS[d.tier]||d.tierName).toUpperCase():d.runMode==="practice" ? "ASSISTED PRACTICE" : (TIERS[d.tier]||d.tierName).toUpperCase()+" · LOCATION "+(d.challengeStage+1)+" / 3") + (d.guides?" · GUIDES ON":"");
-  $("#champStats").innerHTML =
-    `<span>MOVE SPEED <b>${Math.round(state.stats.speed * 100)}</b></span><span>DODGED <b>${d.dodged}</b></span><span>STREAK <b>${d.streak}</b></span><span>BEST <b>${d.best}</b></span>`;
-  $("#questTracker").innerHTML =
-    `<p>${NAMES[state.champ].toUpperCase()} · LEVEL ${state.level}</p><div class="drill-metrics"><span><b>${d.dodged}</b><small>DODGED</small></span><span><b>${d.hits}</b><small>HITS</small></span><span><b>${d.streak}</b><small>STREAK</small></span></div><div class="last-cast">${esc(d.last)}</div><small class="muted">${esc(KITS[state.champ]?.text || "Footwork drill")}</small><p class="mobility-status">${state.champ === 10 ? `Q ${state.mobility.qStacks}/2 · ${state.mobility.qWindow.toFixed(1)}s<br>Wind Wall blocked: ${state.mobility.blocked}` : state.mobility.remaining ? `${state.mobility.remaining} recasts · ${state.mobility.window.toFixed(1)}s` : state.champ === 8 ? (state.mobility.cougar ? "COUGAR FORM" : "HUMAN FORM") : ""}</p><div class="target-locks">${state.champ === 10 ? state.mobility.targetLocks.map((t, i) => `<span class="${t > 0 ? "locked" : ""}" title="E target ${i + 1}">${i + 1}: ${t > 0 ? t.toFixed(1) : "✓"}</span>`).join("") : ""}</div>`;
+  setHudMarkup($("#champStats"),
+    `<span>MOVE SPEED <b>${Math.round(state.stats.speed * 100)}</b></span><span>DODGED <b>${d.dodged}</b></span><span>STREAK <b>${d.streak}</b></span><span>BEST <b>${d.best}</b></span>`);
+  setHudMarkup($("#questTracker"),
+    `<p>${NAMES[state.champ].toUpperCase()} · LEVEL ${state.level}</p><div class="drill-metrics"><span><b>${d.dodged}</b><small>DODGED</small></span><span><b>${d.hits}</b><small>HITS</small></span><span><b>${d.streak}</b><small>STREAK</small></span></div><div class="last-cast">${esc(d.last)}</div><small class="muted">${esc(KITS[state.champ]?.text || "Footwork drill")}</small><p class="mobility-status">${state.champ === 10 ? `Q ${state.mobility.qStacks}/2 · ${state.mobility.qWindow.toFixed(1)}s<br>Wind Wall blocked: ${state.mobility.blocked}` : state.mobility.remaining ? `${state.mobility.remaining} recasts · ${state.mobility.window.toFixed(1)}s` : state.champ === 8 ? (state.mobility.cougar ? "COUGAR FORM" : "HUMAN FORM") : ""}</p><div class="target-locks">${state.champ === 10 ? state.mobility.targetLocks.map((t, i) => `<span class="${t > 0 ? "locked" : ""}" title="E target ${i + 1}">${i + 1}: ${t > 0 ? t.toFixed(1) : "✓"}</span>`).join("") : ""}</div>`);
   $("#level").textContent = state.level;
   $$("#abilities [data-slot]").forEach((b) => {
     const i = +b.dataset.slot,
@@ -362,9 +371,10 @@ function updateHUD() {
   if (state.message) $("#notification").textContent = state.message;
   document.body.classList.toggle(
     "low-health",
-    d.hits === d.hitLimit && state.mode === "play",
+    d.hits > 0 && d.hits === d.hitLimit && state.mode === "play",
   );
-  drawMap();
+  const now = performance.now();
+  if (now-lastMapDraw >= 1000/30) { drawMap(); lastMapDraw=now; }
 }
 window.arcaneState = (raw) => {
   try {
@@ -419,7 +429,7 @@ window.arcaneState = (raw) => {
       }
       lastMode = state.mode;
     }
-    if (state.drill) updateHUD();
+    if (state.drill && state.mode !== 'menu') updateHUD();
     features?.onState(state);
     vfxReview?.state({...state,arena:saved.arena});
     originalAudio.volume=features?.profile.settings||{};

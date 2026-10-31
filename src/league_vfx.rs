@@ -235,13 +235,14 @@ pub fn setup(w: &mut World) {
     }
     w.insert_resource(bank);
     // Pre-create representative blend pipelines while the menu is visible.
+    let mut warmed = std::collections::HashSet::new();
     let ids: Vec<usize> = w
         .resource::<Bank>()
         .assets
         .iter()
         .enumerate()
         .filter(|(_, a)| a.recipe.mesh.is_none())
-        .take(12)
+        .filter(|(_, a)| warmed.insert(a.recipe.source_blend_mode))
         .map(|(i, _)| i)
         .collect();
     for id in ids {
@@ -292,7 +293,7 @@ fn material(w:&mut World,id:usize,step:u8,frame:u32,birth_step:u8)->Handle<VfxMa
         erosion:Vec4::new(erosion_drive,num("/erosion/featherIn",0.1).max(0.01),0.,0.),
         mixer:Vec4::new(num("/erosion/channelMixer/0",1.),num("/erosion/channelMixer/1",0.),num("/erosion/channelMixer/2",0.),num("/erosion/channelMixer/3",0.)),
         // Lifetime lookup X and fixed Y are approximations until the original vertex enum is decoded.
-        lookup:Vec4::new(t*num("/colorLookup/scales/0",1.)+num("/colorLookup/offsets/0",0.),0.5,f32::from(r.mesh.is_some()),0.),
+        lookup:Vec4::new(t*num("/colorLookup/scales/0",1.)+num("/colorLookup/offsets/0",0.),0.5,f32::from(r.mesh.is_some()),f32::from(r.source_blend_mode==2)),
         // Palette row packing and omitted defaults are adapter assumptions;
         // RGB replacement / alpha preservation follows the original pixel shader.
         palette_select:Vec4::new((num("/palette/data/paletteSelector/constantValue/0",0.)+0.5)/num("/palette/data/paletteCount",1.).max(1.),0.,num("/palette/data/paletteSelector/constantValue/1",0.),num("/palette/data/paletteSelector/constantValue/2",0.)),
@@ -673,7 +674,7 @@ pub fn update(w: &mut World) {
         let burst = r.single;
         // Enrich small authored particles only. Do not duplicate mesh cores,
         // enlarge hit silhouettes, or raise the global 1,400-particle budget.
-        let detail=if r.mesh.is_none()&&r.primitive!="ribbon"&&r.rate>=5. {1.25}else{1.};
+        let detail=if r.mesh.is_none()&&r.primitive!="ribbon"&&r.source_blend_mode!=2&&r.rate>=5. {1.25}else{1.};
         let count = if burst {
             if e.first {
                 ((r.burst_count as f32*detail).ceil() as usize).clamp(1, 48)

@@ -96,6 +96,20 @@ impl Navigation {
         }
         None
     }
+    /// Stationary ambush cover on the real brush grid, with a clear shot to
+    /// the walking route. Never fall back to open ground or through pit walls.
+    pub fn brush_ambush_position(&self, route:&[Vec3], anchor:Vec3, occupied:&[Vec3])->Option<Vec3>{
+        let center=self.index(anchor)?;let cx=center%self.width;let cz=center/self.width;
+        let reach=(24.*100./self.cell_size).ceil()as usize;let mut best=None;let mut score=f32::INFINITY;
+        for z in cz.saturating_sub(reach)..=(cz+reach).min(self.height-1){
+            for x in cx.saturating_sub(reach)..=(cx+reach).min(self.width-1){
+                let i=z*self.width+x;if self.flags[i]&1==0||!self.open(i){continue;}
+                let p=self.point(i);if !self.line_clear(p,p)||occupied.iter().any(|q|(*q-p).with_y(0.).length()<1.65){continue;}
+                let value=(p-anchor).with_y(0.).length_squared();if value>=score{continue;}
+                if route.iter().any(|&q|{let distance=(p-q).with_y(0.).length();(3.0..11.5).contains(&distance)&&self.line_clear(p,q)&&self.visible(p,q)}){best=Some(p);score=value;}
+            }
+        }best
+    }
     // Client nav flags are verified; this conservative trainer visibility rule
     // is not a reconstruction of League's server-side vision implementation.
     pub fn visible(&self, from:Vec3, to:Vec3) -> bool {

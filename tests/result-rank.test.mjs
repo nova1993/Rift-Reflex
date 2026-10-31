@@ -28,7 +28,7 @@ assert.match(resultActionMarkup({tier:3,runMode:'release'},true,true),/disabled/
 console.log('Next-tier controls: all promotions, retry, max tier, practice and preview guards pass');
 let earned=cleanProfile({},'release');
 for(let tier=0;tier<10;tier++){
- earned=applyResult(earned,{id:'next-tier-'+tier,profile:'release',patch:PATCH,champion:'Riven',tier,stage:2,hits:0,dodged:30,best:30,seconds:TIMES[tier],passed:true,practice:false,objective:true,preset:'level6-route-v1',completedLocations:3});
+ earned=applyResult(earned,{id:'next-tier-'+tier,profile:'release',patch:PATCH,champion:'Riven',tier,stage:2,hits:0,dodged:100,best:100,seconds:TIMES[tier],passed:true,practice:false,objective:true,preset:'level6-route-v1',completedLocations:3});
  assert.equal(earned.rank,tier+1);
  assert(canAdvanceTier({mode:'win',drill:{runMode:'release',tier,passed:true}},earned.rank),'A real full-route award must enable its next-tier action');
 }

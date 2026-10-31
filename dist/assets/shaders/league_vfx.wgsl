@@ -54,5 +54,8 @@ struct VfxUniform {
     // Original particle shader converts the multiplied authored RGB to linear.
     out=select(vec4<f32>(0.0),out,out==out);
     out=vec4<f32>(pow(clamp(out.rgb,vec3<f32>(0.0),vec3<f32>(8.0)),vec3<f32>(2.2)),clamp(out.a,0.0,1.0));
+    // Inverse-multiply blending consumes RGB only. Apply the authored opacity
+    // here so zero-alpha subtractive layers neither darken nor accumulate.
+    if fx.lookup.w>0.5 {out=vec4<f32>(out.rgb*out.a,out.a);}
     return out;
 }

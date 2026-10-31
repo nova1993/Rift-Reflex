@@ -1,4 +1,5 @@
 mod art;
+mod render_quality;
 mod dodge;
 mod dodge_rules;
 mod challenge_rules;
@@ -356,8 +357,8 @@ fn main() {
     App::new()
         .insert_resource(ClearColor(Color::srgb(0.025, 0.055, 0.07)))
         .insert_resource(GlobalAmbientLight {
-            color: Color::srgb(0.55, 0.72, 0.85),
-            brightness: 320.,
+            color: Color::srgb(0.74, 0.81, 0.89),
+            brightness: 340.,
             ..default()
         })
         .add_plugins(
@@ -387,6 +388,7 @@ fn main() {
             Update,
             (
                 update_models,
+                render_quality::update_contacts,
                 oracle::update_materials,
                 oracle::animate_device,
                 vfx::update,
@@ -399,6 +401,7 @@ fn main() {
 }
 fn setup(w: &mut World) {
     art::setup(w);
+    render_quality::setup(w);
     vfx::setup(w);
     league_vfx::setup(w);
     rift::setup(w);
@@ -407,8 +410,12 @@ fn setup(w: &mut World) {
         .spawn((
             Camera3d::default(),
             Tonemapping::TonyMcMapface,
+            bevy::render::view::ColorGrading {
+                global: bevy::render::view::ColorGradingGlobal { exposure: 0.18, ..default() },
+                ..default()
+            },
             bevy::post_process::bloom::Bloom {
-                intensity: 0.12,
+                intensity: 0.09,
                 ..bevy::post_process::bloom::Bloom::NATURAL
             },
             Transform::from_xyz(7., 7., 11.).looking_at(Vec3::Y, Vec3::Y),
@@ -427,10 +434,17 @@ fn setup(w: &mut World) {
     w.spawn((
         DirectionalLight {
             illuminance: 5500.,
-            color: Color::srgb(0.78, 0.88, 1.),
+            color: Color::srgb(1., 0.94, 0.84),
             shadows_enabled: true,
             ..default()
         },
+        bevy::light::CascadeShadowConfigBuilder {
+            num_cascades: 2,
+            first_cascade_far_bound: 24.,
+            maximum_distance: 75.,
+            overlap_proportion: 0.15,
+            ..default()
+        }.build(),
         Transform::from_rotation(Quat::from_euler(EulerRot::XYZ, -1.1, -0.6, 0.)),
     ));
     let mut g = w.remove_resource::<Game>().unwrap();
@@ -485,6 +499,12 @@ fn reset(
     duration: f32,
     arena: usize,
 ) {
+    // The Rift is static across champion switches/retries. Keeping its loaded
+    // scene avoids rebuilding thousands of entities at the start of every run.
+    // Changing arenas still disposes the previous world through clear().
+    let reusable_stage = if g.zone == 5 && zone.min(5) == 5 && g.arena == arena.min(1) {
+        g.stage.take()
+    } else { None };
     dodge::clear(w, g);
     clear(w, g);
     let (cam, clock) = (g.camera, g.clock);
@@ -520,7 +540,7 @@ fn reset(
             dodge::center(g)
         };
         g.nav.as_ref().unwrap().snap(&mut g.pos);
-        (rift::spawn(w), vec![])
+        (reusable_stage.unwrap_or_else(|| rift::spawn(w)), vec![])
     } else {
         art::arena(w, &a, g.zone)
     };
@@ -851,6 +871,7 @@ fn tick(w: &mut World) {
         if g.drill.is_some() {
             let mobility_review=g.drill.as_ref().filter(|d|d.review).map_or(0,|d|d.mobility_review);
             if mobility_review==5&&g.player==2&&g.time>=4.5&&g.cd[3]<=0.{g.aim=Some(g.pos+Vec3::X*10.);training::cast(w,&a,&mut g,3);}
+            if mobility_review==7&&g.player==10&&g.time>=0.1&&g.mobility.uses==0{training::cast(w,&a,&mut g,2);}
             if mobility_review==6&&g.cd[4]<=0.{training::cast(w,&a,&mut g,4);}
             if inp.cmd=="release_charge" {training::release_charge(w,&mut g,false);}
             if inp.cmd=="cancel_charge" {training::release_charge(w,&mut g,true);}

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {BUILD_MODE,readProfile,cleanProfile,applyResult,importProfile,exportProfile} from '../dist/progression.mjs';
-const result=(stage=0,extra={})=>({id:'run-'+stage,profile:'release-preview',patch:'16.21',champion:'Ekko',tier:0,stage,hits:0,dodged:10,best:10,seconds:60,passed:true,practice:false,objective:true,preset:'level6-normal',...extra});
+const result=(stage=0,extra={})=>({id:'run-'+stage,profile:'release-preview',patch:'16.21',champion:'Ekko',tier:0,stage,hits:0,dodged:20,best:20,seconds:60,passed:true,practice:false,objective:true,preset:'level6-normal',...extra});
 let p=cleanProfile({},'release-preview');
 assert.equal(p.rank,0);p=applyResult(p,result());assert.equal(p.completed[0],1);assert.equal(p.rank,0);
 assert.equal(applyResult(p,result()).records.length,1,'duplicate run ignored');

@@ -1,9 +1,10 @@
 import {cleanPlaytime} from './playtime.mjs';
 export const PATCH='16.21';
 export const TIERS=['Copper','Iron','Bronze','Silver','Gold','Platinum','Emerald','Diamond','Master','Grandmaster','Challenger'];
-export const TIMES=[60,60,60,75,75,90,90,90,105,105,120];
-export const LIMITS=[8,7,6,6,5,5,4,4,3,3,2];
-export const RATES=[60,65,70,75,80,82,85,88,90,92,95];
+export const TIMES=[60,65,70,80,90,100,110,120,150,165,180];
+export const LIMITS=[7,6,6,5,5,4,4,3,2,1,0];
+export const RATES=[65,70,75,80,84,87,90,93,96,98,100];
+export const MIN_THREATS=[12,14,16,20,24,28,32,36,48,56,64];
 export const BUILD_MODE='release'; // Player-facing progression; legacy testing saves remain isolated.
 export const MODES=['testing','release','release-preview'];
 const integer=(v,min,max,d=0)=>Number.isInteger(v)?Math.max(min,Math.min(max,v)):d;
@@ -29,7 +30,7 @@ export function applyResult(profile,result){
   p.achievements.jukes+=result.arena===0?integer(result.milestones.jukeWindows,0,2000):0;
  }
  p.records.unshift(r);p.records=p.records.slice(0,80);
- if(p.profile!=='testing'&&!r.practice&&!r.infinite&&r.passed&&!r.fatalHit&&r.tier<=p.rank&&r.seconds>=TIMES[r.tier]&&r.hits<=LIMITS[r.tier]&&r.dodged+r.hits>=8+Math.floor(r.tier/2)&&r.dodged*100>=RATES[r.tier]*(r.dodged+r.hits)&&result.objective===true&&(result.preset==='level6-normal'||result.preset==='level6-route-v1'&&r.completedLocations===3))p.completed[r.tier]|=result.preset==='level6-route-v1'?7:1<<r.stage;
+ if(p.profile!=='testing'&&!r.practice&&!r.infinite&&r.passed&&!r.fatalHit&&r.tier<=p.rank&&r.seconds>=TIMES[r.tier]&&r.hits<=LIMITS[r.tier]&&r.dodged+r.hits>=MIN_THREATS[r.tier]&&r.dodged*100>=RATES[r.tier]*(r.dodged+r.hits)&&result.objective===true&&(result.preset==='level6-normal'||result.preset==='level6-route-v1'&&r.completedLocations===3))p.completed[r.tier]|=result.preset==='level6-route-v1'?7:1<<r.stage;
  return cleanProfile(p,p.profile);
 }
 export function readProfile(storage,mode){try{
