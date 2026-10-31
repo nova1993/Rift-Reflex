@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {cleanProfile,applyResult,exportProfile,importProfile,PATCH} from '../dist/progression.mjs';
-import {achievementProgress} from '../dist/achievements.mjs';
+import {achievementProgress,dodgeAchievements} from '../dist/achievements.mjs';
 const catalogue=JSON.parse(fs.readFileSync(new URL('../dist/assets/achievements/catalog.json',import.meta.url)));
 assert.equal(catalogue.length,340);
+assert.deepEqual(dodgeAchievements(catalogue).map(c=>c.id).sort(),['101202','203102'],'only the two tracked dodging achievements are displayed');
 const near=catalogue.find(c=>c.id==='101202'),jukes=catalogue.find(c=>c.id==='203102');
 assert.equal(near.thresholds.IRON,300);assert.equal(jukes.thresholds.IRON,5);
 let p=cleanProfile({},'testing');

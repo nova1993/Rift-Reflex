@@ -1,5 +1,7 @@
 # Project status — 2026-10-30
 
+Latest UI follow-up (2026-10-31): Removed the home Drill Type selector; both modes use Mixed skillshots. Achievements now displays only the two tracked dodge challenges, earned training rank, total active playtime, and played champion portraits with per-champion time. Original rank and challenge assets remain unchanged. Playtime migrates retained legacy records once, tracks the simulation clock (including unfinished runs and travel, excluding pauses/menus/loading), and persists separately from the 80-record history cap. Save format v4 remains backward compatible. Progression, achievements and playtime tests pass. Local browser verification only; no public deployment.
+
 Active product: Rift Reflex, the browser League dodge trainer. Do not modify Viva Food or Jawabli while working here.
 
 Implemented: six mobility kits (Yasuo Q/W/E, Riven Q/E, Sylas E/W, Ekko E/R, Ahri R, Nidalee W/R); eleven selectable champions total; Flash/Ghost; level 1–18 rank gates; progressive stages; Newbie-only guides; Standard/Expert/Master with no guides; Master fake casts; original snow/normal terrain and custom Magma Bridge. Original game installation preserved.

@@ -1,3 +1,4 @@
+import {createPlaytimeTracker} from './playtime.mjs';
 import {frameMarkup} from './frame.mjs';
 import {mountAchievements} from './achievements.mjs';
 import {BUILD_MODE,TIERS,TIMES,LIMITS,RATES,PATCH,cleanProfile,readProfile,applyResult,exportProfile,importProfile} from './progression.mjs';
@@ -8,6 +9,8 @@ const recordStage=r=>r.practice?'Practice':r.preset==='level6-route-v1'?`Route $
 const icons={achievements:'M7 3h10v6a5 5 0 0 1-10 0V3Z M7 5H3v3a5 5 0 0 0 5 5 M17 5h4v3a5 5 0 0 1-5 5 M12 14v5 M7 21h10',home:'M7 3 21 12 7 21Z',champions:'M8 9a4 4 0 1 0 8 0a4 4 0 1 0-8 0 M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2',arenas:'m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2V5Z M9 3v16 M15 5v16',records:'M5 3h14v18H5V3Z M9 8h6 M9 12h6 M9 16h4',settings:'M4 6h16 M4 12h16 M4 18h16 M8 3v6 M16 9v6 M10 15v6'};
 const icon=name=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icons[name]}"/></svg>`;
 export function mountTrainer(api){
+ api.saved.pattern=1;
+ const trackPlaytime=createPlaytimeTracker();let unsavedPlaytime=0;
  let cursorScale=-1,travelTarget=null,travelFollow=false;
  const objectivePaths={
   dragon:'M7 33 2 15l16 7 7-17 7 12 8-12 6 17 16-7-5 18-13-4-4 12 8 8-16 10-16-10 8-8-4-12Z M25 29l7 5 7-5 M32 34v10 M26 48h12',
@@ -23,7 +26,7 @@ export function mountTrainer(api){
  header.append(el('div',{class:'profile-summary'},'<button id="rankProfile" aria-label="Open training profile"><img id="profileAvatar" alt=""><span id="displayName">Summoner</span><span class="rank-crest"><img id="earnedBadge" alt=""><small id="earnedRankName">Beginner</small></span><span class="profile-chevron">⌄</span></button>'));
  const nav=el('aside',{class:'home-rail','aria-label':'Main navigation'},[['home','Play'],['champions','Champions'],['achievements','Achievements'],['records','Records'],['settings','Settings']].map(([key,name])=>`<button data-shell="${key}" class="${key==='home'?'active':''}" aria-label="${name}">${icon(key)}<span>${name}</span></button>`).join(''));
  $('#menu').append(nav);
- const achievements=mountAchievements({modal:api.modal,getProfile:()=>profile});$('.champion-panel .eyebrow').textContent='YOUR CHAMPION';$('.champion-panel h2').textContent='';
+ const achievements=mountAchievements({modal:api.modal,getProfile:()=>profile,portrait:name=>api.portrait(api.names.indexOf(name))});$('.champion-panel .eyebrow').textContent='YOUR CHAMPION';$('.champion-panel h2').textContent='';
  $('.location-panel .eyebrow').textContent='TRAINING GROUNDS';$('.location-panel h2').textContent='READY TO TRAIN';
  $('.location-panel').prepend(el('div',{class:'build-status'},'<span id="buildModeLabel">TESTING · NO RANK AWARDS</span><select id="saveMode" aria-label="Save profile"><option value="testing">Testing</option><option value="release-preview">Release preview · isolated</option></select>'));
  if(BUILD_MODE==='release')$('#saveMode').innerHTML='<option value="release">Release</option><option value="release-preview">Release preview · isolated</option>';
@@ -34,8 +37,8 @@ export function mountTrainer(api){
  $('#stagePicker').remove();
  $('#tierPicker').before(el('label',{class:'section-label',for:'tierPicker'},'TRAINING TIER'));
  $('#tierPicker').after(el('div',{id:'passRules',class:'pass-rules'},''));
- mode.after(el('div',{class:'drill-choice'},'<span class="section-label">DRILL TYPE</span>'));
- $('.drill-choice').append($('#locations'));
+
+
  $('.hero-card').append(el('div',{id:'menuSummoners',class:'menu-summoners'}));
  $('#arena').closest('label').before(el('button',{class:'arena-picker','data-shell':'arenas',id:'arenaPicker'},''));
  $('#arena').closest('label').hidden=true;
@@ -72,7 +75,7 @@ export function mountTrainer(api){
   $('#passRules').innerHTML='<div class="session-metrics"><span><b>'+TIMES[tier]+'<em>s</em></b><small>Combat time</small></span><span><b>'+LIMITS[tier]+'</b><small>Hits allowed</small></span><span><b>'+RATES[tier]+'<em>%</em></b><small>Dodge goal</small></span></div>';
   $('#arenaPicker').innerHTML='<img src="'+['assets/rift/minimap.png','assets/maps/howling-abyss/minimap.png','assets/maps/butchers-bridge/minimap.png'][api.saved.arena]+'" alt=""><span><small>ARENA</small>'+['Summoner’s Rift','Howling Abyss','Magma Bridge'][api.saved.arena]+'</span><b>⌄</b>';
   for(const selector of ['#championLevel','#duration'])$(selector).closest('label').hidden=true;
-  $('#builds').hidden=true;$('.build-heading').hidden=true;$('#locations').hidden=false;
+  $('#builds').hidden=true;$('.build-heading').hidden=true;$('#locations').hidden=true;
   for(const b of document.querySelectorAll('[data-kind]')){b.classList.toggle('selected',b.dataset.kind===kind);b.setAttribute('aria-pressed',String(b.dataset.kind===kind));}
   updateProfile();
  }
@@ -109,12 +112,15 @@ export function mountTrainer(api){
  $('#map').onpointerdown=e=>{if(e.button!==0)return;const rect=e.target.getBoundingClientRect();cameraPoint=[(e.clientX-rect.left)/rect.width*148-75,(1-(e.clientY-rect.top)/rect.height)*148-75];profile.settings.locked=false;write();};
  document.addEventListener('keydown',e=>{if(e.target.closest('input,select,textarea')||api.getState()?.mode!=='play'||e.repeat)return;if(e.code===profile.settings.lockKey){e.preventDefault();profile.settings.locked=!profile.settings.locked;write();}});
  fetch('assets/ui-original/roster.json').then(r=>r.ok?r.json():[]).then(data=>{roster=(Array.isArray(data)?data:data.champions||[]).map(c=>({...c,portrait:"assets/ui-original/"+c.portrait}));renderCatalogue();}).catch(()=>{});
+ window.addEventListener('pagehide',()=>{if(unsavedPlaytime>0)write();});
  render();
  return {
   render,settingsHtml,rankImage,records(){const records=profile.records;api.modal("records","TRAINING RECORDS",`<p>${esc(profileMode)} profile · patch ${PATCH}. Different presets are listed separately.</p>${records.map(x=>`<div class="record"><b>${esc(x.champion)}</b><span>${TIERS[x.tier]} · ${recordStage(x)}<br>${esc(x.preset)} · ${x.practice?"Practice":x.passed?"Passed":"Not passed"}</span><strong>${x.dodged}/${x.dodged+x.hits} avoided</strong></div>`).join("")||"<p>No records in this profile.</p>"}`);},get profile(){return profile;},get kind(){return kind;},
   keySlot(slot){return slot>=4&&profile.settings.swap?9-slot:slot;},
-  input(keys){const p=cameraPoint;cameraPoint=null;const destination=travelTarget;travelTarget=null;const margin=16,active=api.getState()?.mode==='play';return {world_target:active?destination:null,camera_locked:profile.settings.locked,camera_hold:keys.has(profile.settings.followKey)||travelFollow,camera_point:p,camera_pan:active&&!overUI&&!travelFollow?[((mouse[0]>innerWidth-margin?1:0)-(mouse[0]<margin?1:0))*profile.settings.edgeSpeed*profile.settings.cameraSensitivity,((mouse[1]<margin?1:0)-(mouse[1]>innerHeight-margin?1:0))*profile.settings.edgeSpeed*profile.settings.cameraSensitivity]:[0,0],run_mode:kind==='practice'?'practice':profileMode,duration:TIMES[tier],difficulty:tier===0?0:tier>=8?3:tier>=5?2:1,tier,challenge_stage:stage,earned_rank:profile.rank,seed:65712+tier*137+stage*19};},
+  input(keys){const p=cameraPoint;cameraPoint=null;const destination=travelTarget;travelTarget=null;const margin=16,active=api.getState()?.mode==='play';return {world_target:active?destination:null,camera_locked:profile.settings.locked,camera_hold:keys.has(profile.settings.followKey)||travelFollow,camera_point:p,camera_pan:active&&!overUI&&!travelFollow?[((mouse[0]>innerWidth-margin?1:0)-(mouse[0]<margin?1:0))*profile.settings.edgeSpeed*profile.settings.cameraSensitivity,((mouse[1]<margin?1:0)-(mouse[1]>innerHeight-margin?1:0))*profile.settings.edgeSpeed*profile.settings.cameraSensitivity]:[0,0],pattern:1,run_mode:kind==='practice'?'practice':profileMode,duration:TIMES[tier],difficulty:tier===0?0:tier>=8?3:tier>=5?2:1,tier,challenge_stage:stage,earned_rank:profile.rank,seed:65712+tier*137+stage*19};},
   onState(s){
+   unsavedPlaytime+=trackPlaytime(profile.playtime,s,api.names[s.champ]);
+   if(unsavedPlaytime>=10||unsavedPlaytime>0&&s.mode!=='play'){write();unsavedPlaytime=0;}
    if(s.mode==='menu'){travelFollow=false;travelTarget=null;return;}const d=s.drill;if(!d)return;if(d.phase!==0)travelFollow=false;
    const cc=s.mobility?.control,ccLabel=$('#crowdControl');ccLabel.hidden=!(cc?.remaining>0)||!['play','paused'].includes(s.mode);
    if(!ccLabel.hidden){ccLabel.textContent=`${cc.label} · ${cc.remaining.toFixed(1)}s`;ccLabel.dataset.kind=cc.stunned?'stun':'root';const p=s.controlScreen||[0,0];ccLabel.style.left=(50+p[0]/(innerWidth/innerHeight)*50)+'%';ccLabel.style.top=(50-p[1]*50)+'%';}

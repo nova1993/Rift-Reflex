@@ -1,0 +1,28 @@
+import assert from 'node:assert/strict';
+import {cleanPlaytime,createPlaytimeTracker,formatPlaytime,playtimeTotal} from '../dist/playtime.mjs';
+import {cleanProfile,exportProfile,importProfile,applyResult,PATCH} from '../dist/progression.mjs';
+
+const oldRecord={id:'old',patch:PATCH,profile:'testing',champion:'Ahri',hits:1,dodged:2,seconds:75};
+let profile=cleanProfile({records:[oldRecord,{...oldRecord,id:'two',champion:'Riven',seconds:45}]},'testing');
+assert.deepEqual(profile.playtime.champions,{Ahri:75,Riven:45});
+assert.equal(playtimeTotal(profile.playtime),120,'migrate retained legacy records once');
+const track=createPlaytimeTracker();
+const sample=(mode,time,name='Yasuo')=>track(profile.playtime,{mode,time},name);
+sample('menu',500);sample('play',1);sample('play',10);sample('paused',10);sample('paused',10);
+assert.equal(profile.playtime.champions.Yasuo,10,'no menu or pause time');
+sample('play',12);sample('dead',13);sample('dead',13);
+assert.equal(profile.playtime.champions.Yasuo,13,'result polling cannot double count');
+sample('play',1);sample('play',4);sample('menu',4);
+sample('play',2,'Riven');sample('win',5,'Riven');
+assert.equal(profile.playtime.champions.Yasuo,17,'restarting a run starts a new clock');
+assert.equal(profile.playtime.champions.Riven,50,'champion time accumulates independently');
+sample('play',NaN);sample('play',200,'../../invalid');
+const before=structuredClone(profile.playtime);
+for(let i=0;i<85;i++)profile=applyResult(profile,{...oldRecord,id:'new-'+i});
+assert.equal(profile.records.length,80);
+assert.deepEqual(profile.playtime,before,'record trimming and result recording must not lose or double-count lifetime time');
+assert.deepEqual(importProfile(exportProfile(profile),'testing').playtime,before,'save export/import retains totals');
+assert.deepEqual(cleanProfile({},'release-preview').playtime.champions,{},'separate profile has no played champions');
+assert.deepEqual(cleanPlaytime({champions:{Ahri:-10,Riven:Infinity,Unknown:50}}).champions,{Ahri:0,Riven:0});
+assert.equal(formatPlaytime(0),'0s');assert.equal(formatPlaytime(75),'1m 15s');assert.equal(formatPlaytime(7325),'2h 2m');
+console.log('Playtime: legacy migration, active clock, pauses, restarts, champion totals, record trimming and save round-trip passed');

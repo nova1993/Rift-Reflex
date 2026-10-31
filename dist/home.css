@@ -62,7 +62,6 @@
 #menu .training-kind button{font:500 calc(18 * var(--u)) Beaufort,serif;letter-spacing:.06em;text-transform:uppercase;min-height:calc(46 * var(--u));border:1px solid #375369!important;color:#e6e2ee;background:#00111e;box-shadow:none}
 #menu .training-kind button.selected,#menu .location.selected{color:#fff!important;border-color:#00d7f2!important;box-shadow:inset 0 0 12px #008bd899,0 0 5px #00b7db55!important;background:linear-gradient(#003a6d,#002552 55%,#00366b)!important}
 #menu .section-label{display:block;font:400 calc(18 * var(--u)) Beaufort,serif;letter-spacing:.15em;color:#eee7df;margin:0 0 calc(7 * var(--u))}
-#menu .drill-choice{margin-bottom:calc(34 * var(--u))}
 #menu #locations{display:grid!important;grid-template-columns:1.08fr 1fr 1fr;gap:calc(7 * var(--u));}
 #menu .location-panel .location{display:flex;align-items:center;gap:calc(15 * var(--u));min-height:calc(55 * var(--u))!important;padding:calc(9 * var(--u))!important;background:#01111d;border:1px solid #53677c;border-radius:3px;justify-content:center;box-shadow:none}
 #menu .location-panel .location b{font:500 calc(18 * var(--u)) Beaufort,serif!important;text-transform:none;white-space:nowrap}
@@ -86,7 +85,7 @@
 #menu .arena-picker small{font:400 calc(14 * var(--u)) Beaufort,serif;letter-spacing:.1em;display:block;margin-bottom:2px}
 #menu .arena-picker>b{font:500 calc(24 * var(--u)) Beaufort,serif;margin-left:auto;margin-right:calc(20 * var(--u));color:#eee8df}
 #menu .location-panel #startBtn,#modalCard .dialog-actions .primary{position:relative;min-height:calc(78 * var(--u));font:700 calc(38 * var(--u)) Beaufort,serif;letter-spacing:.035em;background:linear-gradient(#004c86,#002855 52%,#003d6e);color:#f8d995;border:2px solid #f6d373;box-shadow:inset 0 0 0 3px #00101b,inset 0 0 0 4px #1ad3ed;clip-path:polygon(16px 0,calc(100% - 16px) 0,100% 16px,100% calc(100% - 16px),calc(100% - 16px) 100%,16px 100%,0 calc(100% - 16px),0 16px);text-shadow:0 2px 4px #000}
-#menu .location-panel #startBtn{margin-top:0!important;margin-bottom:auto;display:flex;align-items:center;justify-content:center;gap:calc(40 * var(--u));padding:12px}
+#menu .location-panel #startBtn{margin-top:auto!important;margin-bottom:calc(42 * var(--u));display:flex;align-items:center;justify-content:center;gap:calc(40 * var(--u));padding:12px}
 #menu #startBtn span{position:absolute;right:calc(30 * var(--u))}
 #menu .location-panel #startBtn:hover,#modalCard .dialog-actions .primary:hover{filter:brightness(1.2)}
 #menu .build-status{position:absolute;top:calc(33 * var(--u));right:calc(29 * var(--u));padding:0;border:1px solid #334b63;border-radius:3px;width:calc(116 * var(--u));height:calc(39 * var(--u));display:grid;place-items:center;background:#001322}
@@ -156,7 +155,7 @@
 #menu .hero-card{padding-bottom:calc(5 * var(--u))!important}
 #menu{background:linear-gradient(90deg,#00101a15,transparent 43%,#00101a10),linear-gradient(0deg,#00101a99,transparent 25%)}
 body:not(.playing) #vignette{box-shadow:inset 0 0 80px #00101a44;background:none}
-#menu .location-panel #locations{min-height:0!important;height:calc(55 * var(--u))!important}
+#menu .location-panel #locations{display:none!important}
 #menu .champion-panel{bottom:calc(-15 * var(--u));height:calc(166 * var(--u))!important}
 #menu #champions{padding-bottom:8px!important}
 #menu .home-rail button[data-shell=home] svg{fill:currentColor;stroke-width:.6}
@@ -190,3 +189,13 @@ body[data-mode=dead] #hud,body[data-mode=win] #hud{visibility:hidden}
 .dialog-achievements .frame-gem{bottom:1px}
 #modalCard.dialog-achievements:after{top:0;font-size:10px}
 @media(max-width:720px){.dialog-achievements .achievement-layout{max-height:calc(90vh - 155px)}.dialog-achievements .achievement-sidebar{overflow-y:hidden;min-height:42px}.dialog-achievements #achievementList{max-height:40vh}}
+/* A focused dodge journal: earned rank, active playtime and played champions. */
+#modalCard.dialog-achievements{width:min(1050px,94vw);max-height:91vh;display:flex;flex-direction:column}
+#trainingAchievements{overflow-y:auto;min-height:0;scrollbar-width:thin;scrollbar-color:#92733b #051722;padding-right:10px}
+.training-overview{display:grid;grid-template-columns:1.15fr 1fr 1fr;border:1px solid #876d3f80;background:linear-gradient(110deg,#12304280,#041722);padding:18px 0;margin-bottom:24px}
+.training-stat{padding:0 20px;border-right:1px solid #3e617150;display:flex;flex-direction:column;justify-content:center;gap:8px}.training-stat:last-child{border:0}.training-stat small{font:11px Spiegel,sans-serif;letter-spacing:.12em;color:#91adbc}.training-stat strong{display:flex;align-items:center;gap:10px;font:500 32px Beaufort,serif;color:#f0d9a3;min-height:44px}.training-stat img{width:48px;height:48px;object-fit:contain}
+.achievement-section-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:12px 0}.achievement-section-heading h3{font:500 16px Beaufort,serif!important;letter-spacing:.08em;color:#dcc697;margin:0!important}.achievement-section-heading span{font:12px Spiegel,sans-serif;color:#87a4b6}
+.dialog-achievements #achievementList{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-height:none;overflow:visible;padding:0;margin-bottom:22px;flex:none}.achievement-card{margin:0;gap:10px;padding:16px 12px}.achievement-token{width:66px;height:78px}#modalCard .achievement-card h3{font-size:23px}.achievement-reward{gap:8px;font-size:10px}
+.played-champions{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.played-champion{display:flex;align-items:center;gap:10px;border:1px solid #42607077;background:#0b202a80;padding:10px}.played-champion img{width:44px;height:44px;border:1px solid #b0985a}.played-champion strong{display:block;font:500 17px Beaufort,serif;color:#e1d7bb}.played-champion span{font:12px Spiegel,sans-serif;color:#8fb9cf}.played-champions .achievement-empty{grid-column:1/-1;padding:12px;color:#91a9b7}#modalCard .achievement-footnote{font:11px/1.5 Spiegel,sans-serif;color:#718d9f;margin:20px 0 0}
+@media(max-width:800px){.dialog-achievements #achievementList{grid-template-columns:1fr}.played-champions{grid-template-columns:repeat(3,1fr)}.training-stat{padding:0 12px}.training-stat strong{font-size:24px}.training-stat small{font-size:10px}.training-stat img{width:35px;height:35px}}
+@media(max-width:500px){.played-champions{grid-template-columns:1fr 1fr}.training-stat{padding:0 8px}.training-stat strong{font-size:20px}.training-stat small{font-size:9px}.training-overview{padding:12px 0}.achievement-section-heading{gap:8px}.achievement-section-heading h3{font-size:14px!important}.achievement-section-heading span{font-size:10px}}
