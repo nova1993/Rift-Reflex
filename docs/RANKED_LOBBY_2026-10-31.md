@@ -28,7 +28,7 @@ The ten original wings were cropped to their alpha bounds, resized to fit 384×3
 - Asset gate: 1,875 files, 243 packed GLBs, 1,164 emitters, 255.82 MiB, largest file 8.31 MiB. Remains below the existing 256 MiB budget.
 - Frontend-only change; existing compiled WASM retained. No unnecessary engine rebuild.
 
-Proof: `qa/ranked-lobby-1920.png`, `qa/ranked-lobby-1366.png`, `qa/ranked-lobby-tablet.png`.
+Proof: `qa/ranked-lobby-1920.jpg`, `qa/ranked-lobby-1366.jpg`, `qa/ranked-lobby-tablet.jpg`.
 
 ## Limits
 
