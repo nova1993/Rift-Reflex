@@ -30,12 +30,12 @@ for(const [logical,entry] of Object.entries(packs)){
     assert(active.some(n=>/Ground_B2_BaronPit_A_MAT|Ground_D4_DragonPit_A_MAT/.test(n)),'Original base pit floor remains active');
     if(logical.endsWith('06.glb'))assert(active.some(n=>/Chaos_Baron_A_MAT/.test(n))&&active.some(n=>/Chaos_Baron_B_MAT/.test(n)),'Base pit wall geometry retained');
   }
-  if(logical==='assets/models/Morgana.glb'){
+  if(['assets/models/Morgana.glb','assets/models/Briar.glb'].includes(logical)){
     const bin=b.subarray(28+b.readUInt32LE(12));
     for(const mesh of j.meshes)for(const p of mesh.primitives){
-      assert(!['wings_open','flower'].includes(j.materials[p.material].name),'Morgana source-hidden submesh is visible');
+      assert(!['wings_open','flower','HeadFrenzy','FrenzyDaggers'].includes(j.materials[p.material].name),'Source-hidden submesh is visible');
       const a=j.accessors[p.attributes.COLOR_0],v=j.bufferViews[a.bufferView];
-      for(let i=0;i<a.count;i++)for(let c=0;c<4;c++)assert.equal(bin[(v.byteOffset||0)+(a.byteOffset||0)+i*(v.byteStride||4)+c],255,'Morgana vertex colors darken original textures');
+      for(let i=0;i<a.count;i++)for(let c=0;c<4;c++)assert.equal(bin[(v.byteOffset||0)+(a.byteOffset||0)+i*(v.byteStride||4)+c],255,'Vertex colors darken original textures');
     }
   }
   assert(!(j.extensionsRequired??[]).includes('EXT_texture_webp'),`Use Bevy image loading, not unsupported glTF WebP extension: ${logical}`);

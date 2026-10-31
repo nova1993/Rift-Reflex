@@ -5,6 +5,10 @@ mod navigation;
 mod view_rules;
 #[path="../../src/projectile_visuals.rs"]
 mod projectile_visuals;
+#[path="../../src/windwall_rules.rs"]
+mod windwall_rules;
+#[path="../../src/encounter_rules.rs"]
+mod encounter_rules;
 #[path="../../src/control_rules.rs"]
 mod control_rules;
 #[path="../../src/dodge_rules.rs"]
@@ -68,7 +72,7 @@ mod tests {
         assert!(view_rules::ray(rotation,view_rules::SCALE,[0.,0.8],1.).z>center.z);
     }
     #[test]
-    fn both_pits_support_seven_visible_reachable_casters_at_arrival() {
+    fn both_pits_support_full_roster_at_arrival() {
         let nav=nav();
         for mut pit in [Vec3::new(23.376738,0.,-31.022388),Vec3::new(-24.93,0.,29.71)] {
             nav.snap(&mut pit);
@@ -76,7 +80,7 @@ mod tests {
             for offset in [Vec3::ZERO,Vec3::X*2.8,Vec3::NEG_X*2.8,Vec3::Z*2.8,Vec3::NEG_Z*2.8] {
                 let mut arrival=pit+offset;nav.snap(&mut arrival);
                 let mut occupied=vec![];
-                for i in 0..7 {
+                for i in 0..encounter_rules::encounter_roster(10,0).len() {
                     let p=nav.casting_position(arrival,i as f32/7.*std::f32::consts::TAU,&occupied).expect("pit must provide a fair cast position");
                     assert!(nav.visible(p,arrival)&&nav.visible(arrival,p));
                     assert!(nav.line_clear(p,arrival));assert!(!nav.path(p,arrival).is_empty());

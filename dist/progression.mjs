@@ -4,7 +4,7 @@ export const TIERS=['Beginner','Iron','Bronze','Silver','Gold','Platinum','Emera
 export const TIMES=[60,60,60,75,75,90,90,90,105,105,120];
 export const LIMITS=[8,7,6,6,5,5,4,4,3,3,2];
 export const RATES=[60,65,70,75,80,82,85,88,90,92,95];
-export const BUILD_MODE='testing'; // Switch to 'release' only after the release checklist passes.
+export const BUILD_MODE='release'; // Player-facing progression; legacy testing saves remain isolated.
 export const MODES=['testing','release','release-preview'];
 const integer=(v,min,max,d=0)=>Number.isInteger(v)?Math.max(min,Math.min(max,v)):d;
 export function cleanProfile(v={},mode=BUILD_MODE){
@@ -32,7 +32,11 @@ export function applyResult(profile,result){
  if(p.profile!=='testing'&&!r.practice&&r.passed&&!r.fatalHit&&r.tier<=p.rank&&r.seconds>=TIMES[r.tier]&&r.hits<=LIMITS[r.tier]&&r.dodged+r.hits>=8+Math.floor(r.tier/2)&&r.dodged*100>=RATES[r.tier]*(r.dodged+r.hits)&&result.objective===true&&(result.preset==='level6-normal'||result.preset==='level6-route-v1'&&r.completedLocations===3))p.completed[r.tier]|=result.preset==='level6-route-v1'?7:1<<r.stage;
  return cleanProfile(p,p.profile);
 }
-export function readProfile(storage,mode){try{return cleanProfile(JSON.parse(storage.getItem('rift-reflex-v4-'+mode)||'{}'),mode);}catch{return cleanProfile({},mode);}}
+export function readProfile(storage,mode){try{
+ const saved=storage.getItem('rift-reflex-v4-'+mode);if(saved)return cleanProfile(JSON.parse(saved),mode);
+ if(mode==='release'){const old=cleanProfile(JSON.parse(storage.getItem('rift-reflex-v4-testing')||'{}'),'testing');return cleanProfile({name:old.name,avatar:old.avatar,settings:old.settings,playtime:old.playtime,achievements:old.achievements},mode);}
+ return cleanProfile({},mode);
+}catch{return cleanProfile({},mode);}}
 export function exportProfile(p){return JSON.stringify({format:'RiftReflexSave',version:4,profile:p.profile,data:cleanProfile(p,p.profile)},null,2);}
 export function importProfile(text,mode){
  if(typeof text!=='string'||text.length>2000000)throw Error('Save file is too large');

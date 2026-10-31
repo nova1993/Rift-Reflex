@@ -1,4 +1,6 @@
-# Project status — 2026-10-30
+# Project status — 2026-10-31
+
+Latest encounter follow-up: original timer artwork with red zero-time overtime, harder tier rosters, route ambushes, next-rank original icons, corrected cursor-facing Wind Wall, Ezreal Q/Yasuo Q3/Briar R/Sion R and original ultimate warning audio. Normal menu uses earned release progression; Test Mode is removed. See docs/ENCOUNTER_UPDATE_2026-10-31.md for verification and scope limits.
 
 Latest rendering/responsive follow-up (2026-10-31): Reproduced and fixed Caitlyn Q's black-screen fault in the shared solid-effect renderer. Original textures, rigs and animations are retained; Jinx R, Ashe R and Caitlyn Q flight orientation is corrected. All seven enabled incoming spells were visually checked, including repeated Caitlyn impacts. Live champion framing and menu/HUD sizing now adapt to desktop and tablet viewports; touch movement, spell buttons, Vi Q hold/release and STOP are implemented. Browser sizes checked: 1920 x 1080, 1366 x 768, 1024 x 768 and 768 x 1024. Physical tablet compatibility/performance remains unverified. Release build, 25 native regressions, five JS suites and the asset gate pass (1,715 files, 211 packed GLBs, 1,000 emitters, 254.38 MiB). See docs/VFX_FIX_2026-10-31.md and docs/qa. Local preview and private source only; public deployment unchanged. Older entries below describe earlier checkpoints.
 

@@ -11,6 +11,8 @@ mod rift;
 mod navigation;
 mod view_rules;
 mod projectile_visuals;
+mod windwall_rules;
+mod encounter_rules;
 mod control_rules;
 mod rules;
 mod vfx;
@@ -62,6 +64,7 @@ struct Input {
     review_speed: Option<f32>,
     review_spell: Option<usize>,
     review_layer: u8,
+    review_route: usize,
     camera_locked: bool,
     camera_hold: bool,
     camera_pan: [f32;2],
@@ -572,6 +575,7 @@ fn tick(w: &mut World) {
                 );
             }
         }
+        "review_timeout" => {if let Some(d)=g.drill.as_mut(){if d.review&&d.phase==0{d.phase_remaining=0.;}}}
         "start" => {
             reset(
                 w,
@@ -585,6 +589,7 @@ fn tick(w: &mut World) {
             );
             if inp.training {
                 dodge::start(w, &mut g, &inp);
+                if inp.run_mode=="practice"&&(1..=2).contains(&inp.review_route){dodge::review_route(w,&mut g,inp.review_route);}
             }
             if g.expedition {
                 if let Some(p) = inp.progress.as_ref() {

@@ -33,7 +33,7 @@ pub fn apply_control(w:&mut World,g:&mut Game,spell:usize,distance:f32){
     let seconds=g.mobility.control.apply(spell,1,distance);if seconds<=0.{return;}
     if g.mobility.vi_charging{release_charge(w,g,true);}
     g.mobility.motion=None;g.mobility.cait_pending=None;g.mobility.lift=0.;g.velocity=Vec3::ZERO;g.moving=false;g.cast_timer=0.;
-    let anchor=art::root(w,g.pos);let (champ,slot,phase)=match spell{4=>(12,0,"impact"),5=>(13,0,"field"),_=>(14,3,"impact")};
+    let anchor=art::root(w,g.pos);let (champ,slot,phase)=match spell{4=>(12,0,"impact"),5=>(13,0,"field"),8=>(6,0,"tornadoImpact"),10=>(17,3,"impact"),_=>(14,3,"impact")};
     league_vfx::emit(w,champ,slot,phase,g.pos,g.dir,Some(anchor),seconds);
     g.mobility.control_effects.push(ControlEffect{entity:anchor,remaining:seconds});
 }
@@ -70,7 +70,7 @@ pub fn cast(w:&mut World,a:&Art,g:&mut Game,k:usize){
     let sylas=g.player==9&&k==2&&g.mobility.sylas_recast&&g.mobility.window>0.;
     let ekko=g.player==2&&k==2&&g.mobility.remaining>0&&g.mobility.window>0.;
     if g.cd[k]>0.&&!recast&&!sylas&&!ekko{return;}if g.mobility.recast>0.&&(recast||sylas||ekko){return;}
-    let dir=direction(g);if dir.length_squared()<0.1{return;}
+    let dir=if g.player==10&&k==1{windwall_rules::normal(g.pos,g.aim,g.dir)}else{direction(g)};if dir.length_squared()<0.1{return;}
     if g.mobility.motion.is_some()&&!(g.player==10&&k==0){return;}
     let empowered_q=g.player==10&&k==0&&g.mobility.q_stacks==2;
     match (g.player,k){

@@ -1,6 +1,6 @@
 # Rift Reflex
 
-**Testing checkpoint - the final brief is not complete.** The existing live version stays unchanged until acceptance checks pass.
+**Local release-profile checkpoint.** The normal menu no longer exposes Test Mode. The public deployment is unchanged.
 
 Private source: https://github.com/nova1993/Rift-Reflex
 
@@ -18,12 +18,12 @@ On touch screens, tap/drag the world to move, then tap a spell to cast toward th
 
 Eleven selectable champions: Yasuo, Riven, Sylas, Ekko, Ahri, Nidalee, Vi, Caitlyn, Jayce, Jinx, Viktor. The first eight have mobility kits; the last three are footwork-only. The 173-portrait catalogue disables 162 unfinished champions. Spell ranks respect levels 1-18, but some script-controlled dash durations/distances remain provisional. Targeted mobility uses enemy champion targets in range; there are no minions.
 
-Incoming testing spells: Jinx W/R, Caitlyn Q, Jayce cannon Q, Lux Q, Morgana Q, Ashe R with original cast/travel/impact audio. Sion/Briar warning sounds are inspectable; their full encounters are disabled. Ezreal, Ahri Charm, Xerath, Blitz, Thresh and Vel'Koz are staged, not enabled. Maps: original Summoner's Rift and Howling Abyss. Custom Magma Bridge is Coming Soon.
+Incoming spells: Jinx W/R, Caitlyn Q, Jayce cannon Q, Lux Q, Morgana Q, Ashe R, Ezreal Q, Yasuo Q3, Briar R and Sion R. Eight families have original cast/travel/impact audio; Briar and Sion use their original warning audio. Yasuo Q3 audio is not yet integrated. Briar's follow-up hunt and Sion steering are not simulated. Ahri Charm, Xerath, Blitz, Thresh and Vel'Koz remain staged. Maps: original Summoner's Rift and Howling Abyss. Custom Magma Bridge is Coming Soon.
 
 ## Progress and saves
-Eleven tiers, three objective stages each. Testing unlocks tiers without awards; separate release-preview starts Beginner-only. Three passed stages promote. Every stage has travel/survival phases; Rift finales use original pit coordinates. Only Beginner/Newbie has red guides. Practice repeats casts and never promotes. Fake casts remain disabled until authentic cancellation is implemented.
+Eleven tiers. Each challenge is one continuous Mid → Baron → Dragon run; all three encounters must pass to promote. Challenges start at Beginner and unlock earned tiers; Practice Lab can select any tier without awards. Enemy rosters, prediction, repositioning and simultaneous pressure increase with tier. Both pit routes contain ambushes. At 00:00 the exact supplied pit artwork displays a red timer and the director switches immediately to 11× scheduling pressure (+1000%), up to twelve ambushers and eight concurrent approaching threats. Spell speeds and windups remain unchanged; difficulty is not a measured win-probability multiplier. Overtime persists through that pit and resets for the next objective. Only Beginner/Newbie has red guides. Practice repeats casts and never promotes. Fake casts remain disabled until authentic cancellation is implemented.
 
-Hit allowances are inclusive; only pre-qualified threats earn dodges. Bounded replay stores 30 seconds of position/target/event/hitbox samples at 10Hz, not a deterministic full replay. Local name/avatar/settings and validated import/export/reset are implemented. Legacy saves remain separate; migration is unfinished. Local progress is editable, not a trusted leaderboard.
+Hit allowances are inclusive; only pre-qualified threats earn dodges. Bounded replay stores 30 seconds of position/target/event/hitbox samples at 10Hz, not a deterministic full replay. Local name/avatar/settings and validated import/export/reset are implemented. Legacy testing ranks remain separate; name, avatar, settings, achievements and playtime migrate only when no release profile exists. Local progress is editable, not a trusted leaderboard.
 
 ## Original assets and gates
 Installed patch 16.21.829.8620; Data Dragon 16.21.1. Installation is read-only. Original meshes, textures, rigs, clips, fonts and particle resources are preserved. The user states they are a League developer and authorize asset use; this is not independently verified. Riot assets remain Riot's property; no endorsement or guaranteed rank improvement is claimed.
@@ -32,4 +32,6 @@ This adapter is not an exact League renderer/server recreation. See docs/IMPLEME
 
 Checks: node tests/progression.test.mjs; node tests/trainer-save.test.mjs; node tests/assets.test.mjs; rustc --test for src/challenge_rules.rs, src/training_rules.rs and tests/fixed_step.rs; WASM build and browser tests. The cadence harness tests primitives at 30/60/120/144, not full browser/client equivalence.
 
-Runtime approximately 254.38 MiB, against 256 MiB packaging limit; largest file approximately 8.20 MiB. Recheck before adding assets. GitHub pushes do not deploy the public site. See docs/VFX_FIX_2026-10-31.md for the shared projectile-rendering fix and local browser evidence.
+Runtime approximately 255.35 MiB, against 256 MiB packaging limit; largest file approximately 8.20 MiB. Recheck before adding assets. GitHub pushes do not deploy the public site. See docs/VFX_FIX_2026-10-31.md for the shared projectile-rendering fix and local browser evidence.
+
+Latest route, rank, Wind Wall and ultimate work: docs/ENCOUNTER_UPDATE_2026-10-31.md.

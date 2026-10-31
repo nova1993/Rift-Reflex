@@ -24,6 +24,7 @@ struct Recipe {
     league_y_up: bool,
     flight_frame: bool,
     reverse_mesh: bool,
+    windwall: bool,
     disabled: bool,
     uv_scroll: [f32;2],
     primitive: String,
@@ -186,7 +187,7 @@ pub fn setup(w: &mut World) {
         solid_meshes: HashMap::new(),
         seed: 789131,
     };
-    for (champ, name) in ["Jinx", "Vi", "Ekko", "Caitlyn", "Jayce", "Viktor", "Yasuo", "Riven", "Ahri", "Nidalee", "Sylas", "Summoner", "Lux", "Morgana", "Ashe"]
+    for (champ, name) in ["Jinx", "Vi", "Ekko", "Caitlyn", "Jayce", "Viktor", "Yasuo", "Riven", "Ahri", "Nidalee", "Sylas", "Summoner", "Lux", "Morgana", "Ashe", "Ezreal", "Briar", "Sion"]
         .iter()
         .enumerate()
     {
@@ -392,7 +393,8 @@ fn spawn_particle(w: &mut World, id: usize, pos: Vec3, dir: Vec3, follow: Option
     let r = w.resource::<Bank>().assets[id].recipe.clone();
     let rot = if r.flight_frame {crate::projectile_visuals::flight_frame(dir)}else if r.league_y_up {Quat::from_rotation_y(dir.x.atan2(dir.z))}else{Quat::from_rotation_arc(Vec3::Y, dir.normalize_or_zero())};
     let spread = Vec3::from_array(r.shape_offset) * 0.01;
-    let offset = rot * (Vec3::from_array(r.offset) * 0.01 + spread);
+    let mut offset = rot * (Vec3::from_array(r.offset) * 0.01 + spread);
+    if r.windwall && r.primitive=="oriented" {offset.y=0.04;}
     let size=Vec3::from_array(randomized(&r,"birthScale0",r.size,[rand(w),rand(w),rand(w)]));
     let rotation=Vec3::from_array(randomized(&r,"birthRotation0",r.rotation,[rand(w),rand(w),rand(w)]));
     let velocity=randomized(&r,"birthVelocity",r.velocity,[rand(w),rand(w),rand(w)]);
@@ -750,7 +752,11 @@ pub fn update(w: &mut World) {
             axis,
             facing,
         ));
-        let rotation = if r.mesh.is_some() {
+        let rotation = if r.windwall && r.mesh.is_some() {
+            crate::windwall_rules::mesh_rotation(axis,original)
+        } else if r.windwall && r.primitive=="oriented" {
+            crate::windwall_rules::ground_rotation(axis)
+        } else if r.mesh.is_some() {
             if r.flight_frame {crate::projectile_visuals::mesh_rotation(if r.reverse_mesh{-axis}else{axis},p.rotation,Vec3::from_array(r.angular_velocity)*p.age)}else if r.league_y_up {Quat::from_rotation_y(axis.x.atan2(axis.z))*original}else{Quat::from_rotation_arc(Vec3::Y, axis)*original}
         } else if r.ground {
             Quat::from_rotation_y(axis.x.atan2(axis.z)) * if euler.length_squared()<0.001 {Quat::from_rotation_x(-std::f32::consts::FRAC_PI_2)}else{original}

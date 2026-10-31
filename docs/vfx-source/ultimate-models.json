@@ -1,0 +1,110 @@
+{
+  "Sion": {
+    "status": "exported",
+    "file": "Sion.glb.gz",
+    "bytes": 2222744,
+    "gzipBytes": 801953,
+    "scale": 0.01,
+    "animations": [
+      {
+        "index": 0,
+        "name": "sion_idle1",
+        "duration": 1.8333333730697632
+      },
+      {
+        "index": 1,
+        "name": "sion_run",
+        "duration": 0.9000000357627869
+      },
+      {
+        "index": 2,
+        "name": "sion_spell4_hit",
+        "duration": 0.5
+      },
+      {
+        "index": 3,
+        "name": "sion_spell4_run",
+        "duration": 2
+      },
+      {
+        "index": 4,
+        "name": "sion_spell4_runin",
+        "duration": 2
+      }
+    ],
+    "materials": {
+      "Sion": "sion_base_tx_cm.dds",
+      "Weapon": "sion_base_tx_cm.dds"
+    },
+    "skinCount": 1,
+    "meshBounds": {
+      "min": [
+        -130.17718505859375,
+        -0.2532981038093567,
+        -53.312522888183594
+      ],
+      "max": [
+        169.1320037841797,
+        318.70989990234375,
+        88.60379028320312
+      ]
+    },
+    "sourceWad": "C:\\Riot Games\\League of Legends\\Game\\DATA\\FINAL\\Champions\\Sion.wad.client",
+    "sourceMesh": "assets\\characters\\sion\\skins\\base\\sion.skn",
+    "hiddenMaterials": [],
+    "skinScale": 1
+  },
+  "Briar": {
+    "status": "exported",
+    "file": "Briar.glb.gz",
+    "bytes": 5014924,
+    "gzipBytes": 2302305,
+    "scale": 0.01,
+    "animations": [
+      {
+        "index": 0,
+        "name": "idle2",
+        "duration": 5.1666669845581055
+      },
+      {
+        "index": 1,
+        "name": "run1",
+        "duration": 0.9666666984558105
+      },
+      {
+        "index": 2,
+        "name": "spell4_cast_in",
+        "duration": 1.0666667222976685
+      }
+    ],
+    "materials": {
+      "Body": "briar_base_tx_cm.dds",
+      "ShacklePieces": "briar_base_weapon_tx_cm.dds",
+      "Crystal": "briar_base_weapon_tx_cm.dds",
+      "ShackleBlades": "briar_base_weapon_tx_cm.dds",
+      "FrenzyDaggers": "briar_base_weapon_tx_cm.dds",
+      "HeadBase": "briar_base_tx_cm.dds",
+      "HeadFrenzy": "briar_base_tx_cm.dds"
+    },
+    "skinCount": 1,
+    "meshBounds": {
+      "min": [
+        -118.6814956665039,
+        -0.11567460000514984,
+        -46.11042022705078
+      ],
+      "max": [
+        118.6814956665039,
+        204.7766876220703,
+        45.622779846191406
+      ]
+    },
+    "sourceWad": "C:\\Riot Games\\League of Legends\\Game\\DATA\\FINAL\\Champions\\Briar.wad.client",
+    "sourceMesh": "assets\\characters\\briar\\skins\\base\\briar_base.skn",
+    "hiddenMaterials": [
+      "HeadFrenzy",
+      "FrenzyDaggers"
+    ],
+    "skinScale": 1.149999976158142
+  }
+}

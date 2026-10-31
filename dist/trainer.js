@@ -1,3 +1,4 @@
+import {resultRankMarkup} from './result-rank.mjs';
 import {mountVfxReview} from './vfx-review.mjs';
 import {mountResponsive} from './responsive.mjs';
 import {frameMarkup} from './frame.mjs';
@@ -35,13 +36,6 @@ const KITS = {
 };
 const MAPS = ["Summoner’s Rift", "Howling Abyss", "Magma Bridge (custom)"];
 const ORDER = [10, 6, 7, 2, 1, 3, 9, 8, 4, 0, 5];
-const SPELL_AUDIO = [
-  "cast-0-jinx-w.wav",
-  "cast-1-caitlyn-q.wav",
-  "cast-2-jayce-q.wav",
-  "cast-3-jinx-r.wav",
-];
-const spellSounds = SPELL_AUDIO.map((f) => new Audio("assets/cast-audio/" + f));
 const DIFFICULTIES = ["NEWBIE", "STANDARD", "EXPERT", "MASTER"];
 const PATTERNS = [
   {
@@ -144,7 +138,7 @@ function cue(kind) {
     o.stop(t + 0.1);
   } catch {}
 }
-const vfxReview=mountVfxReview(send);
+const vfxReview=mountVfxReview(send,()=>showResult({...state,mode:'win',drill:{...state.drill,runMode:'release',tier:0,tierName:'Beginner',pattern:1,hits:2,dodged:24,best:16,reason:'All three locations cleared',encounterTime:60,score:2800,completedLocations:3}}),()=>originalAudio.status());
 const responsive=mountResponsive();
 let touchSteer=null;
 window.arcaneInput = () => {
@@ -482,16 +476,15 @@ function showPause() {
     '<p class="dialog-intro">Take a breath. The timer and missiles are paused.</p><div class="dialog-actions"><button class="primary" data-action="resume">RESUME</button><button data-action="retry">RESTART DRILL</button><button data-action="settings">SETTINGS</button><button data-action="menu">TRAINING MENU</button></div>',
   );
 }
-function showResult() {
-  const d=state.drill,won=state.mode==='win',practice=d.runMode==='practice',rate=d.hits+d.dodged?accuracy(d):0;
-  const rank=features.profile.rank,rankName=['Beginner','Iron','Bronze','Silver','Gold','Platinum','Emerald','Diamond','Master','Grandmaster','Challenger'][rank];
+function showResult(result=state) {
+  const d=result.drill,won=result.mode==='win',practice=d.runMode==='practice',rate=d.hits+d.dodged?accuracy(d):0;
   modal('result',won?'STAGE COMPLETE':'STAGE NOT PASSED',
     '<p class="result-subtitle">'+NAMES[state.champ]+' <i>•</i> '+esc(d.tierName)+' <i>•</i> '+esc(PATTERNS[d.pattern].name)+(practice?' Practice':' Footwork')+'</p>'+
     '<div class="result-reason '+(won?'passed':'')+'"><span aria-hidden="true">'+(won?'◇':'⚠')+'</span>'+esc(d.reason||(won?'Training complete':'Dodge goal not reached'))+'</div>'+
     '<div class="result-metrics">'+["<svg viewBox=\"0 0 32 32\" aria-hidden=\"true\"><path d=\"m17 3 8 3-5 12 7 5-3 5H8l-2-4 10-8Z M7 24h16 M11 8l-5 2 M9 14l-5 3\"/></svg>","<svg viewBox=\"0 0 32 32\" aria-hidden=\"true\"><path d=\"M18 2c3 8-5 10-2 15 2-1 4-4 4-7 7 5 9 11 5 16-5 7-17 4-18-3-1-6 3-9 5-12-1 7 1 9 3 8-5-7 0-10 3-17Z\"/></svg>","<svg viewBox=\"0 0 32 32\" aria-hidden=\"true\"><path d=\"m5 3 10 10-3 3L3 6Z M19 16l10 10-3 3-10-10 M29 3 19 13l-3-3L26 1Z M13 19 3 29l-2-3 10-10 M8 19l5 5 M18 13l6 5\"/></svg>"].map((icon,i)=>[icon,[rate+'%',d.best,d.hits][i],['Dodge rate','Best streak','Hits taken'][i]]).map(([icon,value,label])=>'<div><span class="metric-symbol" aria-hidden="true">'+icon+'</span><b>'+value+'</b><small>'+label+'</small></div>').join('')+'</div>'+
     '<div class="result-tip"><span aria-hidden="true"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M11 23h10 M12 27h8 M13 30h6 M11 20C1 8 9 2 16 2s15 6 5 18v3H11Z"/></svg></span>'+(won?'Keep your clicks controlled as the pressure rises.':'Try shorter sidesteps against straight skillshots.')+'</div>'+
     '<div class="dialog-actions"><button class="primary" data-action="retry">TRY AGAIN</button><button data-action="menu">CHANGE DRILL</button></div>'+
-    '<div class="result-earned"><small>EARNED RANK</small><div id="resultRank">'+(rank?'<img src="'+features.rankImage(rank)+'" alt="">':'')+'<strong>'+rankName+'</strong></div></div>'+
+    '<div class="result-earned">'+resultRankMarkup(d,won,features.profile.rank)+'</div>'+
     '<div class="result-extra"><span>'+time(d.encounterTime)+' · '+d.score.toLocaleString()+' score'+(practice?' · Practice':' · '+d.completedLocations+'/3 locations cleared')+'</span></div>');
 }
 function showSettings() {
@@ -579,7 +572,7 @@ $("#creditsBtn").onclick = () =>
   modal(
     "credits",
     "A LEAGUE FAN TRAINER",
-    '<p class="dialog-intro">An unofficial, noncommercial browser prototype. League of Legends, champion models, animations, fonts, map and spell assets belong to Riot Games. Not affiliated with or endorsed by Riot Games.</p><p class="dialog-intro">Original assets with an adapted training simulation: speeds, hitboxes and cooldowns are not a substitute for the live League client. Eleven player models, with mobility kits for Vi, Caitlyn, Riven, Ahri, Nidalee, Sylas, Ekko and Yasuo. Yasuo Q/E and targeted mobility use enemy champions; no minions are spawned. Non-mobility combat spells are not enabled. Seven incoming spell variants from six enemy champions. Some script-only dash timings are approximations.</p>',
+    '<p class="dialog-intro">An unofficial, noncommercial browser prototype. League of Legends, champion models, animations, fonts, map and spell assets belong to Riot Games. Not affiliated with or endorsed by Riot Games.</p><p class="dialog-intro">Original assets with an adapted training simulation: speeds, hitboxes and cooldowns are not a substitute for the live League client. Eleven player models, with mobility kits for Vi, Caitlyn, Riven, Ahri, Nidalee, Sylas, Ekko and Yasuo. Yasuo Q/E and targeted mobility use enemy champions; no minions are spawned. Non-mobility combat spells are not enabled. Eleven incoming spell variants, including Ezreal Q, Yasuo Q3, Briar R and Sion R. Briar’s follow-up hunt and Sion’s steering are not simulated. Some script-only dash timings are approximations.</p>',
   );
 $("#fullscreenBtn").onclick = () =>
   document.fullscreenElement
@@ -696,7 +689,7 @@ document.addEventListener(
   { passive: false },
 );
 $("#touchFlash").onclick = () => send("cast", 5);
-async function showAudioLibrary(){try{await originalAudio.unlock();const families=['jinx-w','caitlyn-q','jayce-q','jinx-r','lux-q','morgana-q','ashe-r'];modal('audio-test','ORIGINAL SPELL AUDIO','<p>Cast, travel and impact cues from the pinned client. Full Sion/Briar encounters remain unavailable.</p>'+families.map(n=>'<div class="record"><b>'+n.toUpperCase().replace('-',' ')+'</b>'+['cast','travel','impact'].map(p=>'<button data-sound="'+n+'-'+p+'">'+p+'</button>').join('')+'</div>').join('')+'<button data-sound="sion-r-warning">SION R WARNING</button><button data-sound="briar-r-warning">BRIAR R WARNING</button>');document.querySelectorAll('[data-sound]').forEach(b=>b.onclick=()=>{originalAudio.stopAll();originalAudio.play(b.dataset.sound);});}catch(e){modal('audio','AUDIO UNAVAILABLE','<p>'+esc(e.message)+'</p>');}}
+async function showAudioLibrary(){try{await originalAudio.unlock();const families=['jinx-w','caitlyn-q','jayce-q','jinx-r','lux-q','morgana-q','ashe-r','ezreal-q'];modal('audio-test','ORIGINAL SPELL AUDIO','<p>Cast, travel and impact cues from the pinned client. Briar R and Sion R use the original warning cues during their dodge threats.</p>'+families.map(n=>'<div class="record"><b>'+n.toUpperCase().replace('-',' ')+'</b>'+['cast','travel','impact'].map(p=>'<button data-sound="'+n+'-'+p+'">'+p+'</button>').join('')+'</div>').join('')+'<button data-sound="sion-r-warning">SION R WARNING</button><button data-sound="briar-r-warning">BRIAR R WARNING</button>');document.querySelectorAll('[data-sound]').forEach(b=>b.onclick=()=>{originalAudio.stopAll();originalAudio.play(b.dataset.sound);});}catch(e){modal('audio','AUDIO UNAVAILABLE','<p>'+esc(e.message)+'</p>');}}
 features=mountTrainer({saved,names:NAMES,portrait:i=>champions[NAMES[i]]?"assets/"+champions[NAMES[i]].portrait:"assets/champion-Yasuo.png",kits:KITS,send,renderMenu,modal,closeModal,mapSource,getState:()=>state,records:showRecords,settings:showSettings,audioTest:showAudioLibrary,diagnostics:()=>{const d=diagnostics.snapshot();modal("diagnostics","LOCAL PERFORMANCE",'<pre id="performanceReport">'+esc(JSON.stringify({...d,inputEvents:d.inputEvents.length},null,2))+'</pre><p>Visible-page render timings, including effects. Not a live League parity benchmark.</p>');}});
 const touchBar=document.createElement('div');touchBar.id='touchControls';touchBar.innerHTML='<span>Tap / drag to move · spells aim toward your last touch</span><button type="button">STOP</button>';document.querySelector('#hud').append(touchBar);
 touchBar.querySelector('button').onclick=()=>{rightHeld=false;touchSteer=null;target=null;send('stop');};

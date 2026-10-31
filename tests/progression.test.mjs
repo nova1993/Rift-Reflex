@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {cleanProfile,applyResult,importProfile,exportProfile} from '../dist/progression.mjs';
+import {BUILD_MODE,readProfile,cleanProfile,applyResult,importProfile,exportProfile} from '../dist/progression.mjs';
 const result=(stage=0,extra={})=>({id:'run-'+stage,profile:'release-preview',patch:'16.21',champion:'Ekko',tier:0,stage,hits:0,dodged:10,best:10,seconds:60,passed:true,practice:false,objective:true,preset:'level6-normal',...extra});
 let p=cleanProfile({},'release-preview');
 assert.equal(p.rank,0);p=applyResult(p,result());assert.equal(p.completed[0],1);assert.equal(p.rank,0);
@@ -23,3 +23,7 @@ for(const extra of [{completedLocations:0},{completedLocations:1},{completedLoca
 assert.equal(applyResult(cleanProfile({},'testing'),{...route,profile:'testing'}).rank,0);
 assert.equal(importProfile(exportProfile(earned),'release-preview').records[0].completedLocations,3);
 console.log('Progression: boundaries, isolated testing, promotion, duplicates, import and validation pass');
+assert.equal(BUILD_MODE,'release');
+const legacy=JSON.stringify({name:'Saved name',settings:{locked:false},completed:Array(11).fill(7),rank:10});
+const storage={getItem:k=>k==='rift-reflex-v4-testing'?legacy:null};
+const released=readProfile(storage,'release');assert.equal(released.name,'Saved name');assert.equal(released.settings.locked,false);assert.equal(released.rank,0,'testing unlocks cannot become earned ranks');

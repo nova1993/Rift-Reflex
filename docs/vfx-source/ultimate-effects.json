@@ -1,0 +1,59 @@
+{
+  "source": "Installed League client 16.21.829.8620; base skin particle BIN/SCB/TEX assets, read-only extraction",
+  "champions": {
+    "Sion": {
+      "cast": {
+        "emitters": 10,
+        "systems": [
+          "Sion_Base_R_Cas"
+        ]
+      },
+      "missile": {
+        "emitters": 0,
+        "systems": []
+      },
+      "impact": {
+        "emitters": 9,
+        "systems": [
+          "Sion_Base_R_Explosion"
+        ]
+      }
+    },
+    "Briar": {
+      "cast": {
+        "emitters": 9,
+        "systems": [
+          "Briar_Base_R_cas"
+        ]
+      },
+      "missile": {
+        "emitters": 24,
+        "systems": [
+          "Briar_Base_R_Mis"
+        ]
+      },
+      "impact": {
+        "emitters": 12,
+        "systems": [
+          "Briar_Base_R_Mis_Tar"
+        ]
+      },
+      "expire": {
+        "emitters": 8,
+        "systems": [
+          "Briar_Base_R_Mis_Expire"
+        ]
+      }
+    }
+  },
+  "sourceReferences": [
+    "https://wiki.divineskins.gg/en/docs/lol/vfx-bins/bin-dictionary",
+    "https://wiki.leaguetoolkit.dev/editor/vfx-editor/reference/"
+  ],
+  "adapterRepairs": "tools/repair-ultimate-adapter.py",
+  "limitations": [
+    "Source R_Skin effect contains no emitted particles; R_Cas is attached to the charging Sion anchor.",
+    "Screen-space heat distortion disabled, not replaced by a visible square.",
+    "Briar uses the original R projectile, not its scripted follow-up hunt."
+  ]
+}

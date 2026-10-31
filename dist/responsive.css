@@ -1,6 +1,19 @@
 /* Preserve the League framing while keeping controls legible at smaller sizes. */
 #game{touch-action:none}
 #touchControls{display:none}
+.objective-art{display:none}
+#resultRank .rank-crop{position:relative;display:inline-block;overflow:hidden;flex-shrink:0}
+#resultRank .rank-crop img{position:absolute;max-width:none;object-fit:fill}
+.objective-alert.pit-timer{width:235px;display:flex;flex-direction:column;gap:0;padding:0;border:0;box-shadow:none;text-align:center;background:none!important;filter:drop-shadow(0 3px 5px #000);top:12px}
+.pit-timer .objective-art{display:block;width:235px;height:198px;background-image:url('assets/objective-reference.webp');background-repeat:no-repeat;background-size:745px 274px;background-position:-121px 0}
+.pit-timer[data-objective=dragon] .objective-art{background-position:-391px 0}
+.pit-timer .objective-symbol,.pit-timer #objectiveTitle,.pit-timer #objectivePhase{display:none}
+.pit-timer #objectiveClock{order:2;font:800 45px/.98 Spiegel,sans-serif;letter-spacing:1px;color:#fff;text-shadow:0 3px 2px #000;margin-top:-3px}
+.pit-timer .objective-copy{order:3}.pit-timer #objectiveInstruction{font:16px/1.4 Spiegel,sans-serif;color:#fff;white-space:normal;text-shadow:0 2px 3px #000}
+.pit-timer #objectiveMove{order:4;text-align:center;font-size:10px;padding:5px 10px;max-width:190px;margin:7px auto 0;background:#07161bbd}
+.objective-alert.overtime #objectiveClock,.objective-alert.overtime #objectiveInstruction{color:#ff3a43;text-shadow:0 0 12px #d40025,0 2px 3px #000}
+.objective-alert.overtime .objective-art{filter:drop-shadow(0 0 6px #d71429)}
+@media(max-width:900px){.objective-alert.pit-timer{transform:translateX(-50%) scale(.74);transform-origin:top center}}
 .touch-controls #touchControls{position:fixed;left:16px;bottom:145px;display:flex;align-items:center;gap:12px;max-width:320px;pointer-events:auto}
 #touchControls span{font:12px/1.4 Spiegel,sans-serif;color:#e8e0cf;text-shadow:0 1px 3px #000}
 #touchControls button{min-width:58px;min-height:46px;background:#071e2a;border:1px solid #c8aa6e;color:#f0dfaf;font:600 14px Beaufort,serif}
