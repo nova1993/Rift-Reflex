@@ -76,3 +76,6 @@
 }
 @media(max-width:900px){#menu .location-panel{padding:24px!important}#menu .location-panel h2{font-size:32px!important}#menu .mode-brief p{max-width:none}#menu .location-panel #startBtn{margin-top:4px!important}#menu .coop-coming{margin-bottom:22px}}
 @media(prefers-reduced-motion:reduce){#menu *,#boot *{animation:none!important;transition:none!important}.lobby-ready #menu .location-panel,.lobby-ready #menu .champion-panel{animation:none!important}}
+
+/* Single playable mode: retain the Challenges header across the full panel. */
+#menu .training-kind{grid-template-columns:1fr}
