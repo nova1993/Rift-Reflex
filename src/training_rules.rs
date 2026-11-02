@@ -33,7 +33,7 @@ pub fn wall_hit(from: [f32;2], to: [f32;2], center: [f32;2], normal: [f32;2], ha
     use super::*;
     #[test] fn charge_range_is_bounded_and_monotonic(){assert_eq!(vi_dash_range(0.),2.5);assert_eq!(vi_dash_range(1.25),7.25);assert_eq!(vi_dash_range(4.),7.25);assert!(vi_dash_range(0.6)>vi_dash_range(0.2));}
     #[test] fn caitlyn_starts_with_net(){assert_eq!(ranks(3,1),[0,0,1,0]);assert_eq!(ranks(1,1),[1,0,0,0]);}
-    #[test] fn ranks_obey_level_gates_and_point_budget(){for p in 0..=10 {for l in 1..=18 {let r=ranks(p,l);assert_eq!(r.iter().sum::<u32>(),l+u32::from(p==8));for k in 0..3 {assert!(r[k]<=l.div_ceil(2).min(5));}assert_eq!(r[3],u32::from(l>=6)+u32::from(l>=11)+u32::from(l>=16)+u32::from(p==8));}}}
+    #[test] fn ranks_obey_level_gates_and_point_budget(){for p in 0..=11 {for l in 1..=18 {let r=ranks(p,l);assert_eq!(r.iter().sum::<u32>(),l+u32::from(p==8));for k in 0..3 {assert!(r[k]<=l.div_ceil(2).min(5));}assert_eq!(r[3],u32::from(l>=6)+u32::from(l>=11)+u32::from(l>=16)+u32::from(p==8));}}}
     #[test] fn only_newbie_has_guides(){assert!(guides(0));for d in 1..=3 {assert!(!guides(d));}}
     #[test] fn only_master_fakes(){for d in 0..3{assert!(!fake_cast(d,0.));}assert!(fake_cast(3,0.1));assert!(!fake_cast(3,0.9));}
     #[test] fn pressure_increases_but_is_bounded(){assert!(interval(2,18)<interval(2,1));assert!(interval(3,18)>=0.48);assert_eq!(stage(999.),18);}

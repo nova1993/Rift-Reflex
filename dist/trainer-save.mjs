@@ -5,7 +5,7 @@ export function cleanTrainingSave(value) {
     Math.round(clamp(n, min, max, fallback));
   const v = value && typeof value === "object" ? value : {};
   return {
-    champ: integer(v.champ, 0, 10, 10),
+    champ: integer(v.champ, 0, 11, 10),
     championLevel: integer(v.championLevel, 1, 18, 6),
     arena: integer(v.arena, 0, 2, 0),
     progression: v.progression !== false,
@@ -22,7 +22,7 @@ export function cleanTrainingSave(value) {
               r &&
               Number.isInteger(r.champ) &&
               r.champ >= 0 &&
-              r.champ < 11 &&
+              r.champ < 12 &&
               Number.isFinite(r.score) &&
               Number.isFinite(r.hits) &&
               Number.isFinite(r.dodged),

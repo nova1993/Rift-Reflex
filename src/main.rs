@@ -1,6 +1,7 @@
 mod art;
 mod render_quality;
 mod dodge;
+mod arena_rules;
 mod dodge_rules;
 mod challenge_rules;
 mod training;
@@ -80,6 +81,7 @@ struct Input {
     camera_pan: [f32;2],
     camera_point: Option<[f32;2]>,
     run_mode: String,
+    arena_hp:u32,
     tier: usize,
     challenge_stage: usize,
     earned_rank: usize,
@@ -512,7 +514,7 @@ fn reset(
     g.camera = cam;
     g.clock = clock;
     g.champ = champ.min(5);
-    g.player = champ.min(10);
+    g.player = champ.min(11);
     g.arena=arena.min(1);
     rift::select(w,g.arena);
     training::preview(g);
@@ -617,7 +619,7 @@ fn tick(w: &mut World) {
                 inp.build,
                 true,
                 inp.duration,
-                inp.arena,
+                if inp.run_mode=="arena"{1}else{inp.arena},
             );
             if inp.training {
                 dodge::start(w, &mut g, &inp);
@@ -675,6 +677,7 @@ fn tick(w: &mut World) {
                 g.velocity = Vec3::ZERO;
                 g.dash = None;
                 g.attack_windup = None;
+                dodge::arena::stop(&mut g);
                 g.cast_timer = 0.;
                 g.invul = 5.;
                 g.message = "Returned to Blue Sanctuary".into();
@@ -689,12 +692,11 @@ fn tick(w: &mut World) {
             if g.mode == 1 {
                 g.mode = 3;
                 g.target=None;g.path.clear();g.velocity=Vec3::ZERO;g.moving=false;
-            } else if g.mode == 3 {
-                g.mode = 1;
-                g.resume_remaining=3.;
             }
         }
+        "resume" => {if g.mode==3{g.mode=1;g.resume_remaining=3.;}}
         "stop" => {
+            dodge::arena::stop(&mut g);
             g.target = None;
             g.path.clear();
             g.velocity = Vec3::ZERO;
@@ -789,6 +791,7 @@ fn tick(w: &mut World) {
                         g.target = g.path.back().copied();
                     }
                     if let Some(target) = g.target {
+                        dodge::arena::click(&mut g,target);
                         dodge::click(w, &mut g, target);
                     }
                 }
@@ -876,7 +879,8 @@ fn tick(w: &mut World) {
             if inp.cmd=="release_charge" {training::release_charge(w,&mut g,false);}
             if inp.cmd=="cancel_charge" {training::release_charge(w,&mut g,true);}
             if inp.cmd == "cast" {
-                training::cast(w, &a, &mut g, inp.arg.clamp(0,5) as usize);
+                let slot=inp.arg.clamp(0,5) as usize;
+                if !dodge::arena::cast(w,&mut g,slot){training::cast(w, &a, &mut g, slot);}
             }
             training::tick(w, &mut g, dt);
             dodge::tick(w, &a, &mut g, dt);

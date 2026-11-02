@@ -6,6 +6,7 @@ const rows=[
  ['Nidalee',2,'Accessible','Cougar W gives a repeatable, short-cooldown leap.'],
  ['Ekko',2,'Accessible','E provides a roll; R rewinds to your earlier position.'],
  ['Ahri',3,'Moderate','Three R dashes, then a long cooldown. Save each charge.'],
+ ['Ezreal',3,'Moderate','Arcane Shift blinks to the cursor. Arena Q hits shorten its cooldown.'],
  ['Sylas',3,'Moderate','E can dodge freely; extra movement needs an enemy target.'],
  ['Caitlyn',4,'Demanding','E moves backward. Aim opposite your escape direction.'],
  ['Vi',4,'Demanding','Q needs charge timing and slows you while charging.'],

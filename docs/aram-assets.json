@@ -1,0 +1,76 @@
+{
+  "source": "Installed League of Legends Ezreal.wad.client",
+  "animations": [
+    "ezreal_idle",
+    "ezreal_run",
+    "ezreal_spell1",
+    "ezreal_attack1",
+    "ezreal_spell2",
+    "ezreal_spell3_generic",
+    "ezreal_spell4"
+  ],
+  "spells": {
+    "Q": {
+      "cooldownTime": [
+        5.75,
+        5.5,
+        5.25,
+        5.0,
+        4.75,
+        4.5,
+        3.5
+      ],
+      "spellCastTime": 0.25,
+      "mImgIconName": [
+        "ASSETS/Characters/Ezreal/HUD/Icons2D/Ezreal_Q.dds"
+      ]
+    },
+    "W": {
+      "cooldownTime": [
+        8.0,
+        8.0,
+        8.0,
+        8.0,
+        8.0,
+        8.0,
+        8.0
+      ],
+      "spellCastTime": 0.25,
+      "mImgIconName": [
+        "ASSETS/Characters/Ezreal/HUD/Icons2D/Ezreal_W.dds"
+      ]
+    },
+    "E": {
+      "cooldownTime": [
+        26.0,
+        26.0,
+        23.0,
+        20.0,
+        17.0,
+        14.0,
+        10.0
+      ],
+      "spellCastTime": 0.25,
+      "mImgIconName": [
+        "ASSETS/Characters/Ezreal/HUD/Icons2D/Ezreal_E.dds"
+      ]
+    },
+    "R": {
+      "cooldownTime": [
+        10.0,
+        120.0,
+        105.0,
+        90.0,
+        10.0,
+        10.0,
+        10.0
+      ],
+      "spellCastTime": 1.0,
+      "mImgIconName": [
+        "ASSETS/Characters/Ezreal/HUD/Icons2D/Ezreal_R.dds"
+      ]
+    }
+  },
+  "vfx": "Original W/E/R/basic attack systems; existing Q retained",
+  "note": "Damage uses 3-point arena caster health; not League damage scaling."
+}

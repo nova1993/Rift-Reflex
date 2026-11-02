@@ -2,7 +2,7 @@
 
 **Live on Cloudflare Pages:** https://rift-reflex.pages.dev/
 
-The latest difficulty/rendering build is published there. The older `arcane-survivors-em.magicboxdz.chatgpt.site` deployment is separate and unchanged. The normal menu does not expose Test Mode.
+The latest game build is published there. The older `arcane-survivors-em.magicboxdz.chatgpt.site` deployment is separate and unchanged. The normal menu does not expose Test Mode.
 
 Private source: https://github.com/nova1993/Rift-Reflex
 
@@ -32,12 +32,12 @@ Right-click/hold moves; S stops. QWER aim at the cursor. D/Ghost and F/Flash can
 
 On touch screens, tap/drag the world to move, then tap a spell to cast toward the last world touch. Hold/release Vi Q to charge. STOP cancels movement. Touch play keeps the camera following the champion. Menu framing adapts to desktop/landscape and scrolling portrait layouts while retaining the live champion and map.
 
-Eleven selectable champions: Yasuo, Riven, Sylas, Ekko, Ahri, Nidalee, Vi, Caitlyn, Jayce, Jinx, Viktor. The first eight have mobility kits; the last three are footwork-only. The 173-portrait catalogue disables 162 unfinished champions. Spell ranks respect levels 1-18, but some script-controlled dash durations/distances remain provisional. Targeted mobility uses enemy champion targets in range; there are no minions.
+Twelve selectable champions: Ezreal, Yasuo, Riven, Sylas, Ekko, Ahri, Nidalee, Vi, Caitlyn, Jayce, Jinx, Viktor. The first eight have mobility kits; the last three are footwork-only. The catalogue keeps unfinished champions disabled. Spell ranks respect levels 1-18, but some script-controlled dash durations/distances remain provisional. Targeted mobility uses enemy champion targets in range; there are no minions.
 
 Incoming spells: Jinx W/R, Caitlyn Q, Jayce cannon Q, Lux Q, Morgana Q, Ashe R, Ezreal Q, Yasuo Q3, Briar R and Sion R. Eight families have original cast/travel/impact audio; Briar and Sion use their original warning audio. Yasuo Q3 audio is not yet integrated. Briar's follow-up hunt and Sion steering are not simulated. Ahri Charm, Xerath, Blitz, Thresh and Vel'Koz remain staged. Maps: original Summoner's Rift and Howling Abyss. Custom Magma Bridge is Coming Soon.
 
 ## Progress and saves
-Eleven tiers. Each challenge is one continuous Mid → Baron → Dragon run; all three encounters must pass to promote. Challenges start at Copper and unlock earned tiers. Practice Lab has been removed. Challenges is the only selectable mode; Infinite has been removed from the menu and launch controls. Existing survival records remain readable. Co-op is Coming Soon. Enemy rosters, prediction, repositioning and simultaneous pressure increase with tier. Both pit routes contain ambushes. At 00:00 the exact supplied pit artwork displays a red timer and the director switches immediately to 11× scheduling pressure (+1000%), up to twelve ambushers and eight concurrent approaching threats. Spell speeds and windups remain unchanged; difficulty is not a measured win-probability multiplier. Overtime persists through that pit and resets for the next objective. Only Copper has red guides. Internal visual-review fixtures never promote. Fake casts remain disabled until authentic cancellation is implemented.
+Eleven tiers. Each challenge is one continuous Mid → Baron → Dragon run; all three encounters must pass to promote. Challenges start at Copper and unlock earned tiers. Practice Lab has been removed. Challenges and ARAM Arena are selectable modes; the old Infinite option remains removed. Existing survival records remain readable. Co-op is Coming Soon. Enemy rosters, prediction, repositioning and simultaneous pressure increase with tier. Both pit routes contain ambushes. At 00:00 the exact supplied pit artwork displays a red timer and the director switches immediately to 11× scheduling pressure (+1000%), up to twelve ambushers and eight concurrent approaching threats. Spell speeds and windups remain unchanged; difficulty is not a measured win-probability multiplier. Overtime persists through that pit and resets for the next objective. Only Copper has red guides. Internal visual-review fixtures never promote. Fake casts remain disabled until authentic cancellation is implemented.
 
 Hit allowances are inclusive; only pre-qualified threats earn dodges. Bounded replay stores 30 seconds of position/target/event/hitbox samples at 10Hz, not a deterministic full replay. Name, avatar, settings and progress save automatically in the browser; manual save-file controls are removed from the normal UI. Legacy testing ranks remain separate; name, avatar, settings, achievements and playtime migrate only when no release profile exists. Local progress is editable, not a trusted leaderboard.
 
@@ -48,8 +48,10 @@ This adapter is not an exact League renderer/server recreation. See docs/IMPLEME
 
 Checks: node tests/progression.test.mjs; node tests/trainer-save.test.mjs; node tests/assets.test.mjs; rustc --test for src/challenge_rules.rs, src/training_rules.rs and tests/fixed_step.rs; WASM build and browser tests. The cadence harness tests primitives at 30/60/120/144, not full browser/client equivalence.
 
-Runtime approximately 255.87 MiB, against the original Sites 256 MiB packaging limit; largest file approximately 8.32 MiB. Recheck before adding assets. GitHub pushes do not deploy the public site. See docs/VFX_FIX_2026-10-31.md for the shared projectile-rendering fix and local browser evidence.
+Runtime approximately 257.1 MiB on Cloudflare Pages; largest file approximately 8.36 MiB, below its 25 MiB per-file limit. Recheck before adding assets. GitHub pushes do not deploy the public site. See docs/VFX_FIX_2026-10-31.md for the shared projectile-rendering fix and local browser evidence.
 
 Latest route, rank, Wind Wall and ultimate work: docs/ENCOUNTER_UPDATE_2026-10-31.md.
 
 Latest lobby, startup, Infinite mode and Ekko/Ghost effects: docs/LOBBY_INFINITE_2026-10-31.md.
+
+Latest mode: [ARAM Arena — combat, Ezreal and mastery rewards](docs/ARAM_ARENA.md).

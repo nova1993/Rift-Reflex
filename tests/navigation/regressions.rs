@@ -1,4 +1,6 @@
 #![allow(dead_code)]
+#[path="../../src/arena_rules.rs"]
+mod arena_rules;
 #[path="../../src/infinite_rules.rs"]
 mod infinite_rules;
 #[path="../../src/rewind_rules.rs"]

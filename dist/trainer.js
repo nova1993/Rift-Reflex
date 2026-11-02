@@ -1,3 +1,4 @@
+import {arenaSlots,arenaResult} from './arena-mode.mjs';
 import {TIERS} from './progression.mjs';
 import {createBootScreen} from './boot-screen.mjs';
 const bootScreen=createBootScreen();
@@ -27,8 +28,10 @@ const NAMES = [
   "Nidalee",
   "Sylas",
   "Yasuo",
+  "Ezreal",
 ];
 const KITS = {
+  11: { slots: [2], text: "E: Arcane Shift · blink toward the cursor" },
   1: { slots: [0], text: "Q: hold to charge · release to dash" },
   3: { slots: [2], text: "E: fire net · recoil backward" },
   2: { slots: [2, 3], text: "E: roll + target blink · R: rewind" },
@@ -40,7 +43,7 @@ const KITS = {
 };
 const MAPS = ["Summoner’s Rift", "Howling Abyss", "Magma Bridge (custom)"];
 // Reference lobby order; stable engine IDs and all playable champions are preserved.
-const ORDER = [10,6,8,2,7,3,1,0,9,4,5];
+const ORDER = [10,6,8,2,7,11,3,1,0,9,4,5];
 const DIFFICULTIES = ["NEWBIE", "STANDARD", "EXPERT", "MASTER"];
 const PATTERNS = [
   {
@@ -117,6 +120,7 @@ function save() {
 }
 function send(cmd, arg = 0) {
   if(cmd==='start' && features && !features.canLaunch())return;
+  if(cmd==='start'){$('#notification').textContent='';resetInput();}
   commands.push({ cmd, arg });
   if (commands.length > 10) commands.shift();
 }
@@ -323,27 +327,28 @@ let lastMapDraw = 0;
 function updateHUD() {
   const d = state.drill;
   if (!d) return;
+  const combat=d.combat;
   $("#kills").textContent = d.score;
-  $("#timer").textContent = d.runMode==='infinite'?time(d.encounterTime):d.phase===0&&d.tier===0?'GET READY':time(Math.max(0,d.remaining));
-  $("#hpText").textContent = `${d.hits} / ${d.hitLimit} HITS · FAIL ON ${d.hitLimit+1}`;
-  $("#hpFill").style.width = `${Math.max(0,100-d.hits/(d.hitLimit+1)*100)}%`;
+  $("#timer").textContent = (combat||d.runMode==='infinite')?time(d.encounterTime):d.phase===0&&d.tier===0?'GET READY':time(Math.max(0,d.remaining));
+  $("#hpText").textContent = combat?`${combat.hp} / ${combat.maxHp} HEALTH · ${combat.kills} KILLS`:`${d.hits} / ${d.hitLimit} HITS · FAIL ON ${d.hitLimit+1}`;
+  $("#hpFill").style.width = `${combat?combat.hp/combat.maxHp*100:Math.max(0,100-d.hits/(d.hitLimit+1)*100)}%`;
   $("#manaText").textContent = `${accuracy(d)}% DODGE RATE`;
   $("#manaFill").style.width = accuracy(d) + "%";
   $("#xpFill").style.width =
     Math.min(100, (state.time / state.duration) * 100) + "%";
   $("#bossCountdown").textContent =
-    (d.runMode==='infinite'?'INFINITE · WAVE '+d.wave+' · '+(TIERS[d.tier]||d.tierName).toUpperCase():d.runMode==="practice" ? "ASSISTED PRACTICE" : (TIERS[d.tier]||d.tierName).toUpperCase()+" · LOCATION "+(d.challengeStage+1)+" / 3") + (d.guides?" · GUIDES ON":"");
+    (combat?'ARENA · '+(combat.hard?'HARD':'EASY')+' · WAVE '+combat.wave+' · ×'+combat.multiplier.toFixed(2):d.runMode==='infinite'?'INFINITE · WAVE '+d.wave+' · '+(TIERS[d.tier]||d.tierName).toUpperCase():d.runMode==="practice" ? "ASSISTED PRACTICE" : (TIERS[d.tier]||d.tierName).toUpperCase()+" · LOCATION "+(d.challengeStage+1)+" / 3") + (d.guides?" · GUIDES ON":"");
   setHudMarkup($("#champStats"),
     `<span>MOVE SPEED <b>${Math.round(state.stats.speed * 100)}</b></span><span>DODGED <b>${d.dodged}</b></span><span>STREAK <b>${d.streak}</b></span><span>BEST <b>${d.best}</b></span>`);
   setHudMarkup($("#questTracker"),
-    `<p>${NAMES[state.champ].toUpperCase()} · LEVEL ${state.level}</p><div class="drill-metrics"><span><b>${d.dodged}</b><small>DODGED</small></span><span><b>${d.hits}</b><small>HITS</small></span><span><b>${d.streak}</b><small>STREAK</small></span></div><div class="last-cast">${esc(d.last)}</div><small class="muted">${esc(KITS[state.champ]?.text || "Footwork drill")}</small><p class="mobility-status">${state.champ === 10 ? `Q ${state.mobility.qStacks}/2 · ${state.mobility.qWindow.toFixed(1)}s<br>Wind Wall blocked: ${state.mobility.blocked}` : state.mobility.remaining ? `${state.mobility.remaining} recasts · ${state.mobility.window.toFixed(1)}s` : state.champ === 8 ? (state.mobility.cougar ? "COUGAR FORM" : "HUMAN FORM") : ""}</p><div class="target-locks">${state.champ === 10 ? state.mobility.targetLocks.map((t, i) => `<span class="${t > 0 ? "locked" : ""}" title="E target ${i + 1}">${i + 1}: ${t > 0 ? t.toFixed(1) : "✓"}</span>`).join("") : ""}</div>`);
+    `<p>${combat?'ARENA · ':''}${NAMES[state.champ].toUpperCase()} · LEVEL ${state.level}</p><div class="drill-metrics"><span><b>${d.dodged}</b><small>DODGED</small></span><span><b>${d.hits}</b><small>HITS</small></span><span><b>${d.streak}</b><small>STREAK</small></span></div><div class="last-cast">${esc(d.last)}</div><small class="muted">${esc(combat?"Right-click a caster to attack · S to stop":KITS[state.champ]?.text || "Footwork drill")}</small><p class="mobility-status">${state.champ === 10 ? `Q ${state.mobility.qStacks}/2 · ${state.mobility.qWindow.toFixed(1)}s<br>Wind Wall blocked: ${state.mobility.blocked}` : state.mobility.remaining ? `${state.mobility.remaining} recasts · ${state.mobility.window.toFixed(1)}s` : state.champ === 8 ? (state.mobility.cougar ? "COUGAR FORM" : "HUMAN FORM") : ""}</p><div class="target-locks">${state.champ === 10 ? state.mobility.targetLocks.map((t, i) => `<span class="${t > 0 ? "locked" : ""}" title="E target ${i + 1}">${i + 1}: ${t > 0 ? t.toFixed(1) : "✓"}</span>`).join("") : ""}</div>`);
   $("#level").textContent = state.level;
   $$("#abilities [data-slot]").forEach((b) => {
     const i = +b.dataset.slot,
       m = state.mobility;
     let remaining = state.cooldowns[i];
     let learned =
-      i >= 4 || (KITS[state.champ]?.slots.includes(i) && state.ranks[i] > 0);
+      i >= 4 || ((KITS[state.champ]?.slots.includes(i)||combat&&arenaSlots(state.champ).includes(i)) && state.ranks[i] > 0);
     if (state.champ === 8 && i === 1 && !m.cougar) learned = false;
     const recast =
       (((state.champ === 6 && i === 0) ||
@@ -371,7 +376,7 @@ function updateHUD() {
   if (state.message) $("#notification").textContent = state.message;
   document.body.classList.toggle(
     "low-health",
-    d.hits > 0 && d.hits === d.hitLimit && state.mode === "play",
+    (combat?combat.hp===1:d.hits > 0 && d.hits === d.hitLimit) && state.mode === "play",
   );
   const now = performance.now();
   if (now-lastMapDraw >= 1000/30) { drawMap(); lastMapDraw=now; }
@@ -404,7 +409,7 @@ window.arcaneState = (raw) => {
       }
       if (state.mode === "paused" && !modalType && !vfxReview) showPause();
       if (["win", "dead"].includes(state.mode) && state.drill) {
-        if (!recorded && !state.drill.visualReview) {
+        if (!recorded && !state.drill.visualReview && !state.drill.combat) {
           const d = state.drill;
           saved.records.unshift({
             champ: state.champ,
@@ -466,7 +471,7 @@ function drawMap() {
   ctx.beginPath();
   ctx.arc(x, y, 3, 0, Math.PI * 2);
   ctx.fill();
-  if(state.drill?.objective&&!['practice','infinite'].includes(state.drill.runMode)){const p=state.drill.objective;ctx.strokeStyle="#f9c758";ctx.lineWidth=2;ctx.beginPath();ctx.arc((p[0]+75)/148*180,(1-(p[1]+75)/148)*180,5,0,Math.PI*2);ctx.stroke();}
+  if(state.drill?.objective&&!['practice','infinite','arena'].includes(state.drill.runMode)){const p=state.drill.objective;ctx.strokeStyle="#f9c758";ctx.lineWidth=2;ctx.beginPath();ctx.arc((p[0]+75)/148*180,(1-(p[1]+75)/148)*180,5,0,Math.PI*2);ctx.stroke();}
 }
 function modal(type, title, body) {
   resetInput();
@@ -497,6 +502,7 @@ function showPause() {
   );
 }
 function showResult(result=state) {
+  if(result.drill?.combat){modal('result','ARENA COMPLETE',arenaResult(result,NAMES[result.champ]));return;}
   const d=result.drill,won=result.mode==='win',practice=d.runMode==='practice',infinite=d.runMode==='infinite',rate=d.hits+d.dodged?accuracy(d):0;
   modal('result',infinite?'RUN COMPLETE':won?'STAGE COMPLETE':'STAGE NOT PASSED',
     '<p class="result-subtitle">'+NAMES[state.champ]+' <i>•</i> '+esc(TIERS[d.tier]||d.tierName)+' <i>•</i> '+esc(PATTERNS[d.pattern].name)+(infinite?' Infinite':practice?' Practice':' Footwork')+'</p>'+
@@ -527,13 +533,13 @@ function showHelp() {
   modal(
     "help",
     "READ. SIDESTEP. REPEAT.",
-    '<p class="dialog-intro">Choose your champion, drill and difficulty. Enemy champions cast toward your position. Only Newbie displays red direction guides. Standard, Expert and Master use original cast animation and sound. Incoming spells commit their aim before launch. Explore the navigable map. Follow the minimap marker during challenges.</p><div class="setting"><span>Move / steer</span><b>Right-click / hold right mouse</b></div><div class="setting"><span>Stop / Flash</span><b>S / F</b></div><div class="setting"><span>Pause / zoom</span><b>Esc / mouse wheel</b></div><p class="dialog-intro">The stage ends if hits exceed its allowance. Only qualified threatening shots count as dodges. Flash has a 300-second cooldown and does not grant invulnerability. There are no automatic attacks, item purchases or survivor waves.</p><div class="dialog-actions"><button class="primary" data-action="close">START PRACTICING</button></div>',
+    '<p class="dialog-intro">Choose your champion, drill and difficulty. Enemy champions cast toward your position. Only Newbie displays red direction guides. Standard, Expert and Master use original cast animation and sound. Incoming spells commit their aim before launch. Explore the navigable map. Follow the minimap marker during challenges.</p><div class="setting"><span>Move / steer</span><b>Right-click / hold right mouse</b></div><div class="setting"><span>Stop / Flash</span><b>S / F</b></div><div class="setting"><span>Pause / zoom</span><b>Esc / mouse wheel</b></div><p class="dialog-intro">The stage ends if hits exceed its allowance. Only qualified threatening shots count as dodges. Flash has a 300-second cooldown and does not grant invulnerability. In ARAM Arena, right-click a caster to autoattack. Defeating a caster restores one health. There are no item purchases.</p><div class="dialog-actions"><button class="primary" data-action="close">START PRACTICING</button></div>',
   );
 }
 function action(a) {
   if (a === "resume") {
     closeModal();
-    if (state?.mode === "paused") send("pause");
+    if (state?.mode === "paused") send("resume");
   } else if (a === "next-tier") {
     if(!features.advanceTier(state))return;
     closeModal();
@@ -596,7 +602,7 @@ $("#creditsBtn").onclick = () =>
   modal(
     "credits",
     "A LEAGUE FAN TRAINER",
-    '<p class="dialog-intro">An unofficial, noncommercial browser prototype. League of Legends, champion models, animations, fonts, map and spell assets belong to Riot Games. Not affiliated with or endorsed by Riot Games.</p><p class="dialog-intro">Original assets with an adapted training simulation: speeds, hitboxes and cooldowns are not a substitute for the live League client. Eleven player models, with mobility kits for Vi, Caitlyn, Riven, Ahri, Nidalee, Sylas, Ekko and Yasuo. Yasuo Q/E and targeted mobility use enemy champions; no minions are spawned. Non-mobility combat spells are not enabled. Eleven incoming spell variants, including Ezreal Q, Yasuo Q3, Briar R and Sion R. Briar’s follow-up hunt and Sion’s steering are not simulated. Some script-only dash timings are approximations.</p>',
+    '<p class="dialog-intro">An unofficial, noncommercial browser prototype. League of Legends, champion models, animations, fonts, map and spell assets belong to Riot Games. Not affiliated with or endorsed by Riot Games.</p><p class="dialog-intro">Original assets with an adapted training simulation: speeds, hitboxes and cooldowns are not a substitute for the live League client. Twelve player models, with mobility kits for Vi, Caitlyn, Riven, Ahri, Nidalee, Sylas, Ekko and Yasuo. Yasuo Q/E and targeted mobility use enemy champions; no minions are spawned. ARAM Arena adds caster combat, selected offensive spells, Ezreal Q/W/E/R, health recovery and separate mastery rewards. Eleven incoming spell variants, including Ezreal Q, Yasuo Q3, Briar R and Sion R. Briar’s follow-up hunt and Sion’s steering are not simulated. Some script-only dash timings are approximations.</p>',
   );
 $("#fullscreenBtn").onclick = () =>
   document.fullscreenElement
@@ -616,7 +622,7 @@ document.addEventListener("keydown", (e) => {
   )
     e.preventDefault();
   if (e.repeat) return;
-  if (e.code === "Escape") {
+  if (e.code === "Escape" || e.code === "KeyP") {
     e.preventDefault();
     if (state?.mode === "play") send("pause");
     else if (state?.mode === "paused") action("resume");

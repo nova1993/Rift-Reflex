@@ -1,0 +1,25 @@
+# ARAM Arena — 2 November 2026
+
+Choose **ARAM** beside Challenges. This is a separate dodge-and-combat survival mode on the existing original Howling Abyss scene. The reference was Level Legendary's skillshot trainer; no code, map or artwork was copied from that site.
+
+## Implemented
+
+- Right-click a visible caster to chase and autoattack; click the ground to move and cancel targeting; S stops. Casters have three training health points, respawn after four seconds, and restore one player health when defeated.
+- Easy shows cast guides; Hard hides them and adds stronger aim/cadence and a score multiplier. Starting health choices are 1, 3 and 5. Pressure increases over time; new incoming spell families join every minute, up to the existing eleven variants. Close dodges build a capped multiplier, reset by a hit.
+- Existing eleven champions remain selectable. Ezreal is the twelfth, with original model, seven animation clips, HUD icons and Q/W/E/R/basic-attack effects extracted from the installed client. Q hits refund 1.5 seconds from champion cooldowns, W marks/detonates, E has a 0.25-second windup and 475-unit blink, and R pierces casters. Shared Arcane Shift is also available in ranked Challenges. Native cooldown arrays are recorded in `aram-assets.json`.
+- Extra offensive slots in ARAM: Caitlyn Q, Jinx W/R, Jayce Q and Ekko Q. Existing mobility, Flash/Ghost, Yasuo Q/E/W and movement stay shared with Challenges.
+- Separate best scores per difficulty/health and saved run history. Mastery XP rewards survival, kills, dodges and close dodges. Five milestone titles can be earned/equipped; they grant no combat advantage. No ARAM result promotes challenge rank. Existing scores/profile data are retained.
+- No river/pit objectives or Oracle Lens in ARAM. Focus loss now pauses idempotently: blur plus visibility events cannot accidentally resume a run.
+
+## Verification
+
+- Release WASM build passes. All 14 Node test files pass, including asset dependencies, rank isolation, save validation, rewards, duplicate protection and existing progression checks.
+- Navigation/rules harness: 57 tests pass, including new bounded health/healing, near-miss detection, multiplier caps and escalating roster checks.
+- Local browser: original Ezreal preview, Easy/Hard launches, right-click targeting, Arcane Shift cooldown/movement, autoattack kill, original Q/W/R casts, caster death, health recovery, pause freeze, retry, result/history, XP/title persistence after reload and unchanged Silver challenge rank checked.
+- Laptop layout overlap found and corrected. Final screenshots at 1366×768 and 1920×1080 are retained outside the hosted bundle.
+
+## Limits
+
+This is an adapted trainer, not full League combat. Damage uses three-point caster health; several champions retain mobility-focused kits. Some existing melee basic attacks reuse a cast animation, and Ahri's basic bolt reuses her original R bolt. Ezreal's original W/E/R audio is not integrated; supported incoming cues and existing matching offensive cues are retained. Speaker output, physical tablet input and long-session balance were not benchmarked. Local mastery is not a secure multiplayer leaderboard. Earlier ARAM test records are retained but are not retroactively granted XP.
+
+Deployment target remains Cloudflare Pages, not the older Sites deployment. The bundle is about 257.1 MiB with a largest file of 8.36 MiB; every file is below Pages' 25 MiB limit. The asset gate now uses a 320 MiB project budget rather than the former Sites archive limit.

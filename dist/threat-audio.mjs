@@ -17,5 +17,5 @@ export class OriginalAudio {
  status(){return `${this.context?.state||"locked"} · ${this.buffers.size} clips · ${this.lastPlayed} · ${this.played} cues`; }
  stop(id){const v=this.voices.get(id);if(v){this.voices.delete(id);try{v.source.stop();}catch{}v.source.disconnect();v.gain.disconnect();}}
  stopAll(){for(const id of [...this.voices.keys()])this.stop(id);}
- event(event){let m;if((m=/^spell(\d+)$/.exec(event)))this.play(SPELLS[+m[1]]+(+m[1]>=9?'-warning':'-cast'));else if((m=/^travel(\d+):(\d+)$/.exec(event)))this.play(SPELLS[+m[1]]+'-travel',m[2]);else if((m=/^impact(\d+):(\d+)$/.exec(event))){this.stop(m[2]);this.play(SPELLS[+m[1]]+'-impact');}else if((m=/^stop:(\d+)$/.exec(event)))this.stop(m[1]);}
+ event(event){let m;if((m=/^arenaCast:(\d+):(\d+)$/.exec(event))){const n={'0:1':'jinx-w','0:3':'jinx-r','3:0':'caitlyn-q','4:0':'jayce-q','15:0':'ezreal-q'}[m[1]+':'+m[2]];if(n)this.play(n+'-cast');}else if((m=/^spell(\d+)$/.exec(event)))this.play(SPELLS[+m[1]]+(+m[1]>=9?'-warning':'-cast'));else if((m=/^travel(\d+):(\d+)$/.exec(event)))this.play(SPELLS[+m[1]]+'-travel',m[2]);else if((m=/^impact(\d+):(\d+)$/.exec(event))){this.stop(m[2]);this.play(SPELLS[+m[1]]+'-impact');}else if((m=/^stop:(\d+)$/.exec(event)))this.stop(m[1]);}
 }

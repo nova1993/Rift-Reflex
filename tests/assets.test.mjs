@@ -12,7 +12,8 @@ function exists(logical){return fs.existsSync(path.join(dist,logical))||!!packs[
 let bytes=0,largest=0,glbs=0,emitters=0;
 const skinnedEffects=new Set();
 for(const f of files){const size=fs.statSync(f).size;bytes+=size;largest=Math.max(largest,size);assert(size<25*1048576,`File too large: ${f}`);}
-assert(bytes<256*1048576,'Deployment exceeds expanded archive limit');
+// Cloudflare Pages hosts this project; keep a 320 MiB project budget and its 25 MiB per-file limit.
+assert(bytes<320*1048576,'Deployment exceeds project asset budget');
 for(const [logical,entry] of Object.entries(packs)){
   const b=gunzipSync(fs.readFileSync(path.join(dist,entry.file)));
   assert.equal(b.length,entry.bytes,logical);

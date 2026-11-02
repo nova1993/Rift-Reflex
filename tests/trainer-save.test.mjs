@@ -22,7 +22,7 @@ const saved = cleanTrainingSave({
     },
   ],
 });
-assert.equal(saved.champ, 10);
+assert.equal(saved.champ, 11);
 assert.equal(saved.pattern, 0);
 assert.equal(saved.difficulty, 0);
 assert.equal(saved.duration, 90);

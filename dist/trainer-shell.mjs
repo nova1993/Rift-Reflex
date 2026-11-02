@@ -1,3 +1,4 @@
+import {createArenaMode} from './arena-mode.mjs';
 import {tierAvailable,tierCompleted,tierRequirement,progressionMessage,rankWindow,rankImage} from './lobby-ranks.mjs';
 import {PROFILE_CRESTS} from './profile-crest-assets.mjs';
 import {championDifficulty,difficultyStars} from './champion-difficulty.mjs';
@@ -23,7 +24,7 @@ export function mountTrainer(api){
   lane:'M13 54 30 9h20L33 54Z M22 54 39 9 M10 54h27 M27 9h27',
   river:'M10 12c32-9 47 7 25 19S11 50 53 52 M10 23c20-6 25-2 15 4S0 60 53 62'
  };
- let profileMode=BUILD_MODE,profile=readProfile(localStorage,profileMode),tier=profile.rank,stage=0,roster=[],uiAssets={},replay=[],lastSample=-1,runId='',seenResult='',cameraPoint=null,mouse=[0,0],overUI=false;
+ let profileMode=BUILD_MODE,profile=readProfile(localStorage,profileMode),tier=profile.rank,stage=0,roster=[],uiAssets={},replay=[],lastSample=-1,runId=Date.now().toString(36),seenResult='',cameraPoint=null,mouse=[0,0],overUI=false;
  let rankStart=rankWindow(tier)[0];
  const lockIcon='<svg viewBox="0 0 20 22" aria-hidden="true"><path d="M5 9V6a5 5 0 0 1 10 0v3M3 9h14v11H3zM10 13v3"/></svg>';
  let saveError='';
@@ -58,6 +59,8 @@ export function mountTrainer(api){
 
  const heading=el('div',{class:'training-heading'});$('.location-panel').prepend(heading);const headingText=el('div');heading.append(headingText);headingText.append($('.lobby-kicker'),$('.location-panel h2'));$('.lobby-kicker').textContent='SOLO TRAINING';heading.append(mode);
  const rankCard=el('section',{class:'rank-showcase','aria-label':'Training rank'});heading.after(rankCard);const rankTop=el('div',{class:'rank-top'});rankCard.append(rankTop);rankTop.append($('.section-label[for="tierPicker"]'),$('#tierPicker'));rankCard.append(el('div',{id:'selectedRank',class:'selected-rank','aria-live':'polite'}));rankCard.append(el('div',{class:'rank-carousel'},'<button type="button" data-rank-page="-1" aria-label="Previous training ranks">‹</button><div id="rankRail"></div><button type="button" data-rank-page="1" aria-label="Next training ranks">›</button>'));rankCard.append(el('p',{id:'rankNotice',class:'rank-notice',role:'status'}));
+ const arenaMode=createArenaMode({modal:api.modal,onChange:()=>{if(arenaMode.active&&api.saved.arena!==1){api.saved.arena=1;api.mapSource();api.send('select');}render();}});
+ if(arenaMode.active){api.saved.arena=1;api.mapSource();}
  $('#modeBrief').hidden=true;
  $('#menu footer').firstElementChild.textContent='RIFT REFLEX · UNOFFICIAL FAN TRAINER';
  $('.minimap').append(el('button',{id:'cameraLock',class:'camera-lock','aria-label':'Toggle camera lock',title:'Camera lock · Y'},'<img id="cameraLockImage" alt=""><span>Y</span>'));
@@ -90,7 +93,7 @@ export function mountTrainer(api){
   $('#arenaPicker').innerHTML='<img src="'+['assets/rift/minimap.png','assets/maps/howling-abyss/minimap.png','assets/maps/butchers-bridge/minimap.png'][api.saved.arena]+'" alt=""><span><small>ARENA</small>'+['Summoner’s Rift','Howling Abyss','Magma Bridge'][api.saved.arena]+'<small class="arena-note">Level 6 · Best run saved locally</small></span><b>⌄</b>';
   for(const selector of ['#championLevel','#duration'])$(selector).closest('label').hidden=true;
   $('#builds').hidden=true;$('.build-heading').hidden=true;$('#locations').hidden=true;
-  updateProfile();
+  updateProfile();arenaMode.render();
  }
  function journalSummary(){return `<div class="journal-summary"><div><small>TIME PLAYED</small><strong>${formatPlaytime(playtimeTotal(profile.playtime))}</strong></div><div><small>SAVED SESSIONS</small><strong>${profile.records.length}</strong></div><div><small>BEST STREAK</small><strong>${Math.max(0,...profile.records.map(r=>r.best))}</strong></div></div>`;}
  function recordCards(records){return '<div class="training-records">'+(records.map(r=>{const total=r.dodged+r.hits,rate=total?Math.round(r.dodged*100/total):0,outcome=r.infinite?'Survival':r.practice?'Practice':r.passed?'Completed':'Not passed',index=api.names.indexOf(r.champion);return `<article class="training-record"><img src="${esc(api.portrait(Math.max(0,index)))}" alt=""><div class="record-champion"><b>${esc(r.champion)}</b><span>${TIERS[r.tier]} · ${recordStage(r)}</span></div><span class="record-outcome ${r.passed&&!r.practice&&!r.infinite?'completed':''}">${outcome}</span><div class="record-number"><strong>${rate}%</strong><small>${r.dodged} / ${total} dodged</small></div><div class="record-time"><strong>${formatPlaytime(r.seconds)}</strong><small>Combat time</small></div></article>`;}).join('')||'<p class="journal-empty">Your first training session will appear here.</p>')+'</div>';}
@@ -133,12 +136,13 @@ export function mountTrainer(api){
  window.addEventListener('pagehide',()=>{if(unsavedPlaytime>0)write();});
  render();
  return {
-  canLaunch(){return tierAvailable(profile,tier);},
+  canLaunch(){return arenaMode.active||tierAvailable(profile,tier);},
   advanceTier(s){if(!canAdvanceTier(s,profile.rank))return false;tier=nextTier(s.drill,true);rankStart=rankWindow(tier)[0];stage=0;travelTarget=null;travelFollow=false;render();return true;},
-  render,settingsHtml,rankImage,records(){api.modal('records','TRAINING RECORDS',`${journalSummary()}<div class="journal-section"><h3>SESSION HISTORY</h3><span>Most recent first</span></div>${recordCards(profile.records)}${saveNotice()}`);},get profile(){return profile;},
+  render,settingsHtml,rankImage,records(){api.modal('records','TRAINING RECORDS',`${journalSummary()}<div class="journal-section"><h3>SESSION HISTORY</h3><span>Most recent first</span></div>${recordCards(profile.records)}${arenaMode.records()}${saveNotice()}`);},get profile(){return profile;},
   keySlot(slot){return slot>=4&&profile.settings.swap?9-slot:slot;},
-  input(keys){const p=cameraPoint;cameraPoint=null;const destination=travelTarget;travelTarget=null;const margin=16,active=api.getState()?.mode==='play';return {world_target:active?destination:null,camera_locked:profile.settings.locked,camera_hold:keys.has(profile.settings.followKey)||travelFollow,champion_highlight:active&&keys.has(profile.settings.followKey),camera_point:p,camera_pan:active&&!overUI&&!travelFollow?[((mouse[0]>innerWidth-margin?1:0)-(mouse[0]<margin?1:0))*profile.settings.edgeSpeed*profile.settings.cameraSensitivity,((mouse[1]<margin?1:0)-(mouse[1]>innerHeight-margin?1:0))*profile.settings.edgeSpeed*profile.settings.cameraSensitivity]:[0,0],pattern:1,run_mode:profileMode,duration:TIMES[tier],difficulty:tier===0?0:tier>=8?3:tier>=5?2:1,tier,challenge_stage:stage,earned_rank:profile.rank,seed:65712+tier*137+stage*19};},
+  input(keys){const p=cameraPoint;cameraPoint=null;const destination=travelTarget;travelTarget=null;const margin=16,active=api.getState()?.mode==='play';return {world_target:active?destination:null,camera_locked:profile.settings.locked,camera_hold:keys.has(profile.settings.followKey)||travelFollow,champion_highlight:active&&keys.has(profile.settings.followKey),camera_point:p,camera_pan:active&&!overUI&&!travelFollow?[((mouse[0]>innerWidth-margin?1:0)-(mouse[0]<margin?1:0))*profile.settings.edgeSpeed*profile.settings.cameraSensitivity,((mouse[1]<margin?1:0)-(mouse[1]>innerHeight-margin?1:0))*profile.settings.edgeSpeed*profile.settings.cameraSensitivity]:[0,0],pattern:1,run_mode:profileMode,duration:TIMES[tier],difficulty:tier===0?0:tier>=8?3:tier>=5?2:1,tier,challenge_stage:stage,earned_rank:profile.rank,seed:65712+tier*137+stage*19,...(arenaMode.input()||{})};},
   onState(s){
+   arenaMode.onState(s);
    unsavedPlaytime+=trackPlaytime(profile.playtime,s,api.names[s.champ]);
    if(unsavedPlaytime>=10||unsavedPlaytime>0&&s.mode!=='play'){write();unsavedPlaytime=0;}
    if(s.mode==='menu'){travelFollow=false;travelTarget=null;return;}const d=s.drill;if(!d)return;if(d.phase!==0)travelFollow=false;
@@ -162,6 +166,7 @@ export function mountTrainer(api){
    if(s.mode==='play'&&s.time-lastSample>=0.095){lastSample=s.time;replay.push({time:s.time,pos:s.pos,target:s.moveTarget,events:s.events,threats:d.threats||[]});if(replay.length>300)replay.shift();}
    if(['win','dead'].includes(s.mode)&&!d.visualReview){
     const id=runId+':'+s.time;if(seenResult===id)return;seenResult=id;
+    if(d.runMode==='arena'){arenaMode.record(s,api.names[s.champ],id);write();return;}
     profile=applyResult(profile,{id,arena:d.arena,milestones:{cleanDodges:d.cleanDodges,jukeWindows:d.jukeWindows},profile:profileMode,patch:PATCH,champion:api.names[s.champ],tier:d.tier,stage:d.challengeStage,hits:d.hits,dodged:d.dodged,best:d.best,seconds:d.encounterTime,passed:d.passed,fatalHit:d.fatalHit,completedLocations:d.completedLocations,practice:d.runMode==='practice',infinite:d.runMode==='infinite',objective:d.reached,preset:d.runMode==='infinite'?'infinite-v1':d.runMode==='practice'?'assisted-level'+s.level:'level6-route-v1',date:new Date().toISOString()});write();
     if($('#modalCard .result-earned'))$('#modalCard .result-earned').innerHTML=resultRankMarkup(d,s.mode==='win',profile.rank);
     $('#modalCard .result-extra')?.append(el('button',{'data-shell':'replay'},'Review movement ↗'));

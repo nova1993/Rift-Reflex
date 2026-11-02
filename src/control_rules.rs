@@ -16,7 +16,7 @@ impl Control {
     }
     pub fn blocks(&self,player:usize,slot:usize)->bool {
         if self.stun>0.||self.fear>0.{return true;}
-        self.root>0.&&(slot==5||matches!((player,slot),(1,0)|(3,2)|(6,0)|(6,2)|(7,3)|(8,1)|(9,1)|(9,2)|(2,2)|(2,3)|(10,2)))
+        self.root>0.&&(slot==5||matches!((player,slot),(1,0)|(3,2)|(6,0)|(6,2)|(7,3)|(8,1)|(9,1)|(9,2)|(2,2)|(2,3)|(10,2)|(11,2)))
     }
 }
 #[cfg(test)] mod tests {
