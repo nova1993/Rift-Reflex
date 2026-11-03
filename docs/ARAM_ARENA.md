@@ -23,3 +23,9 @@ Choose **ARAM** beside Challenges. This is a separate dodge-and-combat survival 
 This is an adapted trainer, not full League combat. Damage uses three-point caster health; several champions retain mobility-focused kits. Some existing melee basic attacks reuse a cast animation, and Ahri's basic bolt reuses her original R bolt. Ezreal's original W/E/R audio is not integrated; supported incoming cues and existing matching offensive cues are retained. Speaker output, physical tablet input and long-session balance were not benchmarked. Local mastery is not a secure multiplayer leaderboard. Earlier ARAM test records are retained but are not retroactively granted XP.
 
 Deployment target remains Cloudflare Pages, not the older Sites deployment. The bundle is about 257.1 MiB with a largest file of 8.36 MiB; every file is below Pages' 25 MiB limit. The asset gate now uses a 320 MiB project budget rather than the former Sites archive limit.
+
+## Public release — 3 November 2026
+
+Game commit `1c8a2bb` is published at https://rift-reflex.pages.dev/ (deployment `b50de801`). The public ARAM UI, reward module, stylesheet and asset manifest match the committed files. A fresh public startup completed without browser errors; the first original-asset download is substantial. Local saves and the public-domain profile remain independent.
+
+The earlier obstructed preview did not recur in a fresh session resized from laptop to desktop and back. That does not establish a root-cause fix for every camera orbit; no unrelated camera change was made.
