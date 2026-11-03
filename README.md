@@ -1,6 +1,6 @@
 # Reflex Diff
 
-**Live on Cloudflare Pages:** https://rift-reflex.pages.dev/
+**Live:** https://reflexdiff.com/ (Cloudflare Pages; https://rift-reflex.pages.dev/ remains available).
 
 The latest game build is published there. The older `arcane-survivors-em.magicboxdz.chatgpt.site` deployment is separate and unchanged. The normal menu does not expose Test Mode.
 
@@ -23,7 +23,7 @@ Saves are browser/origin-local. The public domain has its own profile; localhost
 ## Run/build
 Run `node serve.mjs` and visit http://127.0.0.1:4173/. Runtime needs WebGPU, with no League installation, credentials, backend or paid API. Desktop mouse/keyboard and touch controls are implemented; physical tablet compatibility and performance still need device testing.
 
-Rebuild with Rust wasm32-unknown-unknown, Node, and wasm-bindgen-cli 0.2.108 using `./build.ps1`. Bevy 0.18.1 and dependencies are pinned in Cargo.lock. CARGO_TARGET_DIR may point to another drive. `node pack-assets.mjs` packages new GLBs losslessly.
+Rebuild with Rust wasm32-unknown-unknown, Node, and wasm-bindgen-cli 0.2.108 using `./build.ps1`. Bevy 0.18.1 and dependencies are pinned in Cargo.lock. CARGO_TARGET_DIR may point to another drive. `node pack-assets.mjs` packages new GLBs losslessly. After changing VFX textures, run `node pack-textures.mjs` and `node tests/asset-transport.test.mjs`. The loader shares content-hashed texture bundles, verifies decoded lengths and falls back to original files if a bundle fails. The menu opens when its champion and map are ready; starting training still waits for all required assets.
 
 Only dist/ is hosted. source-assets/runtime-recipes.json is compiled into WASM. Unsupported enemy batches and unreleased maps are preserved outside the visitor bundle. See tools/extraction/README.md for preserved extraction scripts and reproduction limits.
 
@@ -48,7 +48,7 @@ This adapter is not an exact League renderer/server recreation. See docs/IMPLEME
 
 Checks: node tests/progression.test.mjs; node tests/trainer-save.test.mjs; node tests/assets.test.mjs; rustc --test for src/challenge_rules.rs, src/training_rules.rs and tests/fixed_step.rs; WASM build and browser tests. The cadence harness tests primitives at 30/60/120/144, not full browser/client equivalence.
 
-Runtime approximately 257.1 MiB on Cloudflare Pages; largest file approximately 8.36 MiB, below its 25 MiB per-file limit. Recheck before adding assets. GitHub pushes do not deploy the public site. See docs/VFX_FIX_2026-10-31.md for the shared projectile-rendering fix and local browser evidence.
+Published directory approximately 290.5 MiB, including original fallback textures; largest file approximately 8.46 MiB, below Cloudflare Pages' 25 MiB per-file limit. This is the deployment size, not one visit's download. Recheck before adding assets. GitHub pushes do not deploy the public site. See docs/VFX_FIX_2026-10-31.md for the shared projectile-rendering fix and local browser evidence.
 
 Latest route, rank, Wind Wall and ultimate work: docs/ENCOUNTER_UPDATE_2026-10-31.md.
 

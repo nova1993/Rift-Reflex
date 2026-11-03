@@ -389,7 +389,7 @@ window.arcaneState = (raw) => {
     document.body.dataset.mode = state.mode;
     $("#startBtn").title=state.trainingReady?"":"Loading original training assets…";
     if (state.mode === "menu") $("#startBtn").disabled = startPending || !state.trainingReady;
-    if (state.trainingReady && !ready) {
+    if (state.modelReady && !ready) {
       ready = true;
       bootScreen.finish();
       renderMenu();
