@@ -108,12 +108,7 @@ pub fn tick(w:&mut World,g:&mut Game,d:&mut Drill,dt:f32){
  g.hp=a.hp as f32;g.stats.hp=a.max_hp as f32;
  d.arena_combat=Some(a);
 }
-pub fn state(w:&World,g:&Game,d:&Drill)->serde_json::Value {
+pub fn state(_w:&World,_g:&Game,d:&Drill)->serde_json::Value {
  let Some(a)=&d.arena_combat else{return serde_json::Value::Null;};
- let camera=g.camera.and_then(|e|w.get::<Transform>(e));
- let targets=d.actors.iter().filter(|x|x.hp>0.&&g.mobility.targets.iter().any(|t|t.entity==x.entity&&t.visible)).map(|x|{
-  let screen=camera.map(|c|{let p=view_rules::view_point(c.rotation,c.scale,x.pos+Vec3::Y*2.7-c.translation);if p.z>=-0.1{[-5.,-5.]}else{[p.x/(-p.z*0.4142),p.y/(-p.z*0.4142)]}}).unwrap_or([0.,0.]);
-  json!({"screen":screen,"hp":x.hp,"maxHp":3.,"selected":a.target==Some(x.entity),"name":SPELLS[x.spell].name.split('·').next().unwrap_or("Caster").trim()})
- }).collect::<Vec<_>>();
- json!({"hp":a.hp,"maxHp":a.max_hp,"hard":a.hard,"kills":a.kills,"nearMisses":a.near,"combo":a.combo,"multiplier":arena_rules::multiplier(a.combo,a.hard,a.max_hp),"wave":arena_rules::wave(d.encounter_time),"targets":targets})
+ json!({"hp":a.hp,"maxHp":a.max_hp,"hard":a.hard,"kills":a.kills,"nearMisses":a.near,"combo":a.combo,"multiplier":arena_rules::multiplier(a.combo,a.hard,a.max_hp),"wave":arena_rules::wave(d.encounter_time)})
 }

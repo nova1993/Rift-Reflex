@@ -1,3 +1,5 @@
+import {mountGlobalRecords} from './global-records.mjs';
+import {mountTrainingXp} from './training-xp.mjs';
 import {createArenaMode} from './arena-mode.mjs';
 import {tierAvailable,tierCompleted,tierRequirement,progressionMessage,rankWindow,rankImage} from './lobby-ranks.mjs';
 import {profileCrestMarkup} from './profile-crest.mjs';
@@ -28,6 +30,8 @@ export function mountTrainer(api){
   river:'M10 12c32-9 47 7 25 19S11 50 53 52 M10 23c20-6 25-2 15 4S0 60 53 62'
  };
  let profileMode=BUILD_MODE,profile=readProfile(localStorage,profileMode),tier=profile.rank,stage=0,roster=[],uiAssets={},replay=[],lastSample=-1,runId=Date.now().toString(36),seenResult='',cameraPoint=null,mouse=[0,0],overUI=false;
+ const trainingXp=mountTrainingXp();
+ const globalRecords=mountGlobalRecords({modal:api.modal,getName:()=>profile.name,getCompleted:()=>profile.completed,names:api.names});
  let rankStart=rankWindow(tier)[0];
  const lockIcon='<svg viewBox="0 0 20 22" aria-hidden="true"><path d="M5 9V6a5 5 0 0 1 10 0v3M3 9h14v11H3zM10 13v3"/></svg>';
  let saveError='';
@@ -101,7 +105,7 @@ export function mountTrainer(api){
   $('#builds').hidden=true;$('.build-heading').hidden=true;$('#locations').hidden=true;
   updateProfile();arenaMode.render();
  }
- function journalSummary(){return `<div class="journal-summary"><div><small>TIME PLAYED</small><strong>${formatPlaytime(playtimeTotal(profile.playtime))}</strong></div><div><small>SAVED SESSIONS</small><strong>${profile.records.length}</strong></div><div><small>BEST STREAK</small><strong>${Math.max(0,...profile.records.map(r=>r.best))}</strong></div></div>`;}
+ function journalSummary(){return trainingXp.summary()+`<div class="journal-summary"><div><small>TIME PLAYED</small><strong>${formatPlaytime(playtimeTotal(profile.playtime))}</strong></div><div><small>SAVED SESSIONS</small><strong>${profile.records.length}</strong></div><div><small>BEST STREAK</small><strong>${Math.max(0,...profile.records.map(r=>r.best))}</strong></div></div>`;}
  function recordCards(records){return '<div class="training-records">'+(records.map(r=>{const total=r.dodged+r.hits,rate=total?Math.round(r.dodged*100/total):0,outcome=r.infinite?'Survival':r.practice?'Practice':r.passed?'Completed':'Not passed',index=api.names.indexOf(r.champion);return `<article class="training-record"><img src="${esc(api.portrait(Math.max(0,index)))}" alt=""><div class="record-champion"><b>${esc(r.champion)}</b><span>${TIERS[r.tier]} · ${recordStage(r)}</span></div><span class="record-outcome ${r.passed&&!r.practice&&!r.infinite?'completed':''}">${outcome}</span><div class="record-number"><strong>${rate}%</strong><small>${r.dodged} / ${total} dodged</small></div><div class="record-time"><strong>${formatPlaytime(r.seconds)}</strong><small>Combat time</small></div></article>`;}).join('')||'<p class="journal-empty">Your first training session will appear here.</p>')+'</div>';}
  function profilePanel(){
   api.modal('profile',esc(profile.name),`<div class="profile-hero"><img src="${profile.avatar||api.portrait(api.saved.champ)}" alt=""><div><small>EARNED TRAINING RANK</small><h3>${TIERS[profile.rank]}</h3><p>Complete the full route to earn the next rank.</p></div></div>${journalSummary()}<div class="journal-section"><h3>RECENT TRAINING</h3><span>Latest ${Math.min(8,profile.records.length)} sessions</span></div>${recordCards(profile.records.slice(0,8))}${saveNotice()}<div class="dialog-actions profile-actions"><button data-shell="edit-name">Edit name</button><button data-shell="avatar">Change avatar</button><button class="profile-reset" data-shell="reset">Reset progress</button></div>`);
@@ -124,7 +128,7 @@ export function mountTrainer(api){
   if(a==='edit-name'){api.closeModal();editName();}if(a==='avatar')$('#avatarFile').click();if(a==='audio-test')api.audioTest?.();if(a==='diagnostics')api.diagnostics?.();
  });
  function editName(){const input=$('#profileNameInput');input.value=profile.name;input.hidden=false;$('#displayName').hidden=true;$('#profileNameFeedback').textContent='Type your name. Enter saves; Escape cancels.';input.focus({preventScroll:true});input.select();}
- function finishNameEdit(save,focus=false){const input=$('#profileNameInput');if(input.hidden)return;input.hidden=true;$('#displayName').hidden=false;if(save){const name=input.value.trim().slice(0,24);if(name&&name!==profile.name){profile.name=name;const saved=write();$('#profileNameFeedback').textContent=saved?'Name saved.':saveError;}else $('#profileNameFeedback').textContent='';}else $('#profileNameFeedback').textContent='Name change cancelled.';if(focus)$('#displayName').focus({preventScroll:true});}
+ function finishNameEdit(save,focus=false){const input=$('#profileNameInput');if(input.hidden)return;input.hidden=true;$('#displayName').hidden=false;if(save){const name=input.value.replace(/[<>\u0000-\u001f]/g,'').trim().slice(0,24);if(name&&name!==profile.name){profile.name=name;const saved=write();globalRecords.rename(name).then(ok=>{if(!ok)$('#profileNameFeedback').textContent='Name saved here. Global update will retry on your next run.';});$('#profileNameFeedback').textContent=saved?'Name saved.':saveError;}else $('#profileNameFeedback').textContent='';}else $('#profileNameFeedback').textContent='Name change cancelled.';if(focus)$('#displayName').focus({preventScroll:true});}
  $('#displayName').onclick=editName;
  $('#profileNameInput').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key==='Escape'){e.preventDefault();e.stopPropagation();finishNameEdit(e.key==='Enter',true);}});
  $('#profileNameInput').addEventListener('blur',()=>finishNameEdit(true));
@@ -141,16 +145,16 @@ export function mountTrainer(api){
  render();
  return {
   canLaunch(){return arenaMode.active||tierAvailable(profile,tier);},
-  onLaunch(){checkpointSeen=0;currentRunAwards=[];achievementNotice.hide();},
+  onLaunch(){checkpointSeen=0;currentRunAwards=[];trainingXp.start();globalRecords.start();},
   advanceTier(s){if(!canAdvanceTier(s,profile.rank))return false;advanceAwards=[...currentRunAwards];tier=nextTier(s.drill,true);rankStart=rankWindow(tier)[0];stage=0;travelTarget=null;travelFollow=false;render();return true;},
-  render,settingsHtml,rankImage,records(){api.modal('records','TRAINING RECORDS',`${journalSummary()}<div class="journal-section"><h3>SESSION HISTORY</h3><span>Most recent first</span></div>${recordCards(profile.records)}${arenaMode.records()}${saveNotice()}`);},get profile(){return profile;},
+  render,settingsHtml,rankImage,records(){api.modal('records','TRAINING RECORDS',globalRecords.tabs+`${journalSummary()}<div class="journal-section"><h3>SESSION HISTORY</h3><span>Most recent first</span></div>${recordCards(profile.records)}${arenaMode.records()}${saveNotice()}`);},get profile(){return profile;},
   keySlot(slot){return slot>=4&&profile.settings.swap?9-slot:slot;},
   input(keys){const p=cameraPoint;cameraPoint=null;const destination=travelTarget;travelTarget=null;const margin=16,active=api.getState()?.mode==='play';return {world_target:active?destination:null,camera_locked:profile.settings.locked,camera_hold:keys.has(profile.settings.followKey)||travelFollow,champion_highlight:active&&keys.has(profile.settings.followKey),camera_point:p,camera_pan:active&&!overUI&&!travelFollow?[((mouse[0]>innerWidth-margin?1:0)-(mouse[0]<margin?1:0))*profile.settings.edgeSpeed*profile.settings.cameraSensitivity,((mouse[1]<margin?1:0)-(mouse[1]>innerHeight-margin?1:0))*profile.settings.edgeSpeed*profile.settings.cameraSensitivity]:[0,0],pattern:1,arena:0,run_mode:profileMode,duration:TIMES[tier],difficulty:tier===0?0:tier>=8?3:tier>=5?2:1,tier,challenge_stage:stage,earned_rank:profile.rank,seed:65712+tier*137+stage*19,...(arenaMode.input()||{})};},
   onState(s){
-   arenaMode.onState(s);
+   arenaMode.onState(s);trainingXp.onState(s);globalRecords.onState(s);
    unsavedPlaytime+=trackPlaytime(profile.playtime,s,api.names[s.champ]);
    if(unsavedPlaytime>=10||unsavedPlaytime>0&&s.mode!=='play'){write();unsavedPlaytime=0;}
-   if(s.mode==='menu'){travelFollow=false;travelTarget=null;achievementNotice.hide();advanceAwards=[];return;}const d=s.drill;if(!d)return;if(d.phase!==0)travelFollow=false;
+   if(s.mode==='menu'){travelFollow=false;travelTarget=null;return;}const d=s.drill;if(!d)return;if(d.phase!==0)travelFollow=false;
    if(advanceAwards.length&&s.mode==='play'){achievementNotice.show(advanceAwards,'NEXT TIER · PREVIOUS STAGE ACHIEVEMENTS');advanceAwards=[];}
    if(!d.visualReview&&profileMode!=='testing'&&['release','release-preview','arena'].includes(d.runMode)){
     const added=[];
@@ -183,7 +187,7 @@ export function mountTrainer(api){
    if(s.mode==='play'&&s.time-lastSample>=0.095){lastSample=s.time;replay.push({time:s.time,pos:s.pos,target:s.moveTarget,events:s.events,threats:d.threats||[]});if(replay.length>300)replay.shift();}
    if(['win','dead'].includes(s.mode)&&!d.visualReview){
     const id=runId+':'+s.time;if(seenResult===id)return;seenResult=id;
-    achievementNotice.hide();
+    globalRecords.finish(s);
     if(currentRunAwards.length){const box=el('section',{class:'result-stage-feats','aria-label':'Achievements completed this run'},'<h3>ACHIEVEMENTS UNLOCKED</h3>'+stageAchievementCards(currentRunAwards));const actions=$('#modalCard .dialog-actions');if(actions)actions.before(box);}
     if(d.runMode==='arena'){arenaMode.record(s,api.names[s.champ],id);write();return;}
     profile=applyResult(profile,{id,arena:d.arena,milestones:{cleanDodges:d.cleanDodges,jukeWindows:d.jukeWindows},profile:profileMode,patch:PATCH,champion:api.names[s.champ],tier:d.tier,stage:d.challengeStage,hits:d.hits,dodged:d.dodged,best:d.best,seconds:d.encounterTime,passed:d.passed,fatalHit:d.fatalHit,completedLocations:d.completedLocations,practice:d.runMode==='practice',infinite:d.runMode==='infinite',objective:d.reached,preset:d.runMode==='infinite'?'infinite-v1':d.runMode==='practice'?'assisted-level'+s.level:'level6-route-v1',date:new Date().toISOString()});write();

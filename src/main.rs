@@ -3,6 +3,7 @@ mod render_quality;
 mod dodge;
 mod arena_rules;
 mod achievement_rules;
+mod xp_rules;
 mod dodge_rules;
 mod challenge_rules;
 mod training;

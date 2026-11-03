@@ -1,4 +1,6 @@
 #![allow(dead_code)]
+#[path="../../src/xp_rules.rs"]
+mod xp_rules;
 #[path="../../src/achievement_rules.rs"]
 mod achievement_rules;
 #[path="../../src/arena_rules.rs"]

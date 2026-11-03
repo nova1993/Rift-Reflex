@@ -118,6 +118,8 @@ pub struct Drill {
     pub streak: u32,
     pub best: u32,
     pub score: u32,
+    pub xp:u32,
+    bonus_center:Vec3,
     pub casts: u32,
     pub last: String,
     pub next: f32,
@@ -182,7 +184,7 @@ pub fn start(w: &mut World, g: &mut Game, inp: &Input) {
     if combat||infinite{objective=g.pos;}
     let mut travel=15.;
     if let Some(nav)=&g.nav{nav.snap(&mut objective);let route=nav.path(g.pos,objective);if route.is_empty()&&(objective-g.pos).with_y(0.).length()>3.{g.mode=0;g.message="Objective route unavailable; choose another arena".into();return;}let mut p=g.pos;let mut length=0.;for q in route{length+=(q-p).with_y(0.).length();p=q;}travel=(length/training::base_speed(g.player)*1.6+8.).max(15.);}
-    let boundary = if ranked {ring(w,objective,3.,Color::srgba(0.85,0.7,0.3,0.8))}else{art::root(w,g.pos)};
+    let boundary = if ranked||combat {ring(w,objective,xp_rules::RADIUS,Color::srgba(0.85,0.7,0.3,0.8))}else{art::root(w,g.pos)};
     let marker = ring(w, g.pos, 0.28, Color::srgba(0.28, 1., 0.52, 0.9));
     w.entity_mut(marker).insert(Visibility::Hidden);
     league_vfx::review_layer(w,if !ranked && inp.review_spell.is_some(){inp.review_layer}else{0});
@@ -206,6 +208,7 @@ pub fn start(w: &mut World, g: &mut Game, inp: &Input) {
         streak: 0,
         best: 0,
         score: 0,
+        xp:0,bonus_center:objective,
         casts: 0,
         last: "Get ready".into(),
         next: if inp.review_spell.is_some(){0.25}else{2.},
@@ -397,6 +400,13 @@ pub fn tick(w: &mut World, _a: &Art, g: &mut Game, dt: f32) {
     }
     if d.phase==1&&d.outside==0.{d.encounter_time+=dt;}
     if let Some(a)=&d.arena_combat{d.tier=arena_rules::tier(d.encounter_time,a.hard);}
+    if d.phase==1&&!d.review{
+        let offset=xp_rules::offset(d.encounter_time,d.tier);
+        let mut target=d.objective+Vec3::new(offset[0],0.,offset[1]);
+        if let Some(nav)=&g.nav{nav.snap(&mut target);if (target-d.objective).with_y(0.).length()>4.||!nav.line_clear(d.bonus_center,target){target=d.bonus_center;}}
+        d.bonus_center=d.bonus_center.lerp(target,(dt*1.2).min(1.));
+        if let Some(mut tr)=w.get_mut::<Transform>(d.ring){tr.translation=d.bonus_center+Vec3::Y*0.05;}
+    }
     let combat_roster=arena_rules::roster(d.encounter_time);
     if d.phase==1&&(d.actors.is_empty()||d.arena_combat.is_some()&&d.actors.len()<combat_roster.len()){
         let list=if d.arena_combat.is_some(){combat_roster}else if let Some(spell)=d.review_spell{vec![spell]}else if d.pattern==0{vec![0,0]}else{encounter_rules::encounter_roster(if d.enraged{10}else{d.tier},d.challenge_stage)};
@@ -573,6 +583,7 @@ pub fn tick(w: &mut World, _a: &Art, g: &mut Game, dt: f32) {
 
         }
     }
+    let mut cleared_dodges=0;
     for t in &mut d.threats {
         if let Some(a)=d.arena_combat.as_mut(){
             if t.released&&!t.hit&&!t.blocked&&!t.cancelled&&!arena_rules::stationary(t.spell_index)&&t.spell_index!=12 {
@@ -585,21 +596,17 @@ pub fn tick(w: &mut World, _a: &Art, g: &mut Game, dt: f32) {
             }
         }
         if t.released && t.eligible && !t.cancelled && !t.hit && !t.blocked && !t.milestone_counted && (t.resolved||(g.pos-t.pos).dot(t.dir)< -(t.spell.width+0.45)) {
-            t.milestone_counted=true;d.milestones.record(g.time);
+            t.milestone_counted=true;d.milestones.record(g.time);t.eligible=false;cleared_dodges+=1;
         }
     }
+    for _ in 0..cleared_dodges{credit_dodge(g,&mut d,true);}
     let mut i = 0;
     while i < d.threats.len() {
         if d.threats[i].resolved&&d.threats[i].age>0.4 || d.threats[i].cancelled || d.threats[i].hit&&!d.threats[i].resolved || d.threats[i].pos.distance(d.threats[i].origin) > d.threats[i].spell.range || d.threats[i].age>16. {
             let t = d.threats.swap_remove(i);
             if t.spell_index==10 {if let Some(actor)=d.actors.iter_mut().find(|a|a.entity==t.caster){actor.recovery=0.6;}if let Some(mut caster)=w.get_mut::<Caster>(t.caster){caster.clip=2;caster.idle=0;caster.casting=true;}league_vfx::emit(w,17,3,"impact",t.pos,t.dir,None,0.6);}
             if (!t.hit || t.blocked) && !t.cancelled && t.eligible {
-                d.dodged += 1;
-                d.streak += 1;
-                d.best = d.best.max(d.streak);
-                let reward=100+10*d.streak.min(20);
-                d.score += d.arena_combat.as_ref().map_or(reward,|a|(reward as f32*arena_rules::multiplier(a.combo,a.hard,a.max_hp)) as u32);
-                g.events.push("dodge".into());
+                credit_dodge(g,&mut d,!t.blocked);
             }
             for (e,_,_) in &t.rays{league_vfx::stop_bound(w,*e);despawn(w,*e);}
             league_vfx::stop_bound(w, t.entity);
@@ -650,7 +657,7 @@ pub fn tick(w: &mut World, _a: &Art, g: &mut Game, dt: f32) {
         for t in &mut d.threats {
             if t.eligible&&!t.hit&&!t.cancelled&&t.released&&!dodge_rules::approaching([g.pos.x,g.pos.z],[t.pos.x,t.pos.z],[t.dir.x,t.dir.z],t.spell.width+0.45){t.eligible=false;resolved+=1;}
         }
-        for _ in 0..resolved{d.dodged+=1;d.streak+=1;d.best=d.best.max(d.streak);d.score+=100+10*d.streak.min(20);g.events.push("dodge".into());}
+        for _ in 0..resolved{credit_dodge(g,&mut d,true);}
         if d.run_mode!="practice" {
             d.completed_legs+=1;
             d.encounter_time=d.encounter_time.max(g.duration/3.*d.completed_legs as f32);
@@ -670,6 +677,14 @@ pub fn tick(w: &mut World, _a: &Art, g: &mut Game, dt: f32) {
     }
     d.previous = g.pos;
     g.drill = Some(d);
+}
+fn credit_dodge(g:&mut Game,d:&mut Drill,physical_dodge:bool){
+ d.dodged+=1;d.streak+=1;d.best=d.best.max(d.streak);
+ let xp=if physical_dodge&&!d.review{xp_rules::reward((g.pos-d.bonus_center).with_y(0.).length(),d.phase==1&&d.outside==0.)}else{0};
+ d.xp=d.xp.saturating_add(xp);
+ let reward=100+10*d.streak.min(20)+(xp.saturating_sub(10))*5;
+ d.score+=d.arena_combat.as_ref().map_or(reward,|a|(reward as f32*arena_rules::multiplier(a.combo,a.hard,a.max_hp)) as u32);
+ if xp>0{g.events.push(format!("xp:{}",xp));}g.events.push("dodge".into());
 }
 fn clear_encounter(w:&mut World,g:&mut Game,d:&mut Drill){
     for p in d.pursuits.drain(..){league_vfx::stop_bound(w,p.marker);despawn(w,p.marker);}
@@ -736,6 +751,7 @@ fn next_location(w:&mut World,g:&mut Game,d:&mut Drill){
     d.phase_remaining=(length/training::base_speed(g.player)*1.8+12.).max(15.);
     d.route=g.nav.as_ref().map_or(vec![g.pos,d.objective],|n|std::iter::once(g.pos).chain(n.path(g.pos,d.objective)).collect());
     spawn_ambushes(w,g,d);
+    d.bonus_center=d.objective;
     if let Some(mut tr)=w.get_mut::<Transform>(d.ring){tr.translation=d.objective+Vec3::Y*0.05;}
     g.target=None;g.path.clear();g.velocity=Vec3::ZERO;g.moving=false;
     g.message=format!("Continue to {} — watch for ambushes along the route",challenge_rules::location(d.challenge_stage,g.arena));
@@ -780,6 +796,8 @@ pub fn state(w:&World,g: &Game) -> serde_json::Value {
     g.drill.as_ref().map(|d|{
         let mut state=json!({"oracleRemaining":d.sweeper.remaining,"oracleUsed":d.sweeper.used,"casters":d.actors.iter().filter(|a|g.nav.as_ref().is_none_or(|n|n.visible(g.pos,a.pos))).map(|a|[a.pos.x,a.pos.z]).collect::<Vec<_>>(),"enraged":d.enraged,"pressure":encounter_rules::pressure(d.enraged),"visualReview":d.review,"threats":d.threats.iter().filter(|t|t.released).map(|t|json!({"id":t.id,"age":t.age,"spell":t.spell_index,"pos":[t.pos.x,t.pos.z],"radius":t.spell.width,"direction":[t.dir.x,t.dir.z]})).collect::<Vec<_>>(),"runMode":d.run_mode,"tier":d.tier,"tierName":challenge_rules::TIERS[d.tier],"challengeStage":d.challenge_stage,"hitLimit":d.hit_limit,"fatalHit":false,"cleanDodges":d.milestones.clean,"jukeWindows":d.milestones.jukes,"completedLocations":d.completed_legs,"location":challenge_rules::location(d.challenge_stage,g.arena),"arena":g.arena,"rateTarget":challenge_rules::RATES[d.tier],"minimumThreats":challenge_rules::minimum_threats(d.tier),"objective":[d.objective.x,d.objective.z],"phase":d.phase,"remaining":d.phase_remaining,"encounterTime":d.encounter_time,"reached":d.reached,"passed":d.passed,"reason":d.reason,"outside":d.outside,"difficulty":d.difficulty,"pattern":d.pattern,"dodged":d.dodged,"hits":d.hits,"streak":d.streak,"best":d.best,"score":d.score,"casts":d.casts,"last":d.last,"flashUses":d.flash_uses,"next":d.next,"stage":training_rules::stage(g.time),"guides":training_rules::guides(d.difficulty)});
         state["achievementCheckpoints"]=json!(d.achievements.checkpoints.iter().map(|c|json!({"sequence":c.sequence,"seconds":c.seconds,"hits":c.hits,"dodged":c.dodged,"abilities":c.abilities,"summoners":c.summoners,"totalAbilities":c.total_abilities,"totalSummoners":c.total_summoners,"totalHits":c.total_hits,"totalDodged":c.total_dodged,"fullRun":c.full_run,"valid":c.valid})).collect::<Vec<_>>());
+        state["xp"]=json!(d.xp);
+        state["xpZone"]=json!({"center":[d.bonus_center.x,d.bonus_center.z],"radius":xp_rules::RADIUS,"reward":xp_rules::reward((g.pos-d.bonus_center).with_y(0.).length(),d.phase==1&&d.outside==0.)});
         state["ambushers"]=json!(d.actors.iter().filter(|a|a.hold_position).count());
         state["brushAmbushers"]=json!(d.actors.iter().filter(|a|a.hold_position&&g.nav.as_ref().is_some_and(|n|n.in_brush(a.pos))).count());
         state["combat"]=arena::state(w,g,d);

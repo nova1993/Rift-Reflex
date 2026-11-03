@@ -5,3 +5,4 @@ dist/pkg/*.wasm
 *.log
 /.wrangler/
 /node_modules/
+/supabase/.temp/
