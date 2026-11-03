@@ -210,7 +210,7 @@ function renderMenu() {
     return `<button class="champion-button ${i === saved.champ ? "selected" : ""}" data-champ="${i}" title="${n} · ${championDifficulty(n).stars}/5 — ${championDifficulty(n).label}" aria-label="Select ${n}, ${championDifficulty(n).stars} of 5 difficulty stars, ${championDifficulty(n).label}" aria-pressed="${i === saved.champ}"><span class="champion-portrait">${img(champions[n].portrait)}${difficultyStars(n)}</span><span><b>${n.toUpperCase()}</b></span></button>`;
   }).join("");
   $("#heroName").textContent = c.name.toUpperCase();
-  $("#heroTitle").textContent = c.title.toUpperCase();
+  $("#heroTitle").textContent = c.title.replace(/^./, c => c.toUpperCase());
   const rating=championDifficulty(NAMES[saved.champ]);
   $("#championDifficulty").innerHTML=`<div class="dodge-rating-heading"><span>DODGE DIFFICULTY</span>${difficultyStars(NAMES[saved.champ])}<strong>${rating.label}</strong></div><p>${rating.reason}</p>`;
   $("#menuSpells").innerHTML =

@@ -4,8 +4,8 @@ export function mountResponsive(){
  const measure=()=>{
   const hero=document.querySelector('.hero-info');if(!hero||!hero.getClientRects().length)return;
   const r=hero.getBoundingClientRect(),h=innerHeight,w=innerWidth;
-  const height=Math.max(180,Math.min(r.height*.88,r.width*.95));
-  framing={zoom:Math.min(30,Math.max(9,8.9*h/height)),preview_center:[(r.left+r.width*.65)/w*2-1,1-(r.top+r.height*.47)/h*2]};
+  const height=Math.max(180,Math.min(r.height*.96,r.width*.95));
+  framing={zoom:Math.min(30,Math.max(9,7.2*h/height)),preview_center:[(r.left+r.width*.64)/w*2-1,1-(r.top+r.height*.42)/h*2]};
  };
  const observer=new ResizeObserver(measure);observer.observe(document.documentElement);observer.observe(document.querySelector('.hero-info'));
  document.querySelector('#menu').addEventListener('scroll',measure,{passive:true});

@@ -538,6 +538,9 @@ fn reset(
         g.nav = Some(w.resource::<rift::Rift>().nav.clone());
         g.pos = if play && g.expedition {
             Vec3::new(-62.76, 0.93, -62.92)
+        } else if !play && g.arena == 0 {
+            // Lobby only: paved blue-side approach, original towers behind the champion.
+            Vec3::new(-31., 0., -33.)
         } else {
             dodge::center(g)
         };
@@ -552,7 +555,9 @@ fn reset(
     g.hero = Some(art::person(w, &a, g.champ, false, 0));
     // Never render the legacy block placeholder while the original GLB loads.
     w.entity_mut(g.hero.as_ref().unwrap().root).insert(Visibility::Hidden);
-    w.resource_mut::<ClearColor>().0 = if g.zone == 5 {
+    w.resource_mut::<ClearColor>().0 = if !play && g.zone == 5 {
+        Color::srgb(0.035, 0.075, 0.135)
+    } else if g.zone == 5 {
         Color::srgb(0.14, 0.23, 0.28)
     } else {
         Color::srgb(0.025, 0.055, 0.07)
@@ -578,6 +583,10 @@ fn reset(
                     end: 80.,
                 }
             };
+            if !play && g.zone == 5 {
+                f.color = Color::srgb(0.045, 0.095, 0.17);
+                f.falloff = FogFalloff::Linear { start: 20., end: 105. };
+            }
         }
     }
     if play {
