@@ -35,7 +35,7 @@ export function mountTrainer(api){
  const saveNotice=()=>'<p class="autosave-note" data-save-status role="status">'+saveText()+'</p>';
  const write=()=>{try{localStorage.setItem('rift-reflex-v4-'+profileMode,JSON.stringify(profile));saveError='';}catch{saveError='Browser storage is unavailable. Changes could not be saved.';$('#saveStatus').textContent=saveError;}document.querySelectorAll('[data-save-status]').forEach(n=>{n.textContent=saveText();n.classList.toggle('save-error',!!saveError);});updateProfile();return !saveError;};
  const header=$('#menu header');
- header.querySelector('.brand').innerHTML='<img src="assets/rr-logo.svg" alt=""> <span>RIFT REFLEX</span>';
+ header.querySelector('.brand').innerHTML='<img src="assets/reflex-diff-logo.svg" alt=""> <span>REFLEX DIFF</span>';
  header.append(el('div',{class:'profile-summary'},'<button id="rankProfile" aria-label="Open training profile"><span class="profile-medallion"><img id="profileAvatar" alt=""><img id="earnedBadge" alt=""><i class="profile-gem" aria-hidden="true"></i><img id="starterBadge" src="assets/copper-rank.webp" alt="Copper rank" hidden></span><small id="earnedRankName">Copper</small></button><button id="displayName" type="button" title="Click to edit your name" aria-label="Edit player name">Summoner</button><input id="profileNameInput" aria-label="Player name" maxlength="24" autocomplete="off" spellcheck="false" hidden><span id="profileNameFeedback" class="sr-only" role="status"></span>'));
  const nav=el('aside',{class:'home-rail','aria-label':'Main navigation'},[['home','Play'],['champions','Champions'],['achievements','Achievements'],['records','Records'],['settings','Settings']].map(([key,name])=>`<button data-shell="${key}" class="${key==='home'?'active':''}" aria-label="${name}">${icon(key)}<span>${name}</span></button>`).join(''));
  header.append(nav);
@@ -68,7 +68,7 @@ export function mountTrainer(api){
  function syncArena(){const arena=arenaMode.active?1:0,changed=api.saved.arena!==arena;api.saved.arena=arena;$('#arena').innerHTML=`<option value="${arena}">${arena?'Howling Abyss':'Summoner’s Rift'}</option>`;api.mapSource();return changed;}
  syncArena();
  $('#modeBrief').hidden=true;
- $('#menu footer').firstElementChild.textContent='RIFT REFLEX · UNOFFICIAL FAN TRAINER';
+ $('#menu footer').firstElementChild.textContent='REFLEX DIFF · UNOFFICIAL FAN TRAINER';
  $('.minimap').append(el('button',{id:'cameraLock',class:'camera-lock','aria-label':'Toggle camera lock',title:'Camera lock · Y'},'<img id="cameraLockImage" alt=""><span>Y</span>'));
  $('#hud').append(el('div',{id:'objectiveAlert',class:'objective-alert',hidden:''},'<div class="objective-art" aria-hidden="true"></div><div class="objective-symbol"><svg viewBox="0 0 64 64" aria-hidden="true"><path id="objectiveSymbol"></path></svg></div><div class="objective-copy"><span id="objectiveTitle"></span><strong id="objectivePhase"></strong><small id="objectiveInstruction"></small></div><b id="objectiveClock"></b><button id="objectiveMove" type="button">MOVE TO MARKER <span>↗</span></button>'));
  $('#objectiveMove').onclick=()=>{const s=api.getState();if(s?.mode==='play'&&(s.drill?.phase===0||s.drill?.outside>0)){travelTarget=s.drill.objective;travelFollow=true;}};

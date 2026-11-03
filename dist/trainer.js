@@ -270,7 +270,7 @@ function prepareHUD() {
   $("#hudPortrait").src = "assets/" + c.portrait;
   $("#hudPortrait").alt = c.name;
   $("#level").textContent = state.level;
-  $("#zoneName").textContent = "RIFT REFLEX";
+  $("#zoneName").textContent = "REFLEX DIFF";
   $("#mapName").textContent = MAPS[saved.arena];
   $("#abilities").innerHTML =
     c.spells

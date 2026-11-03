@@ -1,4 +1,4 @@
-# Rift Reflex
+# Reflex Diff
 
 **Live on Cloudflare Pages:** https://rift-reflex.pages.dev/
 
