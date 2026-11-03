@@ -32,10 +32,10 @@ export function createArenaMode({onChange,modal}){
   panel.querySelectorAll('[data-arena-hard]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.arenaHard==='1')===data.hard)));
   panel.querySelectorAll('[data-arena-hp]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.arenaHp)===data.hp)));
   $('#arenaBest').textContent=Math.max(0,...data.records.filter(r=>r.hard===data.hard&&r.hp===data.hp).map(r=>r.score)).toLocaleString();
-  $('#arenaPicker').disabled=data.active;
+  $('#arenaPicker').disabled=true;
   document.querySelectorAll('#menuSpells .incoming-icon').forEach((n,i)=>n.classList.toggle('arena-offensive',data.active&&arenaSlots(Number(document.querySelector('.champion-button.selected')?.dataset.champ)).includes(i)));
   const m=masteryLevel(data.mastery.xp);$('#arenaMasteryLevel').textContent='LEVEL '+m.level;$('#arenaMasteryFill').style.width=m.progress*100+'%';$('#arenaMasteryXp').textContent=`${data.mastery.xp.toLocaleString()} / ${m.end.toLocaleString()} XP`;
-  if(data.active){$('#startBtn').innerHTML='ENTER ARAM <span aria-hidden="true">↗</span>';$('#passRules').innerHTML='<div class="session-metrics"><span><b>30<em>s</em></b><small>Pressure increases</small></span><span><b>+1</b><small>Health per kill</small></span><span><b>×3</b><small>Max dodge streak</small></span></div>';$('.arena-note').textContent='Level 6 · One arena · Personal score';}
+  if(data.active){$('#startBtn').innerHTML='ENTER ARAM <span aria-hidden="true">↗</span>';$('#passRules').innerHTML='<div class="session-metrics"><span><b>30<em>s</em></b><small>Pressure increases</small></span><span><b>+1</b><small>Health per kill</small></span><span><b>×3</b><small>Max dodge streak</small></span></div>';$('.arena-note').textContent='ARAM · Personal score';}
  }
  function onState(s){const c=s.drill?.combat;const title=$('#arenaEquippedTitle');title.textContent=earnedRewards(data.mastery).find(r=>r.id===data.mastery.title)?.title||'';title.hidden=!c||!['play','paused'].includes(s.mode)||!title.textContent;targets.hidden=!c||!['play','paused'].includes(s.mode);if(targets.hidden)return;
   while(targets.children.length<c.targets.length){const n=document.createElement('div');n.className='arena-enemy-bar';n.innerHTML='<span></span><div><i></i></div>';targets.append(n);}

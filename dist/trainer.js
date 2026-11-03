@@ -569,12 +569,8 @@ document.addEventListener("click", (e) => {
     }
   if (b.dataset.action) action(b.dataset.action);
 });
-$("#arena").onchange = (e) => {
-  saved.arena = +e.target.value;
-  mapSource();
-  renderMenu();
-  send("select");
-};
+// The selected game mode owns the arena; no independent map selector.
+$("#arena").disabled = true;
 $("#championLevel").onchange = (e) => {
   saved.championLevel = +e.target.value;
   renderMenu();

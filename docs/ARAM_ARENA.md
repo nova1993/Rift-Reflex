@@ -37,6 +37,8 @@ The startup correction is deployed as `5ad78c0` / `dfef1c48`; both changed publi
 
 ## Reference spell correction - 3 November 2026
 
+Map ownership: Challenges always selects Summoner's Rift; ARAM always selects Howling Abyss. Switching modes and restoring a saved mode synchronize the preview, minimap and launch input. The independent map selector is removed; existing ranked progress and ARAM mastery saves are retained.
+
 ARAM now uses Lux Q/R, Morgana Q, Nidalee Q, Ashe W, Blitzcrank Q, Xerath W/R and Veigar W. The former Jinx/Caitlyn/Jayce/Ashe-R/Sion/Briar pool remains in ranked Challenges. Lux/Morgana/Nidalee start the arena; the remaining patterns join every 30 seconds.
 
 - Original installed-client models, animation clips, 25 particle systems and 18 additional Wwise sound events. Existing Lux/Ashe animation indices are preserved.
