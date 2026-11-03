@@ -31,3 +31,5 @@ Game commit `1c8a2bb` is published at https://rift-reflex.pages.dev/ (deployment
 The earlier obstructed preview did not recur in a fresh session resized from laptop to desktop and back. That does not establish a root-cause fix for every camera orbit; no unrelated camera change was made.
 
 Public first-launch testing exposed an invisible wait for audio preparation. Start now displays sound-loading progress, blocks duplicate launches, times out after 30 seconds and offers retry or starting without sound. Loaded clips are reused. The audio test covers concurrent preparation, progress, cache reuse and recovery from a suspended audio context.
+
+The startup correction is deployed as `5ad78c0` / `dfef1c48`; both changed public scripts match local hashes. Public-browser verification then completed: Hard/5 HP launch, visible sound progress, Ezreal E, targeted attacks, one caster defeated, pause/resume, a 487-point result, 24 XP awarded, First Blood unlocked/equipped and the earned account rank still Iron. No browser error entries were reported. The previous run's separate score and XP also survived a reload.
