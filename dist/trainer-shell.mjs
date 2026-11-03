@@ -1,6 +1,6 @@
 import {createArenaMode} from './arena-mode.mjs';
 import {tierAvailable,tierCompleted,tierRequirement,progressionMessage,rankWindow,rankImage} from './lobby-ranks.mjs';
-import {PROFILE_CRESTS} from './profile-crest-assets.mjs';
+import {profileCrestMarkup} from './profile-crest.mjs';
 import {championDifficulty,difficultyStars} from './champion-difficulty.mjs';
 import {objectiveHud} from './objective-hud.mjs';
 import {resultRankMarkup,nextTier,canAdvanceTier} from './result-rank.mjs';
@@ -36,7 +36,7 @@ export function mountTrainer(api){
  const write=()=>{try{localStorage.setItem('rift-reflex-v4-'+profileMode,JSON.stringify(profile));saveError='';}catch{saveError='Browser storage is unavailable. Changes could not be saved.';$('#saveStatus').textContent=saveError;}document.querySelectorAll('[data-save-status]').forEach(n=>{n.textContent=saveText();n.classList.toggle('save-error',!!saveError);});updateProfile();return !saveError;};
  const header=$('#menu header');
  header.querySelector('.brand').innerHTML='<img src="assets/reflex-diff-logo.svg" alt=""> <span>REFLEX DIFF</span>';
- header.append(el('div',{class:'profile-summary'},'<button id="rankProfile" aria-label="Open training profile"><span class="profile-medallion"><img id="profileAvatar" alt=""><img id="earnedBadge" alt=""><i class="profile-gem" aria-hidden="true"></i><img id="starterBadge" src="assets/copper-rank.webp" alt="Copper rank" hidden></span><small id="earnedRankName">Copper</small></button><button id="displayName" type="button" title="Click to edit your name" aria-label="Edit player name">Summoner</button><input id="profileNameInput" aria-label="Player name" maxlength="24" autocomplete="off" spellcheck="false" hidden><span id="profileNameFeedback" class="sr-only" role="status"></span>'));
+ header.append(el('div',{class:'profile-summary'},'<button id="rankProfile" aria-label="Open training profile"><span class="profile-medallion"></span><small id="earnedRankName">Copper</small></button><button id="displayName" type="button" title="Click to edit your name" aria-label="Edit player name">Summoner</button><input id="profileNameInput" aria-label="Player name" maxlength="24" autocomplete="off" spellcheck="false" hidden><span id="profileNameFeedback" class="sr-only" role="status"></span>'));
  const nav=el('aside',{class:'home-rail','aria-label':'Main navigation'},[['home','Play'],['champions','Champions'],['achievements','Achievements'],['records','Records'],['settings','Settings']].map(([key,name])=>`<button data-shell="${key}" class="${key==='home'?'active':''}" aria-label="${name}">${icon(key)}<span>${name}</span></button>`).join(''));
  header.append(nav);
  const achievements=mountAchievements({modal:api.modal,getProfile:()=>profile,portrait:name=>api.portrait(api.names.indexOf(name))});$('.champion-panel .eyebrow').textContent='YOUR CHAMPION';$('.champion-panel h2').textContent='';
@@ -80,8 +80,9 @@ export function mountTrainer(api){
  const applySettings=()=>{document.documentElement.style.setProperty('--hud-scale',profile.settings.hudScale);document.documentElement.style.setProperty('--cursor-scale',profile.settings.cursorSize);$('#cameraLock').setAttribute('aria-pressed',String(profile.settings.locked));if(cursorScale!==profile.settings.cursorSize){cursorScale=profile.settings.cursorSize;const pointer=new Image();pointer.onload=()=>{const scale=cursorScale/4,c=document.createElement('canvas');c.width=c.height=Math.round(128*scale);c.getContext('2d').drawImage(pointer,0,0,c.width,c.height);document.querySelector('#game').style.cursor='url('+c.toDataURL()+') '+Math.round(8*scale)+' '+Math.round(8*scale)+', default';};pointer.src='assets/ui-original/cursors/hover_precise.png';}$('#cameraLock').title=(profile.settings.locked?'Unlock':'Lock')+' camera · '+profile.settings.lockKey.replace('Key','');const icon=profile.settings.locked?'camera-locked':'camera-unlocked';$('#cameraLockImage').src=`assets/ui-original/camera/${profile.settings.locked?'locked':'unlocked'}-default.png`;};
  function updateProfile(){
   $('#displayName').textContent=profile.name;$('#earnedRankName').textContent=TIERS[profile.rank];
-  $('#starterBadge').hidden=profile.rank!==0;$('#earnedBadge').hidden=profile.rank===0;if(profile.rank){const art=PROFILE_CRESTS[TIERS[profile.rank].toLowerCase()];$('#earnedBadge').src=art.file;const scale=Math.min(200/art.width,174/art.height),width=art.width*scale,height=art.height*scale;const frame=$('.profile-medallion');frame.style.setProperty('--avatar-x',((200-width)/2+width*art.center[0])/200*100+'%');frame.style.setProperty('--avatar-y',((174-height)/2+height*art.center[1])/174*100+'%');frame.style.setProperty('--avatar-size',width*art.diameter/200*100+'%');}else{$('#earnedBadge').removeAttribute('src');$('.profile-medallion').style.cssText='';}$('#rankProfile').classList.toggle('unranked',profile.rank===0);
-  $('#profileAvatar').src=profile.avatar||api.portrait(api.saved.champ);
+  const crest=$('.profile-medallion'),avatar=profile.avatar||api.portrait(api.saved.champ),crestKey=profile.rank+'|'+avatar;
+  if(crest.dataset.key!==crestKey){crest.innerHTML=profileCrestMarkup(profile.rank,avatar);crest.dataset.key=crestKey;}
+  $('#rankProfile').classList.toggle('unranked',profile.rank===0);
   $('#rankProfile').setAttribute('aria-label',profile.name+', '+TIERS[profile.rank]+' training rank. Open profile');
   $('#rankProfile').title='Earned training rank: '+TIERS[profile.rank];
   $('#menuSummoners').innerHTML=[['Flash','SummonerFlash.png',profile.settings.swap?'D':'F'],['Ghost','SummonerHaste.png',profile.settings.swap?'F':'D']].map(([name,file,key])=>'<span><img src="assets/'+file+'" alt="'+name+'"><kbd>'+key+'</kbd><b>'+name+'</b></span>').join('');
