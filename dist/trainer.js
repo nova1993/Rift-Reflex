@@ -83,6 +83,7 @@ const originalAudio=new OriginalAudio();
 let champions = {},
   state = null,
   ready = false,
+  startPending = false,
   lastMode = "",
   modalType = "",
   commands = [],
@@ -252,7 +253,7 @@ function renderMenu() {
   $("#zoneIntel").innerHTML =
     `<div class="intel"><b>THE DRILL</b><p>${PATTERNS[saved.pattern].text}</p><b>${esc(MAPS[saved.arena])}</b><p>Stages become harder every 10 seconds. Five hits end the round. ${saved.champ === 10 ? "Build Q on enemy champions, chain E through fresh targets, block missiles with W." : "Aim your mobility spells with the cursor."}</p></div>`;
   $("#startBtn").innerHTML = "START TRAINING <span>»</span>";
-  $("#startBtn").disabled = !ready || !state?.trainingReady;
+  $("#startBtn").disabled = startPending || !ready || !state?.trainingReady;
   $("#duration").value = String(saved.duration);
   $("#arena").value = String(saved.arena);
   $("#championLevel").innerHTML = Array.from(
@@ -387,7 +388,7 @@ window.arcaneState = (raw) => {
     state = JSON.parse(raw);diagnostics.state(state);
     document.body.dataset.mode = state.mode;
     $("#startBtn").title=state.trainingReady?"":"Loading original training assets…";
-    if (state.mode === "menu") $("#startBtn").disabled = !state.trainingReady;
+    if (state.mode === "menu") $("#startBtn").disabled = startPending || !state.trainingReady;
     if (state.trainingReady && !ready) {
       ready = true;
       bootScreen.finish();
@@ -587,10 +588,15 @@ $("#duration").onchange = (e) => {
   renderMenu();
 };
 $("#startBtn").onclick = async () => {
-  $("#startBtn").disabled=true;
-  try{if(saved.sound)await originalAudio.unlock();closeModal();send("start");}
-  catch(error){modal("audio","SOUND COULD NOT LOAD",'<p>'+esc(error.message)+'</p><button data-action="close">RETRY FROM MENU</button>');}
-  finally{$("#startBtn").disabled=false;}
+  if(startPending)return;
+  startPending=true;const button=$("#startBtn"),label=button.innerHTML;
+  button.disabled=true;button.setAttribute('aria-busy','true');button.textContent='PREPARING SOUND…';
+  try{if(saved.sound)await originalAudio.unlock((loaded,total)=>{button.textContent=`PREPARING SOUND ${loaded}/${total}`;});closeModal();send("start");}
+  catch(error){
+    modal("audio","SOUND COULD NOT LOAD",'<p>'+esc(error.message)+'</p><div class="dialog-actions"><button data-action="close">RETRY FROM MENU</button><button id="startMuted">START WITHOUT SOUND</button></div>');
+    $('#startMuted').onclick=()=>{saved.sound=false;save();closeModal();send('start');};
+  }
+  finally{startPending=false;button.removeAttribute('aria-busy');button.innerHTML=label;button.disabled=!state?.trainingReady;}
 };
 $("#pauseBtn").onclick = () => send("pause");
 $("#settingsBtn").onclick = showSettings;

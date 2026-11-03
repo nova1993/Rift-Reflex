@@ -29,3 +29,5 @@ Deployment target remains Cloudflare Pages, not the older Sites deployment. The 
 Game commit `1c8a2bb` is published at https://rift-reflex.pages.dev/ (deployment `b50de801`). The public ARAM UI, reward module, stylesheet and asset manifest match the committed files. A fresh public startup completed without browser errors; the first original-asset download is substantial. Local saves and the public-domain profile remain independent.
 
 The earlier obstructed preview did not recur in a fresh session resized from laptop to desktop and back. That does not establish a root-cause fix for every camera orbit; no unrelated camera change was made.
+
+Public first-launch testing exposed an invisible wait for audio preparation. Start now displays sound-loading progress, blocks duplicate launches, times out after 30 seconds and offers retry or starting without sound. Loaded clips are reused. The audio test covers concurrent preparation, progress, cache reuse and recovery from a suspended audio context.

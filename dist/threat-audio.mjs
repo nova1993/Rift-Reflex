@@ -1,11 +1,21 @@
 const SPELLS=['jinx-w','caitlyn-q','jayce-q','jinx-r','lux-q','morgana-q','ashe-r','ezreal-q',null,'briar-r','sion-r'];
 export class OriginalAudio {
- constructor(){this.context=null;this.buffers=new Map();this.voices=new Map();this.volume={};this.loading=null;this.serial=0;this.lastPlayed="none";this.played=0;}
- async unlock(){
-  this.context ||= new AudioContext();await this.context.resume();
-  if(this.buffers.size===26)return;
-  this.loading ||= Promise.all([...SPELLS.slice(0,8).filter(Boolean).flatMap(n=>['cast','travel','impact'].map(p=>n+'-'+p)),'sion-r-warning','briar-r-warning'].map(async name=>{const r=await fetch('assets/threat-audio/'+name+'.wav');if(!r.ok)throw Error('Original sound unavailable: '+name);const audio=await this.context.decodeAudioData(await r.arrayBuffer());this.buffers.set(name,audio);})).catch(e=>{this.loading=null;throw e;});
-  await this.loading;
+ constructor({timeoutMs=30000}={}){this.context=null;this.buffers=new Map();this.voices=new Map();this.volume={};this.loading=null;this.serial=0;this.lastPlayed="none";this.played=0;this.timeoutMs=timeoutMs;}
+ async unlock(onProgress=()=>{}){
+  if(this.loading)return this.loading;
+  this.context ||= new AudioContext();
+  const controller=new AbortController();let timer;
+  const timeout=new Promise((_,reject)=>{timer=setTimeout(()=>{controller.abort();reject(Error('Sound preparation took too long. Retry, or start without sound.'));},this.timeoutMs);});
+  const prepare=(async()=>{
+   await this.context.resume();controller.signal.throwIfAborted();
+   onProgress(this.buffers.size,26);
+   await Promise.all([...SPELLS.slice(0,8).filter(Boolean).flatMap(n=>['cast','travel','impact'].map(p=>n+'-'+p)),'sion-r-warning','briar-r-warning'].filter(name=>!this.buffers.has(name)).map(async name=>{
+    const r=await fetch('assets/threat-audio/'+name+'.wav',{signal:controller.signal});if(!r.ok)throw Error('Original sound unavailable: '+name);
+    const audio=await this.context.decodeAudioData(await r.arrayBuffer());controller.signal.throwIfAborted();this.buffers.set(name,audio);onProgress(this.buffers.size,26);
+   }));
+  })();
+  this.loading=Promise.race([prepare,timeout]).finally(()=>{clearTimeout(timer);controller.abort();this.loading=null;});
+  return this.loading;
  }
  play(name,id){
   if(!this.context||this.context.state!=='running'||!this.buffers.has(name))return;
