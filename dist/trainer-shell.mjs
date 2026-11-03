@@ -7,6 +7,7 @@ import {resultRankMarkup,nextTier,canAdvanceTier} from './result-rank.mjs';
 import {createPlaytimeTracker,formatPlaytime,playtimeTotal} from './playtime.mjs';
 import {frameMarkup} from './frame.mjs';
 import {mountAchievements} from './achievements.mjs';
+import {awardStageAchievements,stageAchievementCards,mountStageAchievementNotice} from './stage-achievements.mjs';
 import {BUILD_MODE,TIERS,TIMES,LIMITS,RATES,PATCH,cleanProfile,readProfile,applyResult} from './progression.mjs';
 const $=s=>document.querySelector(s);
 const el=(tag,attrs={},html='')=>{const n=document.createElement(tag);for(const[k,v]of Object.entries(attrs))n.setAttribute(k,v);n.innerHTML=html;return n;};
@@ -15,6 +16,8 @@ const recordStage=r=>r.infinite?'Infinite':r.practice?'Practice':r.preset==='lev
 const icons={achievements:'M7 3h10v6a5 5 0 0 1-10 0V3Z M7 5H3v3a5 5 0 0 0 5 5 M17 5h4v3a5 5 0 0 1-5 5 M12 14v5 M7 21h10',home:'M7 3 21 12 7 21Z',champions:'M8 9a4 4 0 1 0 8 0a4 4 0 1 0-8 0 M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2',arenas:'m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2V5Z M9 3v16 M15 5v16',records:'M5 3h14v18H5V3Z M9 8h6 M9 12h6 M9 16h4',settings:'M4 6h16 M4 12h16 M4 18h16 M8 3v6 M16 9v6 M10 15v6'};
 const icon=name=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icons[name]}"/></svg>`;
 export function mountTrainer(api){
+ let checkpointSeen=0,currentRunAwards=[],advanceAwards=[];
+ const achievementNotice=mountStageAchievementNotice();
  api.saved.pattern=1;
  const trackPlaytime=createPlaytimeTracker();let unsavedPlaytime=0;
  let cursorScale=-1,travelTarget=null,travelFollow=false;
@@ -137,7 +140,8 @@ export function mountTrainer(api){
  render();
  return {
   canLaunch(){return arenaMode.active||tierAvailable(profile,tier);},
-  advanceTier(s){if(!canAdvanceTier(s,profile.rank))return false;tier=nextTier(s.drill,true);rankStart=rankWindow(tier)[0];stage=0;travelTarget=null;travelFollow=false;render();return true;},
+  onLaunch(){checkpointSeen=0;currentRunAwards=[];achievementNotice.hide();},
+  advanceTier(s){if(!canAdvanceTier(s,profile.rank))return false;advanceAwards=[...currentRunAwards];tier=nextTier(s.drill,true);rankStart=rankWindow(tier)[0];stage=0;travelTarget=null;travelFollow=false;render();return true;},
   render,settingsHtml,rankImage,records(){api.modal('records','TRAINING RECORDS',`${journalSummary()}<div class="journal-section"><h3>SESSION HISTORY</h3><span>Most recent first</span></div>${recordCards(profile.records)}${arenaMode.records()}${saveNotice()}`);},get profile(){return profile;},
   keySlot(slot){return slot>=4&&profile.settings.swap?9-slot:slot;},
   input(keys){const p=cameraPoint;cameraPoint=null;const destination=travelTarget;travelTarget=null;const margin=16,active=api.getState()?.mode==='play';return {world_target:active?destination:null,camera_locked:profile.settings.locked,camera_hold:keys.has(profile.settings.followKey)||travelFollow,champion_highlight:active&&keys.has(profile.settings.followKey),camera_point:p,camera_pan:active&&!overUI&&!travelFollow?[((mouse[0]>innerWidth-margin?1:0)-(mouse[0]<margin?1:0))*profile.settings.edgeSpeed*profile.settings.cameraSensitivity,((mouse[1]<margin?1:0)-(mouse[1]>innerHeight-margin?1:0))*profile.settings.edgeSpeed*profile.settings.cameraSensitivity]:[0,0],pattern:1,arena:0,run_mode:profileMode,duration:TIMES[tier],difficulty:tier===0?0:tier>=8?3:tier>=5?2:1,tier,challenge_stage:stage,earned_rank:profile.rank,seed:65712+tier*137+stage*19,...(arenaMode.input()||{})};},
@@ -145,7 +149,19 @@ export function mountTrainer(api){
    arenaMode.onState(s);
    unsavedPlaytime+=trackPlaytime(profile.playtime,s,api.names[s.champ]);
    if(unsavedPlaytime>=10||unsavedPlaytime>0&&s.mode!=='play'){write();unsavedPlaytime=0;}
-   if(s.mode==='menu'){travelFollow=false;travelTarget=null;return;}const d=s.drill;if(!d)return;if(d.phase!==0)travelFollow=false;
+   if(s.mode==='menu'){travelFollow=false;travelTarget=null;achievementNotice.hide();advanceAwards=[];return;}const d=s.drill;if(!d)return;if(d.phase!==0)travelFollow=false;
+   if(advanceAwards.length&&s.mode==='play'){achievementNotice.show(advanceAwards,'NEXT TIER · PREVIOUS STAGE ACHIEVEMENTS');advanceAwards=[];}
+   if(!d.visualReview&&profileMode!=='testing'&&['release','release-preview','arena'].includes(d.runMode)){
+    const added=[];
+    for(const checkpoint of d.achievementCheckpoints||[]){
+     if(checkpoint.sequence<=checkpointSeen)continue;checkpointSeen=checkpoint.sequence;
+     const reward=awardStageAchievements(profile.stageAchievements,{...checkpoint,mode:d.runMode==='arena'?'aram':'challenges',champion:api.names[s.champ],tier:d.tier,hard:d.combat?.hard,maxHp:d.combat?.maxHp});
+     profile.stageAchievements=reward.earned;added.push(...reward.unlocked);
+    }
+    if(added.length){currentRunAwards.push(...added);const saved=write();achievements.onResult();
+     if(s.mode==='play')achievementNotice.show(added,d.runMode==='arena'?`WAVE ${checkpointSeen} CLEARED · WAVE ${checkpointSeen+1}`:d.phase===0?`STAGE CLEARED · NEXT: ${d.location}`:'STAGE CLEARED',saved);
+    }
+   }
    const cc=s.mobility?.control,ccLabel=$('#crowdControl');ccLabel.hidden=!(cc?.remaining>0)||!['play','paused'].includes(s.mode);
    if(!ccLabel.hidden){ccLabel.textContent=`${cc.label} · ${cc.remaining.toFixed(1)}s`;ccLabel.dataset.kind=cc.stunned?'stun':cc.feared?'fear':'root';const p=s.controlScreen||[0,0];ccLabel.style.left=(50+p[0]/(innerWidth/innerHeight)*50)+'%';ccLabel.style.top=(50-p[1]*50)+'%';}
    const countdown=$('#resumeCountdown');countdown.hidden=!(s.resume>0);countdown.textContent=s.resume>0?`RESUMING ${Math.ceil(s.resume)}`:'';
@@ -166,6 +182,8 @@ export function mountTrainer(api){
    if(s.mode==='play'&&s.time-lastSample>=0.095){lastSample=s.time;replay.push({time:s.time,pos:s.pos,target:s.moveTarget,events:s.events,threats:d.threats||[]});if(replay.length>300)replay.shift();}
    if(['win','dead'].includes(s.mode)&&!d.visualReview){
     const id=runId+':'+s.time;if(seenResult===id)return;seenResult=id;
+    achievementNotice.hide();
+    if(currentRunAwards.length){const box=el('section',{class:'result-stage-feats','aria-label':'Achievements completed this run'},'<h3>ACHIEVEMENTS UNLOCKED</h3>'+stageAchievementCards(currentRunAwards));const actions=$('#modalCard .dialog-actions');if(actions)actions.before(box);}
     if(d.runMode==='arena'){arenaMode.record(s,api.names[s.champ],id);write();return;}
     profile=applyResult(profile,{id,arena:d.arena,milestones:{cleanDodges:d.cleanDodges,jukeWindows:d.jukeWindows},profile:profileMode,patch:PATCH,champion:api.names[s.champ],tier:d.tier,stage:d.challengeStage,hits:d.hits,dodged:d.dodged,best:d.best,seconds:d.encounterTime,passed:d.passed,fatalHit:d.fatalHit,completedLocations:d.completedLocations,practice:d.runMode==='practice',infinite:d.runMode==='infinite',objective:d.reached,preset:d.runMode==='infinite'?'infinite-v1':d.runMode==='practice'?'assisted-level'+s.level:'level6-route-v1',date:new Date().toISOString()});write();
     if($('#modalCard .result-earned'))$('#modalCard .result-earned').innerHTML=resultRankMarkup(d,s.mode==='win',profile.rank);

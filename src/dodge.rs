@@ -99,6 +99,7 @@ struct Actor {hp:f32,respawn:f32,entity:Entity,pos:Vec3,path:std::collections::V
 struct BriarPursuit {caster:Entity,marker:Entity,age:f32,launched:bool,flight:f32,duration:f32}
 pub struct Drill {
     pub arena_combat:Option<arena::Arena>,
+    pub achievements:achievement_rules::Ledger,
     pub review:bool,
     pub mobility_review:u8,
     route:Vec<Vec3>,
@@ -186,6 +187,7 @@ pub fn start(w: &mut World, g: &mut Game, inp: &Input) {
     w.entity_mut(marker).insert(Visibility::Hidden);
     league_vfx::review_layer(w,if !ranked && inp.review_spell.is_some(){inp.review_layer}else{0});
     g.drill = Some(Drill {
+        achievements:achievement_rules::Ledger::default(),
         arena_combat:if combat{Some(arena::Arena::new(inp.arena_hp,inp.difficulty>0))}else{None},
         mobility_review:0,
         scanner:oracle::spawn(w),
@@ -265,6 +267,7 @@ pub fn flash(w: &mut World, _a: &Art, g: &mut Game) {
     g.path.clear();
     g.velocity = Vec3::ZERO;
     g.cd[5] = 300.;
+    g.mobility.achievement_usage.cast(5);
     g.mobility.motion=None;
     g.mobility.lift=0.;
     if let Some(d) = &mut g.drill {
@@ -620,6 +623,9 @@ pub fn tick(w: &mut World, _a: &Art, g: &mut Game, dt: f32) {
             i += 1;
         }
     }
+    if d.arena_combat.as_ref().is_some_and(|a|a.hp>0)&&g.mode!=4&&d.encounter_time>=(d.achievements.sequence+1) as f32*30. {
+        complete_checkpoint(g,&mut d,true,false);
+    }
     if d.arena_combat.as_ref().is_some_and(|a|a.hp==0){
         d.reason="No health remaining".into();g.mode=4;g.moving=false;g.target=None;g.path.clear();g.events.push("death".into());
     } else if let Some(reason)=dodge_rules::hit_failure(d.hits,d.hit_limit) {
@@ -649,11 +655,14 @@ pub fn tick(w: &mut World, _a: &Art, g: &mut Game, dt: f32) {
             d.completed_legs+=1;
             d.encounter_time=d.encounter_time.max(g.duration/3.*d.completed_legs as f32);
             if !challenge_rules::final_location(d.completed_legs) {
+                complete_checkpoint(g,&mut d,true,false);
                 next_location(w,g,&mut d);
                 d.previous=g.pos;g.drill=Some(d);return;
             }
         }
         d.passed=challenge_rules::pass(d.tier,d.hits,d.dodged,d.reached,d.run_mode=="practice"||challenge_rules::final_location(d.completed_legs));
+        let passed=d.passed;
+        complete_checkpoint(g,&mut d,passed,true);
         if !d.passed{d.reason=if d.hits+d.dodged<challenge_rules::minimum_threats(d.tier){"Not enough qualified threats completed".into()}else{"Dodge-rate target not reached".into()};}
         g.mode=if d.passed{5}else{4};
         g.moving = false;
@@ -763,9 +772,14 @@ pub fn review_fixture(w:&mut World,g:&mut Game,fixture:u8){
  if fixture==5||fixture==6||fixture==7{d.mobility_review=fixture;d.run_mode="practice".into();g.level=6;g.rank=training_rules::ranks(g.player,6);}
  if let Some(hero)=g.hero.as_ref(){if let Some(mut transform)=w.get_mut::<Transform>(hero.root){transform.translation=g.pos;}}d.center=g.pos;d.previous=g.pos;d.route=vec![g.pos,d.objective];g.camera_focus=g.pos;g.target=None;g.path.clear();g.velocity=Vec3::ZERO;if (fixture==3||fixture==4)&&g.arena==0{g.target=Some(d.objective);if let Some(nav)=&g.nav{g.path=nav.path(g.pos,d.objective);}}if fixture==5||fixture==6{let target=constrain(g,g.pos+Vec3::new(9.,0.,-9.));g.target=Some(target);g.aim=Some(target);if let Some(nav)=&g.nav{g.path=nav.path(g.pos,target);}}g.drill=Some(d);
 }
+fn complete_checkpoint(g:&Game,d:&mut Drill,valid:bool,full_run:bool){
+    if d.review||!matches!(d.run_mode.as_str(),"release"|"release-preview"|"arena"){return;}
+    d.achievements.complete(achievement_rules::Totals{seconds:d.encounter_time,hits:d.hits,dodged:d.dodged,usage:g.mobility.achievement_usage},valid,full_run);
+}
 pub fn state(w:&World,g: &Game) -> serde_json::Value {
     g.drill.as_ref().map(|d|{
         let mut state=json!({"oracleRemaining":d.sweeper.remaining,"oracleUsed":d.sweeper.used,"casters":d.actors.iter().filter(|a|g.nav.as_ref().is_none_or(|n|n.visible(g.pos,a.pos))).map(|a|[a.pos.x,a.pos.z]).collect::<Vec<_>>(),"enraged":d.enraged,"pressure":encounter_rules::pressure(d.enraged),"visualReview":d.review,"threats":d.threats.iter().filter(|t|t.released).map(|t|json!({"id":t.id,"age":t.age,"spell":t.spell_index,"pos":[t.pos.x,t.pos.z],"radius":t.spell.width,"direction":[t.dir.x,t.dir.z]})).collect::<Vec<_>>(),"runMode":d.run_mode,"tier":d.tier,"tierName":challenge_rules::TIERS[d.tier],"challengeStage":d.challenge_stage,"hitLimit":d.hit_limit,"fatalHit":false,"cleanDodges":d.milestones.clean,"jukeWindows":d.milestones.jukes,"completedLocations":d.completed_legs,"location":challenge_rules::location(d.challenge_stage,g.arena),"arena":g.arena,"rateTarget":challenge_rules::RATES[d.tier],"minimumThreats":challenge_rules::minimum_threats(d.tier),"objective":[d.objective.x,d.objective.z],"phase":d.phase,"remaining":d.phase_remaining,"encounterTime":d.encounter_time,"reached":d.reached,"passed":d.passed,"reason":d.reason,"outside":d.outside,"difficulty":d.difficulty,"pattern":d.pattern,"dodged":d.dodged,"hits":d.hits,"streak":d.streak,"best":d.best,"score":d.score,"casts":d.casts,"last":d.last,"flashUses":d.flash_uses,"next":d.next,"stage":training_rules::stage(g.time),"guides":training_rules::guides(d.difficulty)});
+        state["achievementCheckpoints"]=json!(d.achievements.checkpoints.iter().map(|c|json!({"sequence":c.sequence,"seconds":c.seconds,"hits":c.hits,"dodged":c.dodged,"abilities":c.abilities,"summoners":c.summoners,"totalAbilities":c.total_abilities,"totalSummoners":c.total_summoners,"totalHits":c.total_hits,"totalDodged":c.total_dodged,"fullRun":c.full_run,"valid":c.valid})).collect::<Vec<_>>());
         state["ambushers"]=json!(d.actors.iter().filter(|a|a.hold_position).count());
         state["brushAmbushers"]=json!(d.actors.iter().filter(|a|a.hold_position&&g.nav.as_ref().is_some_and(|n|n.in_brush(a.pos))).count());
         state["combat"]=arena::state(w,g,d);

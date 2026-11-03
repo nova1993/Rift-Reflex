@@ -9,6 +9,7 @@ pub struct Rewind {history:Vec<(f32,Vec3,f32)>,start:f32,age:f32}
 struct ControlEffect {entity:Entity,remaining:f32}
 #[derive(Default)]
 pub struct Mobility {
+    pub achievement_usage:achievement_rules::Usage,
     pub control:control_rules::Control,control_effects:Vec<ControlEffect>,
     pub fear_origin:Vec3,
     pub motion:Option<Motion>,hook:Option<Motion>,pub lift:f32,pub ghost:f32,pub cougar:bool,
@@ -84,7 +85,7 @@ pub fn cast(w:&mut World,a:&Art,g:&mut Game,k:usize){
     if g.mobility.vi_charging&&k==5&&g.cd[5]<=0.{release_charge(w,g,true);}
     if g.mobility.rewind.is_some(){return;}
     if k==5 {if g.cd[5]<=0.{stop_motion(g);g.mobility.lift=0.;}dodge::flash(w,a,g);return;}
-    if k==4 {if g.cd[4]<=0.{g.cd[4]=240.;g.mobility.ghost=10.;if let Some(h)=g.hero.as_ref().map(|h|h.root){league_vfx::emit(w,11,1,"field",g.pos,g.dir,Some(h),10.);league_vfx::emit(w,11,1,"trail",g.pos+Vec3::Y*0.65,g.dir,Some(h),10.);}g.events.push("cast4".into());note(g,"Ghost · 10 seconds");}return;}
+    if k==4 {if g.cd[4]<=0.{g.mobility.achievement_usage.cast(4);g.cd[4]=240.;g.mobility.ghost=10.;if let Some(h)=g.hero.as_ref().map(|h|h.root){league_vfx::emit(w,11,1,"field",g.pos,g.dir,Some(h),10.);league_vfx::emit(w,11,1,"trail",g.pos+Vec3::Y*0.65,g.dir,Some(h),10.);}g.events.push("cast4".into());note(g,"Ghost · 10 seconds");}return;}
     if k>3||g.rank[k]==0 {note(g,"Ability is not learned at this champion level");return;}
     let recast=(g.player==6&&k==0||g.player==7&&k==3)&&g.mobility.remaining>0&&g.mobility.window>0.;
     let sylas=g.player==9&&k==2&&g.mobility.sylas_recast&&g.mobility.window>0.;
@@ -94,7 +95,7 @@ pub fn cast(w:&mut World,a:&Art,g:&mut Game,k:usize){
     if g.mobility.motion.is_some()&&!(g.player==10&&k==0){return;}
     let empowered_q=g.player==10&&k==0&&g.mobility.q_stacks==2;
     match (g.player,k){
-        (1,0)=>{g.mobility.vi_charging=true;g.mobility.vi_charge=0.;animate(g,7,0.25,dir);if let Some(h)=g.hero.as_ref().map(|h|h.root){league_vfx::emit(w,1,0,"charge",g.pos,dir,Some(h),6.);}note(g,"Hold Q to charge · release Q to dash");return;},
+        (1,0)=>{g.mobility.achievement_usage.cast(0);g.mobility.vi_charging=true;g.mobility.vi_charge=0.;animate(g,7,0.25,dir);if let Some(h)=g.hero.as_ref().map(|h|h.root){league_vfx::emit(w,1,0,"charge",g.pos,dir,Some(h),6.);}note(g,"Hold Q to charge · release Q to dash");return;},
         (3,2)=>{g.cd[2]=cd(g,2,&[16.,14.,12.,10.,8.]);g.mobility.cait_pending=Some((0.15,dir));g.target=None;g.path.clear();animate(g,5,0.41,dir);},
         (6,0)=>{if !recast{g.cd[0]=13.;g.mobility.remaining=3;}let n=3-g.mobility.remaining;g.mobility.remaining-=1;g.mobility.window=4.;g.mobility.recast=0.35;let end=g.pos+dir*2.25;let hop=if n==2{g.nav.as_ref().and_then(|nav|nav.small_obstacle_hop(g.pos,end))}else{None};dash(g,hop.unwrap_or(end),0.25,if n==2{0.8}else{0.},2+n as usize);if hop.is_some(){if let Some(m)=g.mobility.motion.as_mut(){m.terrain_hop=true;}}},
         (6,2)=>{g.cd[2]=cd(g,2,&[10.,9.,8.,7.,6.]);dash(g,g.pos+dir*2.5,0.25,0.,5);},
@@ -111,6 +112,7 @@ pub fn cast(w:&mut World,a:&Art,g:&mut Game,k:usize){
         (10,0)=>{g.cd[0]=4.;let empowered=g.mobility.q_stacks==2;let spinning=g.mobility.motion.is_some();let mut hit=false;for t in &mut g.mobility.targets {let d=(t.pos-g.pos).with_y(0.);if t.visible && if spinning{d.length()<2.4}else{d.dot(dir)>0.&&d.dot(dir)<4.5&&(d-dir*d.dot(dir)).length()<0.6}{hit=true;t.damage+=1.5;g.mobility.target_hits+=1;if empowered{t.airborne=1.;}}}if empowered{g.mobility.q_stacks=0;g.mobility.q_window=0.;if !spinning{let e=art::root(w,g.pos);w.entity_mut(e).insert(Transform::from_translation(g.pos).with_rotation(Quat::from_rotation_arc(Vec3::Y,dir)));league_vfx::emit(w,6,0,"missile",g.pos,dir,Some(e),11./12.);g.mobility.tornadoes.push(Tornado{entity:e,pos:g.pos,dir,life:11./12.,hits:vec![]});}}else if hit{g.mobility.q_stacks+=1;g.mobility.q_window=6.;}animate(g,if spinning{6}else if empowered{7}else{3+(g.mobility.q_stacks%2)as usize},0.25,dir);g.mobility.uses+=1;},
         _=>{note(g,"This slot is not a dodge ability in this drill");return;}
     }
+    g.mobility.achievement_usage.cast(k);
     if let Some(h)=g.hero.as_ref().map(|h|h.root){
         let fx=effects_player(g);let p=g.pos;let dir=direction(g);
         let phases:Vec<(&str,bool,f32)>=match(g.player,k){

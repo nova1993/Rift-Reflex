@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rift Reflex achievement component check</title>
+<base href="/">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="classic-menu.css">
+<style>body{overflow:auto;background:#061521;color:#ece2cd;padding:28px;font-family:Spiegel,sans-serif}main{max-width:850px;margin-left:390px}h1{font:500 32px Beaufort,serif}button{padding:12px;margin:5px;border:1px solid #9c8557;color:#eee;background:#102b3c}#qaStatus{padding:14px;border:1px solid #526875}#journal{margin-top:24px}@media(max-width:900px){main{margin:0}#stageAchievementNotice{top:200px}}</style>
+<main><h1>Achievement component check</h1><p>Isolated simulated checkpoints. This page never reads or changes the player's game save.</p>
+<button id="clean">Complete clean stage</button><button id="repeat">Repeat checkpoint</button><button id="spell">Check spell restrictions</button><button id="reload">Reload saved fixture</button>
+<p id="qaStatus" role="status"></p><section id="journal"></section></main>
+<script type="module">
+import {awardStageAchievements,qualifiedStageAchievements,stageAchievementJournal,mountStageAchievementNotice} from '/stage-achievements.mjs';
+import {cleanProfile} from '/progression.mjs';
+const key='rift-reflex-achievement-fixture-only';
+const event={mode:'challenges',valid:true,sequence:1,seconds:20,tier:0,champion:'Jinx',hits:0,dodged:6,abilities:0,summoners:0,totalAbilities:0,totalSummoners:0,totalHits:0,totalDodged:6,fullRun:false};
+let profile=cleanProfile(JSON.parse(sessionStorage.getItem(key)||'{}'),'release');
+const notice=mountStageAchievementNotice(),status=document.querySelector('#qaStatus'),journal=document.querySelector('#journal');
+const render=()=>{journal.innerHTML=stageAchievementJournal(profile.stageAchievements);};
+status.textContent=Object.keys(profile.stageAchievements).length+' saved fixture achievements';render();
+document.querySelector('#clean').onclick=()=>{profile=cleanProfile({},'release');const result=awardStageAchievements(profile.stageAchievements,event);profile.stageAchievements=result.earned;sessionStorage.setItem(key,JSON.stringify(profile));notice.show(result.unlocked,'STAGE CLEARED · NEXT: BARON PIT');status.textContent=result.unlocked.length+' new achievements; saved to isolated fixture';render();};
+document.querySelector('#repeat').onclick=()=>{const result=awardStageAchievements(profile.stageAchievements,event);status.textContent=result.unlocked.length+' duplicate unlocks';};
+document.querySelector('#spell').onclick=()=>{const noSummoner=qualifiedStageAchievements({...event,abilities:1,totalAbilities:1}).map(x=>x.id);const noSpell=qualifiedStageAchievements({...event,summoners:1,totalSummoners:1}).map(x=>x.id);status.textContent=noSummoner.includes('summoner-saver')&&!noSummoner.includes('spell-free')&&!noSummoner.includes('pure-footwork')&&noSpell.includes('spell-free')&&!noSpell.includes('summoner-saver')&&!noSpell.includes('pure-footwork')?'PASS: champion casts and summoner casts block the correct achievements':'FAIL';};
+document.querySelector('#reload').onclick=()=>location.reload();
+</script></html>

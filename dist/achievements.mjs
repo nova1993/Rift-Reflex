@@ -1,4 +1,5 @@
 import {rankImage} from './lobby-ranks.mjs';
+import {stageAchievementJournal} from './stage-achievements.mjs';
 import {TIERS} from './progression.mjs';
 import {formatPlaytime,playtimeTotal} from './playtime.mjs';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -20,7 +21,7 @@ export function mountAchievements({modal,getProfile,portrait}){
    <div class="training-stat"><small>EARNED RANK</small><strong><img src="${rankImage(profile.rank)}" alt="">${rank}</strong></div>
    <div class="training-stat"><small>TIME PLAYED</small><strong>${formatPlaytime(playtimeTotal(profile.playtime))}</strong></div>
    <div class="training-stat"><small>CHAMPIONS PLAYED</small><strong>${played.length}</strong></div>
-  </div><div class="achievement-section-heading"><h3>DODGING ACHIEVEMENTS</h3><span>${catalogue.filter(c=>achievementProgress(c,profile).earned).length} / ${catalogue.length} earned</span></div>
+  </div>${stageAchievementJournal(profile.stageAchievements)}<div class="achievement-section-heading"><h3>DODGING ACHIEVEMENTS</h3><span>${catalogue.filter(c=>achievementProgress(c,profile).earned).length} / ${catalogue.length} earned</span></div>
   <div id="achievementList">${catalogue.map(c=>{const p=achievementProgress(c,profile);return `<article class="achievement-card ${p.earned?'earned':''}"><img class="achievement-token" src="assets/achievements/${c.id}-${(p.earned||'IRON').toLowerCase()}.png" alt="Original ${esc(c.name)} token"><div class="achievement-copy"><small>${c.id==='101202'?'HOWLING ABYSS':'SUMMONER’S RIFT'}</small><h3>${esc(c.name)}</h3><p>${c.id==='101202'?'Dodge incoming skillshots on Howling Abyss.':'Dodge five skillshots within eight seconds on Summoner’s Rift.'}</p><div class="achievement-progress" role="progressbar" aria-label="${esc(c.name)}" aria-valuemin="0" aria-valuemax="${p.target}" aria-valuenow="${Math.min(p.target,p.count)}"><i style="width:${p.percent}%"></i><span>${p.count.toLocaleString()} / ${p.target.toLocaleString()}</span></div><div class="achievement-reward"><span>${p.earned?`${p.earned} earned`:'Not yet earned'}</span><span>Next token · ${p.next}</span></div></div></article>`;}).join('')}</div>
   <div class="achievement-section-heading"><h3>CHAMPIONS PLAYED</h3><span>Time per champion</span></div><div class="played-champions">${played.map(([name,time])=>`<div class="played-champion"><img src="${esc(portrait(name))}" alt=""><div><strong>${esc(name)}</strong><span>${formatPlaytime(time)}</span></div></div>`).join('')||'<p class="achievement-empty">Start training to record your first champion.</p>'}</div>
   <p class="achievement-footnote">Saved on this browser · Training rank and dodge progress are separate from your Riot account. Earlier playtime comes from retained session records; menus and pauses do not count.</p>`;

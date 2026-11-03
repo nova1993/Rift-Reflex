@@ -46,6 +46,7 @@ pub fn cast(w:&mut World,g:&mut Game,k:usize)->bool {
  let a=g.drill.as_mut().unwrap().arena_combat.as_mut().unwrap();a.windup=None;
  let windup=match(g.player,k){(0,_)=>0.6,(3,_)=>0.625,(4,_)=>0.2143,(11,3)=>1.,_=>0.25};
  bolt(w,a,pos,dir,fx,slot,speed,range,width,damage,None,windup);
+ g.mobility.achievement_usage.cast(k);
  g.cd[k]=cooldown;g.cast_clip=clip;g.cast_basic=false;g.cast_timer=windup+0.18;g.cast_dir=dir;g.dir=dir;g.anim_serial+=1;
  league_vfx::emit(w,fx,slot,"cast",pos,dir,None,0.4);g.events.push(format!("cast{k}"));g.events.push(format!("arenaCast:{fx}:{slot}"));true
 }

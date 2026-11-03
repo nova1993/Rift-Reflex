@@ -121,7 +121,7 @@ function save() {
 }
 function send(cmd, arg = 0) {
   if(cmd==='start' && features && !features.canLaunch())return;
-  if(cmd==='start'){$('#notification').textContent='';resetInput();}
+  if(cmd==='start'){$('#notification').textContent='';resetInput();features?.onLaunch();}
   commands.push({ cmd, arg });
   if (commands.length > 10) commands.shift();
 }
