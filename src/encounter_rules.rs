@@ -1,13 +1,15 @@
 //! Difficulty changes the director, never the committed missile's speed or path.
-pub const UNLOCK: [usize;11] = [0,0,0,6,1,2,5,3,4,7,8];
+// 99 keeps the other reference-only spells out of ranked encounters.
+// Xerath W enters at Silver, R at Master, and both remain above those tiers.
+pub const UNLOCK: [usize;18] = [0,0,0,6,1,2,5,3,4,7,8,99,99,99,3,8,99,99];
 pub fn roster(tier:usize)->Vec<usize>{(0..UNLOCK.len()).filter(|&i|UNLOCK[i]<=tier.min(10)).collect()}
 // Seven distinct walkable positions are guaranteed at every pit arrival.
-// Prioritize the newest two threats; rotate the older pool between locations.
+// Prioritize the newest three threats; rotate the older pool between locations.
 pub fn encounter_roster(tier:usize,stage:usize)->Vec<usize>{
     let mut pool=roster(tier);pool.sort_by_key(|&i|std::cmp::Reverse(UNLOCK[i]));
     if pool.len()<=7{return pool;}
-    let mut older=pool.split_off(2);let len=older.len();older.rotate_left(stage%len);
-    pool.extend(older.into_iter().take(5));pool
+    let mut older=pool.split_off(3);let len=older.len();older.rotate_left(stage%len);
+    pool.extend(older.into_iter().take(4));pool
 }
 pub fn ambush_count(tier:usize)->usize{2+tier.min(10)/2}
 // Trainer director settings. Player cooldowns and missile physics stay authored.
@@ -30,10 +32,11 @@ pub fn volley(tier:usize,cast:u32,seconds:f32)->usize {
 }
 pub fn flank_speed(tier:usize)->f32{0.035+tier.min(10) as f32*0.013}
 pub fn overtime(phase:u8,stage:usize,remaining:f32)->bool{phase==0&&stage>0&&remaining<=0.}
-pub fn windwall_blocks(spell:usize)->bool{spell!=10}
+pub fn windwall_blocks(spell:usize)->bool{spell!=10&&!crate::arena_rules::stationary(spell)}
 pub fn pressure(enraged:bool)->f32{if enraged{11.}else{1.}}
 #[cfg(test)] mod tests {
  use super::*;
+ #[test] fn xerath_ground_strikes_unlock_in_ranked_tiers(){assert!(!roster(2).contains(&14));for t in 3..=10{assert!(roster(t).contains(&14));}assert!(!roster(7).contains(&15));for t in 8..=10{assert!(encounter_roster(t,0).contains(&15));}for i in [11,12,13,16,17]{assert!(!roster(10).contains(&i));}assert!(!windwall_blocks(14)&&!windwall_blocks(15));}
  #[test] fn higher_tiers_add_champions_without_removing_earlier_threats(){
   assert_eq!(roster(0),vec![0,1,2]);assert!(roster(3).contains(&7));assert!(roster(4).contains(&8));
   for t in 1..=10{for s in roster(t-1){assert!(roster(t).contains(&s));}assert!(interval(t,60.,false)<interval(t-1,60.,false));assert!(ambush_count(t)>=ambush_count(t-1));}

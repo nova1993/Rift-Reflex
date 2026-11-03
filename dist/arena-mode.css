@@ -32,3 +32,5 @@ body.arena-selected #arenaPicker:disabled{opacity:1;filter:none;color:#ccdfe8;cu
 @media(max-width:800px){#menu .arena-setup{flex:none;min-height:245px;padding:16px;gap:12px}#menu .arena-heading h3{font-size:24px}#menu .arena-heading p{font-size:12px}#menu .arena-heading small,#menu .arena-setup legend,#menu .arena-best{font-size:10px}#menu .arena-segment strong{font-size:16px}#menu .arena-segment small{font-size:10px}#menu .arena-segment button{padding:8px}#menu .training-kind.mode-switch button{font-size:12px;padding:9px}}
 
 #menu .training-kind.mode-switch button[aria-pressed=true]{background:linear-gradient(#134151,#0a2836)!important;box-shadow:inset 0 -2px #55cedb!important;border-radius:2px}
+
+.arena-roster-link{border:0;border-bottom:1px solid #355765;background:transparent;color:#8bd2e5;padding:4px 0;font:600 11px Spiegel,sans-serif;cursor:pointer}.arena-roster-link:hover,.arena-roster-link:focus-visible{color:#fff;border-color:#c8aa6e;outline-offset:3px}

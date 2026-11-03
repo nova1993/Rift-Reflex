@@ -21,7 +21,7 @@ struct Spell {
     windup: f32,
     range:f32, cooldown:f32, model:usize, scale:f32, idle:usize, run:usize, practice_only:bool,
 }
-const SPELLS: [Spell; 11] = [
+const SPELLS: [Spell; 18] = [
     Spell {
         champ: 0,
         slot: 1,
@@ -65,8 +65,17 @@ const SPELLS: [Spell; 11] = [
     Spell{champ:6,slot:0,clip:7,name:"Yasuo · Steel Tempest tornado",speed:12.,width:0.35,windup:0.35,range:11.,cooldown:12.,model:16,scale:0.0093,idle:1,run:2,practice_only:false},
     Spell{champ:16,slot:3,clip:2,name:"Briar · Certain Death",speed:20.,width:1.6,windup:1.,range:120.,cooldown:120.,model:21,scale:0.01,idle:0,run:1,practice_only:false},
     Spell{champ:17,slot:3,clip:4,name:"Sion · Unstoppable Onslaught",speed:9.5,width:0.8,windup:0.125,range:75.,cooldown:140.,model:22,scale:0.01,idle:0,run:1,practice_only:false},
+    Spell{champ:9,slot:0,clip:2,name:"Nidalee · Javelin Toss",speed:13.,width:0.4,windup:0.25,range:15.,cooldown:6.,model:15,scale:0.011,idle:0,run:1,practice_only:false},
+    Spell{champ:14,slot:1,clip:3,name:"Ashe · Volley",speed:20.,width:0.2,windup:0.25,range:12.,cooldown:18.,model:19,scale:0.011,idle:1,run:2,practice_only:false},
+    Spell{champ:18,slot:0,clip:2,name:"Blitzcrank · Rocket Grab",speed:18.,width:0.7,windup:0.25,range:10.79,cooldown:20.,model:23,scale:0.01,idle:0,run:1,practice_only:false},
+    Spell{champ:19,slot:1,clip:2,name:"Xerath · Eye of Destruction",speed:0.,width:2.5,windup:0.75,range:10.,cooldown:14.,model:24,scale:0.0145,idle:0,run:1,practice_only:false},
+    Spell{champ:19,slot:3,clip:3,name:"Xerath · Rite of the Arcane",speed:0.,width:2.,windup:0.6,range:50.,cooldown:12.,model:24,scale:0.0145,idle:0,run:1,practice_only:false},
+    Spell{champ:20,slot:1,clip:2,name:"Veigar · Dark Matter",speed:0.,width:2.25,windup:1.2,range:9.5,cooldown:8.,model:25,scale:0.012,idle:0,run:1,practice_only:false},
+    Spell{champ:12,slot:3,clip:3,name:"Lux · Final Spark",speed:0.,width:1.,windup:1.,range:34.,cooldown:18.,model:17,scale:0.015,idle:0,run:1,practice_only:false},
 ];
 struct Threat {
+    resolved:bool,
+    rays:Vec<(Entity,Vec3,bool)>,
     closest:f32,near_counted:bool,
     id:u32,spell_index:usize,
     entity: Entity,
@@ -266,31 +275,44 @@ pub fn flash(w: &mut World, _a: &Art, g: &mut Game) {
     league_vfx::emit(w,11,0,"arrival",g.pos,direction,None,0.5);
     g.events.push("cast5".into());
 }
-fn safe_route(g:&Game,d:&Drill,origin:Vec3,dir:Vec3,spell:Spell)->bool {
-    // Encounter-authoring guard: retain at least one walkable short sidestep.
-    // Evaluate committed paths, never rotate an existing shot toward the player.
-    (0..16).any(|i|{let angle=i as f32*PI/8.;let velocity=Vec3::new(angle.cos(),0.,angle.sin())*g.stats.speed;
-        let mut previous=g.pos;
-        for step in 1..=30{let time=step as f32/30.;let next=g.pos+velocity*(time-g.mobility.control.remaining()).max(0.);
+fn cast_target(g:&Game,d:&Drill,origin:Vec3,index:usize)->Vec3 {
+    let spell=SPELLS[index];let speed=if arena_rules::stationary(index){10000.}else{spell.speed};
+    let prediction=g.velocity*encounter_rules::lead(d.tier,spell.windup,(g.pos-origin).length(),speed)*encounter_rules::aim_mix(d.tier,d.casts);
+    let mut target=g.pos+prediction;
+    if arena_rules::area(index){let delta=(target-origin).with_y(0.).clamp_length_max(spell.range);target=origin+delta;if let Some(nav)=&g.nav{target.y=nav.height(target);}}
+    target
+}
+fn predicted_hit(previous:Vec3,next:Vec3,o:Vec3,dir:Vec3,index:usize,delay:f32,time:f32)->bool {
+    let s=SPELLS[index];if time<delay{return false;}
+    if arena_rules::stationary(index){if time-1./30.>delay{return false;}
+        return if arena_rules::area(index){arena_rules::circle_hit([next.x,next.z],[o.x,o.z],s.width+0.45)}else{arena_rules::beam_hit([next.x,next.z],[o.x,o.z],[dir.x,dir.z],s.range,s.width+0.45)};
+    }
+    let dirs:Vec<_>=if index==12{arena_rules::volley_angles().map(|a|Quat::from_rotation_y(a)*dir).collect()}else{vec![dir]};
+    dirs.iter().any(|v|{let old=o+*v*s.speed*((time-1./30.)-delay).max(0.);let shot=o+*v*s.speed*(time-delay).max(0.);
+        dodge_rules::swept_hit([previous.x,previous.z],[next.x,next.z],[old.x,old.z],[shot.x,shot.z],s.width+0.45)})
+}
+fn safe_route(g:&Game,d:&Drill,origin:Vec3,dir:Vec3,index:usize)->bool {
+    (0..16).any(|i|{let angle=i as f32*PI/8.;let velocity=Vec3::new(angle.cos(),0.,angle.sin())*g.stats.speed;let mut previous=g.pos;
+        for step in 1..=45{let time=step as f32/30.;let next=g.pos+velocity*(time-g.mobility.control.remaining()).max(0.);
             if g.nav.as_ref().is_some_and(|n|!n.line_clear(previous,next)){return false;}
-            for (o,v,speed,width,delay) in std::iter::once((origin,dir,spell.speed,spell.width,spell.windup)).chain(d.threats.iter().filter(|t|!t.hit&&!t.cancelled).map(|t|(t.pos,t.dir,t.spell.speed,t.spell.width,t.delay.max(0.)))){
-                if time<delay{continue;}let old=o+v*speed*((time-1./30.)-delay).max(0.);let shot=o+v*speed*(time-delay).max(0.);
-                if dodge_rules::swept_hit([previous.x,previous.z],[next.x,next.z],[old.x,old.z],[shot.x,shot.z],width+0.45){return false;}
-            }previous=next;
+            if predicted_hit(previous,next,origin,dir,index,SPELLS[index].windup,time){return false;}
+            for t in d.threats.iter().filter(|t|!t.hit&&!t.cancelled&&!t.resolved){if predicted_hit(previous,next,t.pos,t.dir,t.spell_index,t.delay.max(0.),time){return false;}}
+            previous=next;
         }true
     })
 }
 fn spawn(w: &mut World, g: &mut Game, d: &mut Drill, _offset: f32) -> bool {
-    let mut ready:Vec<_>=d.actors.iter().enumerate().filter(|(_,a)|a.hp>0.&&a.next<=0.&&a.recovery<=0.&&g.mobility.targets.iter().all(|t|t.entity!=a.entity||t.airborne<=0.)&&(a.pos-g.pos).with_y(0.).length()<12.5&&(a.pos-g.pos).with_y(0.).length()>(if a.hold_position{2.5}else{4.})&&g.nav.as_ref().is_none_or(|n|n.visible(a.pos,g.pos))).map(|(i,_)|i).collect();
+    let mut ready:Vec<_>=d.actors.iter().enumerate().filter(|(_,a)|a.hp>0.&&a.next<=0.&&a.recovery<=0.&&g.mobility.targets.iter().all(|t|t.entity!=a.entity||t.airborne<=0.)&&(a.pos-g.pos).with_y(0.).length()<SPELLS[a.spell].range.min(12.5)&&(a.pos-g.pos).with_y(0.).length()>(if a.hold_position{2.5}else{4.})&&g.nav.as_ref().is_none_or(|n|n.visible(a.pos,g.pos))).map(|(i,_)|i).collect();
     ready.sort_by(|&a,&b|d.actors[a].next.total_cmp(&d.actors[b].next));
     // One unsafe angle must not starve every other ready caster.
-    let Some(actor_index)=ready.into_iter().find(|&i|{let a=&d.actors[i];let aim=(g.pos+g.velocity*encounter_rules::lead(d.tier,SPELLS[a.spell].windup,(g.pos-a.pos).length(),SPELLS[a.spell].speed)*encounter_rules::aim_mix(d.tier,d.casts)-a.pos).with_y(0.).normalize_or_zero();safe_route(g,d,a.pos,aim,SPELLS[a.spell])})else{return false;};
-    let actor=&mut d.actors[actor_index];let index=actor.spell;let spell=SPELLS[index];let origin=actor.pos;let caster=actor.entity;
-    let prediction=g.velocity*encounter_rules::lead(d.tier,spell.windup,(g.pos-origin).length(),spell.speed)*encounter_rules::aim_mix(d.tier,d.casts);let dir=(g.pos+prediction-origin).with_y(0.).normalize_or_zero();
+    let Some(actor_index)=ready.into_iter().find(|&i|{let a=&d.actors[i];let target=cast_target(g,d,a.pos,a.spell);let aim=(target-a.pos).with_y(0.).normalize_or_zero();(a.spell==12||arena_rules::stationary(a.spell))||safe_route(g,d,if arena_rules::area(a.spell){target}else{a.pos},aim,a.spell)})else{return false;};
+    let index=d.actors[actor_index].spell;let target=cast_target(g,d,d.actors[actor_index].pos,index);
+    let actor=&mut d.actors[actor_index];let spell=SPELLS[index];let origin=actor.pos;let caster=actor.entity;
+    let dir=(target-origin).with_y(0.).normalize_or_zero();
     actor.next=if d.run_mode=="practice"{3.}else{encounter_rules::enemy_cooldown(d.tier,spell.cooldown)};actor.reveal=spell.windup+0.6;actor.recovery=if index==10{16.}else{spell.windup+0.5};actor.path.clear();
     if let Some(mut tr)=w.get_mut::<Transform>(caster){tr.rotation=Quat::from_rotation_y((-dir.x).atan2(-dir.z));}
     w.entity_mut(caster).insert(Caster{clip:spell.clip,idle:spell.idle,casting:true});
-    let pos = origin + Vec3::Y;
+    let pos = if arena_rules::area(index){target+Vec3::Y*0.08}else{origin+Vec3::Y};
     let entity = art::root(w, pos);
     w.entity_mut(entity).insert(
         Transform::from_translation(pos).with_rotation(Quat::from_rotation_arc(Vec3::Y, dir)),
@@ -308,18 +330,17 @@ fn spawn(w: &mut World, g: &mut Game, d: &mut Drill, _offset: f32) -> bool {
             cull_mode: None,
             ..default()
         });
-    let middle = origin + dir * length * 0.5;
-    let warning = w
-        .spawn((
-            Mesh3d(mesh),
-            MeshMaterial3d(mat),
-            Transform::from_translation(Vec3::new(middle.x, d.center.y + 0.08, middle.z))
-                .with_rotation(
-                    Quat::from_rotation_y((-dir.x).atan2(-dir.z)) * Quat::from_rotation_x(-PI / 2.),
-                ),
-            if training_rules::guides(d.difficulty){Visibility::Visible}else{Visibility::Hidden},
-        ))
-        .id();
+    let warning=art::root(w,Vec3::ZERO);
+    w.entity_mut(warning).insert(if training_rules::guides(d.difficulty)&&!arena_rules::area(index){Visibility::Visible}else{Visibility::Hidden});
+    let guide_dirs:Vec<_>=if index==12{arena_rules::volley_angles().map(|angle|Quat::from_rotation_y(angle)*dir).collect()}else{vec![dir]};
+    for guide_dir in guide_dirs{
+        let middle=origin+guide_dir*length*0.5;
+        let line=w.spawn((Mesh3d(mesh.clone()),MeshMaterial3d(mat.clone()),Transform::from_translation(Vec3::new(middle.x,d.center.y+0.08,middle.z)).with_rotation(Quat::from_rotation_y((-guide_dir.x).atan2(-guide_dir.z))*Quat::from_rotation_x(-PI/2.)))).id();
+        w.entity_mut(warning).add_child(line);
+    }
+    if arena_rules::area(index){league_vfx::emit(w,spell.champ,spell.slot,"warning",pos,dir,Some(entity),spell.windup);}
+    if index==17{league_vfx::emit(w,spell.champ,spell.slot,"beamWarning",pos,dir,Some(entity),spell.windup);}
+    let rays=if index==12{arena_rules::volley_angles().map(|angle|{let ray=Quat::from_rotation_y(angle)*dir;let e=art::root(w,pos);w.entity_mut(e).insert(Transform::from_translation(pos).with_rotation(Quat::from_rotation_arc(Vec3::Y,ray)));(e,ray,false)}).collect()}else{vec![]};
     let windup = spell.windup;
     let fake = false; // Never fake an uncancellable cast under its original name.
     g.events.push(format!("spell{index}"));
@@ -328,12 +349,12 @@ fn spawn(w: &mut World, g: &mut Game, d: &mut Drill, _offset: f32) -> bool {
         spell.champ,
         spell.slot,
         if index==8 {"tornadoCast"}else{"cast"},
-        pos,
+        origin+Vec3::Y,
         dir,
         Some(caster),
         windup,
     );
-    d.threats.push(Threat {closest:f32::MAX,near_counted:false,
+    d.threats.push(Threat {resolved:false,rays,closest:f32::MAX,near_counted:false,
         id:d.casts,spell_index:index,
         entity,
         caster,
@@ -346,7 +367,7 @@ fn spawn(w: &mut World, g: &mut Game, d: &mut Drill, _offset: f32) -> bool {
         age: 0.,
         hit: false,
         released: false,
-        eligible:challenge_rules::qualified([pos.x,pos.z],[dir.x,dir.z],[g.pos.x,g.pos.z],spell.range,spell.width+0.45)||challenge_rules::qualified([pos.x,pos.z],[dir.x,dir.z],[g.pos.x+g.velocity.x*0.25,g.pos.z+g.velocity.z*0.25],spell.range,spell.width+0.45),
+        eligible:arena_rules::area(index)||challenge_rules::qualified([pos.x,pos.z],[dir.x,dir.z],[g.pos.x,g.pos.z],spell.range,spell.width+0.45)||challenge_rules::qualified([pos.x,pos.z],[dir.x,dir.z],[g.pos.x+g.velocity.x*0.25,g.pos.z+g.velocity.z*0.25],spell.range,spell.width+0.45),
         fake, cancelled:false, blocked:false, milestone_counted:false,
     });
     d.casts += 1;
@@ -377,7 +398,7 @@ pub fn tick(w: &mut World, _a: &Art, g: &mut Game, dt: f32) {
     if d.phase==1&&(d.actors.is_empty()||d.arena_combat.is_some()&&d.actors.len()<combat_roster.len()){
         let list=if d.arena_combat.is_some(){combat_roster}else if let Some(spell)=d.review_spell{vec![spell]}else if d.pattern==0{vec![0,0]}else{encounter_rules::encounter_roster(if d.enraged{10}else{d.tier},d.challenge_stage)};
         let count=list.len();
-        for (i,index)in list.into_iter().enumerate(){if d.arena_combat.is_some()&&i<d.actors.len(){continue;}let spell=SPELLS[index];let angle=i as f32/count as f32*PI*2.;
+        for (i,index)in list.into_iter().enumerate(){if d.arena_combat.is_some()&&d.actors.iter().any(|a|a.spell==index){continue;}let spell=SPELLS[index];let angle=i as f32/count as f32*PI*2.;
             let occupied:Vec<_>=d.actors.iter().map(|a|a.pos).collect();
             let p=if let Some(n)=&g.nav{let Some(p)=n.casting_position(g.pos,angle,&occupied)else{continue;};p}else{g.pos+Vec3::new(angle.cos(),0.,angle.sin())*8.};
             let entity=art::root(w,p);if let Some(model)=w.get_resource::<ModelBank>().and_then(|b|b.loaded[spell.model].clone()){attach_model(w,entity,model,spell.scale);}
@@ -409,7 +430,7 @@ pub fn tick(w: &mut World, _a: &Art, g: &mut Game, dt: f32) {
         let airborne=g.mobility.targets.iter().find(|t|t.entity==actor.entity).map_or(0.,|t|t.airborne);
         if actor.recovery<=0.&&airborne<=0.&&d.phase!=0&&!actor.hold_position{
             let range=(actor.pos-actor.known).with_y(0.).length();
-            let can_cast=range>4.&&range<12.5&&visible&&g.nav.as_ref().is_none_or(|n|n.visible(actor.pos,actor.known));
+            let can_cast=range>4.&&range<spell.range.min(12.5)&&visible&&g.nav.as_ref().is_none_or(|n|n.visible(actor.pos,actor.known));
             // Keep moving while waiting for the director. Only the actual cast
             // windup/recovery locks a caster in place. Reserve separate sectors
             // and destinations so everyone cannot collapse onto the same gap.
@@ -450,6 +471,7 @@ pub fn tick(w: &mut World, _a: &Art, g: &mut Game, dt: f32) {
         d.next = if cast{(encounter_rules::interval(d.tier,d.encounter_time,d.phase==0)/encounter_rules::pressure(d.enraged)/endless_pressure).max(0.08)}else{0.15};
     }
     for t in &mut d.threats {
+        if t.cancelled{continue;}if t.resolved{t.age+=dt;continue;}
         t.delay -= dt;
         if t.fake && t.delay <= t.spell.windup*0.3 {
             t.cancelled=true;
@@ -461,49 +483,58 @@ pub fn tick(w: &mut World, _a: &Art, g: &mut Game, dt: f32) {
         }
         if !t.released {
             t.released = true;
-            g.events.push(format!("travel{}:{}",t.spell_index,t.id));
+            g.events.push(if arena_rules::stationary(t.spell_index){format!("burst{}",t.spell_index)}else{format!("travel{}:{}",t.spell_index,t.id)});
             despawn(w, t.warning);
             if let Some(mut caster) = w.get_mut::<Caster>(t.caster) {
                 caster.casting = false;
                 if t.spell_index==10{caster.idle=3;}
             }
-            league_vfx::emit(
-                w,
-                t.spell.champ,
-                t.spell.slot,
-                "missile",
-                t.pos,
-                t.dir,
-                Some(t.entity),
-                16.,
-            );
+            if arena_rules::area(t.spell_index){
+                league_vfx::stop_phase(w,t.spell.champ,t.spell.slot,"warning",t.entity);
+                league_vfx::emit(w,t.spell.champ,t.spell.slot,"detonate",t.pos,t.dir,None,1.5);
+            }else if t.spell_index==12{
+                for (e,dir,_) in &t.rays{league_vfx::emit(w,t.spell.champ,t.spell.slot,"missile",t.pos,*dir,Some(*e),2.);}
+            }else if t.spell_index==17{
+                league_vfx::emit(w,t.spell.champ,t.spell.slot,"beam",t.pos,t.dir,None,1.5);
+            }else{
+                league_vfx::emit(w,t.spell.champ,t.spell.slot,"missile",t.pos,t.dir,Some(t.entity),16.);
+            }
             if t.spell_index==3 {league_vfx::emit(w,0,3,"rocketChild",t.pos,t.dir,Some(t.entity),16.);}
         }
         t.age += dt;
         let old = t.pos;
         let speed = if t.spell_index==6{(15.+2.*t.age).min(21.)}else if t.spell_index==10{(3.3+t.age*3.1).min(9.5)}else{t.spell.speed};
-        t.pos += t.dir * speed * dt;
+        if !arena_rules::stationary(t.spell_index){t.pos += t.dir * speed * dt;}
         if t.spell_index==10{
             if g.nav.as_ref().is_some_and(|nav|!nav.line_clear(old,t.pos)){t.pos=old;t.hit=true;}
             if let Some(actor)=d.actors.iter_mut().find(|a|a.entity==t.caster){actor.pos=t.pos.with_y(g.nav.as_ref().map_or(old.y-1.,|nav|nav.height(t.pos)));}
             if let Some(mut tr)=w.get_mut::<Transform>(t.caster){tr.translation=t.pos.with_y(g.nav.as_ref().map_or(old.y-1.,|nav|nav.height(t.pos)));tr.rotation=Quat::from_rotation_y((-t.dir.x).atan2(-t.dir.z));}
         }
         if let Some(nav) = &g.nav {
-            t.pos.y = nav.height(t.pos) + 1.;
+            t.pos.y = nav.height(t.pos) + if arena_rules::area(t.spell_index){0.08}else{1.};
         }
         if let Some(mut tr) = w.get_mut::<Transform>(t.entity) {
             tr.translation = t.pos;
         }
-        if !t.hit && encounter_rules::windwall_blocks(t.spell_index) && training::blocked(g,old,t.pos,t.spell.width) {t.blocked=true;t.hit=true;}
-        if !t.hit && g.invul<=0.
-            && d.hits <= d.hit_limit
-            && dodge_rules::swept_hit(
-                [d.previous.x, d.previous.z],
-                [g.pos.x, g.pos.z],
-                [old.x, old.z],
-                [t.pos.x, t.pos.z],
-                0.45 + t.spell.width,
-            )
+        let mut collides=false;
+        if t.spell_index==12{
+            for (entity,dir,blocked) in &mut t.rays{
+                if *blocked{continue;}
+                let before=t.origin+*dir*speed*(t.age-dt).max(0.);let after=t.origin+*dir*speed*t.age;
+                if training::blocked(g,before,after,t.spell.width){*blocked=true;league_vfx::stop_bound(w,*entity);continue;}
+                if let Some(mut tr)=w.get_mut::<Transform>(*entity){tr.translation=after;}
+                collides|=dodge_rules::swept_hit([d.previous.x,d.previous.z],[g.pos.x,g.pos.z],[before.x,before.z],[after.x,after.z],0.45+t.spell.width);
+            }
+            if t.rays.iter().all(|(_,_,blocked)|*blocked){t.blocked=true;t.hit=true;}
+        }else if arena_rules::area(t.spell_index){
+            t.resolved=true;collides=arena_rules::circle_hit([g.pos.x,g.pos.z],[t.pos.x,t.pos.z],t.spell.width+0.45);
+        }else if t.spell_index==17{
+            t.resolved=true;collides=arena_rules::beam_hit([g.pos.x,g.pos.z],[t.origin.x,t.origin.z],[t.dir.x,t.dir.z],t.spell.range,t.spell.width+0.45);
+        }else{
+            if !t.hit&&encounter_rules::windwall_blocks(t.spell_index)&&training::blocked(g,old,t.pos,t.spell.width){t.blocked=true;t.hit=true;}
+            collides=dodge_rules::swept_hit([d.previous.x,d.previous.z],[g.pos.x,g.pos.z],[old.x,old.z],[t.pos.x,t.pos.z],0.45+t.spell.width);
+        }
+        if !t.hit && g.invul<=0. && d.hits<=d.hit_limit && collides
         {
             t.hit = true;
             d.hits += 1;
@@ -521,7 +552,10 @@ pub fn tick(w: &mut World, _a: &Art, g: &mut Game, dt: f32) {
                 league_vfx::emit(w,16,3,"targetMark",g.pos+Vec3::Y,t.dir,Some(marker),3.);
                 if let Some(actor)=d.actors.iter_mut().find(|a|a.entity==t.caster){actor.recovery=1000.;actor.path.clear();}
                 d.pursuits.push(BriarPursuit{caster:t.caster,marker,age:0.,launched:false,flight:0.,duration:0.5});
-            }else{training::apply_control(w,g,t.spell_index,(t.pos-t.origin).with_y(0.).length());}
+            }else if t.spell_index==13{training::hook_pull(w,g,t.origin-Vec3::Y);}
+            else if t.spell_index==12{g.mobility.control.slow(0.3,2.);}
+            else if t.spell_index==14{g.mobility.control.slow(if (g.pos-t.pos).with_y(0.).length()<1.{0.6}else{0.25},2.5);}
+            else{training::apply_control(w,g,t.spell_index,(t.pos-t.origin).with_y(0.).length());}
             // Lux/Ashe use a victim-bound impact; Morgana also has a bind field.
             if ![4,6].contains(&t.spell_index){league_vfx::emit(
                 w,
@@ -538,7 +572,7 @@ pub fn tick(w: &mut World, _a: &Art, g: &mut Game, dt: f32) {
     }
     for t in &mut d.threats {
         if let Some(a)=d.arena_combat.as_mut(){
-            if t.released&&!t.hit&&!t.blocked&&!t.cancelled {
+            if t.released&&!t.hit&&!t.blocked&&!t.cancelled&&!arena_rules::stationary(t.spell_index)&&t.spell_index!=12 {
                 let from=d.previous-old_projectile(t,dt);let to=g.pos-t.pos;
                 let delta=to-from;let ratio=(-from.dot(delta)/delta.length_squared().max(0.00001)).clamp(0.,1.);
                 t.closest=t.closest.min((from+delta*ratio).with_y(0.).length());
@@ -547,13 +581,13 @@ pub fn tick(w: &mut World, _a: &Art, g: &mut Game, dt: f32) {
                 t.near_counted=true;a.near+=1;a.combo+=1;d.score+=(100.*arena_rules::multiplier(a.combo,a.hard,a.max_hp)) as u32;d.last=format!("Close dodge · ×{:.2}",arena_rules::multiplier(a.combo,a.hard,a.max_hp));
             }
         }
-        if t.released && t.eligible && !t.cancelled && !t.hit && !t.blocked && !t.milestone_counted && (g.pos-t.pos).dot(t.dir)< -(t.spell.width+0.45) {
+        if t.released && t.eligible && !t.cancelled && !t.hit && !t.blocked && !t.milestone_counted && (t.resolved||(g.pos-t.pos).dot(t.dir)< -(t.spell.width+0.45)) {
             t.milestone_counted=true;d.milestones.record(g.time);
         }
     }
     let mut i = 0;
     while i < d.threats.len() {
-        if d.threats[i].cancelled || d.threats[i].hit || d.threats[i].pos.distance(d.threats[i].origin) > d.threats[i].spell.range || d.threats[i].age>16. {
+        if d.threats[i].resolved&&d.threats[i].age>0.4 || d.threats[i].cancelled || d.threats[i].hit&&!d.threats[i].resolved || d.threats[i].pos.distance(d.threats[i].origin) > d.threats[i].spell.range || d.threats[i].age>16. {
             let t = d.threats.swap_remove(i);
             if t.spell_index==10 {if let Some(actor)=d.actors.iter_mut().find(|a|a.entity==t.caster){actor.recovery=0.6;}if let Some(mut caster)=w.get_mut::<Caster>(t.caster){caster.clip=2;caster.idle=0;caster.casting=true;}league_vfx::emit(w,17,3,"impact",t.pos,t.dir,None,0.6);}
             if (!t.hit || t.blocked) && !t.cancelled && t.eligible {
@@ -564,6 +598,7 @@ pub fn tick(w: &mut World, _a: &Art, g: &mut Game, dt: f32) {
                 d.score += d.arena_combat.as_ref().map_or(reward,|a|(reward as f32*arena_rules::multiplier(a.combo,a.hard,a.max_hp)) as u32);
                 g.events.push("dodge".into());
             }
+            for (e,_,_) in &t.rays{league_vfx::stop_bound(w,*e);despawn(w,*e);}
             league_vfx::stop_bound(w, t.entity);
             despawn(w, t.entity);
             g.events.push(format!("stop:{}",t.id));
@@ -629,7 +664,7 @@ pub fn tick(w: &mut World, _a: &Art, g: &mut Game, dt: f32) {
 }
 fn clear_encounter(w:&mut World,g:&mut Game,d:&mut Drill){
     for p in d.pursuits.drain(..){league_vfx::stop_bound(w,p.marker);despawn(w,p.marker);}
-    for t in d.threats.drain(..){league_vfx::stop_bound(w,t.entity);despawn(w,t.entity);despawn(w,t.warning);g.events.push(format!("stop:{}",t.id));}
+    for t in d.threats.drain(..){for (e,_,_) in t.rays{league_vfx::stop_bound(w,e);despawn(w,e);}league_vfx::stop_bound(w,t.entity);despawn(w,t.entity);despawn(w,t.warning);g.events.push(format!("stop:{}",t.id));}
     for actor in d.actors.drain(..){league_vfx::stop_bound(w,actor.entity);despawn(w,actor.entity);}
     g.mobility.targets.clear();
 }

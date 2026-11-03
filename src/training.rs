@@ -11,7 +11,7 @@ struct ControlEffect {entity:Entity,remaining:f32}
 pub struct Mobility {
     pub control:control_rules::Control,control_effects:Vec<ControlEffect>,
     pub fear_origin:Vec3,
-    pub motion:Option<Motion>,pub lift:f32,pub ghost:f32,pub cougar:bool,
+    pub motion:Option<Motion>,hook:Option<Motion>,pub lift:f32,pub ghost:f32,pub cougar:bool,
     pub remaining:u32,pub window:f32,pub recast:f32,pub sylas_recast:bool,
     pub q_stacks:u32,pub q_window:f32,pub targets:Vec<ChampionTarget>,pub walls:Vec<Wall>,
     tornadoes:Vec<Tornado>,pub blocked:u32,pub uses:u32,pub start_level:u32,pub progression:bool,
@@ -23,7 +23,16 @@ pub fn visual(g:&Game)->usize {match g.player {6=>11,7=>12,8=>if g.mobility.coug
 pub fn effects_player(g:&Game)->usize{match g.player{6=>7,7=>8,8=>9,9=>10,10=>6,11=>15,_=>g.champ}}
 pub fn effects_ready(w:&World,g:&Game)->bool{league_vfx::ready(w,effects_player(g)) && league_vfx::ready(w,11)}
 pub fn base_speed(p:usize)->f32 {[3.25,3.4,3.4,3.25,3.35,3.35,3.4,3.3,3.35,3.4,3.45,3.25][p.min(11)]}
-pub fn speed(g:&Game)->f32 {let mut s=base_speed(g.player)*100.;if g.mobility.ghost>0.{s*=1.24+0.24*(g.level.clamp(1,18)-1) as f32/17.;}if g.mobility.vi_charging{s*=0.85;}if s>490.{s=490.+(s-490.)*0.5;}if s>415.{s=415.+(s.min(490.)-415.)*0.8+(s-490.).max(0.);}s/100.}
+pub fn speed(g:&Game)->f32 {let mut s=base_speed(g.player)*100.;if g.mobility.ghost>0.{s*=1.24+0.24*(g.level.clamp(1,18)-1) as f32/17.;}if g.mobility.vi_charging{s*=0.85;}if s>490.{s=490.+(s-490.)*0.5;}if s>415.{s=415.+(s.min(490.)-415.)*0.8+(s-490.).max(0.);}s*(1.-g.mobility.control.slow_amount)/100.}
+pub fn hook_pull(w:&mut World,g:&mut Game,caster:Vec3){
+    if g.mobility.vi_charging{release_charge(w,g,true);}
+    stop_motion(g);g.mobility.rewind=None;g.mobility.cait_pending=None;g.mobility.ezreal_pending=None;
+    let end=caster+(g.pos-caster).with_y(0.).normalize_or_zero()*1.2;
+    let end=g.nav.as_ref().map_or(end,|nav|nav.slide(g.pos,end));
+    let duration=((end-g.pos).length()/18.).clamp(0.15,0.65);
+    g.mobility.control.stun=duration+0.1;g.target=None;g.path.clear();g.velocity=Vec3::ZERO;
+    g.mobility.hook=Some(Motion{start:g.pos,end,time:0.,duration,arc:0.,terrain_hop:false,impact:None});
+}
 pub fn preview(g:&mut Game){g.mobility.cougar=g.player==8;}
 pub fn start(w:&mut World,g:&mut Game,inp:&Input){
     g.level=inp.champion_level.clamp(1,18);g.rank=training_rules::ranks(g.player,g.level);
@@ -146,6 +155,7 @@ pub fn tick(w:&mut World,g:&mut Game,dt:f32){
     if g.mobility.window<=0.{g.mobility.remaining=0;g.mobility.sylas_recast=false;}if g.mobility.q_window<=0.{g.mobility.q_stacks=0;}
     if g.mobility.progression{g.level=(g.mobility.start_level+training_rules::stage(g.time)-1).min(18);g.rank=training_rules::ranks(g.player,g.level);}
     g.stats.speed=speed(g);g.mobility.lift=0.;
+    if let Some(mut m)=g.mobility.hook.take(){m.time+=dt;let t=(m.time/m.duration).min(1.);g.pos=m.start.lerp(m.end,t);if t<1.{g.mobility.hook=Some(m);}}
     if let Some(mut m)=g.mobility.motion.take(){m.time+=dt;let t=(m.time/m.duration).min(1.);let next=m.start.lerp(m.end,t);let before=g.pos;g.pos=if m.terrain_hop{next}else if let Some(n)=&g.nav{n.slide(g.pos,next)}else{next};g.mobility.lift=(PI*t).sin()*m.arc;g.velocity=(g.pos-before).with_y(0.)/dt.max(0.0001);g.moving=true;if t<1.{g.mobility.motion=Some(m);}else if let Some((c,k,phase))=m.impact{league_vfx::emit(w,c,k,phase,g.pos,g.dir,None,0.6);}}
     for d in &mut g.mobility.targets{d.lock=(d.lock-dt).max(0.);d.airborne=(d.airborne-dt).max(0.);}
     for t in &mut g.mobility.walls {t.life-=dt;}let mut i=0;while i<g.mobility.walls.len(){if g.mobility.walls[i].life<=0.{let t=g.mobility.walls.swap_remove(i);despawn(w,t.entity);}else{i+=1;}}

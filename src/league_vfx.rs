@@ -23,6 +23,7 @@ struct Recipe {
     random_ranges: HashMap<String,Vec<Probability>>,
     league_y_up: bool,
     flight_frame: bool,
+    beam_length: f32,
     reverse_mesh: bool,
     windwall: bool,
     disabled: bool,
@@ -192,7 +193,7 @@ pub fn setup(w: &mut World) {
         solid_meshes: HashMap::new(),
         seed: 789131,
     };
-    for (champ, name) in ["Jinx", "Vi", "Ekko", "Caitlyn", "Jayce", "Viktor", "Yasuo", "Riven", "Ahri", "Nidalee", "Sylas", "Summoner", "Lux", "Morgana", "Ashe", "Ezreal", "Briar", "Sion"]
+    for (champ, name) in ["Jinx", "Vi", "Ekko", "Caitlyn", "Jayce", "Viktor", "Yasuo", "Riven", "Ahri", "Nidalee", "Sylas", "Summoner", "Lux", "Morgana", "Ashe", "Ezreal", "Briar", "Sion", "Blitzcrank", "Xerath", "Veigar"]
         .iter()
         .enumerate()
     {
@@ -772,7 +773,10 @@ pub fn update(w: &mut World) {
             axis,
             facing,
         ));
-        let rotation = if r.windwall && r.mesh.is_some() {
+        let rotation = if r.beam_length>0. {
+            actual=Vec3::new((size.x*scale.x*0.01).abs(),r.beam_length,1.);
+            Quat::from_rotation_y(axis.x.atan2(axis.z))*Quat::from_rotation_x(std::f32::consts::FRAC_PI_2)
+        } else if r.windwall && r.mesh.is_some() {
             crate::windwall_rules::mesh_rotation(axis,original)
         } else if r.windwall && r.primitive=="oriented" {
             crate::windwall_rules::ground_rotation(axis)
@@ -800,7 +804,7 @@ pub fn update(w: &mut World) {
         };
         let solid=if r.source_blend_mode==3 {Some(solid_material(w,p.id,(t*31.) as u8,p.birth_step))}else{None};
         w.entity_mut(id).insert((
-            Transform::from_translation(p.pos)
+            Transform::from_translation(p.pos+axis*(r.beam_length*0.5))
                 .with_rotation(rotation)
                 .with_scale(actual),
             p,

@@ -1,0 +1,25 @@
+{
+  "Lux": [
+    "lux_idle1",
+    "lux_run",
+    "lux_spell1",
+    "lux_spell4"
+  ],
+  "Ashe": [
+    "ashe_crit1",
+    "ashe_idle1",
+    "ashe_run_walk",
+    "ashe_spell2"
+  ],
+  "Xerath": [
+    "xerath_idle1",
+    "xerath_run",
+    "xerath_spell4",
+    "spell5loop"
+  ],
+  "Veigar": [
+    "veigar_idle1",
+    "veigar_run",
+    "veigar_spell2"
+  ]
+}

@@ -80,7 +80,7 @@ fn update_models(w: &mut World) {
             "enemy-warwick",
             "enemy-melee-minion",
             "enemy-caster-minion",
-            "Riven", "Ahri", "NidaleeCougar", "Sylas", "Nidalee", "Yasuo", "Lux", "Morgana", "Ashe", "Ezreal", "Briar", "Sion",
+            "Riven", "Ahri", "NidaleeCougar", "Sylas", "Nidalee", "Yasuo", "Lux", "Morgana", "Ashe", "Ezreal", "Briar", "Sion", "Blitzcrank", "Xerath", "Veigar",
         ];
     if !w.contains_resource::<ModelBank>() {
         w.insert_resource(ModelBank {
@@ -90,7 +90,7 @@ fn update_models(w: &mut World) {
     }
     let mut bank = w.remove_resource::<ModelBank>().unwrap();
     let g=w.resource::<Game>();
-    let mut needed=vec![training::visual(g),0,3,4,16,17,18,19,20,21,22];
+    let mut needed=vec![training::visual(g),0,3,4,15,16,17,18,19,20,21,22,23,24,25];
     if g.player==8{needed.extend([13,15]);}
     if g.expedition{needed.extend(0..names.len());}
     let server=w.resource::<AssetServer>();
