@@ -1,3 +1,4 @@
+import {browserStorage} from './browser-storage.mjs';
 import {TIERS} from './progression.mjs';
 import {rankImage} from './lobby-ranks.mjs';
 import {STAGE_ACHIEVEMENTS} from './stage-achievements.mjs';
@@ -6,7 +7,7 @@ const KEY='reflex-diff-global-player-v1';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function runSettings(s,names){const d=s?.drill;if(!d||d.visualReview||!['release','release-preview','arena'].includes(d.runMode))return null;return {mode:d.runMode==='arena'?'aram':'challenges',champion:names[s.champ],tier:Math.max(0,Math.min(10,d.tier|0)),hard:d.combat?.hard===true,hp:d.combat?.maxHp||3};}
 export function runResult(s){const d=s.drill;return {seconds:d.encounterTime,dodged:d.dodged,hits:d.hits,best:d.best,score:d.score,xp:d.xp||0,passed:d.passed===true,completedLocations:d.completedLocations||0,checkpoints:(d.achievementCheckpoints||[]).slice(-8)};}
-export function createRecordsClient({storage=localStorage,fetcher=fetch,random=crypto,configLoader=()=>fetcher('records-config.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('offline');return r.json();})}={}){
+export function createRecordsClient({storage=browserStorage,fetcher=fetch,random=crypto,configLoader=()=>fetcher('records-config.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('offline');return r.json();})}={}){
  let config,identity,id='',status='',launch=0,active=null;const cache=new Map();
  const token=()=>{if(identity)return identity;try{const v=storage.getItem(KEY);if(/^[a-f0-9]{64}$/.test(v||''))return identity=v;}catch{}const bytes=new Uint8Array(32);random.getRandomValues(bytes);identity=Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');try{storage.setItem(KEY,identity);}catch{}return identity;};
  const rpc=async(action,payload={},useToken=true)=>{

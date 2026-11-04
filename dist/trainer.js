@@ -1,3 +1,4 @@
+import {browserStorage} from './browser-storage.mjs';
 import {arenaSlots,arenaResult} from './arena-mode.mjs';
 import {TIERS} from './progression.mjs';
 import {createBootScreen} from './boot-screen.mjs';
@@ -10,7 +11,7 @@ import {frameMarkup} from './frame.mjs';
 import {createDiagnostics} from './diagnostics.mjs';
 const diagnostics=createDiagnostics();
 import { mountTrainer } from "./trainer-shell.mjs";
-import { OriginalAudio } from "./threat-audio.mjs";
+import { OriginalAudio, requiredAudio } from "./threat-audio.mjs";
 import { installAssetPacks } from "./asset-packs.mjs";
 import { cleanTrainingSave } from "./trainer-save.mjs";
 const $ = (s) => document.querySelector(s),
@@ -74,12 +75,28 @@ const SKILLS = [
   KEY = "rift-reflex-v1";
 let saved;
 try {
-  saved = cleanTrainingSave(JSON.parse(localStorage.getItem(KEY) || "{}"));
+  saved = cleanTrainingSave(JSON.parse(browserStorage.getItem(KEY) || "{}"));
 } catch {
   saved = cleanTrainingSave({});
 }
 let features;
 const originalAudio=new OriginalAudio();
+function soundClips(ahead=1/60){
+ const selection={...features?.selection(),...vfxReview?.input()};
+ const d=state?.mode==='play'?state.drill:null;
+ return requiredAudio({mode:d?.runMode||selection.run_mode,tier:d?.enraged?10:d?.tier??selection.tier??0,seconds:(d?.encounterTime||0)+ahead,champion:saved.champ,spell:selection.review_spell});
+}
+let soundRequest='';
+let assetInstall,queuedStart=false,sessionWaitAt=0;
+const sessionLoading=document.createElement('div');sessionLoading.id='sessionLoading';sessionLoading.hidden=true;sessionLoading.setAttribute('role','status');sessionLoading.innerHTML='<strong>Preparing your arena</strong><span>Your timer starts when the scene and attacks are ready.</span>';
+sessionLoading.style.cssText='position:fixed;inset:0;z-index:120;background:#06121eef;place-content:center;text-align:center;color:#f0e6ce;pointer-events:none';
+const loadingStyle=document.createElement('style');loadingStyle.textContent='#sessionLoading:not([hidden]){display:grid;gap:16px}#sessionLoading strong{font:32px Beaufort,serif;color:#e2c17b}#sessionLoading span{font:15px Spiegel,sans-serif}';document.head.append(loadingStyle);document.body.append(sessionLoading);
+let assetWaitStarted=0,assetWaitSelection='',assetWaitReported=false,lastAssetProgress=0;
+function prepareUpcomingAudio(){
+ if(!saved.sound||state?.mode!=='play')return;
+ const clips=soundClips(10),key=clips.join('|');if(key===soundRequest)return;soundRequest=key;
+ originalAudio.unlock(()=>{},clips).catch(error=>{soundRequest='';send('pause');modal('audio','SOUND COULD NOT LOAD','<p>'+esc(error.message)+'</p><button id="continueMuted">CONTINUE WITHOUT SOUND</button>');$('#continueMuted').onclick=()=>{saved.sound=false;save();closeModal();send('pause');};});
+}
 let champions = {},
   state = null,
   ready = false,
@@ -113,7 +130,7 @@ const accuracy = (d) =>
   d.hits + d.dodged ? Math.round((d.dodged / (d.hits + d.dodged)) * 100) : 100;
 function save() {
   try {
-    localStorage.setItem(KEY, JSON.stringify(saved));
+    browserStorage.setItem(KEY, JSON.stringify(saved));
     $("#saveStatus").textContent = "Personal records saved on this browser";
   } catch {
     $("#saveStatus").textContent = "Browser storage unavailable";
@@ -192,6 +209,7 @@ window.arcaneInput = () => {
     aim,
     target,
     auto: false,
+    audio_ready:!saved.sound||originalAudio.hasClips(soundClips()),
     quality: saved.quality,
     aspect: innerWidth / innerHeight,
     ...(features?.input(keys)||{}),
@@ -253,7 +271,7 @@ function renderMenu() {
   $("#zoneIntel").innerHTML =
     `<div class="intel"><b>THE DRILL</b><p>${PATTERNS[saved.pattern].text}</p><b>${esc(MAPS[saved.arena])}</b><p>Stages become harder every 10 seconds. Five hits end the round. ${saved.champ === 10 ? "Build Q on enemy champions, chain E through fresh targets, block missiles with W." : "Aim your mobility spells with the cursor."}</p></div>`;
   $("#startBtn").innerHTML = "START TRAINING <span>»</span>";
-  $("#startBtn").disabled = startPending || !ready || !state?.trainingReady;
+  $("#startBtn").disabled = startPending || queuedStart;
   $("#duration").value = String(saved.duration);
   $("#arena").value = String(saved.arena);
   $("#championLevel").innerHTML = Array.from(
@@ -386,9 +404,19 @@ window.arcaneState = (raw) => {
   try {
     const previousMode=state?.mode;
     state = JSON.parse(raw);diagnostics.state(state);
+    if(queuedStart&&state.mode==='menu'){queuedStart=false;startPending=false;send('start');}
+    if(state.mode==='play'&&(!state.trainingReady||saved.sound&&!originalAudio.hasClips(soundClips()))){sessionWaitAt ||= performance.now();sessionLoading.hidden=performance.now()-sessionWaitAt<250;}
+    else{sessionWaitAt=0;sessionLoading.hidden=true;}
+    const loadSelection=[saved.champ,features?.selection().run_mode,features?.selection().tier].join(':');
+    if(state.trainingReady){assetWaitStarted=0;assetWaitReported=false;}
+    else {
+      if(!assetWaitStarted||loadSelection!==assetWaitSelection){assetWaitStarted=performance.now();assetWaitSelection=loadSelection;assetWaitReported=false;}
+      if(!assetWaitReported&&performance.now()-Math.max(assetWaitStarted,lastAssetProgress)>90000){assetWaitReported=true;bootScreen.fail('Training assets could not finish loading','Check your connection, then retry. Your saved progress is kept.');}
+    }
+    prepareUpcomingAudio();
     document.body.dataset.mode = state.mode;
-    $("#startBtn").title=state.trainingReady?"":"Loading original training assets…";
-    if (state.mode === "menu") $("#startBtn").disabled = startPending || !state.trainingReady;
+    $("#startBtn").title=state.trainingReady?"":"Start now to prioritize your selected encounter";
+    if (state.mode === "menu") $("#startBtn").disabled = startPending || queuedStart;
     if (state.modelReady && !ready) {
       ready = true;
       bootScreen.finish();
@@ -438,7 +466,7 @@ window.arcaneState = (raw) => {
     if (state.drill && state.mode !== 'menu') updateHUD();
     features?.onState(state);
     vfxReview?.state({...state,arena:saved.arena});
-    originalAudio.volume=features?.profile.settings||{};
+    originalAudio.setVolume(features?.profile.settings||{});
     if(previousMode==="play" && (state.mode!=="play" || state.resume>0)) originalAudio.stopAll();
     if(saved.sound) for(const event of state.events||[])originalAudio.event(event);
 
@@ -587,12 +615,12 @@ $("#startBtn").onclick = async () => {
   if(startPending)return;
   startPending=true;const button=$("#startBtn"),label=button.innerHTML;
   button.disabled=true;button.setAttribute('aria-busy','true');button.textContent='PREPARING SOUND…';
-  try{if(saved.sound)await originalAudio.unlock((loaded,total)=>{button.textContent=`PREPARING SOUND ${loaded}/${total}`;});closeModal();send("start");}
+  try{if(saved.sound)void originalAudio.prime().catch(()=>{});await assetInstall;if(saved.sound)await originalAudio.unlock((loaded,total)=>{button.textContent=`PREPARING SOUND ${loaded}/${total}`;},soundClips());closeModal();if(state){send('start');startPending=false;}else{queuedStart=true;button.textContent='PREPARING ENGINE…';}}
   catch(error){
     modal("audio","SOUND COULD NOT LOAD",'<p>'+esc(error.message)+'</p><div class="dialog-actions"><button data-action="close">RETRY FROM MENU</button><button id="startMuted">START WITHOUT SOUND</button></div>');
     $('#startMuted').onclick=()=>{saved.sound=false;save();closeModal();send('start');};
   }
-  finally{startPending=false;button.removeAttribute('aria-busy');button.innerHTML=label;button.disabled=!state?.trainingReady;}
+  finally{if(!queuedStart){startPending=false;button.removeAttribute('aria-busy');button.innerHTML=label;}button.disabled=startPending||queuedStart;}
 };
 $("#pauseBtn").onclick = () => send("pause");
 $("#settingsBtn").onclick = showSettings;
@@ -612,7 +640,7 @@ $("#fullscreenBtn").onclick = () =>
     : document.documentElement.requestFullscreen().catch(() => {});
 $("#modalCard").addEventListener("change", (e) => {
   if (e.target.id === "quality") saved.quality = +e.target.value;
-  if (e.target.id === "sound") saved.sound = e.target.checked;
+  if (e.target.id === "sound") {saved.sound = e.target.checked;if(!saved.sound)originalAudio.stopAll();else soundRequest='';}
   save();
 });
 document.addEventListener("keydown", (e) => {
@@ -726,7 +754,7 @@ features=mountTrainer({saved,names:NAMES,portrait:i=>champions[NAMES[i]]?"assets
 const touchBar=document.createElement('div');touchBar.id='touchControls';touchBar.innerHTML='<span>Tap / drag to move · spells aim toward your last touch</span><button type="button">STOP</button>';document.querySelector('#hud').append(touchBar);
 touchBar.querySelector('button').onclick=()=>{rightHeld=false;touchSteer=null;target=null;send('stop');};
 async function boot() {
-  window.addEventListener('asset-progress',e=>bootScreen.assets(e.detail));
+  window.addEventListener('asset-progress',e=>{lastAssetProgress=performance.now();bootScreen.assets(e.detail);});
   window.addEventListener('asset-error',e=>bootScreen.fail('An original asset could not load. Please retry.',e.detail.file));
   setTimeout(()=>{if(!ready)bootScreen.slow();},90000);
   try {
@@ -734,14 +762,14 @@ async function boot() {
       throw Error(
         "WebGPU is required. Open in a current Chrome or Edge browser.",
       );
-    await installAssetPacks();
-    champions = await fetch("assets/champions.json").then((r) => r.json());
+    const packs=assetInstall=installAssetPacks();packs.catch(()=>{}); // Await below after the usable menu has rendered.
+    champions = await fetch("assets/champions.json").then((r) => {if(!r.ok)throw Error('Champion index unavailable. Please retry.');return r.json();});
     renderMenu();
-    const bytes=await bootScreen.download('pkg/arcane_survivors_bg.wasm.gz');
+    $('#menu').hidden=false;
+    bootScreen.showMenu();
+    const manifest=await packs;
+    const expanded=await bootScreen.download(manifest.engine?.file||'pkg/arcane_survivors_bg.wasm.gz');
     bootScreen.phase('Preparing the Rift','Original champions, terrain and spell effects');
-    const expanded = await new Response(
-      new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip")),
-    ).arrayBuffer();
     const { default: init } = await import("./pkg/arcane_survivors.js");
     await init({ module_or_path: expanded });
     send("select");

@@ -23,7 +23,7 @@ export function cleanProfile(v={},mode=BUILD_MODE){
 }
 export function applyResult(profile,result){
  const p=cleanProfile(profile,profile.profile);
- if(!result||result.profile!==p.profile||result.patch!==PATCH)return p;
+ if(!result||result.profile!==p.profile||result.patch!==PATCH||!Number.isInteger(result.tier)||result.tier<0||result.tier>=TIERS.length)return p;
  const r=cleanProfile({...p,records:[result,...p.records]},p.profile).records[0];
  if(!r||r.id!==result.id||p.records.some(x=>x.id===r.id))return p;
  if(result.milestones&&typeof result.milestones==='object'){

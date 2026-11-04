@@ -1,0 +1,222 @@
+[
+  {
+    "name": "ashe-r-cast.wav",
+    "before": 129980,
+    "after": 17931
+  },
+  {
+    "name": "ashe-r-impact.wav",
+    "before": 352844,
+    "after": 56280
+  },
+  {
+    "name": "ashe-r-travel.wav",
+    "before": 242594,
+    "after": 28944
+  },
+  {
+    "name": "ashe-w-cast.wav",
+    "before": 83234,
+    "after": 19270
+  },
+  {
+    "name": "ashe-w-impact.wav",
+    "before": 78604,
+    "after": 15932
+  },
+  {
+    "name": "ashe-w-travel.wav",
+    "before": 147188,
+    "after": 20064
+  },
+  {
+    "name": "blitzcrank-q-cast.wav",
+    "before": 47818,
+    "after": 9598
+  },
+  {
+    "name": "blitzcrank-q-impact.wav",
+    "before": 65366,
+    "after": 10945
+  },
+  {
+    "name": "blitzcrank-q-travel.wav",
+    "before": 153152,
+    "after": 16499
+  },
+  {
+    "name": "briar-r-warning.wav",
+    "before": 847100,
+    "after": 95094
+  },
+  {
+    "name": "caitlyn-q-cast.wav",
+    "before": 61784,
+    "after": 11575
+  },
+  {
+    "name": "caitlyn-q-impact.wav",
+    "before": 100004,
+    "after": 16324
+  },
+  {
+    "name": "caitlyn-q-travel.wav",
+    "before": 73514,
+    "after": 13360
+  },
+  {
+    "name": "ezreal-q-cast.wav",
+    "before": 82364,
+    "after": 11803
+  },
+  {
+    "name": "ezreal-q-impact.wav",
+    "before": 94306,
+    "after": 15442
+  },
+  {
+    "name": "ezreal-q-travel.wav",
+    "before": 144462,
+    "after": 19379
+  },
+  {
+    "name": "jayce-q-cast.wav",
+    "before": 87968,
+    "after": 14993
+  },
+  {
+    "name": "jayce-q-impact.wav",
+    "before": 153444,
+    "after": 20469
+  },
+  {
+    "name": "jayce-q-travel.wav",
+    "before": 89932,
+    "after": 13901
+  },
+  {
+    "name": "jinx-r-cast.wav",
+    "before": 50100,
+    "after": 10224
+  },
+  {
+    "name": "jinx-r-impact.wav",
+    "before": 425084,
+    "after": 33615
+  },
+  {
+    "name": "jinx-r-travel.wav",
+    "before": 549472,
+    "after": 60116
+  },
+  {
+    "name": "jinx-w-cast.wav",
+    "before": 75932,
+    "after": 12590
+  },
+  {
+    "name": "jinx-w-impact.wav",
+    "before": 196312,
+    "after": 24564
+  },
+  {
+    "name": "jinx-w-travel.wav",
+    "before": 140062,
+    "after": 20582
+  },
+  {
+    "name": "lux-q-cast.wav",
+    "before": 129250,
+    "after": 15842
+  },
+  {
+    "name": "lux-q-impact.wav",
+    "before": 284856,
+    "after": 27419
+  },
+  {
+    "name": "lux-q-travel.wav",
+    "before": 212236,
+    "after": 27688
+  },
+  {
+    "name": "lux-r-cast.wav",
+    "before": 378800,
+    "after": 43340
+  },
+  {
+    "name": "lux-r-impact.wav",
+    "before": 378800,
+    "after": 43544
+  },
+  {
+    "name": "lux-r-travel.wav",
+    "before": 378800,
+    "after": 43638
+  },
+  {
+    "name": "morgana-q-cast.wav",
+    "before": 171420,
+    "after": 20996
+  },
+  {
+    "name": "morgana-q-impact.wav",
+    "before": 330064,
+    "after": 37223
+  },
+  {
+    "name": "morgana-q-travel.wav",
+    "before": 185218,
+    "after": 24305
+  },
+  {
+    "name": "nidalee-q-cast.wav",
+    "before": 199202,
+    "after": 26215
+  },
+  {
+    "name": "nidalee-q-impact.wav",
+    "before": 137856,
+    "after": 18648
+  },
+  {
+    "name": "nidalee-q-travel.wav",
+    "before": 207678,
+    "after": 26703
+  },
+  {
+    "name": "sion-r-warning.wav",
+    "before": 684220,
+    "after": 69662
+  },
+  {
+    "name": "veigar-w-cast.wav",
+    "before": 148390,
+    "after": 23771
+  },
+  {
+    "name": "veigar-w-travel.wav",
+    "before": 198264,
+    "after": 27799
+  },
+  {
+    "name": "xerath-r-cast.wav",
+    "before": 152256,
+    "after": 21734
+  },
+  {
+    "name": "xerath-r-travel.wav",
+    "before": 145388,
+    "after": 18638
+  },
+  {
+    "name": "xerath-w-cast.wav",
+    "before": 72624,
+    "after": 12516
+  },
+  {
+    "name": "xerath-w-travel.wav",
+    "before": 211526,
+    "after": 28211
+  }
+]

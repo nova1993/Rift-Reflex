@@ -1,0 +1,4783 @@
+{
+  "label": "tenmb-baseline",
+  "atMs": 819929.1000000015,
+  "marks": {
+    "longTasks": [
+      {
+        "start": 10034.300000000745,
+        "duration": 82
+      },
+      {
+        "start": 10365.10000000149,
+        "duration": 250
+      },
+      {
+        "start": 10654.700000001118,
+        "duration": 569
+      },
+      {
+        "start": 11225.10000000149,
+        "duration": 132
+      },
+      {
+        "start": 11367.10000000149,
+        "duration": 56
+      },
+      {
+        "start": 19424.400000000373,
+        "duration": 74
+      },
+      {
+        "start": 22306.10000000149,
+        "duration": 60
+      },
+      {
+        "start": 27997.300000000745,
+        "duration": 51
+      },
+      {
+        "start": 28115.800000000745,
+        "duration": 87
+      },
+      {
+        "start": 32960,
+        "duration": 66
+      },
+      {
+        "start": 35056.60000000149,
+        "duration": 67
+      },
+      {
+        "start": 37486.5,
+        "duration": 55
+      },
+      {
+        "start": 37634.60000000149,
+        "duration": 90
+      },
+      {
+        "start": 51512,
+        "duration": 80
+      },
+      {
+        "start": 53025.800000000745,
+        "duration": 190
+      },
+      {
+        "start": 61722.40000000037,
+        "duration": 62
+      },
+      {
+        "start": 66013.70000000112,
+        "duration": 53
+      },
+      {
+        "start": 73380.10000000149,
+        "duration": 79
+      },
+      {
+        "start": 83469,
+        "duration": 80
+      },
+      {
+        "start": 93365.80000000075,
+        "duration": 50
+      },
+      {
+        "start": 157952.5,
+        "duration": 52
+      },
+      {
+        "start": 313276.4000000004,
+        "duration": 125
+      },
+      {
+        "start": 508774,
+        "duration": 194
+      },
+      {
+        "start": 510719,
+        "duration": 58
+      },
+      {
+        "start": 510821.7000000011,
+        "duration": 818
+      },
+      {
+        "start": 511640.5,
+        "duration": 544
+      },
+      {
+        "start": 512185.30000000075,
+        "duration": 132
+      },
+      {
+        "start": 512403.5,
+        "duration": 310
+      },
+      {
+        "start": 512816.2000000011,
+        "duration": 361
+      },
+      {
+        "start": 513712.1000000015,
+        "duration": 653
+      },
+      {
+        "start": 695809.5,
+        "duration": 154
+      },
+      {
+        "start": 749808.9000000004,
+        "duration": 1622
+      },
+      {
+        "start": 751607.4000000004,
+        "duration": 6509
+      },
+      {
+        "start": 758305.6000000015,
+        "duration": 479
+      },
+      {
+        "start": 758785.3000000007,
+        "duration": 3922
+      },
+      {
+        "start": 762707.4000000004,
+        "duration": 141
+      },
+      {
+        "start": 762848.8000000007,
+        "duration": 188
+      },
+      {
+        "start": 763072.8000000007,
+        "duration": 121
+      }
+    ],
+    "firstEngineStateMs": 11230.200000001118,
+    "firstModelReadyMs": 149371.6000000015,
+    "assetsReadyMs": 149371.6000000015,
+    "usableMenuMs": 150514.6000000015,
+    "firstPlayableMs": 157956.40000000037,
+    "travelClickMs": 158508.5,
+    "firstEncounterMs": 159594.1000000015,
+    "firstCastMs": 161104.80000000075
+  },
+  "runs": [
+    {
+      "clickMs": 150514.70000000112,
+      "readyMs": 157956.40000000037,
+      "startDelayMs": 7441.699999999255,
+      "champ": 10,
+      "tier": 0
+    }
+  ],
+  "matrix": [],
+  "frames": {
+    "samples": 6000,
+    "seconds": 307.5391,
+    "p50": 13.300000000046566,
+    "p95": 26.70000000001164,
+    "p99": 1000.4000000000233,
+    "max": 2000.8000000000466,
+    "over50": 234
+  },
+  "errors": [],
+  "environment": {
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+    "cores": 12,
+    "deviceMemory": 16,
+    "gpu": {
+      "vendor": "nvidia",
+      "architecture": "ampere",
+      "device": "",
+      "description": ""
+    },
+    "viewport": [
+      1280,
+      720
+    ],
+    "dpr": 1,
+    "heap": {
+      "used": 73741888,
+      "total": 76116288
+    }
+  },
+  "current": {
+    "mode": "paused",
+    "time": 386.61639404296875,
+    "champ": 10,
+    "trainingReady": true,
+    "modelReady": true,
+    "drill": {
+      "achievementCheckpoints": [
+        {
+          "abilities": 0,
+          "dodged": 0,
+          "fullRun": false,
+          "hits": 7,
+          "seconds": 20.033199310302734,
+          "sequence": 1,
+          "summoners": 0,
+          "totalAbilities": 0,
+          "totalDodged": 0,
+          "totalHits": 7,
+          "totalSummoners": 0,
+          "valid": true
+        }
+      ],
+      "ambushers": 3,
+      "arena": 0,
+      "best": 0,
+      "briarPhase": "idle",
+      "briarTime": 1.5,
+      "brushAmbushers": 3,
+      "casters": [],
+      "casts": 7,
+      "challengeStage": 1,
+      "cleanDodges": 0,
+      "combat": null,
+      "completedLocations": 1,
+      "difficulty": 0,
+      "dodged": 0,
+      "encounterTime": 20.033199310302734,
+      "enraged": true,
+      "fatalHit": false,
+      "flashUses": 0,
+      "guides": true,
+      "hitLimit": 7,
+      "hits": 7,
+      "jukeWindows": 0,
+      "last": "Hit by Jinx · Zap!",
+      "location": "Baron pit",
+      "minimumThreats": 12,
+      "mobilityReview": 0,
+      "next": 0.016666678711771965,
+      "objective": [
+        -24.93000030517578,
+        29.709999084472656
+      ],
+      "oracleRemaining": 0,
+      "oracleUsed": [
+        false,
+        false
+      ],
+      "outside": 0,
+      "passed": false,
+      "pattern": 1,
+      "phase": 0,
+      "pressure": 11,
+      "rateTarget": 65,
+      "reached": false,
+      "reason": "",
+      "remaining": 0,
+      "runMode": "release",
+      "score": 0,
+      "stage": 18,
+      "streak": 0,
+      "threats": [],
+      "tier": 0,
+      "tierName": "Copper",
+      "visualReview": false,
+      "wave": 2,
+      "xp": 0,
+      "xpZone": {
+        "center": [
+          -24.93000030517578,
+          29.709999084472656
+        ],
+        "radius": 3,
+        "reward": 10
+      }
+    }
+  },
+  "resources": [
+    {
+      "name": "/__qa/harness.mjs",
+      "start": 136,
+      "duration": 17.5,
+      "transfer": 11479,
+      "encoded": 11179,
+      "decoded": 11179
+    },
+    {
+      "name": "/case/tenmb-baseline/style.css",
+      "start": 136.2000000011176,
+      "duration": 191.90000000037253,
+      "transfer": 42333,
+      "encoded": 42033,
+      "decoded": 42033
+    },
+    {
+      "name": "/case/tenmb-baseline/reflex.css",
+      "start": 136.30000000074506,
+      "duration": 160.09999999962747,
+      "transfer": 15172,
+      "encoded": 14872,
+      "decoded": 14872
+    },
+    {
+      "name": "/case/tenmb-baseline/home.css",
+      "start": 136.30000000074506,
+      "duration": 191.59999999962747,
+      "transfer": 34383,
+      "encoded": 34083,
+      "decoded": 34083
+    },
+    {
+      "name": "/case/tenmb-baseline/responsive.css",
+      "start": 136.40000000037253,
+      "duration": 143.80000000074506,
+      "transfer": 10992,
+      "encoded": 10692,
+      "decoded": 10692
+    },
+    {
+      "name": "/case/tenmb-baseline/champion-difficulty.css",
+      "start": 136.5,
+      "duration": 113.20000000111759,
+      "transfer": 2900,
+      "encoded": 2600,
+      "decoded": 2600
+    },
+    {
+      "name": "/case/tenmb-baseline/lobby-polish.css",
+      "start": 136.5,
+      "duration": 159.60000000149012,
+      "transfer": 9905,
+      "encoded": 9605,
+      "decoded": 9605
+    },
+    {
+      "name": "/case/tenmb-baseline/ranked-lobby.css",
+      "start": 136.5,
+      "duration": 223.5,
+      "transfer": 29689,
+      "encoded": 29389,
+      "decoded": 29389
+    },
+    {
+      "name": "/case/tenmb-baseline/arena-mode.css",
+      "start": 136.7000000011176,
+      "duration": 239.69999999925494,
+      "transfer": 9307,
+      "encoded": 9007,
+      "decoded": 9007
+    },
+    {
+      "name": "/case/tenmb-baseline/classic-menu.css",
+      "start": 136.7000000011176,
+      "duration": 270.5,
+      "transfer": 10576,
+      "encoded": 10276,
+      "decoded": 10276
+    },
+    {
+      "name": "/case/tenmb-baseline/gold-client.css",
+      "start": 136.7000000011176,
+      "duration": 270.7999999988824,
+      "transfer": 23054,
+      "encoded": 22754,
+      "decoded": 22754
+    },
+    {
+      "name": "/case/tenmb-baseline/global-records.css",
+      "start": 136.7000000011176,
+      "duration": 286.69999999925494,
+      "transfer": 2696,
+      "encoded": 2396,
+      "decoded": 2396
+    },
+    {
+      "name": "/case/tenmb-baseline/community-links.css",
+      "start": 136.80000000074506,
+      "duration": 286.80000000074506,
+      "transfer": 4515,
+      "encoded": 4215,
+      "decoded": 4215
+    },
+    {
+      "name": "/case/tenmb-baseline/menu-i18n.css",
+      "start": 136.80000000074506,
+      "duration": 317.69999999925494,
+      "transfer": 2853,
+      "encoded": 2553,
+      "decoded": 2553
+    },
+    {
+      "name": "/case/tenmb-baseline/rank-dialog.css",
+      "start": 136.90000000037253,
+      "duration": 333.59999999962747,
+      "transfer": 4812,
+      "encoded": 4512,
+      "decoded": 4512
+    },
+    {
+      "name": "/case/tenmb-baseline/objective-polish.css",
+      "start": 136.90000000037253,
+      "duration": 365.90000000037253,
+      "transfer": 1507,
+      "encoded": 1207,
+      "decoded": 1207
+    },
+    {
+      "name": "/case/tenmb-baseline/boot-reflex.css",
+      "start": 136.90000000037253,
+      "duration": 366,
+      "transfer": 3408,
+      "encoded": 3108,
+      "decoded": 3108
+    },
+    {
+      "name": "/case/tenmb-baseline/community-links.mjs",
+      "start": 137,
+      "duration": 444.1000000014901,
+      "transfer": 4720,
+      "encoded": 4420,
+      "decoded": 4420
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/reflex-diff-logo.svg",
+      "start": 136.90000000037253,
+      "duration": 460.7000000011176,
+      "transfer": 1354,
+      "encoded": 1054,
+      "decoded": 1054
+    },
+    {
+      "name": "/case/tenmb-baseline/trainer.js",
+      "start": 137,
+      "duration": 508.1000000014901,
+      "transfer": 38130,
+      "encoded": 37830,
+      "decoded": 37830
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/loader-riven-poster.jpg",
+      "start": 136.90000000037253,
+      "duration": 540.2000000011176,
+      "transfer": 31406,
+      "encoded": 31106,
+      "decoded": 31106
+    },
+    {
+      "name": "/case/tenmb-baseline/menu-i18n.mjs",
+      "start": 581.9000000003725,
+      "duration": 110.30000000074506,
+      "transfer": 6054,
+      "encoded": 5754,
+      "decoded": 5754
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/fonts/beaufortforlol-medium.otf",
+      "start": 136.7000000011176,
+      "duration": 586.4000000003725,
+      "transfer": 84484,
+      "encoded": 84184,
+      "decoded": 84184
+    },
+    {
+      "name": "/case/tenmb-baseline/arena-mode.mjs",
+      "start": 646.5,
+      "duration": 154.7000000011176,
+      "transfer": 10585,
+      "encoded": 10285,
+      "decoded": 10285
+    },
+    {
+      "name": "/case/tenmb-baseline/progression.mjs",
+      "start": 646.5,
+      "duration": 154.90000000037253,
+      "transfer": 5647,
+      "encoded": 5347,
+      "decoded": 5347
+    },
+    {
+      "name": "/case/tenmb-baseline/boot-screen.mjs",
+      "start": 646.5,
+      "duration": 170.10000000149012,
+      "transfer": 3647,
+      "encoded": 3347,
+      "decoded": 3347
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/fonts/spiegel-regular.otf",
+      "start": 136.7000000011176,
+      "duration": 695.5,
+      "transfer": 129264,
+      "encoded": 128964,
+      "decoded": 128964
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/fonts/beaufortforlol-bold.otf",
+      "start": 615.3000000007451,
+      "duration": 262.90000000037253,
+      "transfer": 85632,
+      "encoded": 85332,
+      "decoded": 85332
+    },
+    {
+      "name": "/case/tenmb-baseline/champion-difficulty.mjs",
+      "start": 646.5,
+      "duration": 247.5,
+      "transfer": 2231,
+      "encoded": 1931,
+      "decoded": 1931
+    },
+    {
+      "name": "/case/tenmb-baseline/result-rank.mjs",
+      "start": 646.6000000014901,
+      "duration": 247.5,
+      "transfer": 2683,
+      "encoded": 2383,
+      "decoded": 2383
+    },
+    {
+      "name": "/case/tenmb-baseline/vfx-review.mjs",
+      "start": 646.7000000011176,
+      "duration": 263.2999999988824,
+      "transfer": 7543,
+      "encoded": 7243,
+      "decoded": 7243
+    },
+    {
+      "name": "/case/tenmb-baseline/responsive.mjs",
+      "start": 646.7000000011176,
+      "duration": 278.69999999925494,
+      "transfer": 1579,
+      "encoded": 1279,
+      "decoded": 1279
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/fonts/spiegel-bold.otf",
+      "start": 615.4000000003725,
+      "duration": 325.80000000074506,
+      "transfer": 132136,
+      "encoded": 131836,
+      "decoded": 131836
+    },
+    {
+      "name": "/case/tenmb-baseline/frame.mjs",
+      "start": 646.7000000011176,
+      "duration": 326.90000000037253,
+      "transfer": 582,
+      "encoded": 282,
+      "decoded": 282
+    },
+    {
+      "name": "/case/tenmb-baseline/diagnostics.mjs",
+      "start": 646.7000000011176,
+      "duration": 343,
+      "transfer": 1569,
+      "encoded": 1269,
+      "decoded": 1269
+    },
+    {
+      "name": "/case/tenmb-baseline/trainer-shell.mjs",
+      "start": 646.7000000011176,
+      "duration": 357.7999999988824,
+      "transfer": 33529,
+      "encoded": 33229,
+      "decoded": 33229
+    },
+    {
+      "name": "/case/tenmb-baseline/threat-audio.mjs",
+      "start": 646.7000000011176,
+      "duration": 358.7999999988824,
+      "transfer": 4198,
+      "encoded": 3898,
+      "decoded": 3898
+    },
+    {
+      "name": "/case/tenmb-baseline/asset-packs.mjs",
+      "start": 646.7000000011176,
+      "duration": 373.59999999962747,
+      "transfer": 4570,
+      "encoded": 4270,
+      "decoded": 4270
+    },
+    {
+      "name": "/case/tenmb-baseline/trainer-save.mjs",
+      "start": 646.7000000011176,
+      "duration": 389.69999999925494,
+      "transfer": 2053,
+      "encoded": 1753,
+      "decoded": 1753
+    },
+    {
+      "name": "/case/tenmb-baseline/arena-rewards.mjs",
+      "start": 802.8000000007451,
+      "duration": 280.09999999962747,
+      "transfer": 2494,
+      "encoded": 2194,
+      "decoded": 2194
+    },
+    {
+      "name": "/case/tenmb-baseline/playtime.mjs",
+      "start": 803,
+      "duration": 295.6000000014901,
+      "transfer": 2084,
+      "encoded": 1784,
+      "decoded": 1784
+    },
+    {
+      "name": "/case/tenmb-baseline/stage-achievements.mjs",
+      "start": 803,
+      "duration": 295.7000000011176,
+      "transfer": 5862,
+      "encoded": 5562,
+      "decoded": 5562
+    },
+    {
+      "name": "/case/tenmb-baseline/lobby-ranks.mjs",
+      "start": 896.1000000014901,
+      "duration": 217.39999999850988,
+      "transfer": 1538,
+      "encoded": 1238,
+      "decoded": 1238
+    },
+    {
+      "name": "/case/tenmb-baseline/frame-timings.mjs",
+      "start": 990.9000000003725,
+      "duration": 138.5,
+      "transfer": 1067,
+      "encoded": 767,
+      "decoded": 767
+    },
+    {
+      "name": "/case/tenmb-baseline/menu-locales.mjs",
+      "start": 693.2000000011176,
+      "duration": 467.90000000037253,
+      "transfer": 109921,
+      "encoded": 109621,
+      "decoded": 109621
+    },
+    {
+      "name": "/case/tenmb-baseline/global-records.mjs",
+      "start": 1005.4000000003725,
+      "duration": 171.5,
+      "transfer": 7261,
+      "encoded": 6961,
+      "decoded": 6961
+    },
+    {
+      "name": "/case/tenmb-baseline/profile-crest.mjs",
+      "start": 1005.5,
+      "duration": 187.60000000149012,
+      "transfer": 2255,
+      "encoded": 1955,
+      "decoded": 1955
+    },
+    {
+      "name": "/case/tenmb-baseline/training-xp.mjs",
+      "start": 1005.5,
+      "duration": 187.80000000074506,
+      "transfer": 2935,
+      "encoded": 2635,
+      "decoded": 2635
+    },
+    {
+      "name": "/case/tenmb-baseline/objective-hud.mjs",
+      "start": 1005.5,
+      "duration": 203.2000000011176,
+      "transfer": 1474,
+      "encoded": 1174,
+      "decoded": 1174
+    },
+    {
+      "name": "/case/tenmb-baseline/achievements.mjs",
+      "start": 1005.5,
+      "duration": 219.30000000074506,
+      "transfer": 4853,
+      "encoded": 4553,
+      "decoded": 4553
+    },
+    {
+      "name": "/case/tenmb-baseline/profile-crest-assets.mjs",
+      "start": 1194.6000000014901,
+      "duration": 94.19999999925494,
+      "transfer": 3076,
+      "encoded": 2776,
+      "decoded": 2776
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/copper-rank.webp",
+      "start": 1297.7000000011176,
+      "duration": 273.59999999962747,
+      "transfer": 42396,
+      "encoded": 42096,
+      "decoded": 42096
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/ui-original/roster.json",
+      "start": 1295.7000000011176,
+      "duration": 322.59999999962747,
+      "transfer": 53180,
+      "encoded": 52880,
+      "decoded": 52880
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/ui-original/ranks/iron.png",
+      "start": 1297.7000000011176,
+      "duration": 367.5,
+      "transfer": 61991,
+      "encoded": 61691,
+      "decoded": 61691
+    },
+    {
+      "name": "/case/tenmb-baseline/community-links.json",
+      "start": 1302.9000000003725,
+      "duration": 364,
+      "transfer": 393,
+      "encoded": 93,
+      "decoded": 93
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/champion-Yasuo.png",
+      "start": 1297.9000000003725,
+      "duration": 370.40000000037253,
+      "transfer": 309,
+      "encoded": 9,
+      "decoded": 9
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/SummonerFlash.png",
+      "start": 1297.9000000003725,
+      "duration": 492.2000000011176,
+      "transfer": 6703,
+      "encoded": 6403,
+      "decoded": 6403
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/ui-original/ranks/bronze.png",
+      "start": 1297.7000000011176,
+      "duration": 492.59999999962747,
+      "transfer": 106308,
+      "encoded": 106008,
+      "decoded": 106008
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/SummonerHaste.png",
+      "start": 1297.9000000003725,
+      "duration": 602.2000000011176,
+      "transfer": 5366,
+      "encoded": 5066,
+      "decoded": 5066
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/ui-original/cursors/hover_precise.png",
+      "start": 1297.9000000003725,
+      "duration": 650.4000000003725,
+      "transfer": 12779,
+      "encoded": 12479,
+      "decoded": 12479
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/ui-original/camera/locked-default.png",
+      "start": 1297.9000000003725,
+      "duration": 698.8000000007451,
+      "transfer": 996,
+      "encoded": 696,
+      "decoded": 696
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/ui-original/ranks/silver.png",
+      "start": 1297.800000000745,
+      "duration": 935.5,
+      "transfer": 148658,
+      "encoded": 148358,
+      "decoded": 148358
+    },
+    {
+      "name": "/case/tenmb-baseline/asset-packs.json",
+      "start": 1297,
+      "duration": 1029.5,
+      "transfer": 258057,
+      "encoded": 257757,
+      "decoded": 257757
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/ui-original/ranks/gold.png",
+      "start": 1297.9000000003725,
+      "duration": 1075.2000000011176,
+      "transfer": 172304,
+      "encoded": 172004,
+      "decoded": 172004
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/champions.json",
+      "start": 2328.10000000149,
+      "duration": 123.59999999962747,
+      "transfer": 17728,
+      "encoded": 17428,
+      "decoded": 17428
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/loader-riven.mp4?v=bt709",
+      "start": 1318.300000000745,
+      "duration": 1142.9000000003725,
+      "transfer": 152945,
+      "encoded": 152645,
+      "decoded": 152645
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/mobility/icons/Riven.png",
+      "start": 2455.4000000003725,
+      "duration": 199.59999999962747,
+      "transfer": 28293,
+      "encoded": 27993,
+      "decoded": 27993
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/mobility/icons/Nidalee.png",
+      "start": 2455.5,
+      "duration": 199.7000000011176,
+      "transfer": 26377,
+      "encoded": 26077,
+      "decoded": 26077
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/mobility/icons/Yasuo.png",
+      "start": 2455.4000000003725,
+      "duration": 214.59999999962747,
+      "transfer": 28513,
+      "encoded": 28213,
+      "decoded": 28213
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/champion-Ekko.png",
+      "start": 2455.5,
+      "duration": 214.7000000011176,
+      "transfer": 26811,
+      "encoded": 26511,
+      "decoded": 26511
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/ui-original/portraits/81.png",
+      "start": 2455.5,
+      "duration": 420.5,
+      "transfer": 31076,
+      "encoded": 30776,
+      "decoded": 30776
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/mobility/icons/Ahri.png",
+      "start": 2455.5,
+      "duration": 420.7000000011176,
+      "transfer": 28811,
+      "encoded": 28511,
+      "decoded": 28511
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/champion-Caitlyn.png",
+      "start": 2455.5,
+      "duration": 420.80000000074506,
+      "transfer": 26276,
+      "encoded": 25976,
+      "decoded": 25976
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/champion-Vi.png",
+      "start": 2455.5,
+      "duration": 436.6000000014901,
+      "transfer": 33658,
+      "encoded": 33358,
+      "decoded": 33358
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/minimap.png",
+      "start": 1297.7000000011176,
+      "duration": 1626.5999999996275,
+      "transfer": 536267,
+      "encoded": 535967,
+      "decoded": 535967
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/mobility/icons/YasuoQ1Wrapper.png",
+      "start": 2456.4000000003725,
+      "duration": 577.5999999996275,
+      "transfer": 6154,
+      "encoded": 5854,
+      "decoded": 5854
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/champion-Jayce.png",
+      "start": 2455.7000000011176,
+      "duration": 594.5,
+      "transfer": 23852,
+      "encoded": 23552,
+      "decoded": 23552
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/mobility/icons/Sylas.png",
+      "start": 2455.60000000149,
+      "duration": 610.6999999992549,
+      "transfer": 27592,
+      "encoded": 27292,
+      "decoded": 27292
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/champion-Jinx.png",
+      "start": 2455.60000000149,
+      "duration": 626.5,
+      "transfer": 28238,
+      "encoded": 27938,
+      "decoded": 27938
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/champion-Viktor.png",
+      "start": 2455.7000000011176,
+      "duration": 626.5999999996275,
+      "transfer": 30830,
+      "encoded": 30530,
+      "decoded": 30530
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/mobility/icons/YasuoW.png",
+      "start": 2456.5,
+      "duration": 674,
+      "transfer": 6132,
+      "encoded": 5832,
+      "decoded": 5832
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/mobility/icons/YasuoE.png",
+      "start": 2456.5,
+      "duration": 690.2000000011176,
+      "transfer": 6536,
+      "encoded": 6236,
+      "decoded": 6236
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/mobility/icons/YasuoR.png",
+      "start": 2456.5,
+      "duration": 706.1000000014901,
+      "transfer": 6608,
+      "encoded": 6308,
+      "decoded": 6308
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/reflex-diff-logo.svg",
+      "start": 3165.5,
+      "duration": 1.300000000745058,
+      "transfer": 0,
+      "encoded": 1054,
+      "decoded": 1054
+    },
+    {
+      "name": "/case/tenmb-baseline/pkg/arcane_survivors_bg.wasm.gz",
+      "start": 2455.4000000003725,
+      "duration": 7559,
+      "transfer": 8870083,
+      "encoded": 8869783,
+      "decoded": 8869783
+    },
+    {
+      "name": "/case/tenmb-baseline/pkg/arcane_survivors.js",
+      "start": 10140.60000000149,
+      "duration": 174.2999999988824,
+      "transfer": 106388,
+      "encoded": 106088,
+      "decoded": 106088
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/environment/piltover-stonewall.png",
+      "start": 11151,
+      "duration": 142.2000000011176,
+      "transfer": 13223,
+      "encoded": 12923,
+      "decoded": 12923
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/environment/zaun-metal-grate.png",
+      "start": 11151.400000000373,
+      "duration": 126,
+      "transfer": 7800,
+      "encoded": 7500,
+      "decoded": 7500
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx/glow-soft.png",
+      "start": 11151.5,
+      "duration": 126.20000000111759,
+      "transfer": 6048,
+      "encoded": 5748,
+      "decoded": 5748
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/environment/zaun-stone.png",
+      "start": 11151.10000000149,
+      "duration": 285.2999999988824,
+      "transfer": 65212,
+      "encoded": 64912,
+      "decoded": 64912
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/environment/wood-planks.png",
+      "start": 11151.300000000745,
+      "duration": 285.5,
+      "transfer": 64674,
+      "encoded": 64374,
+      "decoded": 64374
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx/sparks-jinx.png",
+      "start": 11151.60000000149,
+      "duration": 233.19999999925494,
+      "transfer": 3192,
+      "encoded": 2892,
+      "decoded": 2892
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/environment/piltover-mosaic.png",
+      "start": 11151.200000001118,
+      "duration": 317.09999999962747,
+      "transfer": 80474,
+      "encoded": 80174,
+      "decoded": 80174
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx/hit-flash-ekko.png",
+      "start": 11151.800000000745,
+      "duration": 300.59999999962747,
+      "transfer": 20725,
+      "encoded": 20425,
+      "decoded": 20425
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx/ring-ekko.png",
+      "start": 11151.700000001118,
+      "duration": 348.59999999962747,
+      "transfer": 55141,
+      "encoded": 54841,
+      "decoded": 54841
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx/lightning-jinx.png",
+      "start": 11151.900000000373,
+      "duration": 348.59999999962747,
+      "transfer": 16205,
+      "encoded": 15905,
+      "decoded": 15905
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx/laser-viktor.png",
+      "start": 11151.900000000373,
+      "duration": 395.7000000011176,
+      "transfer": 15120,
+      "encoded": 14820,
+      "decoded": 14820
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx/impact-cross-viktor.png",
+      "start": 11152.60000000149,
+      "duration": 458,
+      "transfer": 5208,
+      "encoded": 4908,
+      "decoded": 4908
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx/rune-ring-ekko.png",
+      "start": 11152.300000000745,
+      "duration": 585.8000000007451,
+      "transfer": 53230,
+      "encoded": 52930,
+      "decoded": 52930
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx/slash-ekko.png",
+      "start": 11152.400000000373,
+      "duration": 601.9000000003725,
+      "transfer": 44421,
+      "encoded": 44121,
+      "decoded": 44121
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx/beam-jayce.png",
+      "start": 11152.800000000745,
+      "duration": 664.4000000003725,
+      "transfer": 49470,
+      "encoded": 49170,
+      "decoded": 49170
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-original/meshes/jinx_base_q_ring-462a0e.glb.gz",
+      "start": 11153.800000000745,
+      "duration": 695.5,
+      "transfer": 7316,
+      "encoded": 7016,
+      "decoded": 7016
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-original/meshes/jinx_base_q_circle-7b378a.glb.gz",
+      "start": 11154,
+      "duration": 727.2000000011176,
+      "transfer": 12653,
+      "encoded": 12353,
+      "decoded": 12353
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-original/meshes/shockwave-22dabc.glb.gz",
+      "start": 11154.10000000149,
+      "duration": 775.1999999992549,
+      "transfer": 8090,
+      "encoded": 7790,
+      "decoded": 7790
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/fonts/spiegel-semibold.otf",
+      "start": 11340.800000000745,
+      "duration": 619.3000000007451,
+      "transfer": 130464,
+      "encoded": 130164,
+      "decoded": 130164
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-original/meshes/jinx_q_rocket-7399d4.glb.gz",
+      "start": 11154.400000000373,
+      "duration": 837.7000000011176,
+      "transfer": 7374,
+      "encoded": 7074,
+      "decoded": 7074
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-expanded/meshes/arrow01-f7ba3e.glb.gz",
+      "start": 11155.10000000149,
+      "duration": 901.5999999996275,
+      "transfer": 3291,
+      "encoded": 2991,
+      "decoded": 2991
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-original/meshes/jinx_e_fire-605c3f.glb.gz",
+      "start": 11155.200000001118,
+      "duration": 996.9000000003725,
+      "transfer": 17068,
+      "encoded": 16768,
+      "decoded": 16768
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-original/meshes/arrow01-f7ba3e.glb.gz",
+      "start": 11155.300000000745,
+      "duration": 998.5,
+      "transfer": 3291,
+      "encoded": 2991,
+      "decoded": 2991
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx/smoke-atlas-2x2.png",
+      "start": 11152.300000000745,
+      "duration": 1121.0999999996275,
+      "transfer": 226173,
+      "encoded": 225873,
+      "decoded": 225873
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-expanded/meshes/jinx_r_mis-222246.glb.gz",
+      "start": 11155.900000000373,
+      "duration": 1163.4000000003725,
+      "transfer": 17106,
+      "encoded": 16806,
+      "decoded": 16806
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-expanded/meshes/shockwave-22dabc.glb.gz",
+      "start": 11156.300000000745,
+      "duration": 1274.9000000003725,
+      "transfer": 8090,
+      "encoded": 7790,
+      "decoded": 7790
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-expanded/meshes/jinx_shockwave_invert-4f9097.glb.gz",
+      "start": 11156.400000000373,
+      "duration": 1416.5999999996275,
+      "transfer": 8404,
+      "encoded": 8104,
+      "decoded": 8104
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-expanded/meshes/jinx_base_r_tar_sphere_geo-9e0f11.glb.gz",
+      "start": 11156.200000001118,
+      "duration": 1464,
+      "transfer": 62788,
+      "encoded": 62488,
+      "decoded": 62488
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-expanded/meshes/jinx_base_q_circle-7b378a.glb.gz",
+      "start": 11156.5,
+      "duration": 1546.7000000011176,
+      "transfer": 12653,
+      "encoded": 12353,
+      "decoded": 12353
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-expanded/meshes/jinx_base_r_dome_01-0db31c.glb.gz",
+      "start": 11156.700000001118,
+      "duration": 1563.0999999996275,
+      "transfer": 4356,
+      "encoded": 4056,
+      "decoded": 4056
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-original/meshes/jinx_bullet_shell-c27882.glb.gz",
+      "start": 11156.900000000373,
+      "duration": 1640.9000000003725,
+      "transfer": 2336,
+      "encoded": 2036,
+      "decoded": 2036
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-original/meshes/vi_arm_cylnder-d2ab74.glb.gz",
+      "start": 11157.400000000373,
+      "duration": 1830.2000000011176,
+      "transfer": 23140,
+      "encoded": 22840,
+      "decoded": 22840
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/bundles/vfx-vi-charge-e376fde86600c8ae.bin.gz",
+      "start": 11157.200000001118,
+      "duration": 1893.5,
+      "transfer": 57729,
+      "encoded": 57429,
+      "decoded": 57429
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-original/meshes/common_ezreal_pulsefire_muzzle_cone-ef63ec.glb.gz",
+      "start": 11157.60000000149,
+      "duration": 1941.0999999996275,
+      "transfer": 7252,
+      "encoded": 6952,
+      "decoded": 6952
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-original/meshes/vi_q_dash_head_circle-257d92.glb.gz",
+      "start": 11157.700000001118,
+      "duration": 2020.5999999996275,
+      "transfer": 8994,
+      "encoded": 8694,
+      "decoded": 8694
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-original/meshes/common_graves_mafia_muzzle_cone-2d04a2.glb.gz",
+      "start": 11158,
+      "duration": 2036.7000000011176,
+      "transfer": 844,
+      "encoded": 544,
+      "decoded": 544
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-original/meshes/vi_basicattack_1-c48ee6.glb.gz",
+      "start": 11158.300000000745,
+      "duration": 2131.199999999255,
+      "transfer": 855,
+      "encoded": 555,
+      "decoded": 555
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-original/meshes/ekko_base_q_slowring-6c4667.glb.gz",
+      "start": 11158.60000000149,
+      "duration": 2223.699999999255,
+      "transfer": 2214,
+      "encoded": 1914,
+      "decoded": 1914
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-original/meshes/vi_base_r_hagasphere-02b954.glb.gz",
+      "start": 11158.200000001118,
+      "duration": 2349.7999999988824,
+      "transfer": 62705,
+      "encoded": 62405,
+      "decoded": 62405
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-original/meshes/ekko_base_q_timeshards_tube-311a27.glb.gz",
+      "start": 11158.700000001118,
+      "duration": 2349.5,
+      "transfer": 9580,
+      "encoded": 9280,
+      "decoded": 9280
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-original/meshes/ekko_base_e_cube-95e1e8.glb.gz",
+      "start": 11158.800000000745,
+      "duration": 2445.9000000003725,
+      "transfer": 915,
+      "encoded": 615,
+      "decoded": 615
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-original/meshes/ekko_base_e_tarswipe-c31b7d.glb.gz",
+      "start": 11159,
+      "duration": 2445.60000000149,
+      "transfer": 4183,
+      "encoded": 3883,
+      "decoded": 3883
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-original/meshes/ekko_base_q_device_throw-5e1b2a.glb.gz",
+      "start": 11159.10000000149,
+      "duration": 2747.5999999996275,
+      "transfer": 46758,
+      "encoded": 46458,
+      "decoded": 46458
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-original/meshes/ekko_base_q_device_throw-5e1b2a.glb.gz",
+      "start": 11159.200000001118,
+      "duration": 2747.699999999255,
+      "transfer": 0,
+      "encoded": 46458,
+      "decoded": 46458
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-original/meshes/ekko_base_q_device_return-54b57e.glb.gz",
+      "start": 11159.400000000373,
+      "duration": 2859.2000000011176,
+      "transfer": 63409,
+      "encoded": 63109,
+      "decoded": 63109
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-original/meshes/ekko_base_q_device_return-54b57e.glb.gz",
+      "start": 11159.5,
+      "duration": 2859.300000000745,
+      "transfer": 0,
+      "encoded": 63109,
+      "decoded": 63109
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-original/meshes/ekko_base_e_indicator-5f038e.glb.gz",
+      "start": 11159.800000000745,
+      "duration": 2875,
+      "transfer": 9266,
+      "encoded": 8966,
+      "decoded": 8966
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-original/meshes/ekko_base_w_detonaterune-3e6037.glb.gz",
+      "start": 11159.900000000373,
+      "duration": 2968.300000000745,
+      "transfer": 6249,
+      "encoded": 5949,
+      "decoded": 5949
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-original/meshes/ekko_base_w_slowsphere-489d4f.glb.gz",
+      "start": 11160,
+      "duration": 2984.2000000011176,
+      "transfer": 7657,
+      "encoded": 7357,
+      "decoded": 7357
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-original/meshes/ekko_base_r_cubemesh-0fe4d5.glb.gz",
+      "start": 11160.300000000745,
+      "duration": 3064.5999999996275,
+      "transfer": 1149,
+      "encoded": 849,
+      "decoded": 849
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-original/meshes/ekko_base_r_digitaldesign-344317.glb.gz",
+      "start": 11160.5,
+      "duration": 3080.300000000745,
+      "transfer": 2728,
+      "encoded": 2428,
+      "decoded": 2428
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-original/meshes/ekko_base_ba_trail_01-da80d0.glb.gz",
+      "start": 11160.700000001118,
+      "duration": 3174.5,
+      "transfer": 5703,
+      "encoded": 5403,
+      "decoded": 5403
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-expanded/meshes/caitlyn_base_qvfx_rg-74342d.glb.gz",
+      "start": 11160.800000000745,
+      "duration": 3251.199999999255,
+      "transfer": 21636,
+      "encoded": 21336,
+      "decoded": 21336
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-expanded/meshes/caitlyn_base_qvfx_rg-74342d.glb.gz",
+      "start": 11161,
+      "duration": 3251.300000000745,
+      "transfer": 0,
+      "encoded": 21336,
+      "decoded": 21336
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-expanded/meshes/caitlyn_base_q_swirl_side-637210.glb.gz",
+      "start": 11161.10000000149,
+      "duration": 3267,
+      "transfer": 2230,
+      "encoded": 1930,
+      "decoded": 1930
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-expanded/meshes/caitlyn_base_mis_mesh-622049.glb.gz",
+      "start": 11161.5,
+      "duration": 3363.7000000011176,
+      "transfer": 5368,
+      "encoded": 5068,
+      "decoded": 5068
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-original/meshes/morgana_w_beam_mesh-d90c41.glb.gz",
+      "start": 11161.60000000149,
+      "duration": 3364.39999999851,
+      "transfer": 1214,
+      "encoded": 914,
+      "decoded": 914
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-original/meshes/jinx-base-chomper.glb.gz",
+      "start": 11155.60000000149,
+      "duration": 3400,
+      "transfer": 594884,
+      "encoded": 594584,
+      "decoded": 594584
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-original/meshes/jinx-base-chomper.glb.gz",
+      "start": 11155.800000000745,
+      "duration": 3400,
+      "transfer": 0,
+      "encoded": 594584,
+      "decoded": 594584
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-original/meshes/cone-15f206.glb.gz",
+      "start": 11161.700000001118,
+      "duration": 3458,
+      "transfer": 4360,
+      "encoded": 4060,
+      "decoded": 4060
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-original/meshes/morgana_w_cone_mesh-a2ad33.glb.gz",
+      "start": 11161.900000000373,
+      "duration": 3471.9000000003725,
+      "transfer": 5929,
+      "encoded": 5629,
+      "decoded": 5629
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-original/meshes/w_spreadmesh-f82e5d.glb.gz",
+      "start": 11162.10000000149,
+      "duration": 3488.0999999996275,
+      "transfer": 5448,
+      "encoded": 5148,
+      "decoded": 5148
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-original/meshes/w_decalmesh-56ed22.glb.gz",
+      "start": 11162.300000000745,
+      "duration": 3550.199999999255,
+      "transfer": 892,
+      "encoded": 592,
+      "decoded": 592
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-original/meshes/caitlyn_base_entrapment_tar_netting_a-9778f8.glb.gz",
+      "start": 11162.700000001118,
+      "duration": 3565.5,
+      "transfer": 1356,
+      "encoded": 1056,
+      "decoded": 1056
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-original/meshes/caitlyn_base_entrapment_tar_netting_b-775101.glb.gz",
+      "start": 11162.700000001118,
+      "duration": 3580.9000000003725,
+      "transfer": 1370,
+      "encoded": 1070,
+      "decoded": 1070
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-original/meshes/caitlyn_base_entrapment_tar_spike-8d5297.glb.gz",
+      "start": 11162.900000000373,
+      "duration": 3642.5999999996275,
+      "transfer": 2052,
+      "encoded": 1752,
+      "decoded": 1752
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-original/meshes/caitlyn_base_mis_mesh-622049.glb.gz",
+      "start": 11163.300000000745,
+      "duration": 3688,
+      "transfer": 5368,
+      "encoded": 5068,
+      "decoded": 5068
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-original/meshes/caitlyn_base_mesh_01-baf660.glb.gz",
+      "start": 11163.400000000373,
+      "duration": 3750.9000000003725,
+      "transfer": 5774,
+      "encoded": 5474,
+      "decoded": 5474
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-original/meshes/caitlyn_base_entrapment_mis_net-b86aab.glb.gz",
+      "start": 11163.10000000149,
+      "duration": 3783,
+      "transfer": 39459,
+      "encoded": 39159,
+      "decoded": 39159
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-original/meshes/caitlyn_base_entrapment_mis_net-b86aab.glb.gz",
+      "start": 11163.10000000149,
+      "duration": 3783.2999999988824,
+      "transfer": 0,
+      "encoded": 39159,
+      "decoded": 39159
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-original/meshes/dome-138e9c.glb.gz",
+      "start": 11163.5,
+      "duration": 3814.800000000745,
+      "transfer": 8608,
+      "encoded": 8308,
+      "decoded": 8308
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-expanded/meshes/jayce_base_q_dome_01-0ce5f6.glb.gz",
+      "start": 11164.10000000149,
+      "duration": 3846,
+      "transfer": 4356,
+      "encoded": 4056,
+      "decoded": 4056
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-expanded/meshes/jayce_base_flatsphere_mesh-b338ca.glb.gz",
+      "start": 11164.200000001118,
+      "duration": 3877.5999999996275,
+      "transfer": 2321,
+      "encoded": 2021,
+      "decoded": 2021
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-expanded/meshes/shield_tiled_mesh-3950d6.glb.gz",
+      "start": 11164.700000001118,
+      "duration": 3924.5999999996275,
+      "transfer": 6665,
+      "encoded": 6365,
+      "decoded": 6365
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-expanded/meshes/jayce_lightningdisc-c15635.glb.gz",
+      "start": 11164.900000000373,
+      "duration": 3941,
+      "transfer": 2306,
+      "encoded": 2006,
+      "decoded": 2006
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-expanded/meshes/jayce_base_flatdisc-047a38.glb.gz",
+      "start": 11165.200000001118,
+      "duration": 3972.7999999988824,
+      "transfer": 4315,
+      "encoded": 4015,
+      "decoded": 4015
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-expanded/meshes/jayce_lightningcyl-a3a5ff.glb.gz",
+      "start": 11165.400000000373,
+      "duration": 4036.5,
+      "transfer": 2039,
+      "encoded": 1739,
+      "decoded": 1739
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-expanded/meshes/jayce_shockwavesphere_mesh-d9d559.glb.gz",
+      "start": 11165.300000000745,
+      "duration": 4052.300000000745,
+      "transfer": 11150,
+      "encoded": 10850,
+      "decoded": 10850
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-expanded/meshes/jayce_lightningtorus-31face.glb.gz",
+      "start": 11165.60000000149,
+      "duration": 4068.5999999996275,
+      "transfer": 3638,
+      "encoded": 3338,
+      "decoded": 3338
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-original/meshes/jayce_base_flatdisc-047a38.glb.gz",
+      "start": 11166,
+      "duration": 4148.10000000149,
+      "transfer": 4315,
+      "encoded": 4015,
+      "decoded": 4015
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-original/meshes/jayce_shockwavesphere_mesh-d9d559.glb.gz",
+      "start": 11165.900000000373,
+      "duration": 4163.5999999996275,
+      "transfer": 11150,
+      "encoded": 10850,
+      "decoded": 10850
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-original/meshes/jayce_lightningdisc-c15635.glb.gz",
+      "start": 11166.200000001118,
+      "duration": 4164.0999999996275,
+      "transfer": 2306,
+      "encoded": 2006,
+      "decoded": 2006
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-original/meshes/jayce_lightningcyl-a3a5ff.glb.gz",
+      "start": 11166.200000001118,
+      "duration": 4243.4000000003725,
+      "transfer": 2039,
+      "encoded": 1739,
+      "decoded": 1739
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-original/meshes/jayce_lightningtorus-31face.glb.gz",
+      "start": 11166.400000000373,
+      "duration": 4258.4000000003725,
+      "transfer": 3638,
+      "encoded": 3338,
+      "decoded": 3338
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-original/meshes/jayce_shockwavedisc-57e41e.glb.gz",
+      "start": 11166.400000000373,
+      "duration": 4274,
+      "transfer": 8100,
+      "encoded": 7800,
+      "decoded": 7800
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-original/meshes/jayce_hyper_charge_blasts-a2a3e1.glb.gz",
+      "start": 11166.60000000149,
+      "duration": 4337.199999999255,
+      "transfer": 876,
+      "encoded": 576,
+      "decoded": 576
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-original/meshes/jayce_base_q_dome_01-0ce5f6.glb.gz",
+      "start": 11166.700000001118,
+      "duration": 4369.0999999996275,
+      "transfer": 4356,
+      "encoded": 4056,
+      "decoded": 4056
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-original/meshes/jayce_wall_ball-5b4919.glb.gz",
+      "start": 11166.60000000149,
+      "duration": 4384.89999999851,
+      "transfer": 10531,
+      "encoded": 10231,
+      "decoded": 10231
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-original/meshes/jayce_wave_mesh-c454b6.glb.gz",
+      "start": 11166.900000000373,
+      "duration": 4432.700000001118,
+      "transfer": 1873,
+      "encoded": 1573,
+      "decoded": 1573
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-original/meshes/viktor_base_q_ring_01-609896.glb.gz",
+      "start": 11167.200000001118,
+      "duration": 4464.699999999255,
+      "transfer": 4663,
+      "encoded": 4363,
+      "decoded": 4363
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-original/meshes/viktor_base_q_mis_energyflame-f546fe.glb.gz",
+      "start": 11167.200000001118,
+      "duration": 4526.199999999255,
+      "transfer": 17622,
+      "encoded": 17322,
+      "decoded": 17322
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-original/meshes/viktor_q_magnetic_circle_camerafacing-0a142c.glb.gz",
+      "start": 11167.300000000745,
+      "duration": 4541.699999999255,
+      "transfer": 6600,
+      "encoded": 6300,
+      "decoded": 6300
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-original/meshes/viktor_rework_base_q_sphere-b96491.glb.gz",
+      "start": 11167.400000000373,
+      "duration": 4604.700000001118,
+      "transfer": 18314,
+      "encoded": 18014,
+      "decoded": 18014
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-original/meshes/kassdin_base_q_lightingmesh01-5131bb.glb.gz",
+      "start": 11167.60000000149,
+      "duration": 4637.0999999996275,
+      "transfer": 3808,
+      "encoded": 3508,
+      "decoded": 3508
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-original/meshes/common_sphere_01-286e63.glb.gz",
+      "start": 11167.5,
+      "duration": 4652.800000000745,
+      "transfer": 15711,
+      "encoded": 15411,
+      "decoded": 15411
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-original/meshes/viktor_base_r_decal_edge-eb3f61.glb.gz",
+      "start": 11167.800000000745,
+      "duration": 4747.300000000745,
+      "transfer": 6084,
+      "encoded": 5784,
+      "decoded": 5784
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-original/meshes/viktor_base_w_eye_root-c999d6.glb.gz",
+      "start": 11167.900000000373,
+      "duration": 4824.200000001118,
+      "transfer": 20823,
+      "encoded": 20523,
+      "decoded": 20523
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-original/meshes/viktor_base_w_lightbeam_02_01-28770e.glb.gz",
+      "start": 11168,
+      "duration": 4840.9000000003725,
+      "transfer": 1338,
+      "encoded": 1038,
+      "decoded": 1038
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-original/meshes/viktor_base_q_sphere_01-ec3963.glb.gz",
+      "start": 11167.700000001118,
+      "duration": 4904.4000000003725,
+      "transfer": 62718,
+      "encoded": 62418,
+      "decoded": 62418
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-original/meshes/forcefield001-dcab99.glb.gz",
+      "start": 11168.10000000149,
+      "duration": 4935,
+      "transfer": 6280,
+      "encoded": 5980,
+      "decoded": 5980
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-original/meshes/viktor_w_dome-a8bf50.glb.gz",
+      "start": 11168.200000001118,
+      "duration": 4950.799999998882,
+      "transfer": 10201,
+      "encoded": 9901,
+      "decoded": 9901
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-original/meshes/kaisa_base_aa_mis_halfsphere-5420b0.glb.gz",
+      "start": 11168.400000000373,
+      "duration": 5013.800000000745,
+      "transfer": 8624,
+      "encoded": 8324,
+      "decoded": 8324
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-original/meshes/viktor_base_e_beam_taper_reversed-fd3648.glb.gz",
+      "start": 11168.700000001118,
+      "duration": 5045.9000000003725,
+      "transfer": 2754,
+      "encoded": 2454,
+      "decoded": 2454
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-original/meshes/velkoz_base_r_beam_capsule_4-6a12c2.glb.gz",
+      "start": 11168.5,
+      "duration": 5077.700000001118,
+      "transfer": 16659,
+      "encoded": 16359,
+      "decoded": 16359
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-original/meshes/viktor_base_e_beam_taper-6f9ea9.glb.gz",
+      "start": 11168.800000000745,
+      "duration": 5109.699999999255,
+      "transfer": 3032,
+      "encoded": 2732,
+      "decoded": 2732
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-original/meshes/viktor_base_wave-4f6e25.glb.gz",
+      "start": 11169.10000000149,
+      "duration": 5157.199999999255,
+      "transfer": 10394,
+      "encoded": 10094,
+      "decoded": 10094
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-original/meshes/skarner_rework_base_idle_shockwave_sym-d3dc52.glb.gz",
+      "start": 11169.200000001118,
+      "duration": 5188.9000000003725,
+      "transfer": 4740,
+      "encoded": 4440,
+      "decoded": 4440
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-original/meshes/viktor_base_r_hextechring02-c8e424.glb.gz",
+      "start": 11169.200000001118,
+      "duration": 5219.9000000003725,
+      "transfer": 5683,
+      "encoded": 5383,
+      "decoded": 5383
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-original/meshes/viktor_base_r_hextechring_single-08203b.glb.gz",
+      "start": 11169.300000000745,
+      "duration": 5266.300000000745,
+      "transfer": 8164,
+      "encoded": 7864,
+      "decoded": 7864
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-original/meshes/viktor_base_symmetry_disk-c15d0b.glb.gz",
+      "start": 11169.60000000149,
+      "duration": 5297,
+      "transfer": 5712,
+      "encoded": 5412,
+      "decoded": 5412
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-original/meshes/viktor_skin4_w_ring_a-0a161f.glb.gz",
+      "start": 11169.60000000149,
+      "duration": 5313.699999999255,
+      "transfer": 4008,
+      "encoded": 3708,
+      "decoded": 3708
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-original/meshes/jayce_skin24_flatsphere_mesh-28862b.glb.gz",
+      "start": 11169.800000000745,
+      "duration": 5360,
+      "transfer": 2321,
+      "encoded": 2021,
+      "decoded": 2021
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-original/meshes/viktor_skin03_beam_taper-573dbc.glb.gz",
+      "start": 11169.900000000373,
+      "duration": 5385.5,
+      "transfer": 3032,
+      "encoded": 2732,
+      "decoded": 2732
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-yasuo/meshes/yasuo_base_e_big_tonado-e343ef.glb.gz",
+      "start": 11170.200000001118,
+      "duration": 5489.4000000003725,
+      "transfer": 11515,
+      "encoded": 11215,
+      "decoded": 11215
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-yasuo/meshes/yasuo_base_e_big_tonado_shape-7d15ad.glb.gz",
+      "start": 11170.300000000745,
+      "duration": 5505.4000000003725,
+      "transfer": 10360,
+      "encoded": 10060,
+      "decoded": 10060
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-yasuo/meshes/yasuo_base_q_ground_rock-471188.glb.gz",
+      "start": 11170.5,
+      "duration": 5580.60000000149,
+      "transfer": 2513,
+      "encoded": 2213,
+      "decoded": 2213
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-yasuo/meshes/yasuo_base_q_tornado_blade_cas-5a7858.glb.gz",
+      "start": 11170.60000000149,
+      "duration": 5596.199999999255,
+      "transfer": 3905,
+      "encoded": 3605,
+      "decoded": 3605
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-yasuo/meshes/yasuo_base_q_second_swirl-3d3623.glb.gz",
+      "start": 11170.900000000373,
+      "duration": 5706.300000000745,
+      "transfer": 9341,
+      "encoded": 9041,
+      "decoded": 9041
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-yasuo/meshes/yasuo_w_windwall_mesh-735071.glb.gz",
+      "start": 11171,
+      "duration": 5722,
+      "transfer": 5766,
+      "encoded": 5466,
+      "decoded": 5466
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-yasuo/meshes/yasuo_w_windwall_side_mesh-11b2ae.glb.gz",
+      "start": 11171.200000001118,
+      "duration": 5831.799999998882,
+      "transfer": 10388,
+      "encoded": 10088,
+      "decoded": 10088
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-yasuo/meshes/yasuo_w_windwall_behind_mesh-5ecc5c.glb.gz",
+      "start": 11171.200000001118,
+      "duration": 5847.0999999996275,
+      "transfer": 5413,
+      "encoded": 5113,
+      "decoded": 5113
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-yasuo/meshes/yasuo_w_windwall_top_mesh-bb5917.glb.gz",
+      "start": 11171.300000000745,
+      "duration": 5926.5999999996275,
+      "transfer": 3856,
+      "encoded": 3556,
+      "decoded": 3556
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-yasuo/meshes/yasuo_base_e_q_blade_trail-87e5d0.glb.gz",
+      "start": 11171.60000000149,
+      "duration": 6051.699999999255,
+      "transfer": 28994,
+      "encoded": 28694,
+      "decoded": 28694
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-yasuo/meshes/yasuo_base_e_dash_afterimage-d73ea0.glb.gz",
+      "start": 11171.700000001118,
+      "duration": 6475.299999998882,
+      "transfer": 99203,
+      "encoded": 98903,
+      "decoded": 98903
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-mobility/meshes/riven_base_q_domemesh-a90a85.glb.gz",
+      "start": 11172,
+      "duration": 6601.10000000149,
+      "transfer": 11431,
+      "encoded": 11131,
+      "decoded": 11131
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-mobility/meshes/riven_base_q1_slashmesh-971ac6.glb.gz",
+      "start": 11172.200000001118,
+      "duration": 6695.5,
+      "transfer": 2686,
+      "encoded": 2386,
+      "decoded": 2386
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-mobility/meshes/riven_base_q3_slashmesh-626ef1.glb.gz",
+      "start": 11172.300000000745,
+      "duration": 6790.300000000745,
+      "transfer": 2867,
+      "encoded": 2567,
+      "decoded": 2567
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-mobility/meshes/riven_base_q2_slashmesh-932737.glb.gz",
+      "start": 11172.400000000373,
+      "duration": 6884.0999999996275,
+      "transfer": 2785,
+      "encoded": 2485,
+      "decoded": 2485
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-mobility/meshes/riven_base_e_shieldmesh01-ffca8d.glb.gz",
+      "start": 11172.60000000149,
+      "duration": 7042.39999999851,
+      "transfer": 13160,
+      "encoded": 12860,
+      "decoded": 12860
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-mobility/meshes/sphere_01-20e3df.glb.gz",
+      "start": 11172.60000000149,
+      "duration": 7200.5,
+      "transfer": 15711,
+      "encoded": 15411,
+      "decoded": 15411
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-mobility/meshes/ahri_base_r_blastwave-119c0d.glb.gz",
+      "start": 11172.800000000745,
+      "duration": 7326.699999999255,
+      "transfer": 8703,
+      "encoded": 8403,
+      "decoded": 8403
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-mobility/meshes/shockwave-a42fe8.glb.gz",
+      "start": 11173,
+      "duration": 7470,
+      "transfer": 8090,
+      "encoded": 7790,
+      "decoded": 7790
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-mobility/meshes/ahri_base_r_frontcapsule-676e24.glb.gz",
+      "start": 11173.200000001118,
+      "duration": 7596.0999999996275,
+      "transfer": 11198,
+      "encoded": 10898,
+      "decoded": 10898
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/bundles/vfx-original-3a2d4bfc57c2582b.bin.gz",
+      "start": 11154.300000000745,
+      "duration": 8183.699999999255,
+      "transfer": 2083698,
+      "encoded": 2083398,
+      "decoded": 2083398
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-mobility/meshes/ahri_base_sharp_mesh-d2d3e4.glb.gz",
+      "start": 11173.60000000149,
+      "duration": 8307,
+      "transfer": 10189,
+      "encoded": 9889,
+      "decoded": 9889
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/bundles/vfx-expanded-e2dc42c505dd79b4.bin.gz",
+      "start": 11154.60000000149,
+      "duration": 11073.699999999255,
+      "transfer": 2650622,
+      "encoded": 2650322,
+      "decoded": 2650322
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-reference/meshes/nidalee_javelin2012-2d082d.glb.gz",
+      "start": 11173.800000000745,
+      "duration": 11244.800000000745,
+      "transfer": 23168,
+      "encoded": 22868,
+      "decoded": 22868
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-reference/meshes/nidalee_base_headspear-be4c11.glb.gz",
+      "start": 11174,
+      "duration": 11339.60000000149,
+      "transfer": 1931,
+      "encoded": 1631,
+      "decoded": 1631
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-reference/meshes/nidalee_base_q_air01-1edfa6.glb.gz",
+      "start": 11174.200000001118,
+      "duration": 11514,
+      "transfer": 18525,
+      "encoded": 18225,
+      "decoded": 18225
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-reference/meshes/petals_mesh-1dd319.glb.gz",
+      "start": 11174.300000000745,
+      "duration": 11609,
+      "transfer": 2502,
+      "encoded": 2202,
+      "decoded": 2202
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-mobility/meshes/nidalee_base_praxis-612b64.glb.gz",
+      "start": 11174.60000000149,
+      "duration": 11704.099999999627,
+      "transfer": 2923,
+      "encoded": 2623,
+      "decoded": 2623
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-mobility/meshes/nidalee_base_w_01-51a98a.glb.gz",
+      "start": 11174.700000001118,
+      "duration": 11894.699999999255,
+      "transfer": 21438,
+      "encoded": 21138,
+      "decoded": 21138
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-mobility/meshes/petals_mesh-1dd319.glb.gz",
+      "start": 11174.800000000745,
+      "duration": 11991.599999999627,
+      "transfer": 2502,
+      "encoded": 2202,
+      "decoded": 2202
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-mobility/meshes/sylas_base_w_hit-e2160c.glb.gz",
+      "start": 11175.200000001118,
+      "duration": 12118.099999999627,
+      "transfer": 6845,
+      "encoded": 6545,
+      "decoded": 6545
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/bundles/vfx-yasuo-7913dd25d358be92.bin.gz",
+      "start": 11170.10000000149,
+      "duration": 12139.699999999255,
+      "transfer": 1543201,
+      "encoded": 1542901,
+      "decoded": 1542901
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-mobility/meshes/sylas_base_w_tip-15b4c9.glb.gz",
+      "start": 11175.300000000745,
+      "duration": 12245.199999999255,
+      "transfer": 8808,
+      "encoded": 8508,
+      "decoded": 8508
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-mobility/meshes/sylas_base_w_charge-aabf42.glb.gz",
+      "start": 11175.400000000373,
+      "duration": 12260.800000000745,
+      "transfer": 7421,
+      "encoded": 7121,
+      "decoded": 7121
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-mobility/meshes/sylas_base_w_dome_01-fc6717.glb.gz",
+      "start": 11175.5,
+      "duration": 12371.700000001118,
+      "transfer": 8844,
+      "encoded": 8544,
+      "decoded": 8544
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-mobility/meshes/sylas_base_w_shape-5df404.glb.gz",
+      "start": 11175.60000000149,
+      "duration": 12371.89999999851,
+      "transfer": 6002,
+      "encoded": 5702,
+      "decoded": 5702
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-mobility/meshes/sylas_base_w_trail-1bc513.glb.gz",
+      "start": 11175.700000001118,
+      "duration": 12465.799999998882,
+      "transfer": 1217,
+      "encoded": 917,
+      "decoded": 917
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-mobility/meshes/sylas_base_e2_cast_swipe-ee4b2f.glb.gz",
+      "start": 11175.900000000373,
+      "duration": 12480.900000000373,
+      "transfer": 4930,
+      "encoded": 4630,
+      "decoded": 4630
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-mobility/meshes/sylas_base_e1_dash-76d924.glb.gz",
+      "start": 11176.200000001118,
+      "duration": 12577.199999999255,
+      "transfer": 3241,
+      "encoded": 2941,
+      "decoded": 2941
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-mobility/meshes/sylas_base_e_smoke_leadingedge-51e3be.glb.gz",
+      "start": 11176.10000000149,
+      "duration": 12592.699999999255,
+      "transfer": 9722,
+      "encoded": 9422,
+      "decoded": 9422
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-mobility/meshes/sand_cylinder-4c0f0f.glb.gz",
+      "start": 11176.700000001118,
+      "duration": 12704.099999999627,
+      "transfer": 6962,
+      "encoded": 6662,
+      "decoded": 6662
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-mobility/meshes/sylas_e2_long_chain_01-20ea95.glb.gz",
+      "start": 11176.400000000373,
+      "duration": 12878.5,
+      "transfer": 50664,
+      "encoded": 50364,
+      "decoded": 50364
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-mobility/meshes/sylas_e2_long_chain_01-20ea95.glb.gz",
+      "start": 11176.400000000373,
+      "duration": 12878.599999999627,
+      "transfer": 0,
+      "encoded": 50364,
+      "decoded": 50364
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/ui-original/click/movement_indicator.png",
+      "start": 11176.800000000745,
+      "duration": 12940.199999999255,
+      "transfer": 33811,
+      "encoded": 33511,
+      "decoded": 33511
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/ui-original/click/movement_indicator4.glb.gz",
+      "start": 11176.800000000745,
+      "duration": 13003.099999999627,
+      "transfer": 9790,
+      "encoded": 9490,
+      "decoded": 9490
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/ui-original/click/line03.png",
+      "start": 11176.800000000745,
+      "duration": 13034.900000000373,
+      "transfer": 404,
+      "encoded": 104,
+      "decoded": 104
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/ui-original/click/color-movetogreen.png",
+      "start": 11176.900000000373,
+      "duration": 13105.599999999627,
+      "transfer": 472,
+      "encoded": 172,
+      "decoded": 172
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/ui-original/click/shockwavetrail.glb.gz",
+      "start": 11177,
+      "duration": 13136.400000000373,
+      "transfer": 1843,
+      "encoded": 1543,
+      "decoded": 1543
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-enemies/meshes/lux_base_q_portaledge_circle-20a5ee.glb.gz",
+      "start": 11177.300000000745,
+      "duration": 13260.400000000373,
+      "transfer": 7279,
+      "encoded": 6979,
+      "decoded": 6979
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-enemies/meshes/lux_base_q_circle_fixed-fea62c.glb.gz",
+      "start": 11177.400000000373,
+      "duration": 13368.5,
+      "transfer": 4482,
+      "encoded": 4182,
+      "decoded": 4182
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-enemies/meshes/lux_base_expo_cylinder-823251.glb.gz",
+      "start": 11177.5,
+      "duration": 13462.700000001118,
+      "transfer": 1649,
+      "encoded": 1349,
+      "decoded": 1349
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-enemies/meshes/morgana_base_q_mis_energydisc-fd4c2a.glb.gz",
+      "start": 11177.900000000373,
+      "duration": 13588.099999999627,
+      "transfer": 10604,
+      "encoded": 10304,
+      "decoded": 10304
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-enemies/meshes/morgana_base_q_mis_sideswerve-7eb893.glb.gz",
+      "start": 11178,
+      "duration": 13716.10000000149,
+      "transfer": 6565,
+      "encoded": 6265,
+      "decoded": 6265
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-enemies/meshes/morgana_base_q_mis-d24f76.glb.gz",
+      "start": 11178.10000000149,
+      "duration": 13842,
+      "transfer": 12278,
+      "encoded": 11978,
+      "decoded": 11978
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-enemies/meshes/morgana_base_q_mis_energyflame-6512f3.glb.gz",
+      "start": 11178.200000001118,
+      "duration": 14012.900000000373,
+      "transfer": 17622,
+      "encoded": 17322,
+      "decoded": 17322
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/bundles/vfx-mobility-18032efe61c7e3cb.bin.gz",
+      "start": 11173.300000000745,
+      "duration": 14097.699999999255,
+      "transfer": 1455534,
+      "encoded": 1455234,
+      "decoded": 1455234
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-enemies/meshes/morgana_base_q_skirt-8811fd.glb.gz",
+      "start": 11178.400000000373,
+      "duration": 14123.599999999627,
+      "transfer": 5334,
+      "encoded": 5034,
+      "decoded": 5034
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-enemies/meshes/morgana_base_e_shield_skirt_mesh-df417c.glb.gz",
+      "start": 11178.400000000373,
+      "duration": 14201.800000000745,
+      "transfer": 7714,
+      "encoded": 7414,
+      "decoded": 7414
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-enemies/meshes/morgana_base_q_groundring-344765.glb.gz",
+      "start": 11178.60000000149,
+      "duration": 14218.099999999627,
+      "transfer": 2515,
+      "encoded": 2215,
+      "decoded": 2215
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-enemies/meshes/morgana_base_q_cas_swirl-10c37c.glb.gz",
+      "start": 11178.60000000149,
+      "duration": 14297.099999999627,
+      "transfer": 2708,
+      "encoded": 2408,
+      "decoded": 2408
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-enemies/meshes/morgana_base_q_cas_ribbon-29c12d.glb.gz",
+      "start": 11178.800000000745,
+      "duration": 14313.300000000745,
+      "transfer": 4009,
+      "encoded": 3709,
+      "decoded": 3709
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-reference/meshes/ashe_base_aa_arrow-561d83.glb.gz",
+      "start": 11178.900000000373,
+      "duration": 14407.300000000745,
+      "transfer": 7250,
+      "encoded": 6950,
+      "decoded": 6950
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-enemies/meshes/ashe_base_r_arrow-1508cb.glb.gz",
+      "start": 11179.700000001118,
+      "duration": 14422.599999999627,
+      "transfer": 7075,
+      "encoded": 6775,
+      "decoded": 6775
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-enemies/meshes/ashe_base_ba_windtunnelmesh02-696f57.glb.gz",
+      "start": 11179.900000000373,
+      "duration": 14501.300000000745,
+      "transfer": 4242,
+      "encoded": 3942,
+      "decoded": 3942
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-enemies-expanded/meshes/ezreal_q_bow_left-de3952.glb.gz",
+      "start": 11180.300000000745,
+      "duration": 14627.599999999627,
+      "transfer": 8722,
+      "encoded": 8422,
+      "decoded": 8422
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-enemies-expanded/meshes/ezreal_q_bow_right-77a24f.glb.gz",
+      "start": 11180.400000000373,
+      "duration": 14771.599999999627,
+      "transfer": 8615,
+      "encoded": 8315,
+      "decoded": 8315
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-enemies-expanded/meshes/ezreal_base_q_mis-7b3d77.glb.gz",
+      "start": 11180.5,
+      "duration": 14881.400000000373,
+      "transfer": 4680,
+      "encoded": 4380,
+      "decoded": 4380
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-enemies-expanded/meshes/ezreal_q_cas-6dc702.glb.gz",
+      "start": 11180.700000001118,
+      "duration": 14992.299999998882,
+      "transfer": 5143,
+      "encoded": 4843,
+      "decoded": 4843
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/bundles/vfx-original-85edc8a000e1b2f6.bin.gz",
+      "start": 11153.400000000373,
+      "duration": 16739.700000001118,
+      "transfer": 4070372,
+      "encoded": 4070072,
+      "decoded": 4070072
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-arena/meshes/ezvgu_tristana_skin12_z_praxisring-717459.glb.gz",
+      "start": 11180.800000000745,
+      "duration": 16808.400000000373,
+      "transfer": 2923,
+      "encoded": 2623,
+      "decoded": 2623
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-arena/meshes/ezreal_base_w_mis-cc5544.glb.gz",
+      "start": 11180.900000000373,
+      "duration": 16949.599999999627,
+      "transfer": 9747,
+      "encoded": 9447,
+      "decoded": 9447
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-arena/meshes/ezreal_w_cas-fe934e.glb.gz",
+      "start": 11181.300000000745,
+      "duration": 17060.099999999627,
+      "transfer": 5625,
+      "encoded": 5325,
+      "decoded": 5325
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-arena/meshes/ezreal_base_q_mis-7b3d77.glb.gz",
+      "start": 11181.5,
+      "duration": 17171.700000001118,
+      "transfer": 4680,
+      "encoded": 4380,
+      "decoded": 4380
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-arena/meshes/ezreal_r_cas_noodles-ed8bec.glb.gz",
+      "start": 11181.60000000149,
+      "duration": 17392.699999999255,
+      "transfer": 29951,
+      "encoded": 29651,
+      "decoded": 29651
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-arena/meshes/ezreal_base_bow-29a596.glb.gz",
+      "start": 11181.800000000745,
+      "duration": 17548.300000000745,
+      "transfer": 17700,
+      "encoded": 17400,
+      "decoded": 17400
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-arena/meshes/ezreal_base_bow-29a596.glb.gz",
+      "start": 11181.900000000373,
+      "duration": 17548.599999999627,
+      "transfer": 0,
+      "encoded": 17400,
+      "decoded": 17400
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-arena/meshes/ezreal_r_cas_pulse-ab04b8.glb.gz",
+      "start": 11182.200000001118,
+      "duration": 17643.699999999255,
+      "transfer": 3723,
+      "encoded": 3423,
+      "decoded": 3423
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-arena/meshes/ezreal_base_r_mis-faf405.glb.gz",
+      "start": 11182.300000000745,
+      "duration": 17733.900000000373,
+      "transfer": 3306,
+      "encoded": 3006,
+      "decoded": 3006
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-arena/meshes/ezreal_base_r_mis_tail-78a63d.glb.gz",
+      "start": 11182.5,
+      "duration": 17829.300000000745,
+      "transfer": 3516,
+      "encoded": 3216,
+      "decoded": 3216
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-enemies-expanded/meshes/aurelionsol_skin01_r_comet_coremesh-b19680.glb.gz",
+      "start": 11182.700000001118,
+      "duration": 17939.299999998882,
+      "transfer": 7828,
+      "encoded": 7528,
+      "decoded": 7528
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-enemies-expanded/meshes/briar_base_r_smokeringmesh-ad3e73.glb.gz",
+      "start": 11183,
+      "duration": 18050.10000000149,
+      "transfer": 8090,
+      "encoded": 7790,
+      "decoded": 7790
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-enemies-expanded/meshes/briar_base_r_gem-f31b92.glb.gz",
+      "start": 11183.200000001118,
+      "duration": 18146.099999999627,
+      "transfer": 2560,
+      "encoded": 2260,
+      "decoded": 2260
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-enemies-expanded/meshes/briar_base_r_fireskirt-02635d.glb.gz",
+      "start": 11183.300000000745,
+      "duration": 18272.400000000373,
+      "transfer": 3471,
+      "encoded": 3171,
+      "decoded": 3171
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/bundles/vfx-arena-5b841882bc475587.bin.gz",
+      "start": 11180.800000000745,
+      "duration": 18306.900000000373,
+      "transfer": 710911,
+      "encoded": 710611,
+      "decoded": 710611
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-enemies-expanded/meshes/briar_base_r_fireskirt_flat-fb56f0.glb.gz",
+      "start": 11183.5,
+      "duration": 18368.900000000373,
+      "transfer": 1527,
+      "encoded": 1227,
+      "decoded": 1227
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-enemies-expanded/meshes/briar_base_r_tubenoise-8baa1c.glb.gz",
+      "start": 11183.60000000149,
+      "duration": 18416.39999999851,
+      "transfer": 5658,
+      "encoded": 5358,
+      "decoded": 5358
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-enemies-expanded/meshes/briar_base_r_gem_shard1-cedeb1.glb.gz",
+      "start": 11183.700000001118,
+      "duration": 18464.699999999255,
+      "transfer": 1950,
+      "encoded": 1650,
+      "decoded": 1650
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-enemies-expanded/meshes/briar_base_r_gem_firel-2717ba.glb.gz",
+      "start": 11183.800000000745,
+      "duration": 18512.599999999627,
+      "transfer": 1345,
+      "encoded": 1045,
+      "decoded": 1045
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-enemies-expanded/meshes/briar_base_r_gem_shine-77cf66.glb.gz",
+      "start": 11184,
+      "duration": 18568.400000000373,
+      "transfer": 3020,
+      "encoded": 2720,
+      "decoded": 2720
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-enemies-expanded/meshes/briar_base_r_centeredge-def107.glb.gz",
+      "start": 11184.200000001118,
+      "duration": 18615.900000000373,
+      "transfer": 7831,
+      "encoded": 7531,
+      "decoded": 7531
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-enemies-expanded/meshes/briar_base_r_extradecal_polarcyl-57638d.glb.gz",
+      "start": 11184.5,
+      "duration": 18663.5,
+      "transfer": 4118,
+      "encoded": 3818,
+      "decoded": 3818
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-enemies-expanded/meshes/briar_base_r_extradecal_dirplanes-f07a97.glb.gz",
+      "start": 11184.60000000149,
+      "duration": 18710.89999999851,
+      "transfer": 3174,
+      "encoded": 2874,
+      "decoded": 2874
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-enemies-expanded/meshes/briar_r_aoe_edge-77e2cf.glb.gz",
+      "start": 11184.700000001118,
+      "duration": 18758.799999998882,
+      "transfer": 2741,
+      "encoded": 2441,
+      "decoded": 2441
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-enemies-expanded/meshes/briar_base_r_groundrune-d9c533.glb.gz",
+      "start": 11208.800000000745,
+      "duration": 18782.800000000745,
+      "transfer": 2989,
+      "encoded": 2689,
+      "decoded": 2689
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-enemies-expanded/meshes/vex_base_w_praxis-9fce6b.glb.gz",
+      "start": 11208.900000000373,
+      "duration": 18829.599999999627,
+      "transfer": 2923,
+      "encoded": 2623,
+      "decoded": 2623
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-enemies-expanded/meshes/briar_base_r_cas_shockwave-3f9189.glb.gz",
+      "start": 11209.200000001118,
+      "duration": 18877.699999999255,
+      "transfer": 4318,
+      "encoded": 4018,
+      "decoded": 4018
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-enemies-expanded/meshes/briar_base_r_comet_coremesh-086e87.glb.gz",
+      "start": 11209.300000000745,
+      "duration": 18940.400000000373,
+      "transfer": 7828,
+      "encoded": 7528,
+      "decoded": 7528
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-enemies-expanded/meshes/briar_r_explosion_warpcenter-169da0.glb.gz",
+      "start": 11209.400000000373,
+      "duration": 19004.300000000745,
+      "transfer": 10124,
+      "encoded": 9824,
+      "decoded": 9824
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-enemies-expanded/meshes/fiddlesticks_base_p_sweeper_edge-3e5514.glb.gz",
+      "start": 11209.700000001118,
+      "duration": 19067.799999998882,
+      "transfer": 9617,
+      "encoded": 9317,
+      "decoded": 9317
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-enemies-expanded/meshes/briar_base_r_tendril-097f52.glb.gz",
+      "start": 11209.700000001118,
+      "duration": 19115.699999999255,
+      "transfer": 7969,
+      "encoded": 7669,
+      "decoded": 7669
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/bundles/vfx-enemies-5fec5734a2da46fc.bin.gz",
+      "start": 11177.10000000149,
+      "duration": 19196.199999999255,
+      "transfer": 1460475,
+      "encoded": 1460175,
+      "decoded": 1460175
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-enemies-expanded/meshes/briar_base_e_mouth_polarcyl-c1dd9d.glb.gz",
+      "start": 11209.800000000745,
+      "duration": 19166.800000000745,
+      "transfer": 4393,
+      "encoded": 4093,
+      "decoded": 4093
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-enemies-expanded/meshes/sion_base_r_cas_mesh_sonicwave_bigger-665444.glb.gz",
+      "start": 11210.200000001118,
+      "duration": 19258.699999999255,
+      "transfer": 1422,
+      "encoded": 1122,
+      "decoded": 1122
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-enemies-expanded/meshes/gwen_base_w_birthcastmesh02-36a730.glb.gz",
+      "start": 11210,
+      "duration": 19274.300000000745,
+      "transfer": 20652,
+      "encoded": 20352,
+      "decoded": 20352
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-enemies-expanded/meshes/sion_base_r_cas_mesh_sonicwave-053249.glb.gz",
+      "start": 11210,
+      "duration": 19290,
+      "transfer": 10308,
+      "encoded": 10008,
+      "decoded": 10008
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-enemies-expanded/meshes/sion_base_r_cas_mesh_wake-8fbfb7.glb.gz",
+      "start": 11210.300000000745,
+      "duration": 19385.900000000373,
+      "transfer": 9324,
+      "encoded": 9024,
+      "decoded": 9024
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-enemies-expanded/meshes/sion_base_r_explo_outerring-5b51c5.glb.gz",
+      "start": 11210.5,
+      "duration": 19401.60000000149,
+      "transfer": 10048,
+      "encoded": 9748,
+      "decoded": 9748
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-enemies-expanded/meshes/sion_base_r_explosion_coneburst-f1faae.glb.gz",
+      "start": 11210.60000000149,
+      "duration": 19401.799999998882,
+      "transfer": 5912,
+      "encoded": 5612,
+      "decoded": 5612
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-enemies-expanded/meshes/sion_base_r_hit_rock-ffbf4f.glb.gz",
+      "start": 11210.700000001118,
+      "duration": 19497.400000000373,
+      "transfer": 4618,
+      "encoded": 4318,
+      "decoded": 4318
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-enemies-expanded/meshes/sion_base_r_hit_rock-ffbf4f.glb.gz",
+      "start": 11210.800000000745,
+      "duration": 19497.400000000373,
+      "transfer": 0,
+      "encoded": 4318,
+      "decoded": 4318
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-reference/meshes/blitzcrank_base_z_fist_cable-e51db5.glb.gz",
+      "start": 11211,
+      "duration": 19513.10000000149,
+      "transfer": 6067,
+      "encoded": 5767,
+      "decoded": 5767
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-reference/meshes/blitzcrank_base_z_golemfist-f6c7ae.glb.gz",
+      "start": 11211.10000000149,
+      "duration": 19529,
+      "transfer": 11274,
+      "encoded": 10974,
+      "decoded": 10974
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-reference/meshes/blitzcrank_base_hookmodel-aa526e.glb.gz",
+      "start": 11211.300000000745,
+      "duration": 19623.900000000373,
+      "transfer": 11315,
+      "encoded": 11015,
+      "decoded": 11015
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-reference/meshes/sru_dragon_ba2_conemesh-67adf7.glb.gz",
+      "start": 11211.400000000373,
+      "duration": 19624,
+      "transfer": 4641,
+      "encoded": 4341,
+      "decoded": 4341
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-reference/meshes/common_fist_cable-4bed9f.glb.gz",
+      "start": 11211.5,
+      "duration": 19719.700000001118,
+      "transfer": 30791,
+      "encoded": 30491,
+      "decoded": 30491
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-reference/meshes/saucer9-cc0c1a.glb.gz",
+      "start": 11212,
+      "duration": 19720.300000000745,
+      "transfer": 1811,
+      "encoded": 1511,
+      "decoded": 1511
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-reference/meshes/xerath_base_z_praxisring-f0fb41.glb.gz",
+      "start": 11212.5,
+      "duration": 19814.60000000149,
+      "transfer": 2923,
+      "encoded": 2623,
+      "decoded": 2623
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-reference/meshes/xerath_base_z_warpedsphere-0d6777.glb.gz",
+      "start": 11212.200000001118,
+      "duration": 19875.799999998882,
+      "transfer": 18739,
+      "encoded": 18439,
+      "decoded": 18439
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-reference/meshes/common_janna_wind_funnel-ad99fb.glb.gz",
+      "start": 11212.700000001118,
+      "duration": 19908.5,
+      "transfer": 2418,
+      "encoded": 2118,
+      "decoded": 2118
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/vfx-reference/meshes/sion_skin05_e_flares-570257.glb.gz",
+      "start": 11213,
+      "duration": 19971.900000000373,
+      "transfer": 858,
+      "encoded": 558,
+      "decoded": 558
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/bundles/vfx-reference-a1436c03e914d3b8.bin.gz",
+      "start": 11211.60000000149,
+      "duration": 21422.199999999255,
+      "transfer": 386989,
+      "encoded": 386689,
+      "decoded": 386689
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/bundles/vfx-enemies-expanded-d6153fbb4ef14a72.bin.gz",
+      "start": 11180.200000001118,
+      "duration": 21658.400000000373,
+      "transfer": 1746388,
+      "encoded": 1746088,
+      "decoded": 1746088
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/rift-chunk-01.glb.gz",
+      "start": 11213.300000000745,
+      "duration": 23153.900000000373,
+      "transfer": 649935,
+      "encoded": 649635,
+      "decoded": 649635
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/rift-chunk-00.glb.gz",
+      "start": 11213.200000001118,
+      "duration": 23638,
+      "transfer": 772020,
+      "encoded": 771720,
+      "decoded": 771720
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/bundles/vfx-mobility-dbc7c7ab84066c8d.bin.gz",
+      "start": 11171.900000000373,
+      "duration": 23773.300000000745,
+      "transfer": 4151077,
+      "encoded": 4150777,
+      "decoded": 4150777
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/bundles/vfx-reference-338f2b8ef49652dd.bin.gz",
+      "start": 11173.800000000745,
+      "duration": 26269.099999999627,
+      "transfer": 4134649,
+      "encoded": 4134349,
+      "decoded": 4134349
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/rift-chunk-04.glb.gz",
+      "start": 11213.5,
+      "duration": 28612.60000000149,
+      "transfer": 1129342,
+      "encoded": 1129042,
+      "decoded": 1129042
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/rift-chunk-05.glb.gz",
+      "start": 11213.700000001118,
+      "duration": 29556,
+      "transfer": 1226396,
+      "encoded": 1226096,
+      "decoded": 1226096
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/rift-chunk-02.glb.gz",
+      "start": 11213.300000000745,
+      "duration": 29890.5,
+      "transfer": 1775736,
+      "encoded": 1775436,
+      "decoded": 1775436
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/rift-chunk-03.glb.gz",
+      "start": 11213.400000000373,
+      "duration": 30615.200000001118,
+      "transfer": 1870997,
+      "encoded": 1870697,
+      "decoded": 1870697
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/rift-chunk-06.glb.gz",
+      "start": 11213.700000001118,
+      "duration": 32266.099999999627,
+      "transfer": 1795654,
+      "encoded": 1795354,
+      "decoded": 1795354
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/rift-chunk-07.glb.gz",
+      "start": 11213.800000000745,
+      "duration": 34027.09999999963,
+      "transfer": 1612630,
+      "encoded": 1612330,
+      "decoded": 1612330
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/rift-chunk-10.glb.gz",
+      "start": 11214.10000000149,
+      "duration": 34489.199999999255,
+      "transfer": 957473,
+      "encoded": 957173,
+      "decoded": 957173
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/rift-chunk-11.glb.gz",
+      "start": 11214.10000000149,
+      "duration": 36140.29999999888,
+      "transfer": 1140036,
+      "encoded": 1139736,
+      "decoded": 1139736
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/rift-chunk-08.glb.gz",
+      "start": 11213.900000000373,
+      "duration": 36604.59999999963,
+      "transfer": 1673919,
+      "encoded": 1673619,
+      "decoded": 1673619
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/rift-chunk-09.glb.gz",
+      "start": 11214,
+      "duration": 36843.800000000745,
+      "transfer": 1524268,
+      "encoded": 1523968,
+      "decoded": 1523968
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/rift-chunk-14.glb.gz",
+      "start": 11214.400000000373,
+      "duration": 36923.40000000037,
+      "transfer": 506270,
+      "encoded": 505970,
+      "decoded": 505970
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/rift-chunk-12.glb.gz",
+      "start": 11214.200000001118,
+      "duration": 38068.699999999255,
+      "transfer": 1208238,
+      "encoded": 1207938,
+      "decoded": 1207938
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/structures/fountain-red.glb.gz",
+      "start": 11214.5,
+      "duration": 38527.300000000745,
+      "transfer": 386419,
+      "encoded": 386119,
+      "decoded": 386119
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/structures/fountain-blue.glb.gz",
+      "start": 11214.800000000745,
+      "duration": 40273.40000000037,
+      "transfer": 706977,
+      "encoded": 706677,
+      "decoded": 706677
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/rift-chunk-15.glb.gz",
+      "start": 11214.5,
+      "duration": 41579.10000000149,
+      "transfer": 1133891,
+      "encoded": 1133591,
+      "decoded": 1133591
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/structures/nexus-red.glb.gz",
+      "start": 11215,
+      "duration": 41626.40000000037,
+      "transfer": 980722,
+      "encoded": 980422,
+      "decoded": 980422
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/rift-chunk-13.glb.gz",
+      "start": 11214.200000001118,
+      "duration": 41785.09999999963,
+      "transfer": 1639787,
+      "encoded": 1639487,
+      "decoded": 1639487
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/oracle/device.glb.gz",
+      "start": 11216.10000000149,
+      "duration": 41959.09999999963,
+      "transfer": 16872,
+      "encoded": 16572,
+      "decoded": 16572
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/oracle/radar.png",
+      "start": 11216.200000001118,
+      "duration": 42086.199999999255,
+      "transfer": 10129,
+      "encoded": 9829,
+      "decoded": 9829
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/oracle/beam.glb.gz",
+      "start": 11216.300000000745,
+      "duration": 42227.09999999963,
+      "transfer": 10442,
+      "encoded": 10142,
+      "decoded": 10142
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/oracle/beam.png",
+      "start": 11216.400000000373,
+      "duration": 42465.20000000112,
+      "transfer": 35759,
+      "encoded": 35459,
+      "decoded": 35459
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/structures/inhibitor-red.glb.gz",
+      "start": 11215.900000000373,
+      "duration": 42962,
+      "transfer": 276257,
+      "encoded": 275957,
+      "decoded": 275957
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/structures/nexus-blue.glb.gz",
+      "start": 11215.10000000149,
+      "duration": 43377.39999999851,
+      "transfer": 1123834,
+      "encoded": 1123534,
+      "decoded": 1123534
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/structures/inhibitor-blue.glb.gz",
+      "start": 11215.700000001118,
+      "duration": 43456.90000000037,
+      "transfer": 409927,
+      "encoded": 409627,
+      "decoded": 409627
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/structures/turret-blue.glb.gz",
+      "start": 11215.400000000373,
+      "duration": 43473.300000000745,
+      "transfer": 1046399,
+      "encoded": 1046099,
+      "decoded": 1046099
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/structures/turret-red.glb.gz",
+      "start": 11215.5,
+      "duration": 46611.90000000037,
+      "transfer": 1350844,
+      "encoded": 1350544,
+      "decoded": 1350544
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/models/Jayce.glb.gz",
+      "start": 11216.700000001118,
+      "duration": 48454.199999999255,
+      "transfer": 1047619,
+      "encoded": 1047319,
+      "decoded": 1047319
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/models/Jinx.glb.gz",
+      "start": 11216.5,
+      "duration": 48709.300000000745,
+      "transfer": 1309899,
+      "encoded": 1309599,
+      "decoded": 1309599
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/models/Nidalee.glb.gz",
+      "start": 11216.700000001118,
+      "duration": 49424.29999999888,
+      "transfer": 1239444,
+      "encoded": 1239144,
+      "decoded": 1239144
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/models/Lux.glb.gz",
+      "start": 11216.900000000373,
+      "duration": 49722.300000000745,
+      "transfer": 630882,
+      "encoded": 630582,
+      "decoded": 630582
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/models/Yasuo.glb.gz",
+      "start": 11216.900000000373,
+      "duration": 50483.59999999963,
+      "transfer": 1450218,
+      "encoded": 1449918,
+      "decoded": 1449918
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/models/Caitlyn.glb.gz",
+      "start": 11216.60000000149,
+      "duration": 51431.29999999888,
+      "transfer": 1778988,
+      "encoded": 1778688,
+      "decoded": 1778688
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/models/Ashe.glb.gz",
+      "start": 11217.10000000149,
+      "duration": 53381.59999999963,
+      "transfer": 971280,
+      "encoded": 970980,
+      "decoded": 970980
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/models/Blitzcrank.glb.gz",
+      "start": 11217.400000000373,
+      "duration": 53413.20000000112,
+      "transfer": 399573,
+      "encoded": 399273,
+      "decoded": 399273
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/models/Morgana.glb.gz",
+      "start": 11217,
+      "duration": 53937.300000000745,
+      "transfer": 1156216,
+      "encoded": 1155916,
+      "decoded": 1155916
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/shaders/league_vfx.wgsl",
+      "start": 11222.800000000745,
+      "duration": 54027.09999999963,
+      "transfer": 3313,
+      "encoded": 3013,
+      "decoded": 3013
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/models/Sion.glb.gz",
+      "start": 11217.300000000745,
+      "duration": 54297.40000000037,
+      "transfer": 802236,
+      "encoded": 801936,
+      "decoded": 801936
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/models/Ezreal.glb.gz",
+      "start": 11217.10000000149,
+      "duration": 54772.59999999963,
+      "transfer": 1124811,
+      "encoded": 1124511,
+      "decoded": 1124511
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/models/Veigar.glb.gz",
+      "start": 11217.60000000149,
+      "duration": 55280.5,
+      "transfer": 374491,
+      "encoded": 374191,
+      "decoded": 374191
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/structures/fountain-red.glb.gz",
+      "start": 11214.700000001118,
+      "duration": 55943.29999999888,
+      "transfer": 386419,
+      "encoded": 386119,
+      "decoded": 386119
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/structures/fountain-blue.glb.gz",
+      "start": 11214.900000000373,
+      "duration": 57687.90000000037,
+      "transfer": 706977,
+      "encoded": 706677,
+      "decoded": 706677
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/structures/nexus-red.glb.gz",
+      "start": 11215.10000000149,
+      "duration": 59467.29999999888,
+      "transfer": 980722,
+      "encoded": 980422,
+      "decoded": 980422
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/models/Xerath.glb.gz",
+      "start": 11217.5,
+      "duration": 60331.800000000745,
+      "transfer": 1458207,
+      "encoded": 1457907,
+      "decoded": 1457907
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/structures/nexus-blue.glb.gz",
+      "start": 11215.200000001118,
+      "duration": 60679.199999999255,
+      "transfer": 1123834,
+      "encoded": 1123534,
+      "decoded": 1123534
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/oracle/device.glb.gz",
+      "start": 11216.10000000149,
+      "duration": 60850.29999999888,
+      "transfer": 16872,
+      "encoded": 16572,
+      "decoded": 16572
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/structures/turret-blue.glb.gz",
+      "start": 11215.400000000373,
+      "duration": 61009.09999999963,
+      "transfer": 1046399,
+      "encoded": 1046099,
+      "decoded": 1046099
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/structures/inhibitor-blue.glb.gz",
+      "start": 11215.800000000745,
+      "duration": 61447.300000000745,
+      "transfer": 409927,
+      "encoded": 409627,
+      "decoded": 409627
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/structures/inhibitor-red.glb.gz",
+      "start": 11216,
+      "duration": 61682.70000000112,
+      "transfer": 276257,
+      "encoded": 275957,
+      "decoded": 275957
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/models/Briar.glb.gz",
+      "start": 11217.300000000745,
+      "duration": 62136,
+      "transfer": 2642994,
+      "encoded": 2642694,
+      "decoded": 2642694
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/structures/turret-red.glb.gz",
+      "start": 11215.60000000149,
+      "duration": 64119.89999999851,
+      "transfer": 1350844,
+      "encoded": 1350544,
+      "decoded": 1350544
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/4dc13fd8dc489181.webp",
+      "start": 34373.40000000037,
+      "duration": 41324.70000000112,
+      "transfer": 752388,
+      "encoded": 752088,
+      "decoded": 752088
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/abd9f0834d130695.webp",
+      "start": 34373.60000000149,
+      "duration": 41340.199999999255,
+      "transfer": 631884,
+      "encoded": 631584,
+      "decoded": 631584
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/cab7c821ca0b3d2b.webp",
+      "start": 34373.60000000149,
+      "duration": 42477.39999999851,
+      "transfer": 972774,
+      "encoded": 972474,
+      "decoded": 972474
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/766de4a9c8004add.webp",
+      "start": 34373.800000000745,
+      "duration": 42969.40000000037,
+      "transfer": 924664,
+      "encoded": 924364,
+      "decoded": 924364
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/0bfd5266a35bdb21.webp",
+      "start": 34374,
+      "duration": 43158.20000000112,
+      "transfer": 874818,
+      "encoded": 874518,
+      "decoded": 874518
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/d67ae6ca3d0bcbba.webp",
+      "start": 34860.10000000149,
+      "duration": 43347.199999999255,
+      "transfer": 512176,
+      "encoded": 511876,
+      "decoded": 511876
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/dc14e085ce932cf4.webp",
+      "start": 34374.10000000149,
+      "duration": 45044.699999999255,
+      "transfer": 851446,
+      "encoded": 851146,
+      "decoded": 851146
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/6c9ce8a81d957871.webp",
+      "start": 34860.300000000745,
+      "duration": 45643.90000000037,
+      "transfer": 599776,
+      "encoded": 599476,
+      "decoded": 599476
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/ac5e815ab7bb1f88.webp",
+      "start": 34860.20000000112,
+      "duration": 45785.09999999963,
+      "transfer": 793728,
+      "encoded": 793428,
+      "decoded": 793428
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/9d6e94ce128b93eb.webp",
+      "start": 34860,
+      "duration": 45848.40000000037,
+      "transfer": 1054254,
+      "encoded": 1053954,
+      "decoded": 1053954
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/4da7977d0cfddec3.webp",
+      "start": 34860.5,
+      "duration": 46035.90000000037,
+      "transfer": 69632,
+      "encoded": 69332,
+      "decoded": 69332
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/97ff74c062304446.webp",
+      "start": 34860.20000000112,
+      "duration": 46948.5,
+      "transfer": 934798,
+      "encoded": 934498,
+      "decoded": 934498
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/502c46a4d63a7545.webp",
+      "start": 34860.40000000037,
+      "duration": 47498.800000000745,
+      "transfer": 865432,
+      "encoded": 865132,
+      "decoded": 865132
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/e0de377ab79ec79d.webp",
+      "start": 34860.40000000037,
+      "duration": 48040,
+      "transfer": 741294,
+      "encoded": 740994,
+      "decoded": 740994
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/cba0dd492dad7861.webp",
+      "start": 39836.5,
+      "duration": 44962.60000000149,
+      "transfer": 862704,
+      "encoded": 862404,
+      "decoded": 862404
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/f1afbff5a1dc0a90.webp",
+      "start": 39836.70000000112,
+      "duration": 45101.40000000037,
+      "transfer": 829524,
+      "encoded": 829224,
+      "decoded": 829224
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/sru_brush.webp",
+      "start": 39837,
+      "duration": 45243.5,
+      "transfer": 47526,
+      "encoded": 47226,
+      "decoded": 47226
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/95a6bcfa9700c44b.webp",
+      "start": 39836.60000000149,
+      "duration": 45351.699999999255,
+      "transfer": 941706,
+      "encoded": 941406,
+      "decoded": 941406
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/65a246008cbd4cdc.webp",
+      "start": 39836.90000000037,
+      "duration": 46196.59999999963,
+      "transfer": 645434,
+      "encoded": 645134,
+      "decoded": 645134
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/d5661fd1d10f9378.webp",
+      "start": 39836.800000000745,
+      "duration": 46318.699999999255,
+      "transfer": 795046,
+      "encoded": 794746,
+      "decoded": 794746
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/3eaf8dcd58454d4b.webp",
+      "start": 39836.70000000112,
+      "duration": 46350.59999999963,
+      "transfer": 925992,
+      "encoded": 925692,
+      "decoded": 925692
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/dcf01b1045d46046.webp",
+      "start": 40778.40000000037,
+      "duration": 45702.800000000745,
+      "transfer": 51218,
+      "encoded": 50918,
+      "decoded": 50918
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/12696b0bf6bf52cd.webp",
+      "start": 40778.20000000112,
+      "duration": 48120.5,
+      "transfer": 804064,
+      "encoded": 803764,
+      "decoded": 803764
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/eead4414c9f93ff9.webp",
+      "start": 40778.300000000745,
+      "duration": 48510.40000000037,
+      "transfer": 864630,
+      "encoded": 864330,
+      "decoded": 864330
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/a8d7e5c32c8df891.webp",
+      "start": 40778.10000000149,
+      "duration": 48525.59999999963,
+      "transfer": 907850,
+      "encoded": 907550,
+      "decoded": 907550
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/8c0afc277e009683.webp",
+      "start": 40778.40000000037,
+      "duration": 48667.40000000037,
+      "transfer": 686566,
+      "encoded": 686266,
+      "decoded": 686266
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/1986a787c953db45.webp",
+      "start": 40778.300000000745,
+      "duration": 49029.40000000037,
+      "transfer": 791486,
+      "encoded": 791186,
+      "decoded": 791186
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/470b5b47e89960f4.webp",
+      "start": 40778.5,
+      "duration": 49645.20000000112,
+      "transfer": 821838,
+      "encoded": 821538,
+      "decoded": 821538
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/022445e82205ab11.webp",
+      "start": 41130.300000000745,
+      "duration": 51983.40000000037,
+      "transfer": 677340,
+      "encoded": 677040,
+      "decoded": 677040
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/acacf82108ef4eef.webp",
+      "start": 40778.800000000745,
+      "duration": 52382.199999999255,
+      "transfer": 765556,
+      "encoded": 765256,
+      "decoded": 765256
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/8f4c5119c89e39d0.webp",
+      "start": 40778.60000000149,
+      "duration": 52718.39999999851,
+      "transfer": 963972,
+      "encoded": 963672,
+      "decoded": 963672
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/cec7c43633c3f43d.webp",
+      "start": 40778.60000000149,
+      "duration": 52781.79999999888,
+      "transfer": 894184,
+      "encoded": 893884,
+      "decoded": 893884
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/419ff377c95b9a6e.webp",
+      "start": 40778.60000000149,
+      "duration": 53139.29999999888,
+      "transfer": 974276,
+      "encoded": 973976,
+      "decoded": 973976
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/9b06e3f9755a823a.webp",
+      "start": 41130.5,
+      "duration": 53527.5,
+      "transfer": 879016,
+      "encoded": 878716,
+      "decoded": 878716
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/9d522fa93053fc75.webp",
+      "start": 41130.60000000149,
+      "duration": 54142.59999999963,
+      "transfer": 438186,
+      "encoded": 437886,
+      "decoded": 437886
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/earth_order_gromp_a.webp",
+      "start": 41130.800000000745,
+      "duration": 54142.09999999963,
+      "transfer": 105272,
+      "encoded": 104972,
+      "decoded": 104972
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/e6bdee2d5a8877ed.webp",
+      "start": 41130.60000000149,
+      "duration": 54442.89999999851,
+      "transfer": 435290,
+      "encoded": 434990,
+      "decoded": 434990
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/earth_order_grompdecal_a.webp",
+      "start": 41130.90000000037,
+      "duration": 55291.300000000745,
+      "transfer": 231456,
+      "encoded": 231156,
+      "decoded": 231156
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/cbbfb5b7851dc962.webp",
+      "start": 41130.60000000149,
+      "duration": 56352.59999999963,
+      "transfer": 917888,
+      "encoded": 917588,
+      "decoded": 917588
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/3a3a696c616f380e.webp",
+      "start": 41853.5,
+      "duration": 55629.40000000037,
+      "transfer": 204310,
+      "encoded": 204010,
+      "decoded": 204010
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/401c48a5bc6dab28.webp",
+      "start": 41130.60000000149,
+      "duration": 56463.5,
+      "transfer": 870604,
+      "encoded": 870304,
+      "decoded": 870304
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/5242fb8e2c2c755b.webp",
+      "start": 41853.5,
+      "duration": 56448.70000000112,
+      "transfer": 561748,
+      "encoded": 561448,
+      "decoded": 561448
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/689b84330cfc7e60.webp",
+      "start": 41853.40000000037,
+      "duration": 56496.70000000112,
+      "transfer": 625564,
+      "encoded": 625264,
+      "decoded": 625264
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/89e5b400189bde6f.webp",
+      "start": 41130.70000000112,
+      "duration": 57347.5,
+      "transfer": 976592,
+      "encoded": 976292,
+      "decoded": 976292
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/c712a4059eb5864c.webp",
+      "start": 41853.60000000149,
+      "duration": 58635,
+      "transfer": 615662,
+      "encoded": 615362,
+      "decoded": 615362
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/b0ca25bdd46995f9.webp",
+      "start": 41853.800000000745,
+      "duration": 58650.40000000037,
+      "transfer": 453404,
+      "encoded": 453104,
+      "decoded": 453104
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/5781b1b7615385b0.webp",
+      "start": 41853.70000000112,
+      "duration": 58971,
+      "transfer": 703312,
+      "encoded": 703012,
+      "decoded": 703012
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/0bb5eca82c52449e.webp",
+      "start": 41853.800000000745,
+      "duration": 59480.300000000745,
+      "transfer": 799004,
+      "encoded": 798704,
+      "decoded": 798704
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/aa8554c0e814398d.webp",
+      "start": 43519.40000000037,
+      "duration": 58180.800000000745,
+      "transfer": 698906,
+      "encoded": 698606,
+      "decoded": 698606
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/c02bc4214ce53203.webp",
+      "start": 43519.40000000037,
+      "duration": 58260.800000000745,
+      "transfer": 687806,
+      "encoded": 687506,
+      "decoded": 687506
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/10b6d121ffa15cb8.webp",
+      "start": 43519.60000000149,
+      "duration": 59026.89999999851,
+      "transfer": 424552,
+      "encoded": 424252,
+      "decoded": 424252
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/4d5087172789096a.webp",
+      "start": 43519.70000000112,
+      "duration": 60613.79999999888,
+      "transfer": 691324,
+      "encoded": 691024,
+      "decoded": 691024
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/dfd61d93b453a1e1.webp",
+      "start": 43519.5,
+      "duration": 60645.90000000037,
+      "transfer": 758348,
+      "encoded": 758048,
+      "decoded": 758048
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/315a49712408b0f0.webp",
+      "start": 43519.70000000112,
+      "duration": 61140.79999999888,
+      "transfer": 695438,
+      "encoded": 695138,
+      "decoded": 695138
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/2cd7ba464c489f53.webp",
+      "start": 43519.70000000112,
+      "duration": 62514.29999999888,
+      "transfer": 902348,
+      "encoded": 902048,
+      "decoded": 902048
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/65ead7f0a07238ab.webp",
+      "start": 43519.90000000037,
+      "duration": 63041.40000000037,
+      "transfer": 1006216,
+      "encoded": 1005916,
+      "decoded": 1005916
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/9b394dca4d492b42.webp",
+      "start": 43520,
+      "duration": 63345.40000000037,
+      "transfer": 901732,
+      "encoded": 901432,
+      "decoded": 901432
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/dfde7e3ed6b88760.webp",
+      "start": 43520,
+      "duration": 64110.20000000112,
+      "transfer": 712562,
+      "encoded": 712262,
+      "decoded": 712262
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/313942e76d7a794b.webp",
+      "start": 43520.10000000149,
+      "duration": 65258.59999999963,
+      "transfer": 851636,
+      "encoded": 851336,
+      "decoded": 851336
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/d705aaa46aa5b5d0.webp",
+      "start": 43520,
+      "duration": 65626.90000000037,
+      "transfer": 1050628,
+      "encoded": 1050328,
+      "decoded": 1050328
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/1df57c48b7489509.webp",
+      "start": 43520.300000000745,
+      "duration": 66680.19999999925,
+      "transfer": 523814,
+      "encoded": 523514,
+      "decoded": 523514
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/9d251f43ed9537df.webp",
+      "start": 43520.10000000149,
+      "duration": 66872.89999999851,
+      "transfer": 918064,
+      "encoded": 917764,
+      "decoded": 917764
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/69cd6c630badf384.webp",
+      "start": 43520.300000000745,
+      "duration": 67032.5,
+      "transfer": 763648,
+      "encoded": 763348,
+      "decoded": 763348
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/74c44bf556adf370.webp",
+      "start": 43520.20000000112,
+      "duration": 67392.79999999888,
+      "transfer": 919158,
+      "encoded": 918858,
+      "decoded": 918858
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/e4b9e0c27864ce92.webp",
+      "start": 43520.40000000037,
+      "duration": 67838.70000000112,
+      "transfer": 538734,
+      "encoded": 538434,
+      "decoded": 538434
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/7956abaa4dedc23b.webp",
+      "start": 43520.5,
+      "duration": 69460.30000000075,
+      "transfer": 798780,
+      "encoded": 798480,
+      "decoded": 798480
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/ocean_puddle_a.webp",
+      "start": 43520.5,
+      "duration": 69919.80000000075,
+      "transfer": 631776,
+      "encoded": 631476,
+      "decoded": 631476
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/3e6faee411678d9b.webp",
+      "start": 45278.60000000149,
+      "duration": 68853.89999999851,
+      "transfer": 745652,
+      "encoded": 745352,
+      "decoded": 745352
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/b81bb3a9cd08d54d.webp",
+      "start": 43520.5,
+      "duration": 70767.80000000075,
+      "transfer": 854036,
+      "encoded": 853736,
+      "decoded": 853736
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/52486bee77616be6.webp",
+      "start": 45278.70000000112,
+      "duration": 69213.79999999888,
+      "transfer": 744716,
+      "encoded": 744416,
+      "decoded": 744416
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/60161dd07eeb15e4.webp",
+      "start": 45278.800000000745,
+      "duration": 69576.80000000075,
+      "transfer": 731948,
+      "encoded": 731648,
+      "decoded": 731648
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/b7edaa09695a431e.webp",
+      "start": 45278.800000000745,
+      "duration": 70804.30000000075,
+      "transfer": 549158,
+      "encoded": 548858,
+      "decoded": 548858
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/fb832df6146efa84.webp",
+      "start": 45278.800000000745,
+      "duration": 71747.30000000075,
+      "transfer": 827698,
+      "encoded": 827398,
+      "decoded": 827398
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/a5de43e4cb4e6f2d.webp",
+      "start": 45279,
+      "duration": 72878.20000000112,
+      "transfer": 810070,
+      "encoded": 809770,
+      "decoded": 809770
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/21321b51d857877b.webp",
+      "start": 45278.90000000037,
+      "duration": 72894.30000000075,
+      "transfer": 843962,
+      "encoded": 843662,
+      "decoded": 843662
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/0798bed5b5ab4d90.webp",
+      "start": 45710,
+      "duration": 72733.40000000037,
+      "transfer": 828170,
+      "encoded": 827870,
+      "decoded": 827870
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/2c040201c96bda4e.webp",
+      "start": 45710.10000000149,
+      "duration": 72893.29999999888,
+      "transfer": 782462,
+      "encoded": 782162,
+      "decoded": 782162
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/0418ce0c46d6ecfc.webp",
+      "start": 45710.20000000112,
+      "duration": 74412.90000000037,
+      "transfer": 843046,
+      "encoded": 842746,
+      "decoded": 842746
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/02a38e2eb7383a6b.webp",
+      "start": 45710.40000000037,
+      "duration": 74802.40000000037,
+      "transfer": 419978,
+      "encoded": 419678,
+      "decoded": 419678
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/ff4556ba1d28c691.webp",
+      "start": 45710.300000000745,
+      "duration": 75359.90000000037,
+      "transfer": 604094,
+      "encoded": 603794,
+      "decoded": 603794
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/17617aa968fceccc.webp",
+      "start": 45710.20000000112,
+      "duration": 75376.09999999963,
+      "transfer": 853264,
+      "encoded": 852964,
+      "decoded": 852964
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/82187a67bf1c364d.webp",
+      "start": 47377.5,
+      "duration": 74212.70000000112,
+      "transfer": 299850,
+      "encoded": 299550,
+      "decoded": 299550
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/36e87c6e918dda6e.webp",
+      "start": 45710.20000000112,
+      "duration": 76963.09999999963,
+      "transfer": 949496,
+      "encoded": 949196,
+      "decoded": 949196
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/a2e8a16778975560.webp",
+      "start": 47377.40000000037,
+      "duration": 75471.90000000037,
+      "transfer": 890938,
+      "encoded": 890638,
+      "decoded": 890638
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/954259079fd3c1af.webp",
+      "start": 47377.60000000149,
+      "duration": 76578,
+      "transfer": 714622,
+      "encoded": 714322,
+      "decoded": 714322
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/d46212c647cbac6e.webp",
+      "start": 47377.800000000745,
+      "duration": 77761.59999999963,
+      "transfer": 844776,
+      "encoded": 844476,
+      "decoded": 844476
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/549d94fbf8960f36.webp",
+      "start": 47377.60000000149,
+      "duration": 77921.69999999925,
+      "transfer": 882164,
+      "encoded": 881864,
+      "decoded": 881864
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/4c63201a21deccde.webp",
+      "start": 47849.300000000745,
+      "duration": 78473.59999999963,
+      "transfer": 754248,
+      "encoded": 753948,
+      "decoded": 753948
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/d45fa95b928305a6.webp",
+      "start": 47377.800000000745,
+      "duration": 78993.19999999925,
+      "transfer": 997976,
+      "encoded": 997676,
+      "decoded": 997676
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/2e3ddc894a5a716d.webp",
+      "start": 47849.40000000037,
+      "duration": 79106.40000000037,
+      "transfer": 620998,
+      "encoded": 620698,
+      "decoded": 620698
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/31e3c666369d7ca0.webp",
+      "start": 47849.40000000037,
+      "duration": 79186.59999999963,
+      "transfer": 875614,
+      "encoded": 875314,
+      "decoded": 875314
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/44e1027ac4cec765.webp",
+      "start": 47849.60000000149,
+      "duration": 79680.39999999851,
+      "transfer": 464154,
+      "encoded": 463854,
+      "decoded": 463854
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/09aeb6fb0fb7a48f.webp",
+      "start": 47849.60000000149,
+      "duration": 80906.09999999963,
+      "transfer": 500956,
+      "encoded": 500656,
+      "decoded": 500656
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/a4b30079445bacdc.webp",
+      "start": 47849.5,
+      "duration": 80986.5,
+      "transfer": 774708,
+      "encoded": 774408,
+      "decoded": 774408
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/085edda0326a0bbb.webp",
+      "start": 47849.70000000112,
+      "duration": 80986.59999999963,
+      "transfer": 513474,
+      "encoded": 513174,
+      "decoded": 513174
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/580423b7151e6a6f.webp",
+      "start": 48080.800000000745,
+      "duration": 81801.5,
+      "transfer": 618110,
+      "encoded": 617810,
+      "decoded": 617810
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/e78bf6dd5a015cc4.webp",
+      "start": 48080.90000000037,
+      "duration": 82249.5,
+      "transfer": 680142,
+      "encoded": 679842,
+      "decoded": 679842
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/c3616007c0b57213.webp",
+      "start": 48081.20000000112,
+      "duration": 82408.59999999963,
+      "transfer": 331918,
+      "encoded": 331618,
+      "decoded": 331618
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/ca63bc36632598cf.webp",
+      "start": 48080.90000000037,
+      "duration": 83269.70000000112,
+      "transfer": 802450,
+      "encoded": 802150,
+      "decoded": 802150
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/4aaf45fd880b7063.webp",
+      "start": 48081.10000000149,
+      "duration": 83747.89999999851,
+      "transfer": 624156,
+      "encoded": 623856,
+      "decoded": 623856
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/b92ea24d11da48d5.webp",
+      "start": 48081,
+      "duration": 83827.80000000075,
+      "transfer": 667894,
+      "encoded": 667594,
+      "decoded": 667594
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/eb8424b12a47c34f.webp",
+      "start": 48081.20000000112,
+      "duration": 84707,
+      "transfer": 608368,
+      "encoded": 608068,
+      "decoded": 608068
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/9f66b15630e914b3.webp",
+      "start": 48081.300000000745,
+      "duration": 86184.5,
+      "transfer": 822582,
+      "encoded": 822282,
+      "decoded": 822282
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/ac90130afb318a39.webp",
+      "start": 48081.300000000745,
+      "duration": 86280.59999999963,
+      "transfer": 797926,
+      "encoded": 797626,
+      "decoded": 797626
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/26c3f00274355e4e.webp",
+      "start": 48148.90000000037,
+      "duration": 86737,
+      "transfer": 608828,
+      "encoded": 608528,
+      "decoded": 608528
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/ad23ac0d006240ae.webp",
+      "start": 48081.40000000037,
+      "duration": 87356.30000000075,
+      "transfer": 860798,
+      "encoded": 860498,
+      "decoded": 860498
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/55d680986d3c4704.webp",
+      "start": 48148.800000000745,
+      "duration": 87863.40000000037,
+      "transfer": 872362,
+      "encoded": 872062,
+      "decoded": 872062
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/8d8192e01b13c39f.webp",
+      "start": 48149,
+      "duration": 88587.10000000149,
+      "transfer": 832284,
+      "encoded": 831984,
+      "decoded": 831984
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/79caa05c0b335830.webp",
+      "start": 49301.10000000149,
+      "duration": 88225.79999999888,
+      "transfer": 429042,
+      "encoded": 428742,
+      "decoded": 428742
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/4cd3873fbb2c7096.webp",
+      "start": 49301,
+      "duration": 88350.10000000149,
+      "transfer": 566146,
+      "encoded": 565846,
+      "decoded": 565846
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/908c152f410cb349.webp",
+      "start": 48149,
+      "duration": 89549.90000000037,
+      "transfer": 688930,
+      "encoded": 688630,
+      "decoded": 688630
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/c66621e188919bf2.webp",
+      "start": 48149,
+      "duration": 90337.10000000149,
+      "transfer": 898106,
+      "encoded": 897806,
+      "decoded": 897806
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/2c305a8fa5359e25.webp",
+      "start": 49301.20000000112,
+      "duration": 90135.40000000037,
+      "transfer": 713072,
+      "encoded": 712772,
+      "decoded": 712772
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/473482b98a130ed5.webp",
+      "start": 49301.20000000112,
+      "duration": 90356.5,
+      "transfer": 614270,
+      "encoded": 613970,
+      "decoded": 613970
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/a26380ae4f7a2b8e.webp",
+      "start": 49301.300000000745,
+      "duration": 91450.69999999925,
+      "transfer": 648198,
+      "encoded": 647898,
+      "decoded": 647898
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/b1194904b3e709ba.webp",
+      "start": 49301.20000000112,
+      "duration": 91544,
+      "transfer": 686978,
+      "encoded": 686678,
+      "decoded": 686678
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/710a648fc413979c.webp",
+      "start": 52824.5,
+      "duration": 88258.80000000075,
+      "transfer": 530662,
+      "encoded": 530362,
+      "decoded": 530362
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/3a1c834b566d414e.webp",
+      "start": 52824.300000000745,
+      "duration": 88934.69999999925,
+      "transfer": 851628,
+      "encoded": 851328,
+      "decoded": 851328
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/4dfac592beb1991b.webp",
+      "start": 52824.5,
+      "duration": 89154.30000000075,
+      "transfer": 527324,
+      "encoded": 527024,
+      "decoded": 527024
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/b6fb4efc4f194549.webp",
+      "start": 52825.300000000745,
+      "duration": 89984.59999999963,
+      "transfer": 399138,
+      "encoded": 398838,
+      "decoded": 398838
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/7e5219f685229eea.webp",
+      "start": 52824.90000000037,
+      "duration": 90460.20000000112,
+      "transfer": 525890,
+      "encoded": 525590,
+      "decoded": 525590
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/7debb7efe2fb907d.webp",
+      "start": 52825.40000000037,
+      "duration": 91234.09999999963,
+      "transfer": 613592,
+      "encoded": 613292,
+      "decoded": 613292
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/5e976bee6d244e70.webp",
+      "start": 52825.60000000149,
+      "duration": 91312.5,
+      "transfer": 441364,
+      "encoded": 441064,
+      "decoded": 441064
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/d20aafa7b16a1aba.webp",
+      "start": 52824.60000000149,
+      "duration": 91344.5,
+      "transfer": 961060,
+      "encoded": 960760,
+      "decoded": 960760
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/0d3324748ab05f6a.webp",
+      "start": 52825.5,
+      "duration": 91549.90000000037,
+      "transfer": 556914,
+      "encoded": 556614,
+      "decoded": 556614
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/919e3911aa4b6ff5.webp",
+      "start": 52825.60000000149,
+      "duration": 92056.29999999888,
+      "transfer": 437528,
+      "encoded": 437228,
+      "decoded": 437228
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/cf071aabba08d6c9.webp",
+      "start": 53215.800000000745,
+      "duration": 93156.09999999963,
+      "transfer": 449272,
+      "encoded": 448972,
+      "decoded": 448972
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/6c33183f35a96361.webp",
+      "start": 53215.60000000149,
+      "duration": 93236.29999999888,
+      "transfer": 475846,
+      "encoded": 475546,
+      "decoded": 475546
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/161740b8cd7b279c.webp",
+      "start": 53215.40000000037,
+      "duration": 93348.5,
+      "transfer": 689260,
+      "encoded": 688960,
+      "decoded": 688960
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/671ca15cd9f636b5.webp",
+      "start": 53216,
+      "duration": 93458.90000000037,
+      "transfer": 473984,
+      "encoded": 473684,
+      "decoded": 473684
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/earth_chaos_gromp_a.webp",
+      "start": 53216.5,
+      "duration": 93937.5,
+      "transfer": 81196,
+      "encoded": 80896,
+      "decoded": 80896
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/c407e4b0df58b7f7.webp",
+      "start": 53215.60000000149,
+      "duration": 94287.5,
+      "transfer": 721876,
+      "encoded": 721576,
+      "decoded": 721576
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/earth_chaos_grompdecal_a.webp",
+      "start": 53216.70000000112,
+      "duration": 94857.59999999963,
+      "transfer": 175662,
+      "encoded": 175362,
+      "decoded": 175362
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/oracle/device.png",
+      "start": 53243.300000000745,
+      "duration": 95067.59999999963,
+      "transfer": 162923,
+      "encoded": 162623,
+      "decoded": 162623
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/2b128597fc7f095f.webp",
+      "start": 53216.40000000037,
+      "duration": 95739.5,
+      "transfer": 576268,
+      "encoded": 575968,
+      "decoded": 575968
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/43a33a342a5fa420.webp",
+      "start": 53216.10000000149,
+      "duration": 95803.89999999851,
+      "transfer": 950686,
+      "encoded": 950386,
+      "decoded": 950386
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/3b6b26b7edd3536a.webp",
+      "start": 53216.10000000149,
+      "duration": 96028.29999999888,
+      "transfer": 785400,
+      "encoded": 785100,
+      "decoded": 785100
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/rift/textures/d7d4bee9e77ec1cd.webp",
+      "start": 53216.20000000112,
+      "duration": 96091.79999999888,
+      "transfer": 848056,
+      "encoded": 847756,
+      "decoded": 847756
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/threat-audio/caitlyn-q-cast.wav",
+      "start": 150530.30000000075,
+      "duration": 381.5,
+      "transfer": 62084,
+      "encoded": 61784,
+      "decoded": 61784
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/threat-audio/jinx-w-cast.wav",
+      "start": 150530,
+      "duration": 429.7000000011176,
+      "transfer": 76232,
+      "encoded": 75932,
+      "decoded": 75932
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/threat-audio/caitlyn-q-travel.wav",
+      "start": 150530.30000000075,
+      "duration": 445.59999999962747,
+      "transfer": 73814,
+      "encoded": 73514,
+      "decoded": 73514
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/threat-audio/caitlyn-q-impact.wav",
+      "start": 150530.30000000075,
+      "duration": 508.5,
+      "transfer": 100304,
+      "encoded": 100004,
+      "decoded": 100004
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/threat-audio/jinx-w-travel.wav",
+      "start": 150530.20000000112,
+      "duration": 667.5,
+      "transfer": 140362,
+      "encoded": 140062,
+      "decoded": 140062
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/threat-audio/jinx-r-cast.wav",
+      "start": 150530.5,
+      "duration": 804.2000000011176,
+      "transfer": 50400,
+      "encoded": 50100,
+      "decoded": 50100
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/threat-audio/jayce-q-cast.wav",
+      "start": 150530.30000000075,
+      "duration": 819.8000000007451,
+      "transfer": 88268,
+      "encoded": 87968,
+      "decoded": 87968
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/threat-audio/jayce-q-travel.wav",
+      "start": 150530.30000000075,
+      "duration": 867.5999999996275,
+      "transfer": 90232,
+      "encoded": 89932,
+      "decoded": 89932
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/threat-audio/jinx-w-impact.wav",
+      "start": 150530.20000000112,
+      "duration": 883.6999999992549,
+      "transfer": 196612,
+      "encoded": 196312,
+      "decoded": 196312
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/threat-audio/jayce-q-impact.wav",
+      "start": 150530.40000000037,
+      "duration": 1170.5,
+      "transfer": 153744,
+      "encoded": 153444,
+      "decoded": 153444
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/threat-audio/lux-q-cast.wav",
+      "start": 150530.70000000112,
+      "duration": 1473.5999999996275,
+      "transfer": 129550,
+      "encoded": 129250,
+      "decoded": 129250
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/threat-audio/lux-q-travel.wav",
+      "start": 150530.70000000112,
+      "duration": 1919.5999999996275,
+      "transfer": 212536,
+      "encoded": 212236,
+      "decoded": 212236
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/threat-audio/morgana-q-cast.wav",
+      "start": 150530.70000000112,
+      "duration": 2077.0999999996275,
+      "transfer": 171720,
+      "encoded": 171420,
+      "decoded": 171420
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/threat-audio/lux-q-impact.wav",
+      "start": 150530.70000000112,
+      "duration": 2283.9000000003725,
+      "transfer": 285156,
+      "encoded": 284856,
+      "decoded": 284856
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/threat-audio/morgana-q-travel.wav",
+      "start": 150530.80000000075,
+      "duration": 2378,
+      "transfer": 185518,
+      "encoded": 185218,
+      "decoded": 185218
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/threat-audio/ashe-r-cast.wav",
+      "start": 150530.80000000075,
+      "duration": 2740.9000000003725,
+      "transfer": 130280,
+      "encoded": 129980,
+      "decoded": 129980
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/threat-audio/jinx-r-impact.wav",
+      "start": 150530.6000000015,
+      "duration": 2821.0999999996275,
+      "transfer": 425384,
+      "encoded": 425084,
+      "decoded": 425084
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/threat-audio/jinx-r-travel.wav",
+      "start": 150530.6000000015,
+      "duration": 3152.5999999996275,
+      "transfer": 549772,
+      "encoded": 549472,
+      "decoded": 549472
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/threat-audio/ezreal-q-cast.wav",
+      "start": 150531.1000000015,
+      "duration": 3199.199999999255,
+      "transfer": 82664,
+      "encoded": 82364,
+      "decoded": 82364
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/threat-audio/morgana-q-impact.wav",
+      "start": 150530.80000000075,
+      "duration": 3434.0999999996275,
+      "transfer": 330364,
+      "encoded": 330064,
+      "decoded": 330064
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/threat-audio/ashe-r-travel.wav",
+      "start": 150530.90000000037,
+      "duration": 3434.2000000011176,
+      "transfer": 242894,
+      "encoded": 242594,
+      "decoded": 242594
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/threat-audio/ezreal-q-travel.wav",
+      "start": 150531.1000000015,
+      "duration": 3530,
+      "transfer": 144762,
+      "encoded": 144462,
+      "decoded": 144462
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/threat-audio/ezreal-q-impact.wav",
+      "start": 150531.1000000015,
+      "duration": 3609.7999999988824,
+      "transfer": 94606,
+      "encoded": 94306,
+      "decoded": 94306
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/threat-audio/ashe-r-impact.wav",
+      "start": 150531,
+      "duration": 3998.9000000003725,
+      "transfer": 353144,
+      "encoded": 352844,
+      "decoded": 352844
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/threat-audio/nidalee-q-impact.wav",
+      "start": 150531.30000000075,
+      "duration": 4349.5999999996275,
+      "transfer": 138156,
+      "encoded": 137856,
+      "decoded": 137856
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/threat-audio/nidalee-q-cast.wav",
+      "start": 150531.20000000112,
+      "duration": 4429.0999999996275,
+      "transfer": 199502,
+      "encoded": 199202,
+      "decoded": 199202
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/threat-audio/ashe-w-cast.wav",
+      "start": 150531.30000000075,
+      "duration": 4445.199999999255,
+      "transfer": 83534,
+      "encoded": 83234,
+      "decoded": 83234
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/threat-audio/nidalee-q-travel.wav",
+      "start": 150531.30000000075,
+      "duration": 4509.199999999255,
+      "transfer": 207978,
+      "encoded": 207678,
+      "decoded": 207678
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/threat-audio/blitzcrank-q-cast.wav",
+      "start": 150531.5,
+      "duration": 4729.700000001118,
+      "transfer": 48118,
+      "encoded": 47818,
+      "decoded": 47818
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/threat-audio/ashe-w-impact.wav",
+      "start": 150531.5,
+      "duration": 4855.300000000745,
+      "transfer": 78904,
+      "encoded": 78604,
+      "decoded": 78604
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/threat-audio/ashe-w-travel.wav",
+      "start": 150531.40000000037,
+      "duration": 5057.4000000003725,
+      "transfer": 147488,
+      "encoded": 147188,
+      "decoded": 147188
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/threat-audio/blitzcrank-q-impact.wav",
+      "start": 150531.6000000015,
+      "duration": 5105.199999999255,
+      "transfer": 65666,
+      "encoded": 65366,
+      "decoded": 65366
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/threat-audio/blitzcrank-q-travel.wav",
+      "start": 150531.6000000015,
+      "duration": 5249.39999999851,
+      "transfer": 153452,
+      "encoded": 153152,
+      "decoded": 153152
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/threat-audio/xerath-w-cast.wav",
+      "start": 150531.80000000075,
+      "duration": 5695.199999999255,
+      "transfer": 72924,
+      "encoded": 72624,
+      "decoded": 72624
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/threat-audio/sion-r-warning.wav",
+      "start": 150531.1000000015,
+      "duration": 6301.799999998882,
+      "transfer": 684520,
+      "encoded": 684220,
+      "decoded": 684220
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/threat-audio/lux-r-cast.wav",
+      "start": 150531.6000000015,
+      "duration": 6699,
+      "transfer": 379100,
+      "encoded": 378800,
+      "decoded": 378800
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/threat-audio/xerath-w-travel.wav",
+      "start": 150531.80000000075,
+      "duration": 6746.800000000745,
+      "transfer": 211826,
+      "encoded": 211526,
+      "decoded": 211526
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/threat-audio/lux-r-travel.wav",
+      "start": 150531.70000000112,
+      "duration": 6842.9000000003725,
+      "transfer": 379100,
+      "encoded": 378800,
+      "decoded": 378800
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/threat-audio/lux-r-impact.wav",
+      "start": 150531.80000000075,
+      "duration": 6922.9000000003725,
+      "transfer": 379100,
+      "encoded": 378800,
+      "decoded": 378800
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/threat-audio/xerath-r-cast.wav",
+      "start": 150531.90000000037,
+      "duration": 7049.800000000745,
+      "transfer": 152556,
+      "encoded": 152256,
+      "decoded": 152256
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/threat-audio/briar-r-warning.wav",
+      "start": 150531.20000000112,
+      "duration": 7162.5,
+      "transfer": 847400,
+      "encoded": 847100,
+      "decoded": 847100
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/threat-audio/xerath-r-travel.wav",
+      "start": 150531.90000000037,
+      "duration": 7256.9000000003725,
+      "transfer": 145688,
+      "encoded": 145388,
+      "decoded": 145388
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/threat-audio/veigar-w-cast.wav",
+      "start": 150532,
+      "duration": 7288.60000000149,
+      "transfer": 148690,
+      "encoded": 148390,
+      "decoded": 148390
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/threat-audio/veigar-w-travel.wav",
+      "start": 150532,
+      "duration": 7352.700000001118,
+      "transfer": 198564,
+      "encoded": 198264,
+      "decoded": 198264
+    },
+    {
+      "name": "/case/tenmb-baseline/records-config.json",
+      "start": 157960.80000000075,
+      "duration": 2,
+      "transfer": 339,
+      "encoded": 39,
+      "decoded": 39
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/objective-badges-original.png",
+      "start": 179684.30000000075,
+      "duration": 1203.199999999255,
+      "transfer": 1375215,
+      "encoded": 1374915,
+      "decoded": 1374915
+    },
+    {
+      "name": "/case/tenmb-baseline/assets/button-bevel.svg",
+      "start": 762044.1000000015,
+      "duration": 162.09999999962747,
+      "transfer": 646,
+      "encoded": 346,
+      "decoded": 346
+    }
+  ],
+  "network": {
+    "mbps": 10,
+    "latencyMs": 80,
+    "simulation": "shared server byte budget; not real WAN shaping"
+  }
+}

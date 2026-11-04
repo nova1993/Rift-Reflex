@@ -15,7 +15,8 @@ for(const f of files){const size=fs.statSync(f).size;bytes+=size;largest=Math.ma
 // Cloudflare Pages hosts this project; keep a 320 MiB project budget and its 25 MiB per-file limit.
 assert(bytes<320*1048576,'Deployment exceeds project asset budget');
 for(const [logical,entry] of Object.entries(packs)){
-  const b=gunzipSync(fs.readFileSync(path.join(dist,entry.file)));
+  const raw=fs.readFileSync(path.join(dist,entry.file));
+  const b=entry.encoding==='identity'?raw:gunzipSync(raw);
   assert.equal(b.length,entry.bytes,logical);
   if(!logical.endsWith('.glb'))continue;
   glbs++;assert.equal(b.toString('ascii',0,4),'glTF',logical);assert.equal(b.readUInt32LE(8),b.length,logical);

@@ -3,6 +3,11 @@ import fs from 'node:fs';
 import {OriginalAudio,AUDIO_CLIPS} from '../dist/threat-audio.mjs';
 
 const audio=new OriginalAudio(),calls=[];
+const live=new OriginalAudio(),effect={name:'jinx-r-travel',gain:{gain:{value:1}}},warning={name:'sion-r-warning',gain:{gain:{value:1}}};
+live.voices.set('effect',effect);live.voices.set('warning',warning);
+live.setVolume({master:.5,effects:.4,voices:.8});
+assert.equal(effect.gain.gain.value,.2);assert.equal(warning.gain.gain.value,.4);
+live.setVolume({master:0,effects:1,voices:1});assert.equal(effect.gain.gain.value,0);assert.equal(warning.gain.gain.value,0);
 audio.play=(name,id)=>calls.push({name,id});
 audio.stop=id=>calls.push({stop:id});
 audio.event('spell9');audio.event('spell10');

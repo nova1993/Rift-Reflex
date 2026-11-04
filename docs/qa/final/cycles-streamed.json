@@ -1,0 +1,5705 @@
+{
+  "label": "cycles-streamed",
+  "atMs": 53725.60000000149,
+  "marks": {
+    "longTasks": [
+      {
+        "start": 196.40000000223517,
+        "duration": 50
+      },
+      {
+        "start": 274.4000000022352,
+        "duration": 79
+      },
+      {
+        "start": 353.9000000022352,
+        "duration": 53
+      },
+      {
+        "start": 415.30000000074506,
+        "duration": 259
+      },
+      {
+        "start": 717,
+        "duration": 313
+      },
+      {
+        "start": 1030.300000000745,
+        "duration": 100
+      },
+      {
+        "start": 1431.800000000745,
+        "duration": 54
+      },
+      {
+        "start": 1684,
+        "duration": 95
+      },
+      {
+        "start": 2789.300000000745,
+        "duration": 205
+      },
+      {
+        "start": 3108.5,
+        "duration": 164
+      },
+      {
+        "start": 3369,
+        "duration": 52
+      },
+      {
+        "start": 3490.400000002235,
+        "duration": 180
+      },
+      {
+        "start": 3713.199999999255,
+        "duration": 128
+      },
+      {
+        "start": 3974.900000002235,
+        "duration": 59
+      },
+      {
+        "start": 4036.300000000745,
+        "duration": 167
+      },
+      {
+        "start": 4292.699999999255,
+        "duration": 192
+      },
+      {
+        "start": 4518.60000000149,
+        "duration": 157
+      },
+      {
+        "start": 4754.60000000149,
+        "duration": 173
+      },
+      {
+        "start": 5010.300000000745,
+        "duration": 176
+      },
+      {
+        "start": 5225.800000000745,
+        "duration": 137
+      },
+      {
+        "start": 5389.300000000745,
+        "duration": 126
+      },
+      {
+        "start": 5647.800000000745,
+        "duration": 163
+      },
+      {
+        "start": 5862.699999999255,
+        "duration": 112
+      },
+      {
+        "start": 6263,
+        "duration": 113
+      },
+      {
+        "start": 6887.800000000745,
+        "duration": 147
+      },
+      {
+        "start": 7223.5,
+        "duration": 121
+      },
+      {
+        "start": 7370.699999999255,
+        "duration": 114
+      }
+    ],
+    "firstEngineStateMs": 1035.5,
+    "usableMenuMs": 1191.4000000022352,
+    "firstModelReadyMs": 7104.5,
+    "assetsReadyMs": 7104.5,
+    "firstPlayableMs": 12887.900000002235,
+    "firstEncounterMs": 12887.900000002235,
+    "travelClickMs": 13072.300000000745,
+    "firstCastMs": 13145.5
+  },
+  "runs": [],
+  "matrix": [
+    {
+      "kind": "restart",
+      "index": 0,
+      "at": 15417.300000000745,
+      "mode": "play",
+      "time": 2.58333158493042,
+      "champ": 11,
+      "drill": {
+        "achievementCheckpoints": [],
+        "ambushers": 0,
+        "arena": 1,
+        "best": 0,
+        "briarPhase": "idle",
+        "briarTime": 1.5,
+        "brushAmbushers": 0,
+        "casters": [
+          [
+            -11.950064659118652,
+            -17.673965454101562
+          ]
+        ],
+        "casts": 1,
+        "challengeStage": 0,
+        "cleanDodges": 0,
+        "combat": null,
+        "completedLocations": 0,
+        "difficulty": 0,
+        "dodged": 0,
+        "encounterTime": 2.58333158493042,
+        "enraged": false,
+        "fatalHit": false,
+        "flashUses": 0,
+        "guides": true,
+        "hitLimit": 7,
+        "hits": 1,
+        "jukeWindows": 0,
+        "last": "Hit by Ashe · Volley",
+        "location": "Bridge entry",
+        "minimumThreats": 12,
+        "mobilityReview": 0,
+        "next": 0.11666667461395264,
+        "objective": [
+          -13.715885162353516,
+          -13.560089111328125
+        ],
+        "oracleRemaining": 0,
+        "oracleUsed": [
+          false,
+          false
+        ],
+        "outside": 0,
+        "passed": false,
+        "pattern": 1,
+        "phase": 1,
+        "pressure": 1,
+        "rateTarget": 65,
+        "reached": true,
+        "reason": "",
+        "remaining": 57.41670608520508,
+        "runMode": "practice",
+        "score": 0,
+        "stage": 1,
+        "streak": 0,
+        "threats": [],
+        "tier": 0,
+        "tierName": "Copper",
+        "visualReview": true,
+        "wave": 1,
+        "xp": 0,
+        "xpZone": {
+          "center": [
+            -13.715885162353516,
+            -13.560089111328125
+          ],
+          "radius": 3,
+          "reward": 10
+        }
+      },
+      "resources": {
+        "effects": {
+          "cachedMaterials": 1138,
+          "effectAssets": 455,
+          "requestedChampions": 6
+        },
+        "entities": 1272,
+        "images": 371,
+        "materials": 496,
+        "meshes": 545
+      },
+      "heap": 75093551,
+      "frames": {
+        "samples": 183,
+        "seconds": 2.5076000000000005,
+        "p50": 13.300000000001091,
+        "p95": 13.400000000001455,
+        "p99": 13.5,
+        "max": 66.70000000000073,
+        "over50": 1
+      }
+    },
+    {
+      "kind": "restart",
+      "index": 1,
+      "at": 15923.900000002235,
+      "mode": "play",
+      "time": 0.3666667640209198,
+      "champ": 11,
+      "drill": {
+        "achievementCheckpoints": [],
+        "ambushers": 0,
+        "arena": 1,
+        "best": 0,
+        "briarPhase": "idle",
+        "briarTime": 1.5,
+        "brushAmbushers": 0,
+        "casters": [
+          [
+            -11.887317657470703,
+            -20.4232177734375
+          ]
+        ],
+        "casts": 1,
+        "challengeStage": 0,
+        "cleanDodges": 0,
+        "combat": null,
+        "completedLocations": 0,
+        "difficulty": 0,
+        "dodged": 0,
+        "encounterTime": 0.3666667640209198,
+        "enraged": false,
+        "fatalHit": false,
+        "flashUses": 0,
+        "guides": true,
+        "hitLimit": 7,
+        "hits": 0,
+        "jukeWindows": 0,
+        "last": "Ashe · Volley",
+        "location": "Bridge entry",
+        "minimumThreats": 12,
+        "mobilityReview": 0,
+        "next": 1.8479223251342773,
+        "objective": [
+          -13.715885162353516,
+          -13.560089111328125
+        ],
+        "oracleRemaining": 0,
+        "oracleUsed": [
+          false,
+          false
+        ],
+        "outside": 0,
+        "passed": false,
+        "pattern": 1,
+        "phase": 1,
+        "pressure": 1,
+        "rateTarget": 65,
+        "reached": true,
+        "reason": "",
+        "remaining": 59.633338928222656,
+        "runMode": "practice",
+        "score": 0,
+        "stage": 1,
+        "streak": 0,
+        "threats": [],
+        "tier": 0,
+        "tierName": "Copper",
+        "visualReview": true,
+        "wave": 1,
+        "xp": 0,
+        "xpZone": {
+          "center": [
+            -13.715885162353516,
+            -13.560089111328125
+          ],
+          "radius": 3,
+          "reward": 10
+        }
+      },
+      "resources": {
+        "effects": {
+          "cachedMaterials": 1138,
+          "effectAssets": 455,
+          "requestedChampions": 6
+        },
+        "entities": 1292,
+        "images": 371,
+        "materials": 497,
+        "meshes": 546
+      },
+      "heap": 76620099,
+      "frames": {
+        "samples": 217,
+        "seconds": 2.9612000000000007,
+        "p50": 13.300000000001091,
+        "p95": 13.400000000001455,
+        "p99": 13.5,
+        "max": 66.70000000000073,
+        "over50": 1
+      }
+    },
+    {
+      "kind": "cleanup",
+      "index": 1,
+      "at": 16430.10000000149,
+      "mode": "menu",
+      "time": 0,
+      "champ": 11,
+      "drill": null,
+      "resources": {
+        "effects": {
+          "cachedMaterials": 1138,
+          "effectAssets": 455,
+          "requestedChampions": 6
+        },
+        "entities": 1225,
+        "images": 371,
+        "materials": 521,
+        "meshes": 570
+      },
+      "heap": 87963183,
+      "frames": {
+        "samples": 218,
+        "seconds": 2.9745,
+        "p50": 13.300000000001091,
+        "p95": 13.400000000001455,
+        "p99": 13.5,
+        "max": 66.70000000000073,
+        "over50": 1
+      }
+    },
+    {
+      "kind": "restart",
+      "index": 2,
+      "at": 19565.300000000745,
+      "mode": "play",
+      "time": 2.58333158493042,
+      "champ": 11,
+      "drill": {
+        "achievementCheckpoints": [],
+        "ambushers": 0,
+        "arena": 1,
+        "best": 0,
+        "briarPhase": "idle",
+        "briarTime": 1.5,
+        "brushAmbushers": 0,
+        "casters": [
+          [
+            -11.950064659118652,
+            -17.673965454101562
+          ]
+        ],
+        "casts": 1,
+        "challengeStage": 0,
+        "cleanDodges": 0,
+        "combat": null,
+        "completedLocations": 0,
+        "difficulty": 0,
+        "dodged": 0,
+        "encounterTime": 2.58333158493042,
+        "enraged": false,
+        "fatalHit": false,
+        "flashUses": 0,
+        "guides": true,
+        "hitLimit": 7,
+        "hits": 1,
+        "jukeWindows": 0,
+        "last": "Hit by Ashe · Volley",
+        "location": "Bridge entry",
+        "minimumThreats": 12,
+        "mobilityReview": 0,
+        "next": 0.11666667461395264,
+        "objective": [
+          -13.715885162353516,
+          -13.560089111328125
+        ],
+        "oracleRemaining": 0,
+        "oracleUsed": [
+          false,
+          false
+        ],
+        "outside": 0,
+        "passed": false,
+        "pattern": 1,
+        "phase": 1,
+        "pressure": 1,
+        "rateTarget": 65,
+        "reached": true,
+        "reason": "",
+        "remaining": 57.41670608520508,
+        "runMode": "practice",
+        "score": 0,
+        "stage": 1,
+        "streak": 0,
+        "threats": [],
+        "tier": 0,
+        "tierName": "Copper",
+        "visualReview": true,
+        "wave": 1,
+        "xp": 0,
+        "xpZone": {
+          "center": [
+            -13.715885162353516,
+            -13.560089111328125
+          ],
+          "radius": 3,
+          "reward": 10
+        }
+      },
+      "resources": {
+        "effects": {
+          "cachedMaterials": 1236,
+          "effectAssets": 455,
+          "requestedChampions": 6
+        },
+        "entities": 1328,
+        "images": 371,
+        "materials": 522,
+        "meshes": 571
+      },
+      "heap": 30694175,
+      "frames": {
+        "samples": 417,
+        "seconds": 5.628799999999999,
+        "p50": 13.300000000001091,
+        "p95": 13.400000000001455,
+        "p99": 13.5,
+        "max": 66.70000000000073,
+        "over50": 1
+      }
+    },
+    {
+      "kind": "restart",
+      "index": 3,
+      "at": 20072.10000000149,
+      "mode": "play",
+      "time": 0.3666667640209198,
+      "champ": 11,
+      "drill": {
+        "achievementCheckpoints": [],
+        "ambushers": 0,
+        "arena": 1,
+        "best": 0,
+        "briarPhase": "idle",
+        "briarTime": 1.5,
+        "brushAmbushers": 0,
+        "casters": [
+          [
+            -11.887317657470703,
+            -20.4232177734375
+          ]
+        ],
+        "casts": 1,
+        "challengeStage": 0,
+        "cleanDodges": 0,
+        "combat": null,
+        "completedLocations": 0,
+        "difficulty": 0,
+        "dodged": 0,
+        "encounterTime": 0.3666667640209198,
+        "enraged": false,
+        "fatalHit": false,
+        "flashUses": 0,
+        "guides": true,
+        "hitLimit": 7,
+        "hits": 0,
+        "jukeWindows": 0,
+        "last": "Ashe · Volley",
+        "location": "Bridge entry",
+        "minimumThreats": 12,
+        "mobilityReview": 0,
+        "next": 1.8479223251342773,
+        "objective": [
+          -13.715885162353516,
+          -13.560089111328125
+        ],
+        "oracleRemaining": 0,
+        "oracleUsed": [
+          false,
+          false
+        ],
+        "outside": 0,
+        "passed": false,
+        "pattern": 1,
+        "phase": 1,
+        "pressure": 1,
+        "rateTarget": 65,
+        "reached": true,
+        "reason": "",
+        "remaining": 59.633338928222656,
+        "runMode": "practice",
+        "score": 0,
+        "stage": 1,
+        "streak": 0,
+        "threats": [],
+        "tier": 0,
+        "tierName": "Copper",
+        "visualReview": true,
+        "wave": 1,
+        "xp": 0,
+        "xpZone": {
+          "center": [
+            -13.715885162353516,
+            -13.560089111328125
+          ],
+          "radius": 3,
+          "reward": 10
+        }
+      },
+      "resources": {
+        "effects": {
+          "cachedMaterials": 1236,
+          "effectAssets": 455,
+          "requestedChampions": 6
+        },
+        "entities": 1348,
+        "images": 371,
+        "materials": 523,
+        "meshes": 572
+      },
+      "heap": 38661697,
+      "frames": {
+        "samples": 451,
+        "seconds": 6.082299999999999,
+        "p50": 13.300000000001091,
+        "p95": 13.400000000001455,
+        "p99": 13.5,
+        "max": 66.70000000000073,
+        "over50": 1
+      }
+    },
+    {
+      "kind": "cleanup",
+      "index": 3,
+      "at": 20579.400000002235,
+      "mode": "menu",
+      "time": 0,
+      "champ": 11,
+      "drill": null,
+      "resources": {
+        "effects": {
+          "cachedMaterials": 1236,
+          "effectAssets": 455,
+          "requestedChampions": 6
+        },
+        "entities": 1225,
+        "images": 371,
+        "materials": 521,
+        "meshes": 570
+      },
+      "heap": 46826642,
+      "frames": {
+        "samples": 452,
+        "seconds": 6.095700000000001,
+        "p50": 13.300000000001091,
+        "p95": 13.400000000001455,
+        "p99": 13.5,
+        "max": 66.70000000000073,
+        "over50": 1
+      }
+    },
+    {
+      "kind": "restart",
+      "index": 4,
+      "at": 23726.60000000149,
+      "mode": "play",
+      "time": 2.58333158493042,
+      "champ": 11,
+      "drill": {
+        "achievementCheckpoints": [],
+        "ambushers": 0,
+        "arena": 1,
+        "best": 0,
+        "briarPhase": "idle",
+        "briarTime": 1.5,
+        "brushAmbushers": 0,
+        "casters": [
+          [
+            -11.950064659118652,
+            -17.673965454101562
+          ]
+        ],
+        "casts": 1,
+        "challengeStage": 0,
+        "cleanDodges": 0,
+        "combat": null,
+        "completedLocations": 0,
+        "difficulty": 0,
+        "dodged": 0,
+        "encounterTime": 2.58333158493042,
+        "enraged": false,
+        "fatalHit": false,
+        "flashUses": 0,
+        "guides": true,
+        "hitLimit": 7,
+        "hits": 1,
+        "jukeWindows": 0,
+        "last": "Hit by Ashe · Volley",
+        "location": "Bridge entry",
+        "minimumThreats": 12,
+        "mobilityReview": 0,
+        "next": 0.11666667461395264,
+        "objective": [
+          -13.715885162353516,
+          -13.560089111328125
+        ],
+        "oracleRemaining": 0,
+        "oracleUsed": [
+          false,
+          false
+        ],
+        "outside": 0,
+        "passed": false,
+        "pattern": 1,
+        "phase": 1,
+        "pressure": 1,
+        "rateTarget": 65,
+        "reached": true,
+        "reason": "",
+        "remaining": 57.41670608520508,
+        "runMode": "practice",
+        "score": 0,
+        "stage": 1,
+        "streak": 0,
+        "threats": [],
+        "tier": 0,
+        "tierName": "Copper",
+        "visualReview": true,
+        "wave": 1,
+        "xp": 0,
+        "xpZone": {
+          "center": [
+            -13.715885162353516,
+            -13.560089111328125
+          ],
+          "radius": 3,
+          "reward": 10
+        }
+      },
+      "resources": {
+        "effects": {
+          "cachedMaterials": 1281,
+          "effectAssets": 455,
+          "requestedChampions": 6
+        },
+        "entities": 1328,
+        "images": 371,
+        "materials": 522,
+        "meshes": 571
+      },
+      "heap": 71724794,
+      "frames": {
+        "samples": 652,
+        "seconds": 8.7634,
+        "p50": 13.300000000001091,
+        "p95": 13.400000000001455,
+        "p99": 13.5,
+        "max": 66.70000000000073,
+        "over50": 1
+      }
+    },
+    {
+      "kind": "restart",
+      "index": 5,
+      "at": 24233.60000000149,
+      "mode": "play",
+      "time": 0.3666667640209198,
+      "champ": 11,
+      "drill": {
+        "achievementCheckpoints": [],
+        "ambushers": 0,
+        "arena": 1,
+        "best": 0,
+        "briarPhase": "idle",
+        "briarTime": 1.5,
+        "brushAmbushers": 0,
+        "casters": [
+          [
+            -11.887317657470703,
+            -20.4232177734375
+          ]
+        ],
+        "casts": 1,
+        "challengeStage": 0,
+        "cleanDodges": 0,
+        "combat": null,
+        "completedLocations": 0,
+        "difficulty": 0,
+        "dodged": 0,
+        "encounterTime": 0.3666667640209198,
+        "enraged": false,
+        "fatalHit": false,
+        "flashUses": 0,
+        "guides": true,
+        "hitLimit": 7,
+        "hits": 0,
+        "jukeWindows": 0,
+        "last": "Ashe · Volley",
+        "location": "Bridge entry",
+        "minimumThreats": 12,
+        "mobilityReview": 0,
+        "next": 1.8479223251342773,
+        "objective": [
+          -13.715885162353516,
+          -13.560089111328125
+        ],
+        "oracleRemaining": 0,
+        "oracleUsed": [
+          false,
+          false
+        ],
+        "outside": 0,
+        "passed": false,
+        "pattern": 1,
+        "phase": 1,
+        "pressure": 1,
+        "rateTarget": 65,
+        "reached": true,
+        "reason": "",
+        "remaining": 59.633338928222656,
+        "runMode": "practice",
+        "score": 0,
+        "stage": 1,
+        "streak": 0,
+        "threats": [],
+        "tier": 0,
+        "tierName": "Copper",
+        "visualReview": true,
+        "wave": 1,
+        "xp": 0,
+        "xpZone": {
+          "center": [
+            -13.715885162353516,
+            -13.560089111328125
+          ],
+          "radius": 3,
+          "reward": 10
+        }
+      },
+      "resources": {
+        "effects": {
+          "cachedMaterials": 1281,
+          "effectAssets": 455,
+          "requestedChampions": 6
+        },
+        "entities": 1348,
+        "images": 371,
+        "materials": 523,
+        "meshes": 572
+      },
+      "heap": 79702644,
+      "frames": {
+        "samples": 686,
+        "seconds": 9.2168,
+        "p50": 13.300000000001091,
+        "p95": 13.400000000001455,
+        "p99": 13.5,
+        "max": 66.70000000000073,
+        "over50": 1
+      }
+    },
+    {
+      "kind": "cleanup",
+      "index": 5,
+      "at": 24741.400000002235,
+      "mode": "menu",
+      "time": 0,
+      "champ": 11,
+      "drill": null,
+      "resources": {
+        "effects": {
+          "cachedMaterials": 1281,
+          "effectAssets": 455,
+          "requestedChampions": 6
+        },
+        "entities": 1225,
+        "images": 371,
+        "materials": 521,
+        "meshes": 570
+      },
+      "heap": 87839243,
+      "frames": {
+        "samples": 687,
+        "seconds": 9.2302,
+        "p50": 13.300000000001091,
+        "p95": 13.400000000001455,
+        "p99": 13.5,
+        "max": 66.70000000000073,
+        "over50": 1
+      }
+    },
+    {
+      "kind": "restart",
+      "index": 6,
+      "at": 27830.199999999255,
+      "mode": "play",
+      "time": 2.58333158493042,
+      "champ": 11,
+      "drill": {
+        "achievementCheckpoints": [],
+        "ambushers": 0,
+        "arena": 1,
+        "best": 0,
+        "briarPhase": "idle",
+        "briarTime": 1.5,
+        "brushAmbushers": 0,
+        "casters": [
+          [
+            -11.950064659118652,
+            -17.673965454101562
+          ]
+        ],
+        "casts": 1,
+        "challengeStage": 0,
+        "cleanDodges": 0,
+        "combat": null,
+        "completedLocations": 0,
+        "difficulty": 0,
+        "dodged": 0,
+        "encounterTime": 2.58333158493042,
+        "enraged": false,
+        "fatalHit": false,
+        "flashUses": 0,
+        "guides": true,
+        "hitLimit": 7,
+        "hits": 1,
+        "jukeWindows": 0,
+        "last": "Hit by Ashe · Volley",
+        "location": "Bridge entry",
+        "minimumThreats": 12,
+        "mobilityReview": 0,
+        "next": 0.11666667461395264,
+        "objective": [
+          -13.715885162353516,
+          -13.560089111328125
+        ],
+        "oracleRemaining": 0,
+        "oracleUsed": [
+          false,
+          false
+        ],
+        "outside": 0,
+        "passed": false,
+        "pattern": 1,
+        "phase": 1,
+        "pressure": 1,
+        "rateTarget": 65,
+        "reached": true,
+        "reason": "",
+        "remaining": 57.41670608520508,
+        "runMode": "practice",
+        "score": 0,
+        "stage": 1,
+        "streak": 0,
+        "threats": [],
+        "tier": 0,
+        "tierName": "Copper",
+        "visualReview": true,
+        "wave": 1,
+        "xp": 0,
+        "xpZone": {
+          "center": [
+            -13.715885162353516,
+            -13.560089111328125
+          ],
+          "radius": 3,
+          "reward": 10
+        }
+      },
+      "resources": {
+        "effects": {
+          "cachedMaterials": 1314,
+          "effectAssets": 455,
+          "requestedChampions": 6
+        },
+        "entities": 1328,
+        "images": 371,
+        "materials": 522,
+        "meshes": 571
+      },
+      "heap": 54730596,
+      "frames": {
+        "samples": 883,
+        "seconds": 11.8445,
+        "p50": 13.300000000001091,
+        "p95": 13.400000000001455,
+        "p99": 13.5,
+        "max": 66.70000000000073,
+        "over50": 1
+      }
+    },
+    {
+      "kind": "restart",
+      "index": 7,
+      "at": 28333.199999999255,
+      "mode": "play",
+      "time": 0.3666667640209198,
+      "champ": 11,
+      "drill": {
+        "achievementCheckpoints": [],
+        "ambushers": 0,
+        "arena": 1,
+        "best": 0,
+        "briarPhase": "idle",
+        "briarTime": 1.5,
+        "brushAmbushers": 0,
+        "casters": [
+          [
+            -11.887317657470703,
+            -20.4232177734375
+          ]
+        ],
+        "casts": 1,
+        "challengeStage": 0,
+        "cleanDodges": 0,
+        "combat": null,
+        "completedLocations": 0,
+        "difficulty": 0,
+        "dodged": 0,
+        "encounterTime": 0.3666667640209198,
+        "enraged": false,
+        "fatalHit": false,
+        "flashUses": 0,
+        "guides": true,
+        "hitLimit": 7,
+        "hits": 0,
+        "jukeWindows": 0,
+        "last": "Ashe · Volley",
+        "location": "Bridge entry",
+        "minimumThreats": 12,
+        "mobilityReview": 0,
+        "next": 1.8479223251342773,
+        "objective": [
+          -13.715885162353516,
+          -13.560089111328125
+        ],
+        "oracleRemaining": 0,
+        "oracleUsed": [
+          false,
+          false
+        ],
+        "outside": 0,
+        "passed": false,
+        "pattern": 1,
+        "phase": 1,
+        "pressure": 1,
+        "rateTarget": 65,
+        "reached": true,
+        "reason": "",
+        "remaining": 59.633338928222656,
+        "runMode": "practice",
+        "score": 0,
+        "stage": 1,
+        "streak": 0,
+        "threats": [],
+        "tier": 0,
+        "tierName": "Copper",
+        "visualReview": true,
+        "wave": 1,
+        "xp": 0,
+        "xpZone": {
+          "center": [
+            -13.715885162353516,
+            -13.560089111328125
+          ],
+          "radius": 3,
+          "reward": 10
+        }
+      },
+      "resources": {
+        "effects": {
+          "cachedMaterials": 1314,
+          "effectAssets": 455,
+          "requestedChampions": 6
+        },
+        "entities": 1348,
+        "images": 371,
+        "materials": 523,
+        "meshes": 572
+      },
+      "heap": 62715510,
+      "frames": {
+        "samples": 916,
+        "seconds": 12.284700000000004,
+        "p50": 13.300000000001091,
+        "p95": 13.400000000001455,
+        "p99": 13.5,
+        "max": 66.70000000000073,
+        "over50": 1
+      }
+    },
+    {
+      "kind": "cleanup",
+      "index": 7,
+      "at": 28835.60000000149,
+      "mode": "menu",
+      "time": 0,
+      "champ": 11,
+      "drill": null,
+      "resources": {
+        "effects": {
+          "cachedMaterials": 1314,
+          "effectAssets": 455,
+          "requestedChampions": 6
+        },
+        "entities": 1225,
+        "images": 371,
+        "materials": 521,
+        "meshes": 570
+      },
+      "heap": 70855620,
+      "frames": {
+        "samples": 918,
+        "seconds": 12.311500000000004,
+        "p50": 13.30000000000291,
+        "p95": 13.400000000001455,
+        "p99": 13.5,
+        "max": 66.70000000000073,
+        "over50": 1
+      }
+    },
+    {
+      "kind": "restart",
+      "index": 8,
+      "at": 31983.800000000745,
+      "mode": "play",
+      "time": 2.699998140335083,
+      "champ": 11,
+      "drill": {
+        "achievementCheckpoints": [],
+        "ambushers": 0,
+        "arena": 1,
+        "best": 0,
+        "briarPhase": "idle",
+        "briarTime": 1.5,
+        "brushAmbushers": 0,
+        "casters": [
+          [
+            -11.934592247009277,
+            -17.893417358398438
+          ]
+        ],
+        "casts": 1,
+        "challengeStage": 0,
+        "cleanDodges": 0,
+        "combat": null,
+        "completedLocations": 0,
+        "difficulty": 0,
+        "dodged": 0,
+        "encounterTime": 2.699998140335083,
+        "enraged": false,
+        "fatalHit": false,
+        "flashUses": 0,
+        "guides": true,
+        "hitLimit": 7,
+        "hits": 1,
+        "jukeWindows": 0,
+        "last": "Hit by Ashe · Volley",
+        "location": "Bridge entry",
+        "minimumThreats": 12,
+        "mobilityReview": 0,
+        "next": 1.1175870895385742e-8,
+        "objective": [
+          -13.715885162353516,
+          -13.560089111328125
+        ],
+        "oracleRemaining": 0,
+        "oracleUsed": [
+          false,
+          false
+        ],
+        "outside": 0,
+        "passed": false,
+        "pattern": 1,
+        "phase": 1,
+        "pressure": 1,
+        "rateTarget": 65,
+        "reached": true,
+        "reason": "",
+        "remaining": 57.30004119873047,
+        "runMode": "practice",
+        "score": 0,
+        "stage": 1,
+        "streak": 0,
+        "threats": [],
+        "tier": 0,
+        "tierName": "Copper",
+        "visualReview": true,
+        "wave": 1,
+        "xp": 0,
+        "xpZone": {
+          "center": [
+            -13.715885162353516,
+            -13.560089111328125
+          ],
+          "radius": 3,
+          "reward": 10
+        }
+      },
+      "resources": {
+        "effects": {
+          "cachedMaterials": 1364,
+          "effectAssets": 455,
+          "requestedChampions": 6
+        },
+        "entities": 1328,
+        "images": 371,
+        "materials": 522,
+        "meshes": 571
+      },
+      "heap": 44813018,
+      "frames": {
+        "samples": 1119,
+        "seconds": 14.992500000000003,
+        "p50": 13.30000000000291,
+        "p95": 13.400000000001455,
+        "p99": 13.5,
+        "max": 66.70000000000073,
+        "over50": 1
+      }
+    },
+    {
+      "kind": "restart",
+      "index": 9,
+      "at": 32490,
+      "mode": "play",
+      "time": 0.3666667640209198,
+      "champ": 11,
+      "drill": {
+        "achievementCheckpoints": [],
+        "ambushers": 0,
+        "arena": 1,
+        "best": 0,
+        "briarPhase": "idle",
+        "briarTime": 1.5,
+        "brushAmbushers": 0,
+        "casters": [
+          [
+            -11.887317657470703,
+            -20.4232177734375
+          ]
+        ],
+        "casts": 1,
+        "challengeStage": 0,
+        "cleanDodges": 0,
+        "combat": null,
+        "completedLocations": 0,
+        "difficulty": 0,
+        "dodged": 0,
+        "encounterTime": 0.3666667640209198,
+        "enraged": false,
+        "fatalHit": false,
+        "flashUses": 0,
+        "guides": true,
+        "hitLimit": 7,
+        "hits": 0,
+        "jukeWindows": 0,
+        "last": "Ashe · Volley",
+        "location": "Bridge entry",
+        "minimumThreats": 12,
+        "mobilityReview": 0,
+        "next": 1.8479223251342773,
+        "objective": [
+          -13.715885162353516,
+          -13.560089111328125
+        ],
+        "oracleRemaining": 0,
+        "oracleUsed": [
+          false,
+          false
+        ],
+        "outside": 0,
+        "passed": false,
+        "pattern": 1,
+        "phase": 1,
+        "pressure": 1,
+        "rateTarget": 65,
+        "reached": true,
+        "reason": "",
+        "remaining": 59.633338928222656,
+        "runMode": "practice",
+        "score": 0,
+        "stage": 1,
+        "streak": 0,
+        "threats": [],
+        "tier": 0,
+        "tierName": "Copper",
+        "visualReview": true,
+        "wave": 1,
+        "xp": 0,
+        "xpZone": {
+          "center": [
+            -13.715885162353516,
+            -13.560089111328125
+          ],
+          "radius": 3,
+          "reward": 10
+        }
+      },
+      "resources": {
+        "effects": {
+          "cachedMaterials": 1364,
+          "effectAssets": 455,
+          "requestedChampions": 6
+        },
+        "entities": 1348,
+        "images": 371,
+        "materials": 523,
+        "meshes": 572
+      },
+      "heap": 52810812,
+      "frames": {
+        "samples": 1153,
+        "seconds": 15.445900000000009,
+        "p50": 13.30000000000291,
+        "p95": 13.400000000001455,
+        "p99": 13.5,
+        "max": 66.70000000000073,
+        "over50": 1
+      }
+    },
+    {
+      "kind": "cleanup",
+      "index": 9,
+      "at": 32996.400000002235,
+      "mode": "menu",
+      "time": 0,
+      "champ": 11,
+      "drill": null,
+      "resources": {
+        "effects": {
+          "cachedMaterials": 1364,
+          "effectAssets": 455,
+          "requestedChampions": 6
+        },
+        "entities": 1225,
+        "images": 371,
+        "materials": 521,
+        "meshes": 570
+      },
+      "heap": 48096637,
+      "frames": {
+        "samples": 1154,
+        "seconds": 15.459300000000006,
+        "p50": 13.30000000000291,
+        "p95": 13.400000000001455,
+        "p99": 13.5,
+        "max": 66.70000000000073,
+        "over50": 1
+      }
+    },
+    {
+      "kind": "restart",
+      "index": 10,
+      "at": 36106.300000000745,
+      "mode": "play",
+      "time": 2.58333158493042,
+      "champ": 11,
+      "drill": {
+        "achievementCheckpoints": [],
+        "ambushers": 0,
+        "arena": 1,
+        "best": 0,
+        "briarPhase": "idle",
+        "briarTime": 1.5,
+        "brushAmbushers": 0,
+        "casters": [
+          [
+            -11.950064659118652,
+            -17.673965454101562
+          ]
+        ],
+        "casts": 1,
+        "challengeStage": 0,
+        "cleanDodges": 0,
+        "combat": null,
+        "completedLocations": 0,
+        "difficulty": 0,
+        "dodged": 0,
+        "encounterTime": 2.58333158493042,
+        "enraged": false,
+        "fatalHit": false,
+        "flashUses": 0,
+        "guides": true,
+        "hitLimit": 7,
+        "hits": 1,
+        "jukeWindows": 0,
+        "last": "Hit by Ashe · Volley",
+        "location": "Bridge entry",
+        "minimumThreats": 12,
+        "mobilityReview": 0,
+        "next": 0.11666667461395264,
+        "objective": [
+          -13.715885162353516,
+          -13.560089111328125
+        ],
+        "oracleRemaining": 0,
+        "oracleUsed": [
+          false,
+          false
+        ],
+        "outside": 0,
+        "passed": false,
+        "pattern": 1,
+        "phase": 1,
+        "pressure": 1,
+        "rateTarget": 65,
+        "reached": true,
+        "reason": "",
+        "remaining": 57.41670608520508,
+        "runMode": "practice",
+        "score": 0,
+        "stage": 1,
+        "streak": 0,
+        "threats": [],
+        "tier": 0,
+        "tierName": "Copper",
+        "visualReview": true,
+        "wave": 1,
+        "xp": 0,
+        "xpZone": {
+          "center": [
+            -13.715885162353516,
+            -13.560089111328125
+          ],
+          "radius": 3,
+          "reward": 10
+        }
+      },
+      "resources": {
+        "effects": {
+          "cachedMaterials": 1385,
+          "effectAssets": 455,
+          "requestedChampions": 6
+        },
+        "entities": 1328,
+        "images": 371,
+        "materials": 522,
+        "meshes": 571
+      },
+      "heap": 85247381,
+      "frames": {
+        "samples": 1351,
+        "seconds": 18.087000000000003,
+        "p50": 13.30000000000291,
+        "p95": 13.400000000001455,
+        "p99": 13.5,
+        "max": 66.70000000000073,
+        "over50": 1
+      }
+    },
+    {
+      "kind": "restart",
+      "index": 11,
+      "at": 36611.300000000745,
+      "mode": "play",
+      "time": 0.3666667640209198,
+      "champ": 11,
+      "drill": {
+        "achievementCheckpoints": [],
+        "ambushers": 0,
+        "arena": 1,
+        "best": 0,
+        "briarPhase": "idle",
+        "briarTime": 1.5,
+        "brushAmbushers": 0,
+        "casters": [
+          [
+            -11.887317657470703,
+            -20.4232177734375
+          ]
+        ],
+        "casts": 1,
+        "challengeStage": 0,
+        "cleanDodges": 0,
+        "combat": null,
+        "completedLocations": 0,
+        "difficulty": 0,
+        "dodged": 0,
+        "encounterTime": 0.3666667640209198,
+        "enraged": false,
+        "fatalHit": false,
+        "flashUses": 0,
+        "guides": true,
+        "hitLimit": 7,
+        "hits": 0,
+        "jukeWindows": 0,
+        "last": "Ashe · Volley",
+        "location": "Bridge entry",
+        "minimumThreats": 12,
+        "mobilityReview": 0,
+        "next": 1.8479223251342773,
+        "objective": [
+          -13.715885162353516,
+          -13.560089111328125
+        ],
+        "oracleRemaining": 0,
+        "oracleUsed": [
+          false,
+          false
+        ],
+        "outside": 0,
+        "passed": false,
+        "pattern": 1,
+        "phase": 1,
+        "pressure": 1,
+        "rateTarget": 65,
+        "reached": true,
+        "reason": "",
+        "remaining": 59.633338928222656,
+        "runMode": "practice",
+        "score": 0,
+        "stage": 1,
+        "streak": 0,
+        "threats": [],
+        "tier": 0,
+        "tierName": "Copper",
+        "visualReview": true,
+        "wave": 1,
+        "xp": 0,
+        "xpZone": {
+          "center": [
+            -13.715885162353516,
+            -13.560089111328125
+          ],
+          "radius": 3,
+          "reward": 10
+        }
+      },
+      "resources": {
+        "effects": {
+          "cachedMaterials": 1385,
+          "effectAssets": 455,
+          "requestedChampions": 6
+        },
+        "entities": 1348,
+        "images": 371,
+        "materials": 523,
+        "meshes": 572
+      },
+      "heap": 25847650,
+      "frames": {
+        "samples": 1383,
+        "seconds": 18.527100000000008,
+        "p50": 13.30000000000291,
+        "p95": 13.400000000001455,
+        "p99": 13.5,
+        "max": 66.70000000000073,
+        "over50": 1
+      }
+    },
+    {
+      "kind": "cleanup",
+      "index": 11,
+      "at": 37118.60000000149,
+      "mode": "menu",
+      "time": 0,
+      "champ": 11,
+      "drill": null,
+      "resources": {
+        "effects": {
+          "cachedMaterials": 1385,
+          "effectAssets": 455,
+          "requestedChampions": 6
+        },
+        "entities": 1225,
+        "images": 371,
+        "materials": 521,
+        "meshes": 570
+      },
+      "heap": 34254682,
+      "frames": {
+        "samples": 1384,
+        "seconds": 18.540400000000012,
+        "p50": 13.30000000000291,
+        "p95": 13.400000000001455,
+        "p99": 13.5,
+        "max": 66.70000000000073,
+        "over50": 1
+      }
+    },
+    {
+      "kind": "restart",
+      "index": 12,
+      "at": 40254.5,
+      "mode": "play",
+      "time": 2.699998140335083,
+      "champ": 11,
+      "drill": {
+        "achievementCheckpoints": [],
+        "ambushers": 0,
+        "arena": 1,
+        "best": 0,
+        "briarPhase": "idle",
+        "briarTime": 1.5,
+        "brushAmbushers": 0,
+        "casters": [
+          [
+            -11.934592247009277,
+            -17.893417358398438
+          ]
+        ],
+        "casts": 1,
+        "challengeStage": 0,
+        "cleanDodges": 0,
+        "combat": null,
+        "completedLocations": 0,
+        "difficulty": 0,
+        "dodged": 0,
+        "encounterTime": 2.699998140335083,
+        "enraged": false,
+        "fatalHit": false,
+        "flashUses": 0,
+        "guides": true,
+        "hitLimit": 7,
+        "hits": 1,
+        "jukeWindows": 0,
+        "last": "Hit by Ashe · Volley",
+        "location": "Bridge entry",
+        "minimumThreats": 12,
+        "mobilityReview": 0,
+        "next": 1.1175870895385742e-8,
+        "objective": [
+          -13.715885162353516,
+          -13.560089111328125
+        ],
+        "oracleRemaining": 0,
+        "oracleUsed": [
+          false,
+          false
+        ],
+        "outside": 0,
+        "passed": false,
+        "pattern": 1,
+        "phase": 1,
+        "pressure": 1,
+        "rateTarget": 65,
+        "reached": true,
+        "reason": "",
+        "remaining": 57.30004119873047,
+        "runMode": "practice",
+        "score": 0,
+        "stage": 1,
+        "streak": 0,
+        "threats": [],
+        "tier": 0,
+        "tierName": "Copper",
+        "visualReview": true,
+        "wave": 1,
+        "xp": 0,
+        "xpZone": {
+          "center": [
+            -13.715885162353516,
+            -13.560089111328125
+          ],
+          "radius": 3,
+          "reward": 10
+        }
+      },
+      "resources": {
+        "effects": {
+          "cachedMaterials": 1391,
+          "effectAssets": 455,
+          "requestedChampions": 6
+        },
+        "entities": 1328,
+        "images": 371,
+        "materials": 522,
+        "meshes": 571
+      },
+      "heap": 71520760,
+      "frames": {
+        "samples": 1584,
+        "seconds": 21.208100000000016,
+        "p50": 13.30000000000291,
+        "p95": 13.400000000001455,
+        "p99": 13.5,
+        "max": 66.70000000000073,
+        "over50": 1
+      }
+    },
+    {
+      "kind": "restart",
+      "index": 13,
+      "at": 40759.199999999255,
+      "mode": "play",
+      "time": 0.3666667640209198,
+      "champ": 11,
+      "drill": {
+        "achievementCheckpoints": [],
+        "ambushers": 0,
+        "arena": 1,
+        "best": 0,
+        "briarPhase": "idle",
+        "briarTime": 1.5,
+        "brushAmbushers": 0,
+        "casters": [
+          [
+            -11.887317657470703,
+            -20.4232177734375
+          ]
+        ],
+        "casts": 1,
+        "challengeStage": 0,
+        "cleanDodges": 0,
+        "combat": null,
+        "completedLocations": 0,
+        "difficulty": 0,
+        "dodged": 0,
+        "encounterTime": 0.3666667640209198,
+        "enraged": false,
+        "fatalHit": false,
+        "flashUses": 0,
+        "guides": true,
+        "hitLimit": 7,
+        "hits": 0,
+        "jukeWindows": 0,
+        "last": "Ashe · Volley",
+        "location": "Bridge entry",
+        "minimumThreats": 12,
+        "mobilityReview": 0,
+        "next": 1.8479223251342773,
+        "objective": [
+          -13.715885162353516,
+          -13.560089111328125
+        ],
+        "oracleRemaining": 0,
+        "oracleUsed": [
+          false,
+          false
+        ],
+        "outside": 0,
+        "passed": false,
+        "pattern": 1,
+        "phase": 1,
+        "pressure": 1,
+        "rateTarget": 65,
+        "reached": true,
+        "reason": "",
+        "remaining": 59.633338928222656,
+        "runMode": "practice",
+        "score": 0,
+        "stage": 1,
+        "streak": 0,
+        "threats": [],
+        "tier": 0,
+        "tierName": "Copper",
+        "visualReview": true,
+        "wave": 1,
+        "xp": 0,
+        "xpZone": {
+          "center": [
+            -13.715885162353516,
+            -13.560089111328125
+          ],
+          "radius": 3,
+          "reward": 10
+        }
+      },
+      "resources": {
+        "effects": {
+          "cachedMaterials": 1391,
+          "effectAssets": 455,
+          "requestedChampions": 6
+        },
+        "entities": 1348,
+        "images": 371,
+        "materials": 523,
+        "meshes": 572
+      },
+      "heap": 79463994,
+      "frames": {
+        "samples": 1618,
+        "seconds": 21.661700000000007,
+        "p50": 13.30000000000291,
+        "p95": 13.400000000001455,
+        "p99": 13.5,
+        "max": 66.70000000000073,
+        "over50": 1
+      }
+    },
+    {
+      "kind": "cleanup",
+      "index": 13,
+      "at": 41266.300000000745,
+      "mode": "menu",
+      "time": 0,
+      "champ": 11,
+      "drill": null,
+      "resources": {
+        "effects": {
+          "cachedMaterials": 1391,
+          "effectAssets": 455,
+          "requestedChampions": 6
+        },
+        "entities": 1225,
+        "images": 371,
+        "materials": 521,
+        "meshes": 570
+      },
+      "heap": 75172629,
+      "frames": {
+        "samples": 1619,
+        "seconds": 21.67500000000001,
+        "p50": 13.30000000000291,
+        "p95": 13.400000000001455,
+        "p99": 13.5,
+        "max": 66.70000000000073,
+        "over50": 1
+      }
+    },
+    {
+      "kind": "restart",
+      "index": 14,
+      "at": 44414.60000000149,
+      "mode": "play",
+      "time": 2.699998140335083,
+      "champ": 11,
+      "drill": {
+        "achievementCheckpoints": [],
+        "ambushers": 0,
+        "arena": 1,
+        "best": 0,
+        "briarPhase": "idle",
+        "briarTime": 1.5,
+        "brushAmbushers": 0,
+        "casters": [
+          [
+            -11.934592247009277,
+            -17.893417358398438
+          ]
+        ],
+        "casts": 1,
+        "challengeStage": 0,
+        "cleanDodges": 0,
+        "combat": null,
+        "completedLocations": 0,
+        "difficulty": 0,
+        "dodged": 0,
+        "encounterTime": 2.699998140335083,
+        "enraged": false,
+        "fatalHit": false,
+        "flashUses": 0,
+        "guides": true,
+        "hitLimit": 7,
+        "hits": 1,
+        "jukeWindows": 0,
+        "last": "Hit by Ashe · Volley",
+        "location": "Bridge entry",
+        "minimumThreats": 12,
+        "mobilityReview": 0,
+        "next": 1.1175870895385742e-8,
+        "objective": [
+          -13.715885162353516,
+          -13.560089111328125
+        ],
+        "oracleRemaining": 0,
+        "oracleUsed": [
+          false,
+          false
+        ],
+        "outside": 0,
+        "passed": false,
+        "pattern": 1,
+        "phase": 1,
+        "pressure": 1,
+        "rateTarget": 65,
+        "reached": true,
+        "reason": "",
+        "remaining": 57.30004119873047,
+        "runMode": "practice",
+        "score": 0,
+        "stage": 1,
+        "streak": 0,
+        "threats": [],
+        "tier": 0,
+        "tierName": "Copper",
+        "visualReview": true,
+        "wave": 1,
+        "xp": 0,
+        "xpZone": {
+          "center": [
+            -13.715885162353516,
+            -13.560089111328125
+          ],
+          "radius": 3,
+          "reward": 10
+        }
+      },
+      "resources": {
+        "effects": {
+          "cachedMaterials": 1409,
+          "effectAssets": 455,
+          "requestedChampions": 6
+        },
+        "entities": 1328,
+        "images": 371,
+        "materials": 522,
+        "meshes": 571
+      },
+      "heap": 59850728,
+      "frames": {
+        "samples": 1820,
+        "seconds": 24.35610000000001,
+        "p50": 13.30000000000291,
+        "p95": 13.400000000001455,
+        "p99": 13.5,
+        "max": 66.70000000000073,
+        "over50": 1
+      }
+    },
+    {
+      "kind": "restart",
+      "index": 15,
+      "at": 44916.300000000745,
+      "mode": "play",
+      "time": 0.3666667640209198,
+      "champ": 11,
+      "drill": {
+        "achievementCheckpoints": [],
+        "ambushers": 0,
+        "arena": 1,
+        "best": 0,
+        "briarPhase": "idle",
+        "briarTime": 1.5,
+        "brushAmbushers": 0,
+        "casters": [
+          [
+            -11.887317657470703,
+            -20.4232177734375
+          ]
+        ],
+        "casts": 1,
+        "challengeStage": 0,
+        "cleanDodges": 0,
+        "combat": null,
+        "completedLocations": 0,
+        "difficulty": 0,
+        "dodged": 0,
+        "encounterTime": 0.3666667640209198,
+        "enraged": false,
+        "fatalHit": false,
+        "flashUses": 0,
+        "guides": true,
+        "hitLimit": 7,
+        "hits": 0,
+        "jukeWindows": 0,
+        "last": "Ashe · Volley",
+        "location": "Bridge entry",
+        "minimumThreats": 12,
+        "mobilityReview": 0,
+        "next": 1.8479223251342773,
+        "objective": [
+          -13.715885162353516,
+          -13.560089111328125
+        ],
+        "oracleRemaining": 0,
+        "oracleUsed": [
+          false,
+          false
+        ],
+        "outside": 0,
+        "passed": false,
+        "pattern": 1,
+        "phase": 1,
+        "pressure": 1,
+        "rateTarget": 65,
+        "reached": true,
+        "reason": "",
+        "remaining": 59.633338928222656,
+        "runMode": "practice",
+        "score": 0,
+        "stage": 1,
+        "streak": 0,
+        "threats": [],
+        "tier": 0,
+        "tierName": "Copper",
+        "visualReview": true,
+        "wave": 1,
+        "xp": 0,
+        "xpZone": {
+          "center": [
+            -13.715885162353516,
+            -13.560089111328125
+          ],
+          "radius": 3,
+          "reward": 10
+        }
+      },
+      "resources": {
+        "effects": {
+          "cachedMaterials": 1409,
+          "effectAssets": 455,
+          "requestedChampions": 6
+        },
+        "entities": 1348,
+        "images": 371,
+        "materials": 523,
+        "meshes": 572
+      },
+      "heap": 54611494,
+      "frames": {
+        "samples": 1853,
+        "seconds": 24.79620000000001,
+        "p50": 13.30000000000291,
+        "p95": 13.400000000001455,
+        "p99": 13.5,
+        "max": 66.70000000000073,
+        "over50": 1
+      }
+    },
+    {
+      "kind": "cleanup",
+      "index": 15,
+      "at": 45428.5,
+      "mode": "menu",
+      "time": 0,
+      "champ": 11,
+      "drill": null,
+      "resources": {
+        "effects": {
+          "cachedMaterials": 1409,
+          "effectAssets": 455,
+          "requestedChampions": 6
+        },
+        "entities": 1225,
+        "images": 371,
+        "materials": 521,
+        "meshes": 570
+      },
+      "heap": 62870971,
+      "frames": {
+        "samples": 1854,
+        "seconds": 24.809600000000003,
+        "p50": 13.30000000000291,
+        "p95": 13.400000000001455,
+        "p99": 13.5,
+        "max": 66.70000000000073,
+        "over50": 1
+      }
+    },
+    {
+      "kind": "restart",
+      "index": 16,
+      "at": 48549,
+      "mode": "play",
+      "time": 2.58333158493042,
+      "champ": 11,
+      "drill": {
+        "achievementCheckpoints": [],
+        "ambushers": 0,
+        "arena": 1,
+        "best": 0,
+        "briarPhase": "idle",
+        "briarTime": 1.5,
+        "brushAmbushers": 0,
+        "casters": [
+          [
+            -11.950064659118652,
+            -17.673965454101562
+          ]
+        ],
+        "casts": 1,
+        "challengeStage": 0,
+        "cleanDodges": 0,
+        "combat": null,
+        "completedLocations": 0,
+        "difficulty": 0,
+        "dodged": 0,
+        "encounterTime": 2.58333158493042,
+        "enraged": false,
+        "fatalHit": false,
+        "flashUses": 0,
+        "guides": true,
+        "hitLimit": 7,
+        "hits": 1,
+        "jukeWindows": 0,
+        "last": "Hit by Ashe · Volley",
+        "location": "Bridge entry",
+        "minimumThreats": 12,
+        "mobilityReview": 0,
+        "next": 0.11666667461395264,
+        "objective": [
+          -13.715885162353516,
+          -13.560089111328125
+        ],
+        "oracleRemaining": 0,
+        "oracleUsed": [
+          false,
+          false
+        ],
+        "outside": 0,
+        "passed": false,
+        "pattern": 1,
+        "phase": 1,
+        "pressure": 1,
+        "rateTarget": 65,
+        "reached": true,
+        "reason": "",
+        "remaining": 57.41670608520508,
+        "runMode": "practice",
+        "score": 0,
+        "stage": 1,
+        "streak": 0,
+        "threats": [],
+        "tier": 0,
+        "tierName": "Copper",
+        "visualReview": true,
+        "wave": 1,
+        "xp": 0,
+        "xpZone": {
+          "center": [
+            -13.715885162353516,
+            -13.560089111328125
+          ],
+          "radius": 3,
+          "reward": 10
+        }
+      },
+      "resources": {
+        "effects": {
+          "cachedMaterials": 1414,
+          "effectAssets": 455,
+          "requestedChampions": 6
+        },
+        "entities": 1328,
+        "images": 371,
+        "materials": 522,
+        "meshes": 571
+      },
+      "heap": 26927001,
+      "frames": {
+        "samples": 2052,
+        "seconds": 27.4639,
+        "p50": 13.30000000000291,
+        "p95": 13.400000000001455,
+        "p99": 13.5,
+        "max": 66.70000000000073,
+        "over50": 1
+      }
+    },
+    {
+      "kind": "restart",
+      "index": 17,
+      "at": 49056.60000000149,
+      "mode": "play",
+      "time": 0.3666667640209198,
+      "champ": 11,
+      "drill": {
+        "achievementCheckpoints": [],
+        "ambushers": 0,
+        "arena": 1,
+        "best": 0,
+        "briarPhase": "idle",
+        "briarTime": 1.5,
+        "brushAmbushers": 0,
+        "casters": [
+          [
+            -11.887317657470703,
+            -20.4232177734375
+          ]
+        ],
+        "casts": 1,
+        "challengeStage": 0,
+        "cleanDodges": 0,
+        "combat": null,
+        "completedLocations": 0,
+        "difficulty": 0,
+        "dodged": 0,
+        "encounterTime": 0.3666667640209198,
+        "enraged": false,
+        "fatalHit": false,
+        "flashUses": 0,
+        "guides": true,
+        "hitLimit": 7,
+        "hits": 0,
+        "jukeWindows": 0,
+        "last": "Ashe · Volley",
+        "location": "Bridge entry",
+        "minimumThreats": 12,
+        "mobilityReview": 0,
+        "next": 1.8479223251342773,
+        "objective": [
+          -13.715885162353516,
+          -13.560089111328125
+        ],
+        "oracleRemaining": 0,
+        "oracleUsed": [
+          false,
+          false
+        ],
+        "outside": 0,
+        "passed": false,
+        "pattern": 1,
+        "phase": 1,
+        "pressure": 1,
+        "rateTarget": 65,
+        "reached": true,
+        "reason": "",
+        "remaining": 59.633338928222656,
+        "runMode": "practice",
+        "score": 0,
+        "stage": 1,
+        "streak": 0,
+        "threats": [],
+        "tier": 0,
+        "tierName": "Copper",
+        "visualReview": true,
+        "wave": 1,
+        "xp": 0,
+        "xpZone": {
+          "center": [
+            -13.715885162353516,
+            -13.560089111328125
+          ],
+          "radius": 3,
+          "reward": 10
+        }
+      },
+      "resources": {
+        "effects": {
+          "cachedMaterials": 1414,
+          "effectAssets": 455,
+          "requestedChampions": 6
+        },
+        "entities": 1348,
+        "images": 371,
+        "materials": 523,
+        "meshes": 572
+      },
+      "heap": 35208419,
+      "frames": {
+        "samples": 2086,
+        "seconds": 27.917399999999997,
+        "p50": 13.30000000000291,
+        "p95": 13.400000000001455,
+        "p99": 13.5,
+        "max": 66.70000000000073,
+        "over50": 1
+      }
+    },
+    {
+      "kind": "cleanup",
+      "index": 17,
+      "at": 49562.800000000745,
+      "mode": "menu",
+      "time": 0,
+      "champ": 11,
+      "drill": null,
+      "resources": {
+        "effects": {
+          "cachedMaterials": 1414,
+          "effectAssets": 455,
+          "requestedChampions": 6
+        },
+        "entities": 1225,
+        "images": 371,
+        "materials": 521,
+        "meshes": 570
+      },
+      "heap": 43482920,
+      "frames": {
+        "samples": 2087,
+        "seconds": 27.930799999999998,
+        "p50": 13.30000000000291,
+        "p95": 13.400000000001455,
+        "p99": 13.5,
+        "max": 66.70000000000073,
+        "over50": 1
+      }
+    },
+    {
+      "kind": "restart",
+      "index": 18,
+      "at": 52710.400000002235,
+      "mode": "play",
+      "time": 2.58333158493042,
+      "champ": 11,
+      "drill": {
+        "achievementCheckpoints": [],
+        "ambushers": 0,
+        "arena": 1,
+        "best": 0,
+        "briarPhase": "idle",
+        "briarTime": 1.5,
+        "brushAmbushers": 0,
+        "casters": [
+          [
+            -11.950064659118652,
+            -17.673965454101562
+          ]
+        ],
+        "casts": 1,
+        "challengeStage": 0,
+        "cleanDodges": 0,
+        "combat": null,
+        "completedLocations": 0,
+        "difficulty": 0,
+        "dodged": 0,
+        "encounterTime": 2.58333158493042,
+        "enraged": false,
+        "fatalHit": false,
+        "flashUses": 0,
+        "guides": true,
+        "hitLimit": 7,
+        "hits": 1,
+        "jukeWindows": 0,
+        "last": "Hit by Ashe · Volley",
+        "location": "Bridge entry",
+        "minimumThreats": 12,
+        "mobilityReview": 0,
+        "next": 0.11666667461395264,
+        "objective": [
+          -13.715885162353516,
+          -13.560089111328125
+        ],
+        "oracleRemaining": 0,
+        "oracleUsed": [
+          false,
+          false
+        ],
+        "outside": 0,
+        "passed": false,
+        "pattern": 1,
+        "phase": 1,
+        "pressure": 1,
+        "rateTarget": 65,
+        "reached": true,
+        "reason": "",
+        "remaining": 57.41670608520508,
+        "runMode": "practice",
+        "score": 0,
+        "stage": 1,
+        "streak": 0,
+        "threats": [],
+        "tier": 0,
+        "tierName": "Copper",
+        "visualReview": true,
+        "wave": 1,
+        "xp": 0,
+        "xpZone": {
+          "center": [
+            -13.715885162353516,
+            -13.560089111328125
+          ],
+          "radius": 3,
+          "reward": 10
+        }
+      },
+      "resources": {
+        "effects": {
+          "cachedMaterials": 1415,
+          "effectAssets": 455,
+          "requestedChampions": 6
+        },
+        "entities": 1328,
+        "images": 371,
+        "materials": 522,
+        "meshes": 571
+      },
+      "heap": 81162388,
+      "frames": {
+        "samples": 2287,
+        "seconds": 30.598399999999998,
+        "p50": 13.30000000000291,
+        "p95": 13.400000000001455,
+        "p99": 13.5,
+        "max": 66.70000000000073,
+        "over50": 1
+      }
+    },
+    {
+      "kind": "restart",
+      "index": 19,
+      "at": 53217.5,
+      "mode": "play",
+      "time": 0.3666667640209198,
+      "champ": 11,
+      "drill": {
+        "achievementCheckpoints": [],
+        "ambushers": 0,
+        "arena": 1,
+        "best": 0,
+        "briarPhase": "idle",
+        "briarTime": 1.5,
+        "brushAmbushers": 0,
+        "casters": [
+          [
+            -11.887317657470703,
+            -20.4232177734375
+          ]
+        ],
+        "casts": 1,
+        "challengeStage": 0,
+        "cleanDodges": 0,
+        "combat": null,
+        "completedLocations": 0,
+        "difficulty": 0,
+        "dodged": 0,
+        "encounterTime": 0.3666667640209198,
+        "enraged": false,
+        "fatalHit": false,
+        "flashUses": 0,
+        "guides": true,
+        "hitLimit": 7,
+        "hits": 0,
+        "jukeWindows": 0,
+        "last": "Ashe · Volley",
+        "location": "Bridge entry",
+        "minimumThreats": 12,
+        "mobilityReview": 0,
+        "next": 1.8479223251342773,
+        "objective": [
+          -13.715885162353516,
+          -13.560089111328125
+        ],
+        "oracleRemaining": 0,
+        "oracleUsed": [
+          false,
+          false
+        ],
+        "outside": 0,
+        "passed": false,
+        "pattern": 1,
+        "phase": 1,
+        "pressure": 1,
+        "rateTarget": 65,
+        "reached": true,
+        "reason": "",
+        "remaining": 59.633338928222656,
+        "runMode": "practice",
+        "score": 0,
+        "stage": 1,
+        "streak": 0,
+        "threats": [],
+        "tier": 0,
+        "tierName": "Copper",
+        "visualReview": true,
+        "wave": 1,
+        "xp": 0,
+        "xpZone": {
+          "center": [
+            -13.715885162353516,
+            -13.560089111328125
+          ],
+          "radius": 3,
+          "reward": 10
+        }
+      },
+      "resources": {
+        "effects": {
+          "cachedMaterials": 1415,
+          "effectAssets": 455,
+          "requestedChampions": 6
+        },
+        "entities": 1348,
+        "images": 371,
+        "materials": 523,
+        "meshes": 572
+      },
+      "heap": 76701990,
+      "frames": {
+        "samples": 2321,
+        "seconds": 31.051999999999996,
+        "p50": 13.30000000000291,
+        "p95": 13.400000000001455,
+        "p99": 13.5,
+        "max": 66.70000000000073,
+        "over50": 1
+      }
+    },
+    {
+      "kind": "cleanup",
+      "index": 19,
+      "at": 53724.699999999255,
+      "mode": "menu",
+      "time": 0,
+      "champ": 11,
+      "drill": null,
+      "resources": {
+        "effects": {
+          "cachedMaterials": 1415,
+          "effectAssets": 455,
+          "requestedChampions": 6
+        },
+        "entities": 1225,
+        "images": 371,
+        "materials": 521,
+        "meshes": 570
+      },
+      "heap": 84988137,
+      "frames": {
+        "samples": 2322,
+        "seconds": 31.0653,
+        "p50": 13.30000000000291,
+        "p95": 13.400000000001455,
+        "p99": 13.5,
+        "max": 66.70000000000073,
+        "over50": 1
+      }
+    },
+    {
+      "kind": "matrix-complete",
+      "index": 0,
+      "at": 53725,
+      "mode": "menu",
+      "time": 0,
+      "champ": 11,
+      "drill": null,
+      "resources": {
+        "effects": {
+          "cachedMaterials": 1415,
+          "effectAssets": 455,
+          "requestedChampions": 6
+        },
+        "entities": 1225,
+        "images": 371,
+        "materials": 521,
+        "meshes": 570
+      },
+      "heap": 84988137,
+      "frames": {
+        "samples": 2322,
+        "seconds": 31.0653,
+        "p50": 13.30000000000291,
+        "p95": 13.400000000001455,
+        "p99": 13.5,
+        "max": 66.70000000000073,
+        "over50": 1
+      }
+    }
+  ],
+  "frames": {
+    "samples": 2322,
+    "seconds": 31.0653,
+    "p50": 13.30000000000291,
+    "p95": 13.400000000001455,
+    "p99": 13.5,
+    "max": 66.70000000000073,
+    "over50": 1
+  },
+  "errors": [],
+  "environment": {
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+    "cores": 12,
+    "deviceMemory": 16,
+    "gpu": {
+      "vendor": "nvidia",
+      "architecture": "ampere",
+      "device": "",
+      "description": ""
+    },
+    "viewport": [
+      1280,
+      720
+    ],
+    "dpr": 1,
+    "heap": {
+      "used": 84988137,
+      "total": 107530245
+    }
+  },
+  "current": {
+    "mode": "menu",
+    "time": 0,
+    "champ": 11,
+    "trainingReady": true,
+    "modelReady": true,
+    "drill": null,
+    "resources": {
+      "effects": {
+        "cachedMaterials": 1415,
+        "effectAssets": 455,
+        "requestedChampions": 6
+      },
+      "entities": 1225,
+      "images": 371,
+      "materials": 521,
+      "meshes": 570
+    }
+  },
+  "resources": [
+    {
+      "name": "/__qa/harness.mjs",
+      "start": 10,
+      "duration": 15.400000002235174,
+      "transfer": 12632,
+      "encoded": 12332,
+      "decoded": 12332
+    },
+    {
+      "name": "/case/cycles-streamed/style.css",
+      "start": 10.100000001490116,
+      "duration": 15.899999998509884,
+      "transfer": 39995,
+      "encoded": 39695,
+      "decoded": 39695
+    },
+    {
+      "name": "/case/cycles-streamed/reflex.css",
+      "start": 10.199999999254942,
+      "duration": 15.800000000745058,
+      "transfer": 15154,
+      "encoded": 14854,
+      "decoded": 14854
+    },
+    {
+      "name": "/case/cycles-streamed/home.css",
+      "start": 10.199999999254942,
+      "duration": 15.900000002235174,
+      "transfer": 34383,
+      "encoded": 34083,
+      "decoded": 34083
+    },
+    {
+      "name": "/case/cycles-streamed/responsive.css",
+      "start": 10.300000000745058,
+      "duration": 17.899999998509884,
+      "transfer": 10909,
+      "encoded": 10609,
+      "decoded": 10609
+    },
+    {
+      "name": "/case/cycles-streamed/champion-difficulty.css",
+      "start": 10.300000000745058,
+      "duration": 17.600000001490116,
+      "transfer": 2900,
+      "encoded": 2600,
+      "decoded": 2600
+    },
+    {
+      "name": "/case/cycles-streamed/lobby-polish.css",
+      "start": 10.300000000745058,
+      "duration": 18.300000000745058,
+      "transfer": 9824,
+      "encoded": 9524,
+      "decoded": 9524
+    },
+    {
+      "name": "/case/cycles-streamed/ranked-lobby.css",
+      "start": 10.300000000745058,
+      "duration": 19.399999998509884,
+      "transfer": 29689,
+      "encoded": 29389,
+      "decoded": 29389
+    },
+    {
+      "name": "/case/cycles-streamed/arena-mode.css",
+      "start": 10.400000002235174,
+      "duration": 19.5,
+      "transfer": 9307,
+      "encoded": 9007,
+      "decoded": 9007
+    },
+    {
+      "name": "/case/cycles-streamed/gold-client.css",
+      "start": 10.400000002235174,
+      "duration": 19.599999997764826,
+      "transfer": 22872,
+      "encoded": 22572,
+      "decoded": 22572
+    },
+    {
+      "name": "/case/cycles-streamed/assets/fonts/spiegel-regular.otf",
+      "start": 10.400000002235174,
+      "duration": 24.299999997019768,
+      "transfer": 129264,
+      "encoded": 128964,
+      "decoded": 128964
+    },
+    {
+      "name": "/case/cycles-streamed/assets/fonts/beaufortforlol-medium.otf",
+      "start": 10.400000002235174,
+      "duration": 24.399999998509884,
+      "transfer": 84484,
+      "encoded": 84184,
+      "decoded": 84184
+    },
+    {
+      "name": "/case/cycles-streamed/classic-menu.css",
+      "start": 10.5,
+      "duration": 20.699999999254942,
+      "transfer": 10504,
+      "encoded": 10204,
+      "decoded": 10204
+    },
+    {
+      "name": "/case/cycles-streamed/global-records.css",
+      "start": 10.5,
+      "duration": 20.600000001490116,
+      "transfer": 2695,
+      "encoded": 2395,
+      "decoded": 2395
+    },
+    {
+      "name": "/case/cycles-streamed/community-links.css",
+      "start": 10.5,
+      "duration": 20.800000000745058,
+      "transfer": 4487,
+      "encoded": 4187,
+      "decoded": 4187
+    },
+    {
+      "name": "/case/cycles-streamed/menu-i18n.css",
+      "start": 10.5,
+      "duration": 21.900000002235174,
+      "transfer": 2833,
+      "encoded": 2533,
+      "decoded": 2533
+    },
+    {
+      "name": "/case/cycles-streamed/rank-dialog.css",
+      "start": 10.600000001490116,
+      "duration": 22.099999997764826,
+      "transfer": 4782,
+      "encoded": 4482,
+      "decoded": 4482
+    },
+    {
+      "name": "/case/cycles-streamed/boot-reflex.css",
+      "start": 10.600000001490116,
+      "duration": 21.899999998509884,
+      "transfer": 3382,
+      "encoded": 3082,
+      "decoded": 3082
+    },
+    {
+      "name": "/case/cycles-streamed/objective-polish.css",
+      "start": 10.600000001490116,
+      "duration": 22.800000000745058,
+      "transfer": 1497,
+      "encoded": 1197,
+      "decoded": 1197
+    },
+    {
+      "name": "/case/cycles-streamed/assets/reflex-diff-logo.svg",
+      "start": 10.600000001490116,
+      "duration": 27.5,
+      "transfer": 1341,
+      "encoded": 1041,
+      "decoded": 1041
+    },
+    {
+      "name": "/case/cycles-streamed/assets/loader-riven-poster.jpg",
+      "start": 10.699999999254942,
+      "duration": 26.700000002980232,
+      "transfer": 31406,
+      "encoded": 31106,
+      "decoded": 31106
+    },
+    {
+      "name": "/case/cycles-streamed/community-links.mjs",
+      "start": 10.800000000745058,
+      "duration": 25.699999999254942,
+      "transfer": 4666,
+      "encoded": 4366,
+      "decoded": 4366
+    },
+    {
+      "name": "/case/cycles-streamed/trainer.js",
+      "start": 10.800000000745058,
+      "duration": 25.699999999254942,
+      "transfer": 41438,
+      "encoded": 41138,
+      "decoded": 41138
+    },
+    {
+      "name": "/case/cycles-streamed/menu-i18n.mjs",
+      "start": 46.80000000074506,
+      "duration": 4.600000001490116,
+      "transfer": 5955,
+      "encoded": 5655,
+      "decoded": 5655
+    },
+    {
+      "name": "/case/cycles-streamed/browser-storage.mjs",
+      "start": 46.80000000074506,
+      "duration": 5.100000001490116,
+      "transfer": 1169,
+      "encoded": 869,
+      "decoded": 869
+    },
+    {
+      "name": "/case/cycles-streamed/arena-mode.mjs",
+      "start": 46.80000000074506,
+      "duration": 5.300000000745058,
+      "transfer": 10643,
+      "encoded": 10343,
+      "decoded": 10343
+    },
+    {
+      "name": "/case/cycles-streamed/progression.mjs",
+      "start": 46.900000002235174,
+      "duration": 5.299999997019768,
+      "transfer": 5721,
+      "encoded": 5421,
+      "decoded": 5421
+    },
+    {
+      "name": "/case/cycles-streamed/boot-screen.mjs",
+      "start": 47,
+      "duration": 5.900000002235174,
+      "transfer": 3898,
+      "encoded": 3598,
+      "decoded": 3598
+    },
+    {
+      "name": "/case/cycles-streamed/champion-difficulty.mjs",
+      "start": 47,
+      "duration": 6,
+      "transfer": 2231,
+      "encoded": 1931,
+      "decoded": 1931
+    },
+    {
+      "name": "/case/cycles-streamed/result-rank.mjs",
+      "start": 47,
+      "duration": 7.100000001490116,
+      "transfer": 2683,
+      "encoded": 2383,
+      "decoded": 2383
+    },
+    {
+      "name": "/case/cycles-streamed/vfx-review.mjs",
+      "start": 47,
+      "duration": 7.300000000745058,
+      "transfer": 7543,
+      "encoded": 7243,
+      "decoded": 7243
+    },
+    {
+      "name": "/case/cycles-streamed/frame.mjs",
+      "start": 47.100000001490116,
+      "duration": 8.199999999254942,
+      "transfer": 581,
+      "encoded": 281,
+      "decoded": 281
+    },
+    {
+      "name": "/case/cycles-streamed/responsive.mjs",
+      "start": 47,
+      "duration": 8.800000000745058,
+      "transfer": 1560,
+      "encoded": 1260,
+      "decoded": 1260
+    },
+    {
+      "name": "/case/cycles-streamed/diagnostics.mjs",
+      "start": 47.100000001490116,
+      "duration": 8.800000000745058,
+      "transfer": 1558,
+      "encoded": 1258,
+      "decoded": 1258
+    },
+    {
+      "name": "/case/cycles-streamed/trainer-shell.mjs",
+      "start": 47.100000001490116,
+      "duration": 9,
+      "transfer": 33674,
+      "encoded": 33374,
+      "decoded": 33374
+    },
+    {
+      "name": "/case/cycles-streamed/threat-audio.mjs",
+      "start": 47.100000001490116,
+      "duration": 10.099999997764826,
+      "transfer": 5181,
+      "encoded": 4881,
+      "decoded": 4881
+    },
+    {
+      "name": "/case/cycles-streamed/asset-packs.mjs",
+      "start": 47.100000001490116,
+      "duration": 10.300000000745058,
+      "transfer": 4372,
+      "encoded": 4072,
+      "decoded": 4072
+    },
+    {
+      "name": "/case/cycles-streamed/trainer-save.mjs",
+      "start": 47.19999999925494,
+      "duration": 12.900000002235174,
+      "transfer": 2053,
+      "encoded": 1753,
+      "decoded": 1753
+    },
+    {
+      "name": "/case/cycles-streamed/menu-locales.mjs",
+      "start": 55.69999999925494,
+      "duration": 7,
+      "transfer": 109707,
+      "encoded": 109407,
+      "decoded": 109407
+    },
+    {
+      "name": "/case/cycles-streamed/arena-rewards.mjs",
+      "start": 56.80000000074506,
+      "duration": 6.699999999254942,
+      "transfer": 2474,
+      "encoded": 2174,
+      "decoded": 2174
+    },
+    {
+      "name": "/case/cycles-streamed/playtime.mjs",
+      "start": 57,
+      "duration": 6.600000001490116,
+      "transfer": 2051,
+      "encoded": 1751,
+      "decoded": 1751
+    },
+    {
+      "name": "/case/cycles-streamed/stage-achievements.mjs",
+      "start": 57,
+      "duration": 6.900000002235174,
+      "transfer": 5815,
+      "encoded": 5515,
+      "decoded": 5515
+    },
+    {
+      "name": "/case/cycles-streamed/lobby-ranks.mjs",
+      "start": 58.69999999925494,
+      "duration": 5.100000001490116,
+      "transfer": 1538,
+      "encoded": 1238,
+      "decoded": 1238
+    },
+    {
+      "name": "/case/cycles-streamed/frame-timings.mjs",
+      "start": 59.69999999925494,
+      "duration": 5,
+      "transfer": 1060,
+      "encoded": 760,
+      "decoded": 760
+    },
+    {
+      "name": "/case/cycles-streamed/assets/fonts/beaufortforlol-bold.otf",
+      "start": 65.19999999925494,
+      "duration": 25.600000001490116,
+      "transfer": 85632,
+      "encoded": 85332,
+      "decoded": 85332
+    },
+    {
+      "name": "/case/cycles-streamed/training-xp.mjs",
+      "start": 85.90000000223517,
+      "duration": 5.899999998509884,
+      "transfer": 2971,
+      "encoded": 2671,
+      "decoded": 2671
+    },
+    {
+      "name": "/case/cycles-streamed/global-records.mjs",
+      "start": 85.90000000223517,
+      "duration": 6,
+      "transfer": 7278,
+      "encoded": 6978,
+      "decoded": 6978
+    },
+    {
+      "name": "/case/cycles-streamed/profile-crest.mjs",
+      "start": 85.90000000223517,
+      "duration": 7,
+      "transfer": 2236,
+      "encoded": 1936,
+      "decoded": 1936
+    },
+    {
+      "name": "/case/cycles-streamed/objective-hud.mjs",
+      "start": 86,
+      "duration": 7.100000001490116,
+      "transfer": 1474,
+      "encoded": 1174,
+      "decoded": 1174
+    },
+    {
+      "name": "/case/cycles-streamed/achievements.mjs",
+      "start": 86.10000000149012,
+      "duration": 7.099999997764826,
+      "transfer": 4853,
+      "encoded": 4553,
+      "decoded": 4553
+    },
+    {
+      "name": "/case/cycles-streamed/assets/fonts/spiegel-bold.otf",
+      "start": 65.19999999925494,
+      "duration": 26.800000000745058,
+      "transfer": 132136,
+      "encoded": 131836,
+      "decoded": 131836
+    },
+    {
+      "name": "/case/cycles-streamed/profile-crest-assets.mjs",
+      "start": 94.19999999925494,
+      "duration": 2.100000001490116,
+      "transfer": 3076,
+      "encoded": 2776,
+      "decoded": 2776
+    },
+    {
+      "name": "/case/cycles-streamed/assets/maps/howling-abyss/minimap.png",
+      "start": 108.10000000149012,
+      "duration": 6.399999998509884,
+      "transfer": 281334,
+      "encoded": 281034,
+      "decoded": 281034
+    },
+    {
+      "name": "/case/cycles-streamed/assets/copper-rank.webp",
+      "start": 108.19999999925494,
+      "duration": 5.200000002980232,
+      "transfer": 42396,
+      "encoded": 42096,
+      "decoded": 42096
+    },
+    {
+      "name": "/case/cycles-streamed/assets/ui-original/ranks/iron.png",
+      "start": 108.30000000074506,
+      "duration": 6.300000000745058,
+      "transfer": 61991,
+      "encoded": 61691,
+      "decoded": 61691
+    },
+    {
+      "name": "/case/cycles-streamed/assets/ui-original/ranks/bronze.png",
+      "start": 108.30000000074506,
+      "duration": 7.199999999254942,
+      "transfer": 106308,
+      "encoded": 106008,
+      "decoded": 106008
+    },
+    {
+      "name": "/case/cycles-streamed/assets/ui-original/ranks/silver.png",
+      "start": 108.30000000074506,
+      "duration": 10.100000001490116,
+      "transfer": 148658,
+      "encoded": 148358,
+      "decoded": 148358
+    },
+    {
+      "name": "/case/cycles-streamed/assets/champion-Yasuo.png",
+      "start": 108.30000000074506,
+      "duration": 8.399999998509884,
+      "transfer": 309,
+      "encoded": 9,
+      "decoded": 9
+    },
+    {
+      "name": "/case/cycles-streamed/assets/ui-original/ranks/gold.png",
+      "start": 108.30000000074506,
+      "duration": 11.199999999254942,
+      "transfer": 172304,
+      "encoded": 172004,
+      "decoded": 172004
+    },
+    {
+      "name": "/case/cycles-streamed/assets/SummonerFlash.png",
+      "start": 108.40000000223517,
+      "duration": 12.099999997764826,
+      "transfer": 6703,
+      "encoded": 6403,
+      "decoded": 6403
+    },
+    {
+      "name": "/case/cycles-streamed/assets/SummonerHaste.png",
+      "start": 108.5,
+      "duration": 12.100000001490116,
+      "transfer": 5366,
+      "encoded": 5066,
+      "decoded": 5066
+    },
+    {
+      "name": "/case/cycles-streamed/assets/ui-original/cursors/hover_precise.png",
+      "start": 108.5,
+      "duration": 12.100000001490116,
+      "transfer": 12779,
+      "encoded": 12479,
+      "decoded": 12479
+    },
+    {
+      "name": "/case/cycles-streamed/assets/ui-original/camera/locked-default.png",
+      "start": 108.60000000149012,
+      "duration": 11.800000000745058,
+      "transfer": 996,
+      "encoded": 696,
+      "decoded": 696
+    },
+    {
+      "name": "/case/cycles-streamed/assets/ui-original/roster.json",
+      "start": 104.80000000074506,
+      "duration": 2.100000001490116,
+      "transfer": 53180,
+      "encoded": 52880,
+      "decoded": 52880
+    },
+    {
+      "name": "/case/cycles-streamed/assets/champions.json",
+      "start": 106.69999999925494,
+      "duration": 3,
+      "transfer": 17728,
+      "encoded": 17428,
+      "decoded": 17428
+    },
+    {
+      "name": "/case/cycles-streamed/asset-packs.json",
+      "start": 106.69999999925494,
+      "duration": 5.200000002980232,
+      "transfer": 395632,
+      "encoded": 395332,
+      "decoded": 395332
+    },
+    {
+      "name": "/case/cycles-streamed/community-links.json",
+      "start": 118.69999999925494,
+      "duration": 3.300000000745058,
+      "transfer": 389,
+      "encoded": 89,
+      "decoded": 89
+    },
+    {
+      "name": "/case/cycles-streamed/assets/loader-riven.mp4?v=bt709",
+      "start": 144.5,
+      "duration": 104.80000000074506,
+      "transfer": 300,
+      "encoded": 0,
+      "decoded": 0
+    },
+    {
+      "name": "/case/cycles-streamed/assets/mobility/icons/Yasuo.png",
+      "start": 193.10000000149012,
+      "duration": 4.599999997764826,
+      "transfer": 28513,
+      "encoded": 28213,
+      "decoded": 28213
+    },
+    {
+      "name": "/case/cycles-streamed/assets/mobility/icons/Riven.png",
+      "start": 193.30000000074506,
+      "duration": 5.899999998509884,
+      "transfer": 28293,
+      "encoded": 27993,
+      "decoded": 27993
+    },
+    {
+      "name": "/case/cycles-streamed/assets/mobility/icons/Nidalee.png",
+      "start": 193.30000000074506,
+      "duration": 6,
+      "transfer": 26377,
+      "encoded": 26077,
+      "decoded": 26077
+    },
+    {
+      "name": "/case/cycles-streamed/assets/champion-Ekko.png",
+      "start": 193.30000000074506,
+      "duration": 6,
+      "transfer": 26811,
+      "encoded": 26511,
+      "decoded": 26511
+    },
+    {
+      "name": "/case/cycles-streamed/assets/mobility/icons/Ahri.png",
+      "start": 193.30000000074506,
+      "duration": 8,
+      "transfer": 28811,
+      "encoded": 28511,
+      "decoded": 28511
+    },
+    {
+      "name": "/case/cycles-streamed/assets/ui-original/portraits/81.png",
+      "start": 193.40000000223517,
+      "duration": 8.099999997764826,
+      "transfer": 31076,
+      "encoded": 30776,
+      "decoded": 30776
+    },
+    {
+      "name": "/case/cycles-streamed/assets/champion-Caitlyn.png",
+      "start": 193.40000000223517,
+      "duration": 10,
+      "transfer": 26276,
+      "encoded": 25976,
+      "decoded": 25976
+    },
+    {
+      "name": "/case/cycles-streamed/assets/champion-Jinx.png",
+      "start": 193.5,
+      "duration": 10,
+      "transfer": 28238,
+      "encoded": 27938,
+      "decoded": 27938
+    },
+    {
+      "name": "/case/cycles-streamed/assets/champion-Vi.png",
+      "start": 193.5,
+      "duration": 10.100000001490116,
+      "transfer": 33658,
+      "encoded": 33358,
+      "decoded": 33358
+    },
+    {
+      "name": "/case/cycles-streamed/assets/mobility/icons/Sylas.png",
+      "start": 193.5,
+      "duration": 12.100000001490116,
+      "transfer": 27592,
+      "encoded": 27292,
+      "decoded": 27292
+    },
+    {
+      "name": "/case/cycles-streamed/assets/champion-Jayce.png",
+      "start": 193.5,
+      "duration": 12.199999999254942,
+      "transfer": 23852,
+      "encoded": 23552,
+      "decoded": 23552
+    },
+    {
+      "name": "/case/cycles-streamed/assets/champion-Viktor.png",
+      "start": 193.5,
+      "duration": 14.100000001490116,
+      "transfer": 30830,
+      "encoded": 30530,
+      "decoded": 30530
+    },
+    {
+      "name": "/case/cycles-streamed/assets/arena-icons/ezreal_q.png",
+      "start": 194.80000000074506,
+      "duration": 12.899999998509884,
+      "transfer": 5039,
+      "encoded": 4739,
+      "decoded": 4739
+    },
+    {
+      "name": "/case/cycles-streamed/assets/arena-icons/ezreal_w.png",
+      "start": 194.80000000074506,
+      "duration": 14,
+      "transfer": 5578,
+      "encoded": 5278,
+      "decoded": 5278
+    },
+    {
+      "name": "/case/cycles-streamed/assets/arena-icons/ezreal_r.png",
+      "start": 194.80000000074506,
+      "duration": 17.800000000745058,
+      "transfer": 6247,
+      "encoded": 5947,
+      "decoded": 5947
+    },
+    {
+      "name": "/case/cycles-streamed/assets/arena-icons/ezreal_e.png",
+      "start": 194.80000000074506,
+      "duration": 19.5,
+      "transfer": 4963,
+      "encoded": 4663,
+      "decoded": 4663
+    },
+    {
+      "name": "/case/cycles-streamed/assets/fonts/spiegel-semibold.otf",
+      "start": 210.40000000223517,
+      "duration": 47.899999998509884,
+      "transfer": 130464,
+      "encoded": 130164,
+      "decoded": 130164
+    },
+    {
+      "name": "/case/cycles-streamed/pkg/arcane_survivors.js",
+      "start": 250.5,
+      "duration": 7.600000001490116,
+      "transfer": 104126,
+      "encoded": 103826,
+      "decoded": 103826
+    },
+    {
+      "name": "/case/cycles-streamed/pkg/engine-81f24b80ccc256e318fd.wasm.gz",
+      "start": 195.80000000074506,
+      "duration": 160.10000000149012,
+      "transfer": 8886138,
+      "encoded": 8885838,
+      "decoded": 8885838
+    },
+    {
+      "name": "/case/cycles-streamed/assets/reflex-diff-logo.svg",
+      "start": 415.30000000074506,
+      "duration": 6.5,
+      "transfer": 1341,
+      "encoded": 1041,
+      "decoded": 1041
+    },
+    {
+      "name": "/case/cycles-streamed/assets/environment/piltover-stonewall.png?v=3dce654a68e6b5cd1fb0",
+      "start": 1028.4000000022352,
+      "duration": 4.899999998509884,
+      "transfer": 13223,
+      "encoded": 12923,
+      "decoded": 12923
+    },
+    {
+      "name": "/case/cycles-streamed/assets/environment/zaun-stone.png?v=3dce654a68e6b5cd1fb0",
+      "start": 1028.4000000022352,
+      "duration": 4.899999998509884,
+      "transfer": 65212,
+      "encoded": 64912,
+      "decoded": 64912
+    },
+    {
+      "name": "/case/cycles-streamed/assets/environment/piltover-mosaic.png?v=3dce654a68e6b5cd1fb0",
+      "start": 1028.5,
+      "duration": 5.300000000745058,
+      "transfer": 80474,
+      "encoded": 80174,
+      "decoded": 80174
+    },
+    {
+      "name": "/case/cycles-streamed/assets/environment/wood-planks.png?v=3dce654a68e6b5cd1fb0",
+      "start": 1028.5,
+      "duration": 6.900000002235174,
+      "transfer": 64674,
+      "encoded": 64374,
+      "decoded": 64374
+    },
+    {
+      "name": "/case/cycles-streamed/assets/environment/zaun-metal-grate.png?v=3dce654a68e6b5cd1fb0",
+      "start": 1028.6000000014901,
+      "duration": 4.800000000745058,
+      "transfer": 7800,
+      "encoded": 7500,
+      "decoded": 7500
+    },
+    {
+      "name": "/case/cycles-streamed/assets/vfx/glow-soft.png?v=3dce654a68e6b5cd1fb0",
+      "start": 1028.699999999255,
+      "duration": 6.800000000745058,
+      "transfer": 6048,
+      "encoded": 5748,
+      "decoded": 5748
+    },
+    {
+      "name": "/case/cycles-streamed/assets/vfx/sparks-jinx.png?v=3dce654a68e6b5cd1fb0",
+      "start": 1028.699999999255,
+      "duration": 7.400000002235174,
+      "transfer": 3192,
+      "encoded": 2892,
+      "decoded": 2892
+    },
+    {
+      "name": "/case/cycles-streamed/assets/vfx/ring-ekko.png?v=3dce654a68e6b5cd1fb0",
+      "start": 1028.800000000745,
+      "duration": 7.5,
+      "transfer": 55141,
+      "encoded": 54841,
+      "decoded": 54841
+    },
+    {
+      "name": "/case/cycles-streamed/assets/vfx/hit-flash-ekko.png?v=3dce654a68e6b5cd1fb0",
+      "start": 1192.300000000745,
+      "duration": 10.800000000745058,
+      "transfer": 20725,
+      "encoded": 20425,
+      "decoded": 20425
+    },
+    {
+      "name": "/case/cycles-streamed/assets/vfx/lightning-jinx.png?v=3dce654a68e6b5cd1fb0",
+      "start": 1192.9000000022352,
+      "duration": 11.399999998509884,
+      "transfer": 16205,
+      "encoded": 15905,
+      "decoded": 15905
+    },
+    {
+      "name": "/case/cycles-streamed/assets/vfx/laser-viktor.png?v=3dce654a68e6b5cd1fb0",
+      "start": 1193.199999999255,
+      "duration": 10.100000001490116,
+      "transfer": 15120,
+      "encoded": 14820,
+      "decoded": 14820
+    },
+    {
+      "name": "/case/cycles-streamed/assets/vfx/smoke-atlas-2x2.png?v=3dce654a68e6b5cd1fb0",
+      "start": 1193.6000000014901,
+      "duration": 12.300000000745058,
+      "transfer": 226173,
+      "encoded": 225873,
+      "decoded": 225873
+    },
+    {
+      "name": "/case/cycles-streamed/assets/vfx/rune-ring-ekko.png?v=3dce654a68e6b5cd1fb0",
+      "start": 1194.1000000014901,
+      "duration": 10.300000000745058,
+      "transfer": 53230,
+      "encoded": 52930,
+      "decoded": 52930
+    },
+    {
+      "name": "/case/cycles-streamed/assets/vfx/slash-ekko.png?v=3dce654a68e6b5cd1fb0",
+      "start": 1194.4000000022352,
+      "duration": 10,
+      "transfer": 44421,
+      "encoded": 44121,
+      "decoded": 44121
+    },
+    {
+      "name": "/case/cycles-streamed/assets/vfx/impact-cross-viktor.png?v=3dce654a68e6b5cd1fb0",
+      "start": 1194.6000000014901,
+      "duration": 11.5,
+      "transfer": 5208,
+      "encoded": 4908,
+      "decoded": 4908
+    },
+    {
+      "name": "/case/cycles-streamed/assets/vfx/beam-jayce.png?v=3dce654a68e6b5cd1fb0",
+      "start": 1195,
+      "duration": 11.199999999254942,
+      "transfer": 49470,
+      "encoded": 49170,
+      "decoded": 49170
+    },
+    {
+      "name": "/case/cycles-streamed/assets/oracle/device.glb.gz?v=d3450c5730ca4683",
+      "start": 1250.199999999255,
+      "duration": 2.600000001490116,
+      "transfer": 16872,
+      "encoded": 16572,
+      "decoded": 16572
+    },
+    {
+      "name": "/case/cycles-streamed/assets/oracle/radar.png?v=3dce654a68e6b5cd1fb0",
+      "start": 1250.9000000022352,
+      "duration": 2.599999997764826,
+      "transfer": 10129,
+      "encoded": 9829,
+      "decoded": 9829
+    },
+    {
+      "name": "/case/cycles-streamed/assets/oracle/beam.glb.gz?v=a56d49b8a443e2d9",
+      "start": 1258,
+      "duration": 2.900000002235174,
+      "transfer": 10442,
+      "encoded": 10142,
+      "decoded": 10142
+    },
+    {
+      "name": "/case/cycles-streamed/assets/oracle/beam.png?v=3dce654a68e6b5cd1fb0",
+      "start": 1258.6000000014901,
+      "duration": 3.099999997764826,
+      "transfer": 35759,
+      "encoded": 35459,
+      "decoded": 35459
+    },
+    {
+      "name": "/case/cycles-streamed/assets/models/Ezreal.glb.gz?v=f930ce184c6ecd53",
+      "start": 1259,
+      "duration": 8.100000001490116,
+      "transfer": 1124811,
+      "encoded": 1124511,
+      "decoded": 1124511
+    },
+    {
+      "name": "/case/cycles-streamed/assets/models/Jinx.glb.gz?v=de4962a05da06bd3",
+      "start": 1259.800000000745,
+      "duration": 16,
+      "transfer": 1309899,
+      "encoded": 1309599,
+      "decoded": 1309599
+    },
+    {
+      "name": "/case/cycles-streamed/assets/models/Caitlyn.glb.gz?v=b776d3e35e658755",
+      "start": 1260.6000000014901,
+      "duration": 20.599999997764826,
+      "transfer": 1778988,
+      "encoded": 1778688,
+      "decoded": 1778688
+    },
+    {
+      "name": "/case/cycles-streamed/assets/models/Jayce.glb.gz?v=9e8b56b6c368e5d3",
+      "start": 1260.9000000022352,
+      "duration": 16.699999999254942,
+      "transfer": 1047619,
+      "encoded": 1047319,
+      "decoded": 1047319
+    },
+    {
+      "name": "/case/cycles-streamed/assets/bundles/ezreal-fa38ae1c53592505.bin.gz",
+      "start": 1280.800000000745,
+      "duration": 4.699999999254942,
+      "transfer": 19179,
+      "encoded": 18879,
+      "decoded": 18879
+    },
+    {
+      "name": "/case/cycles-streamed/assets/bundles/ezreal-4b6ad345b72e5da3.bin.gz",
+      "start": 1281.800000000745,
+      "duration": 5,
+      "transfer": 520504,
+      "encoded": 520204,
+      "decoded": 520204
+    },
+    {
+      "name": "/case/cycles-streamed/assets/vfx-enemies-expanded/meshes/ezreal_base_q_mis-7b3d77.glb.gz?v=3bdfe9ea0ec00a7e",
+      "start": 1293.800000000745,
+      "duration": 2.800000000745058,
+      "transfer": 4680,
+      "encoded": 4380,
+      "decoded": 4380
+    },
+    {
+      "name": "/case/cycles-streamed/assets/vfx-enemies-expanded/meshes/ezreal_q_cas-6dc702.glb.gz?v=731bd656c0d32a78",
+      "start": 1294.5,
+      "duration": 2.600000001490116,
+      "transfer": 5143,
+      "encoded": 4843,
+      "decoded": 4843
+    },
+    {
+      "name": "/case/cycles-streamed/assets/vfx-enemies-expanded/meshes/ezreal_q_bow_left-de3952.glb.gz?v=e59931275ed344b1",
+      "start": 1297.5,
+      "duration": 2,
+      "transfer": 8722,
+      "encoded": 8422,
+      "decoded": 8422
+    },
+    {
+      "name": "/case/cycles-streamed/assets/vfx-enemies-expanded/meshes/ezreal_q_bow_right-77a24f.glb.gz?v=3afd0f5ae88f247c",
+      "start": 1300.4000000022352,
+      "duration": 2.699999999254942,
+      "transfer": 8615,
+      "encoded": 8315,
+      "decoded": 8315
+    },
+    {
+      "name": "/case/cycles-streamed/assets/vfx-arena/meshes/ezreal_base_w_mis-cc5544.glb.gz?v=3c395f0993fa3da7",
+      "start": 1303.5,
+      "duration": 5,
+      "transfer": 9747,
+      "encoded": 9447,
+      "decoded": 9447
+    },
+    {
+      "name": "/case/cycles-streamed/assets/vfx-arena/meshes/ezreal_w_cas-fe934e.glb.gz?v=b19cf930fda2a674",
+      "start": 1314.199999999255,
+      "duration": 4.100000001490116,
+      "transfer": 5625,
+      "encoded": 5325,
+      "decoded": 5325
+    },
+    {
+      "name": "/case/cycles-streamed/assets/vfx-arena/meshes/ezvgu_tristana_skin12_z_praxisring-717459.glb.gz?v=300b9450bd54b9d8",
+      "start": 1333.5,
+      "duration": 2.800000000745058,
+      "transfer": 2923,
+      "encoded": 2623,
+      "decoded": 2623
+    },
+    {
+      "name": "/case/cycles-streamed/assets/vfx-arena/meshes/ezreal_base_q_mis-7b3d77.glb.gz?v=3bdfe9ea0ec00a7e",
+      "start": 1334.9000000022352,
+      "duration": 2.099999997764826,
+      "transfer": 4680,
+      "encoded": 4380,
+      "decoded": 4380
+    },
+    {
+      "name": "/case/cycles-streamed/assets/vfx-arena/meshes/ezreal_base_r_mis-faf405.glb.gz?v=f38f49b757d51155",
+      "start": 1348.800000000745,
+      "duration": 3.100000001490116,
+      "transfer": 3306,
+      "encoded": 3006,
+      "decoded": 3006
+    },
+    {
+      "name": "/case/cycles-streamed/assets/vfx-arena/meshes/ezreal_base_r_mis_tail-78a63d.glb.gz?v=2bbeec6b00f55f29",
+      "start": 1349.4000000022352,
+      "duration": 2.399999998509884,
+      "transfer": 3516,
+      "encoded": 3216,
+      "decoded": 3216
+    },
+    {
+      "name": "/case/cycles-streamed/assets/vfx-arena/meshes/ezreal_r_cas_noodles-ed8bec.glb.gz?v=6bfaa874587d4c61",
+      "start": 1361.6000000014901,
+      "duration": 2.699999999254942,
+      "transfer": 29951,
+      "encoded": 29651,
+      "decoded": 29651
+    },
+    {
+      "name": "/case/cycles-streamed/assets/vfx-arena/meshes/ezreal_base_bow-29a596.glb.gz?v=b49a926ee2e3c509",
+      "start": 1364.1000000014901,
+      "duration": 2.300000000745058,
+      "transfer": 17700,
+      "encoded": 17400,
+      "decoded": 17400
+    },
+    {
+      "name": "/case/cycles-streamed/assets/vfx-arena/meshes/ezreal_r_cas_pulse-ab04b8.glb.gz?v=80ad7985a62b1c86",
+      "start": 1370.4000000022352,
+      "duration": 2.7999999970197678,
+      "transfer": 3723,
+      "encoded": 3423,
+      "decoded": 3423
+    },
+    {
+      "name": "/case/cycles-streamed/assets/bundles/summoner-cd1f3e1b3662f064.bin.gz",
+      "start": 1404.6000000014901,
+      "duration": 3.599999997764826,
+      "transfer": 442239,
+      "encoded": 441939,
+      "decoded": 441939
+    },
+    {
+      "name": "/case/cycles-streamed/assets/bundles/ekko-summoner-7ffd7567d98ad96f.bin.gz",
+      "start": 1419.4000000022352,
+      "duration": 3.099999997764826,
+      "transfer": 36959,
+      "encoded": 36659,
+      "decoded": 36659
+    },
+    {
+      "name": "/case/cycles-streamed/assets/vfx-mobility/meshes/sand_cylinder-4c0f0f.glb.gz?v=b1c31eb760040fcc",
+      "start": 1419.9000000022352,
+      "duration": 2.099999997764826,
+      "transfer": 6962,
+      "encoded": 6662,
+      "decoded": 6662
+    },
+    {
+      "name": "/case/cycles-streamed/assets/ui-original/click/movement_indicator.png?v=3dce654a68e6b5cd1fb0",
+      "start": 1495.300000000745,
+      "duration": 3.399999998509884,
+      "transfer": 33811,
+      "encoded": 33511,
+      "decoded": 33511
+    },
+    {
+      "name": "/case/cycles-streamed/assets/ui-original/click/movement_indicator4.glb.gz?v=ae28afa177dca527",
+      "start": 1495.9000000022352,
+      "duration": 2.699999999254942,
+      "transfer": 9790,
+      "encoded": 9490,
+      "decoded": 9490
+    },
+    {
+      "name": "/case/cycles-streamed/assets/ui-original/click/line03.png?v=3dce654a68e6b5cd1fb0",
+      "start": 1560.300000000745,
+      "duration": 3.199999999254942,
+      "transfer": 404,
+      "encoded": 104,
+      "decoded": 104
+    },
+    {
+      "name": "/case/cycles-streamed/assets/ui-original/click/color-movetogreen.png?v=3dce654a68e6b5cd1fb0",
+      "start": 1561,
+      "duration": 2.600000001490116,
+      "transfer": 472,
+      "encoded": 172,
+      "decoded": 172
+    },
+    {
+      "name": "/case/cycles-streamed/assets/ui-original/click/shockwavetrail.glb.gz?v=b8744658621bb3c7",
+      "start": 1591.199999999255,
+      "duration": 2.800000000745058,
+      "transfer": 1843,
+      "encoded": 1543,
+      "decoded": 1543
+    },
+    {
+      "name": "/case/cycles-streamed/assets/bundles/jinx-bfb242f2b3f2d540.bin.gz",
+      "start": 1638.300000000745,
+      "duration": 3.800000000745058,
+      "transfer": 467870,
+      "encoded": 467570,
+      "decoded": 467570
+    },
+    {
+      "name": "/case/cycles-streamed/assets/bundles/jinx-508728d2573d038a.bin.gz",
+      "start": 1675.800000000745,
+      "duration": 4.800000000745058,
+      "transfer": 495441,
+      "encoded": 495141,
+      "decoded": 495141
+    },
+    {
+      "name": "/case/cycles-streamed/assets/bundles/jinx-3499712ca54418f9.bin.gz",
+      "start": 1676.6000000014901,
+      "duration": 2.599999997764826,
+      "transfer": 219164,
+      "encoded": 218864,
+      "decoded": 218864
+    },
+    {
+      "name": "/case/cycles-streamed/assets/vfx-original/meshes/jinx_q_rocket-7399d4.glb.gz?v=491085506cadd4c1",
+      "start": 1681.699999999255,
+      "duration": 1.9000000022351742,
+      "transfer": 7374,
+      "encoded": 7074,
+      "decoded": 7074
+    },
+    {
+      "name": "/case/cycles-streamed/assets/vfx-original/meshes/jinx_base_q_ring-462a0e.glb.gz?v=f3734ed3e175a958",
+      "start": 1682.300000000745,
+      "duration": 2,
+      "transfer": 7316,
+      "encoded": 7016,
+      "decoded": 7016
+    },
+    {
+      "name": "/case/cycles-streamed/assets/vfx-original/meshes/jinx_base_q_circle-7b378a.glb.gz?v=4b7412b7d525ec30",
+      "start": 1783.1000000014901,
+      "duration": 3,
+      "transfer": 12653,
+      "encoded": 12353,
+      "decoded": 12353
+    },
+    {
+      "name": "/case/cycles-streamed/assets/vfx-original/meshes/shockwave-22dabc.glb.gz?v=9ce6b36082e8c0f3",
+      "start": 1783.6000000014901,
+      "duration": 2.399999998509884,
+      "transfer": 8090,
+      "encoded": 7790,
+      "decoded": 7790
+    },
+    {
+      "name": "/case/cycles-streamed/assets/bundles/jinx-c238bbe2a28056dd.bin.gz",
+      "start": 1785,
+      "duration": 3.5,
+      "transfer": 499103,
+      "encoded": 498803,
+      "decoded": 498803
+    },
+    {
+      "name": "/case/cycles-streamed/assets/bundles/jinx-99e82e52269fd80d.bin.gz",
+      "start": 1788.5,
+      "duration": 3.400000002235174,
+      "transfer": 518729,
+      "encoded": 518429,
+      "decoded": 518429
+    },
+    {
+      "name": "/case/cycles-streamed/assets/vfx-expanded/meshes/arrow01-f7ba3e.glb.gz?v=8397229f0c51ef42",
+      "start": 1802.4000000022352,
+      "duration": 3.199999999254942,
+      "transfer": 3291,
+      "encoded": 2991,
+      "decoded": 2991
+    },
+    {
+      "name": "/case/cycles-streamed/assets/vfx-original/meshes/arrow01-f7ba3e.glb.gz?v=8397229f0c51ef42",
+      "start": 1804.300000000745,
+      "duration": 2.199999999254942,
+      "transfer": 3291,
+      "encoded": 2991,
+      "decoded": 2991
+    },
+    {
+      "name": "/case/cycles-streamed/assets/vfx-original/meshes/jinx-base-chomper.glb.gz?v=51c374c782fbcd41",
+      "start": 1806.300000000745,
+      "duration": 4.399999998509884,
+      "transfer": 594884,
+      "encoded": 594584,
+      "decoded": 594584
+    },
+    {
+      "name": "/case/cycles-streamed/assets/vfx-original/meshes/jinx_e_fire-605c3f.glb.gz?v=5382c562fea416c0",
+      "start": 1806.800000000745,
+      "duration": 2.199999999254942,
+      "transfer": 17068,
+      "encoded": 16768,
+      "decoded": 16768
+    },
+    {
+      "name": "/case/cycles-streamed/assets/vfx-expanded/meshes/jinx_base_r_dome_01-0db31c.glb.gz?v=76ec4d852a404e61",
+      "start": 1817.6000000014901,
+      "duration": 2.399999998509884,
+      "transfer": 4356,
+      "encoded": 4056,
+      "decoded": 4056
+    },
+    {
+      "name": "/case/cycles-streamed/assets/vfx-expanded/meshes/jinx_base_r_tar_sphere_geo-9e0f11.glb.gz?v=3fca52aa87eec73e",
+      "start": 1818.1000000014901,
+      "duration": 2.699999999254942,
+      "transfer": 62788,
+      "encoded": 62488,
+      "decoded": 62488
+    },
+    {
+      "name": "/case/cycles-streamed/assets/vfx-expanded/meshes/shockwave-22dabc.glb.gz?v=9ce6b36082e8c0f3",
+      "start": 1837.699999999255,
+      "duration": 3.2000000029802322,
+      "transfer": 8090,
+      "encoded": 7790,
+      "decoded": 7790
+    },
+    {
+      "name": "/case/cycles-streamed/assets/vfx-expanded/meshes/jinx_shockwave_invert-4f9097.glb.gz?v=e3d3640023e9d3ae",
+      "start": 1840,
+      "duration": 2.600000001490116,
+      "transfer": 8404,
+      "encoded": 8104,
+      "decoded": 8104
+    },
+    {
+      "name": "/case/cycles-streamed/assets/vfx-expanded/meshes/jinx_base_q_circle-7b378a.glb.gz?v=4b7412b7d525ec30",
+      "start": 1855.699999999255,
+      "duration": 2.600000001490116,
+      "transfer": 12653,
+      "encoded": 12353,
+      "decoded": 12353
+    },
+    {
+      "name": "/case/cycles-streamed/assets/vfx-expanded/meshes/jinx_r_mis-222246.glb.gz?v=5fe8bee209cc974b",
+      "start": 1856.300000000745,
+      "duration": 2.300000000745058,
+      "transfer": 17106,
+      "encoded": 16806,
+      "decoded": 16806
+    },
+    {
+      "name": "/case/cycles-streamed/assets/vfx-original/meshes/jinx_bullet_shell-c27882.glb.gz?v=1c5a3de8200d770b",
+      "start": 1859.1000000014901,
+      "duration": 1.5999999977648258,
+      "transfer": 2336,
+      "encoded": 2036,
+      "decoded": 2036
+    },
+    {
+      "name": "/case/cycles-streamed/assets/bundles/caitlyn-2b719e28c0f3af0f.bin.gz",
+      "start": 1860.4000000022352,
+      "duration": 3.899999998509884,
+      "transfer": 486668,
+      "encoded": 486368,
+      "decoded": 486368
+    },
+    {
+      "name": "/case/cycles-streamed/assets/vfx-expanded/meshes/caitlyn_base_qvfx_rg-74342d.glb.gz?v=fd23b76e24e79dcd",
+      "start": 1872.199999999255,
+      "duration": 3.100000001490116,
+      "transfer": 21636,
+      "encoded": 21336,
+      "decoded": 21336
+    },
+    {
+      "name": "/case/cycles-streamed/assets/bundles/caitlyn-a5a783beca2c840b.bin.gz",
+      "start": 1872.699999999255,
+      "duration": 4,
+      "transfer": 519971,
+      "encoded": 519671,
+      "decoded": 519671
+    },
+    {
+      "name": "/case/cycles-streamed/assets/vfx-expanded/meshes/caitlyn_base_q_swirl_side-637210.glb.gz?v=22881b06eaaa8c23",
+      "start": 1897.199999999255,
+      "duration": 2.900000002235174,
+      "transfer": 2230,
+      "encoded": 1930,
+      "decoded": 1930
+    },
+    {
+      "name": "/case/cycles-streamed/assets/vfx-expanded/meshes/caitlyn_base_mis_mesh-622049.glb.gz?v=0ab17527b9c0aecd",
+      "start": 1898,
+      "duration": 2.900000002235174,
+      "transfer": 5368,
+      "encoded": 5068,
+      "decoded": 5068
+    },
+    {
+      "name": "/case/cycles-streamed/assets/bundles/caitlyn-1a327e8bae583280.bin.gz",
+      "start": 1954.300000000745,
+      "duration": 5.100000001490116,
+      "transfer": 516880,
+      "encoded": 516580,
+      "decoded": 516580
+    },
+    {
+      "name": "/case/cycles-streamed/assets/vfx-original/meshes/morgana_w_beam_mesh-d90c41.glb.gz?v=5712e2bcd4ba2c83",
+      "start": 1955.6000000014901,
+      "duration": 3.399999998509884,
+      "transfer": 1214,
+      "encoded": 914,
+      "decoded": 914
+    },
+    {
+      "name": "/case/cycles-streamed/assets/bundles/caitlyn-f4dd24c0559dc1d9.bin.gz",
+      "start": 1956.5,
+      "duration": 4.699999999254942,
+      "transfer": 258295,
+      "encoded": 257995,
+      "decoded": 257995
+    },
+    {
+      "name": "/case/cycles-streamed/assets/vfx-original/meshes/cone-15f206.glb.gz?v=4b4b05b2fe1cf999",
+      "start": 1960.800000000745,
+      "duration": 2.800000000745058,
+      "transfer": 4360,
+      "encoded": 4060,
+      "decoded": 4060
+    },
+    {
+      "name": "/case/cycles-streamed/assets/vfx-original/meshes/morgana_w_cone_mesh-a2ad33.glb.gz?v=e81ebbe231ee9490",
+      "start": 1997.800000000745,
+      "duration": 2.600000001490116,
+      "transfer": 5929,
+      "encoded": 5629,
+      "decoded": 5629
+    },
+    {
+      "name": "/case/cycles-streamed/assets/vfx-original/meshes/w_spreadmesh-f82e5d.glb.gz?v=51dd90af8cea6e21",
+      "start": 2001.6000000014901,
+      "duration": 4.099999997764826,
+      "transfer": 5448,
+      "encoded": 5148,
+      "decoded": 5148
+    },
+    {
+      "name": "/case/cycles-streamed/assets/vfx-original/meshes/w_decalmesh-56ed22.glb.gz?v=6bd3cc36bc933156",
+      "start": 2028.699999999255,
+      "duration": 2.5,
+      "transfer": 892,
+      "encoded": 592,
+      "decoded": 592
+    },
+    {
+      "name": "/case/cycles-streamed/assets/vfx-original/meshes/caitlyn_base_entrapment_tar_netting_a-9778f8.glb.gz?v=97ea0a139f58f725",
+      "start": 2029.699999999255,
+      "duration": 2,
+      "transfer": 1356,
+      "encoded": 1056,
+      "decoded": 1056
+    },
+    {
+      "name": "/case/cycles-streamed/assets/vfx-original/meshes/caitlyn_base_entrapment_tar_netting_b-775101.glb.gz?v=73da5d382cc3b3e2",
+      "start": 2081.800000000745,
+      "duration": 2.899999998509884,
+      "transfer": 1370,
+      "encoded": 1070,
+      "decoded": 1070
+    },
+    {
+      "name": "/case/cycles-streamed/assets/vfx-original/meshes/caitlyn_base_entrapment_tar_spike-8d5297.glb.gz?v=cb1515e87b2d970c",
+      "start": 2093.5,
+      "duration": 2.199999999254942,
+      "transfer": 2052,
+      "encoded": 1752,
+      "decoded": 1752
+    },
+    {
+      "name": "/case/cycles-streamed/assets/vfx-original/meshes/caitlyn_base_entrapment_mis_net-b86aab.glb.gz?v=14d7a6471659bbbe",
+      "start": 2094.900000002235,
+      "duration": 2.399999998509884,
+      "transfer": 39459,
+      "encoded": 39159,
+      "decoded": 39159
+    },
+    {
+      "name": "/case/cycles-streamed/assets/vfx-original/meshes/caitlyn_base_mis_mesh-622049.glb.gz?v=0ab17527b9c0aecd",
+      "start": 2096.10000000149,
+      "duration": 2.300000000745058,
+      "transfer": 5368,
+      "encoded": 5068,
+      "decoded": 5068
+    },
+    {
+      "name": "/case/cycles-streamed/assets/vfx-original/meshes/caitlyn_base_mesh_01-baf660.glb.gz?v=78d9e267f9280662",
+      "start": 2109.10000000149,
+      "duration": 2.699999999254942,
+      "transfer": 5774,
+      "encoded": 5474,
+      "decoded": 5474
+    },
+    {
+      "name": "/case/cycles-streamed/assets/vfx-original/meshes/dome-138e9c.glb.gz?v=753eca5a19659eaf",
+      "start": 2110.900000002235,
+      "duration": 1.8999999985098839,
+      "transfer": 8608,
+      "encoded": 8308,
+      "decoded": 8308
+    },
+    {
+      "name": "/case/cycles-streamed/assets/bundles/jayce-0d6be93d3b4faa77.bin.gz",
+      "start": 2115.60000000149,
+      "duration": 3.5,
+      "transfer": 499076,
+      "encoded": 498776,
+      "decoded": 498776
+    },
+    {
+      "name": "/case/cycles-streamed/assets/vfx-expanded/meshes/jayce_base_flatsphere_mesh-b338ca.glb.gz?v=0ca6b3fef351f2da",
+      "start": 2116.10000000149,
+      "duration": 2.800000000745058,
+      "transfer": 2321,
+      "encoded": 2021,
+      "decoded": 2021
+    },
+    {
+      "name": "/case/cycles-streamed/assets/vfx-expanded/meshes/shield_tiled_mesh-3950d6.glb.gz?v=49234ac55243c5d6",
+      "start": 2127.60000000149,
+      "duration": 2.800000000745058,
+      "transfer": 6665,
+      "encoded": 6365,
+      "decoded": 6365
+    },
+    {
+      "name": "/case/cycles-streamed/assets/bundles/jayce-032ee7e1009e8fb4.bin.gz",
+      "start": 2141.10000000149,
+      "duration": 4.699999999254942,
+      "transfer": 514227,
+      "encoded": 513927,
+      "decoded": 513927
+    },
+    {
+      "name": "/case/cycles-streamed/assets/vfx-original/meshes/jayce_shockwavesphere_mesh-d9d559.glb.gz?v=730c459fbaf40764",
+      "start": 2142.400000002235,
+      "duration": 3.099999997764826,
+      "transfer": 11150,
+      "encoded": 10850,
+      "decoded": 10850
+    },
+    {
+      "name": "/case/cycles-streamed/assets/vfx-original/meshes/jayce_base_flatdisc-047a38.glb.gz?v=946c55251e23ba9b",
+      "start": 2143.300000000745,
+      "duration": 3.699999999254942,
+      "transfer": 4315,
+      "encoded": 4015,
+      "decoded": 4015
+    },
+    {
+      "name": "/case/cycles-streamed/assets/vfx-expanded/meshes/jayce_lightningdisc-c15635.glb.gz?v=219a4c747dbeaf11",
+      "start": 2188.199999999255,
+      "duration": 2.400000002235174,
+      "transfer": 2306,
+      "encoded": 2006,
+      "decoded": 2006
+    },
+    {
+      "name": "/case/cycles-streamed/assets/vfx-expanded/meshes/jayce_base_flatdisc-047a38.glb.gz?v=946c55251e23ba9b",
+      "start": 2189.199999999255,
+      "duration": 2,
+      "transfer": 4315,
+      "encoded": 4015,
+      "decoded": 4015
+    },
+    {
+      "name": "/case/cycles-streamed/assets/vfx-expanded/meshes/jayce_shockwavesphere_mesh-d9d559.glb.gz?v=730c459fbaf40764",
+      "start": 2192.5,
+      "duration": 2.800000000745058,
+      "transfer": 11150,
+      "encoded": 10850,
+      "decoded": 10850
+    },
+    {
+      "name": "/case/cycles-streamed/assets/vfx-expanded/meshes/jayce_lightningcyl-a3a5ff.glb.gz?v=43f08ec091e7ecee",
+      "start": 2193.199999999255,
+      "duration": 2.7000000029802322,
+      "transfer": 2039,
+      "encoded": 1739,
+      "decoded": 1739
+    },
+    {
+      "name": "/case/cycles-streamed/assets/vfx-expanded/meshes/jayce_lightningtorus-31face.glb.gz?v=edd414aae3245152",
+      "start": 2246.900000002235,
+      "duration": 2.5,
+      "transfer": 3638,
+      "encoded": 3338,
+      "decoded": 3338
+    },
+    {
+      "name": "/case/cycles-streamed/assets/vfx-expanded/meshes/jayce_base_q_dome_01-0ce5f6.glb.gz?v=76ec4d852a404e61",
+      "start": 2250.699999999255,
+      "duration": 2,
+      "transfer": 4356,
+      "encoded": 4056,
+      "decoded": 4056
+    },
+    {
+      "name": "/case/cycles-streamed/assets/vfx-original/meshes/jayce_lightningdisc-c15635.glb.gz?v=219a4c747dbeaf11",
+      "start": 2251.400000002235,
+      "duration": 2.199999999254942,
+      "transfer": 2306,
+      "encoded": 2006,
+      "decoded": 2006
+    },
+    {
+      "name": "/case/cycles-streamed/assets/vfx-original/meshes/jayce_lightningcyl-a3a5ff.glb.gz?v=43f08ec091e7ecee",
+      "start": 2252.199999999255,
+      "duration": 2.2000000029802322,
+      "transfer": 2039,
+      "encoded": 1739,
+      "decoded": 1739
+    },
+    {
+      "name": "/case/cycles-streamed/assets/vfx-original/meshes/jayce_lightningtorus-31face.glb.gz?v=edd414aae3245152",
+      "start": 2278.300000000745,
+      "duration": 2.699999999254942,
+      "transfer": 3638,
+      "encoded": 3338,
+      "decoded": 3338
+    },
+    {
+      "name": "/case/cycles-streamed/assets/vfx-original/meshes/jayce_shockwavedisc-57e41e.glb.gz?v=7f4d1ca43027d708",
+      "start": 2279.199999999255,
+      "duration": 2.5,
+      "transfer": 8100,
+      "encoded": 7800,
+      "decoded": 7800
+    },
+    {
+      "name": "/case/cycles-streamed/assets/vfx-original/meshes/jayce_hyper_charge_blasts-a2a3e1.glb.gz?v=197689e1667fb663",
+      "start": 2281.699999999255,
+      "duration": 1.9000000022351742,
+      "transfer": 876,
+      "encoded": 576,
+      "decoded": 576
+    },
+    {
+      "name": "/case/cycles-streamed/assets/bundles/jayce-4d8f9a978d8fb07f.bin.gz",
+      "start": 2282.400000002235,
+      "duration": 1.8999999985098839,
+      "transfer": 49296,
+      "encoded": 48996,
+      "decoded": 48996
+    },
+    {
+      "name": "/case/cycles-streamed/assets/vfx-original/meshes/jayce_wall_ball-5b4919.glb.gz?v=6dcc712e80a0be89",
+      "start": 2293.800000000745,
+      "duration": 3,
+      "transfer": 10531,
+      "encoded": 10231,
+      "decoded": 10231
+    },
+    {
+      "name": "/case/cycles-streamed/assets/vfx-original/meshes/jayce_base_q_dome_01-0ce5f6.glb.gz?v=76ec4d852a404e61",
+      "start": 2295,
+      "duration": 2.699999999254942,
+      "transfer": 4356,
+      "encoded": 4056,
+      "decoded": 4056
+    },
+    {
+      "name": "/case/cycles-streamed/assets/vfx-original/meshes/jayce_wave_mesh-c454b6.glb.gz?v=e6523bb970f46764",
+      "start": 2295.699999999255,
+      "duration": 2.7000000029802322,
+      "transfer": 1873,
+      "encoded": 1573,
+      "decoded": 1573
+    },
+    {
+      "name": "/case/cycles-streamed/assets/shaders/league_vfx.wgsl?v=3dce654a68e6b5cd1fb0",
+      "start": 2296.10000000149,
+      "duration": 2.800000000745058,
+      "transfer": 3313,
+      "encoded": 3013,
+      "decoded": 3013
+    },
+    {
+      "name": "/case/cycles-streamed/assets/models/Ashe.glb.gz?v=28c4b6c7ddf7bcee",
+      "start": 2318.400000002235,
+      "duration": 8.399999998509884,
+      "transfer": 971280,
+      "encoded": 970980,
+      "decoded": 970980
+    },
+    {
+      "name": "/case/cycles-streamed/assets/bundles/ashe-ba388fcf4bafe4b7.bin.gz",
+      "start": 2319,
+      "duration": 3.5,
+      "transfer": 231697,
+      "encoded": 231397,
+      "decoded": 231397
+    },
+    {
+      "name": "/case/cycles-streamed/assets/vfx-reference/meshes/ashe_base_aa_arrow-561d83.glb.gz?v=805f03aa9fc820a4",
+      "start": 2319.699999999255,
+      "duration": 3,
+      "transfer": 7250,
+      "encoded": 6950,
+      "decoded": 6950
+    },
+    {
+      "name": "/case/cycles-streamed/assets/bundles/ashe-d5038ec5f5c1f9fe.bin.gz",
+      "start": 2320.400000002235,
+      "duration": 5.299999997019768,
+      "transfer": 509533,
+      "encoded": 509233,
+      "decoded": 509233
+    },
+    {
+      "name": "/case/cycles-streamed/assets/vfx-enemies/meshes/ashe_base_r_arrow-1508cb.glb.gz?v=580138d3ae0a0a97",
+      "start": 2361.800000000745,
+      "duration": 3.600000001490116,
+      "transfer": 7075,
+      "encoded": 6775,
+      "decoded": 6775
+    },
+    {
+      "name": "/case/cycles-streamed/assets/vfx-enemies/meshes/ashe_base_ba_windtunnelmesh02-696f57.glb.gz?v=fae087c47a1ad211",
+      "start": 2362.60000000149,
+      "duration": 2.699999999254942,
+      "transfer": 4242,
+      "encoded": 3942,
+      "decoded": 3942
+    },
+    {
+      "name": "/case/cycles-streamed/assets/maps/howling-abyss/stream-3e3df8755957a88725f5.glb.gz",
+      "start": 2363,
+      "duration": 5,
+      "transfer": 490034,
+      "encoded": 489734,
+      "decoded": 489734
+    },
+    {
+      "name": "/case/cycles-streamed/assets/maps/howling-abyss/stream-005fc3b6b029f7c6dbe4.glb.gz",
+      "start": 2363.400000002235,
+      "duration": 3.399999998509884,
+      "transfer": 144898,
+      "encoded": 144598,
+      "decoded": 144598
+    },
+    {
+      "name": "/case/cycles-streamed/assets/maps/howling-abyss/stream-9aa25a2eafd6f0be2b87.glb.gz",
+      "start": 2392.199999999255,
+      "duration": 4.300000000745058,
+      "transfer": 139404,
+      "encoded": 139104,
+      "decoded": 139104
+    },
+    {
+      "name": "/case/cycles-streamed/assets/maps/howling-abyss/stream-5acc96eaa644c23e9f1f.glb.gz",
+      "start": 2393.900000002235,
+      "duration": 6,
+      "transfer": 443503,
+      "encoded": 443203,
+      "decoded": 443203
+    },
+    {
+      "name": "/case/cycles-streamed/assets/maps/howling-abyss/stream-e02db6c97babe06dd8d7.glb.gz",
+      "start": 2396.199999999255,
+      "duration": 5.300000000745058,
+      "transfer": 232864,
+      "encoded": 232564,
+      "decoded": 232564
+    },
+    {
+      "name": "/case/cycles-streamed/assets/maps/howling-abyss/stream-3651b6004814a9f3105b.glb.gz",
+      "start": 2397.900000002235,
+      "duration": 3.5,
+      "transfer": 3535,
+      "encoded": 3235,
+      "decoded": 3235
+    },
+    {
+      "name": "/case/cycles-streamed/assets/maps/howling-abyss/stream-0da412f7de967f33b18f.glb.gz",
+      "start": 2415.199999999255,
+      "duration": 3.900000002235174,
+      "transfer": 13828,
+      "encoded": 13528,
+      "decoded": 13528
+    },
+    {
+      "name": "/case/cycles-streamed/assets/maps/howling-abyss/stream-4bfbbac2413121f21b62.glb.gz",
+      "start": 2415.900000002235,
+      "duration": 3.399999998509884,
+      "transfer": 5955,
+      "encoded": 5655,
+      "decoded": 5655
+    },
+    {
+      "name": "/case/cycles-streamed/assets/maps/howling-abyss/stream-10b35e46be43fff6a389.glb.gz",
+      "start": 2417.199999999255,
+      "duration": 3.2000000029802322,
+      "transfer": 11457,
+      "encoded": 11157,
+      "decoded": 11157
+    },
+    {
+      "name": "/case/cycles-streamed/assets/maps/howling-abyss/stream-beafded2bdd6aa5bb79d.glb.gz",
+      "start": 2418.10000000149,
+      "duration": 3.099999997764826,
+      "transfer": 6788,
+      "encoded": 6488,
+      "decoded": 6488
+    },
+    {
+      "name": "/case/cycles-streamed/assets/maps/howling-abyss/stream-0edf50c7f3819814a486.glb.gz",
+      "start": 2433,
+      "duration": 3,
+      "transfer": 8798,
+      "encoded": 8498,
+      "decoded": 8498
+    },
+    {
+      "name": "/case/cycles-streamed/assets/maps/howling-abyss/stream-7bff9ee556b028be6f86.glb.gz",
+      "start": 2442.60000000149,
+      "duration": 2.899999998509884,
+      "transfer": 50526,
+      "encoded": 50226,
+      "decoded": 50226
+    },
+    {
+      "name": "/case/cycles-streamed/assets/maps/howling-abyss/stream-916740ea490d9991142b.glb.gz",
+      "start": 2445.400000002235,
+      "duration": 3,
+      "transfer": 134523,
+      "encoded": 134223,
+      "decoded": 134223
+    },
+    {
+      "name": "/case/cycles-streamed/assets/maps/howling-abyss/stream-cfd80a7001da00c6ef9c.glb.gz",
+      "start": 2448.10000000149,
+      "duration": 2.599999997764826,
+      "transfer": 212534,
+      "encoded": 212234,
+      "decoded": 212234
+    },
+    {
+      "name": "/case/cycles-streamed/assets/maps/howling-abyss/stream-9237b3e39c26e4c57b68.glb.gz",
+      "start": 2465.10000000149,
+      "duration": 2.899999998509884,
+      "transfer": 25533,
+      "encoded": 25233,
+      "decoded": 25233
+    },
+    {
+      "name": "/case/cycles-streamed/assets/maps/howling-abyss/stream-b097174a2625baaa89c9.glb.gz",
+      "start": 2465.699999999255,
+      "duration": 3.600000001490116,
+      "transfer": 180687,
+      "encoded": 180387,
+      "decoded": 180387
+    },
+    {
+      "name": "/case/cycles-streamed/assets/maps/howling-abyss/stream-f6c88402114f8d417c31.glb.gz",
+      "start": 2466.300000000745,
+      "duration": 3.100000001490116,
+      "transfer": 6448,
+      "encoded": 6148,
+      "decoded": 6148
+    },
+    {
+      "name": "/case/cycles-streamed/assets/maps/howling-abyss/stream-64e74943ef8b3b5f2293.glb.gz",
+      "start": 2471.900000002235,
+      "duration": 5.399999998509884,
+      "transfer": 202580,
+      "encoded": 202280,
+      "decoded": 202280
+    },
+    {
+      "name": "/case/cycles-streamed/assets/maps/howling-abyss/stream-3f0eef6171553c373473.glb.gz",
+      "start": 2487,
+      "duration": 2.800000000745058,
+      "transfer": 116371,
+      "encoded": 116071,
+      "decoded": 116071
+    },
+    {
+      "name": "/case/cycles-streamed/assets/maps/howling-abyss/stream-728bd892aa2a5e2ab487.glb.gz",
+      "start": 2536.60000000149,
+      "duration": 3,
+      "transfer": 25545,
+      "encoded": 25245,
+      "decoded": 25245
+    },
+    {
+      "name": "/case/cycles-streamed/assets/maps/howling-abyss/stream-e28233f62e017008e9e7.glb.gz",
+      "start": 2537.699999999255,
+      "duration": 3.2000000029802322,
+      "transfer": 49800,
+      "encoded": 49500,
+      "decoded": 49500
+    },
+    {
+      "name": "/case/cycles-streamed/assets/maps/howling-abyss/stream-65fc1a5d061f37d63757.glb.gz",
+      "start": 2539.199999999255,
+      "duration": 2.600000001490116,
+      "transfer": 7705,
+      "encoded": 7405,
+      "decoded": 7405
+    },
+    {
+      "name": "/case/cycles-streamed/assets/maps/howling-abyss/stream-b2a5d6448f2b51a634ef.glb.gz",
+      "start": 2575.400000002235,
+      "duration": 2.899999998509884,
+      "transfer": 62234,
+      "encoded": 61934,
+      "decoded": 61934
+    },
+    {
+      "name": "/case/cycles-streamed/assets/maps/howling-abyss/stream-23c820825766a6ee8899.glb.gz",
+      "start": 2576.199999999255,
+      "duration": 3.5,
+      "transfer": 14456,
+      "encoded": 14156,
+      "decoded": 14156
+    },
+    {
+      "name": "/case/cycles-streamed/assets/maps/howling-abyss/stream-c8581cc80ba4d04c18ce.glb.gz",
+      "start": 2578.800000000745,
+      "duration": 3.800000000745058,
+      "transfer": 775485,
+      "encoded": 775185,
+      "decoded": 775185
+    },
+    {
+      "name": "/case/cycles-streamed/assets/maps/howling-abyss/stream-6f3028a39cbaa731b073.glb.gz",
+      "start": 2582.300000000745,
+      "duration": 3.399999998509884,
+      "transfer": 230289,
+      "encoded": 229989,
+      "decoded": 229989
+    },
+    {
+      "name": "/case/cycles-streamed/assets/maps/howling-abyss/stream-3322f515e14051d4a0d3.glb.gz",
+      "start": 2597.199999999255,
+      "duration": 3.900000002235174,
+      "transfer": 517525,
+      "encoded": 517225,
+      "decoded": 517225
+    },
+    {
+      "name": "/case/cycles-streamed/assets/maps/howling-abyss/stream-edf769d655e2d9d36b5a.glb.gz",
+      "start": 2608.300000000745,
+      "duration": 3.100000001490116,
+      "transfer": 124101,
+      "encoded": 123801,
+      "decoded": 123801
+    },
+    {
+      "name": "/case/cycles-streamed/assets/maps/howling-abyss/stream-0d98599a8ff18cee01e5.glb.gz",
+      "start": 2609.800000000745,
+      "duration": 2.800000000745058,
+      "transfer": 15715,
+      "encoded": 15415,
+      "decoded": 15415
+    },
+    {
+      "name": "/case/cycles-streamed/assets/maps/howling-abyss/stream-366c183dcc452831ad4a.glb.gz",
+      "start": 2610.400000002235,
+      "duration": 2.7999999970197678,
+      "transfer": 53571,
+      "encoded": 53271,
+      "decoded": 53271
+    },
+    {
+      "name": "/case/cycles-streamed/assets/maps/howling-abyss/stream-3bef094d3fb8bf93f1ab.glb.gz",
+      "start": 2630.10000000149,
+      "duration": 2.199999999254942,
+      "transfer": 4600,
+      "encoded": 4300,
+      "decoded": 4300
+    },
+    {
+      "name": "/case/cycles-streamed/assets/maps/howling-abyss/stream-0e23169c46890275e1fd.glb.gz",
+      "start": 2631.900000002235,
+      "duration": 2.099999997764826,
+      "transfer": 86022,
+      "encoded": 85722,
+      "decoded": 85722
+    },
+    {
+      "name": "/case/cycles-streamed/assets/maps/howling-abyss/stream-ae5597631b025da3c479.glb.gz",
+      "start": 2634.199999999255,
+      "duration": 2.5,
+      "transfer": 7808,
+      "encoded": 7508,
+      "decoded": 7508
+    },
+    {
+      "name": "/case/cycles-streamed/assets/maps/howling-abyss/stream-cb400d1dab756018a272.glb.gz",
+      "start": 2636.300000000745,
+      "duration": 2.100000001490116,
+      "transfer": 17625,
+      "encoded": 17325,
+      "decoded": 17325
+    },
+    {
+      "name": "/case/cycles-streamed/assets/maps/howling-abyss/stream-6f5f3727a997f35b115e.glb.gz",
+      "start": 2649.800000000745,
+      "duration": 3.100000001490116,
+      "transfer": 15194,
+      "encoded": 14894,
+      "decoded": 14894
+    },
+    {
+      "name": "/case/cycles-streamed/assets/maps/howling-abyss/stream-d13ac3fe93aa2c08d79e.glb.gz",
+      "start": 2657.900000002235,
+      "duration": 2.199999999254942,
+      "transfer": 11766,
+      "encoded": 11466,
+      "decoded": 11466
+    },
+    {
+      "name": "/case/cycles-streamed/assets/oracle/device.png?v=3dce654a68e6b5cd1fb0",
+      "start": 2663.400000002235,
+      "duration": 2.399999998509884,
+      "transfer": 162923,
+      "encoded": 162623,
+      "decoded": 162623
+    },
+    {
+      "name": "/case/cycles-streamed/assets/optimized-terrain/8f6571308729b4f88060.webp",
+      "start": 2665.300000000745,
+      "duration": 5.100000001490116,
+      "transfer": 886258,
+      "encoded": 885958,
+      "decoded": 885958
+    },
+    {
+      "name": "/case/cycles-streamed/assets/optimized-terrain/4e1fd1cad590c079ecd7.webp",
+      "start": 2685.800000000745,
+      "duration": 3.100000001490116,
+      "transfer": 102232,
+      "encoded": 101932,
+      "decoded": 101932
+    },
+    {
+      "name": "/case/cycles-streamed/assets/optimized-terrain/7872c73cad28336248ab.webp",
+      "start": 2686.400000002235,
+      "duration": 3.5,
+      "transfer": 102682,
+      "encoded": 102382,
+      "decoded": 102382
+    },
+    {
+      "name": "/case/cycles-streamed/assets/optimized-terrain/81483403f60c7ee8f9d6.webp",
+      "start": 2695.199999999255,
+      "duration": 3.600000001490116,
+      "transfer": 631172,
+      "encoded": 630872,
+      "decoded": 630872
+    },
+    {
+      "name": "/case/cycles-streamed/assets/optimized-terrain/c70559c8bd7fc7158099.webp",
+      "start": 2702.10000000149,
+      "duration": 2.199999999254942,
+      "transfer": 116918,
+      "encoded": 116618,
+      "decoded": 116618
+    },
+    {
+      "name": "/case/cycles-streamed/assets/optimized-terrain/49318d1d6bc75cbfc477.webp",
+      "start": 2720.60000000149,
+      "duration": 2.5,
+      "transfer": 61690,
+      "encoded": 61390,
+      "decoded": 61390
+    },
+    {
+      "name": "/case/cycles-streamed/assets/optimized-terrain/58121b409af93fe488f9.webp",
+      "start": 2727.699999999255,
+      "duration": 3.2000000029802322,
+      "transfer": 104210,
+      "encoded": 103910,
+      "decoded": 103910
+    },
+    {
+      "name": "/case/cycles-streamed/assets/optimized-terrain/cf1ec353cc53a68ddd11.webp",
+      "start": 2729.699999999255,
+      "duration": 4.100000001490116,
+      "transfer": 663348,
+      "encoded": 663048,
+      "decoded": 663048
+    },
+    {
+      "name": "/case/cycles-streamed/assets/optimized-terrain/bd8997665f60d125cd1a.webp",
+      "start": 2732.5,
+      "duration": 2.699999999254942,
+      "transfer": 3516,
+      "encoded": 3216,
+      "decoded": 3216
+    },
+    {
+      "name": "/case/cycles-streamed/assets/optimized-terrain/9fc6e601e9f2ccaf478f.webp",
+      "start": 2753.300000000745,
+      "duration": 3.600000001490116,
+      "transfer": 295198,
+      "encoded": 294898,
+      "decoded": 294898
+    },
+    {
+      "name": "/case/cycles-streamed/assets/optimized-terrain/eef292956c159d85335d.webp",
+      "start": 2754,
+      "duration": 2.900000002235174,
+      "transfer": 17186,
+      "encoded": 16886,
+      "decoded": 16886
+    },
+    {
+      "name": "/case/cycles-streamed/assets/optimized-terrain/1e22433b69590a30ecd3.webp",
+      "start": 2784,
+      "duration": 2.300000000745058,
+      "transfer": 101856,
+      "encoded": 101556,
+      "decoded": 101556
+    },
+    {
+      "name": "/case/cycles-streamed/assets/optimized-terrain/eecf3edc156f760ada05.webp",
+      "start": 3033.60000000149,
+      "duration": 4.099999997764826,
+      "transfer": 198388,
+      "encoded": 198088,
+      "decoded": 198088
+    },
+    {
+      "name": "/case/cycles-streamed/assets/optimized-terrain/fd79d15e8555ab27a37f.webp",
+      "start": 3105,
+      "duration": 4.5,
+      "transfer": 435128,
+      "encoded": 434828,
+      "decoded": 434828
+    },
+    {
+      "name": "/case/cycles-streamed/assets/optimized-terrain/0d8b84fc6e58c1e6a14d.webp",
+      "start": 3323.400000002235,
+      "duration": 3.399999998509884,
+      "transfer": 33336,
+      "encoded": 33036,
+      "decoded": 33036
+    },
+    {
+      "name": "/case/cycles-streamed/assets/optimized-terrain/dd07224a2065b2b8ef1c.webp",
+      "start": 3325.699999999255,
+      "duration": 4.700000002980232,
+      "transfer": 63110,
+      "encoded": 62810,
+      "decoded": 62810
+    },
+    {
+      "name": "/case/cycles-streamed/assets/optimized-terrain/0016720aef84e20570d4.webp",
+      "start": 3365.10000000149,
+      "duration": 4.899999998509884,
+      "transfer": 501842,
+      "encoded": 501542,
+      "decoded": 501542
+    },
+    {
+      "name": "/case/cycles-streamed/assets/optimized-terrain/9bb25cfcae7edefd39fc.webp",
+      "start": 3422.300000000745,
+      "duration": 3.100000001490116,
+      "transfer": 251868,
+      "encoded": 251568,
+      "decoded": 251568
+    },
+    {
+      "name": "/case/cycles-streamed/assets/optimized-terrain/40a241b22c85773e0128.webp",
+      "start": 3455.10000000149,
+      "duration": 2.5,
+      "transfer": 7538,
+      "encoded": 7238,
+      "decoded": 7238
+    },
+    {
+      "name": "/case/cycles-streamed/assets/optimized-terrain/2b76e5ab87899cc08806.webp",
+      "start": 3457.5,
+      "duration": 4.199999999254942,
+      "transfer": 118410,
+      "encoded": 118110,
+      "decoded": 118110
+    },
+    {
+      "name": "/case/cycles-streamed/assets/optimized-terrain/3b539d1ed157d9583660.webp",
+      "start": 3705.5,
+      "duration": 5.699999999254942,
+      "transfer": 564924,
+      "encoded": 564624,
+      "decoded": 564624
+    },
+    {
+      "name": "/case/cycles-streamed/assets/optimized-terrain/874b4b3ec3de683a25b8.webp",
+      "start": 3883.400000002235,
+      "duration": 2.599999997764826,
+      "transfer": 102382,
+      "encoded": 102082,
+      "decoded": 102082
+    },
+    {
+      "name": "/case/cycles-streamed/assets/optimized-terrain/f7845714180fb97aa55c.webp",
+      "start": 3921.900000002235,
+      "duration": 3.5,
+      "transfer": 287688,
+      "encoded": 287388,
+      "decoded": 287388
+    },
+    {
+      "name": "/case/cycles-streamed/assets/optimized-terrain/a6e6603fcb2ad7308a20.webp",
+      "start": 3922.699999999255,
+      "duration": 3.7000000029802322,
+      "transfer": 318540,
+      "encoded": 318240,
+      "decoded": 318240
+    },
+    {
+      "name": "/case/cycles-streamed/assets/optimized-terrain/7999506b240df92f0860.webp",
+      "start": 3969.900000002235,
+      "duration": 2.7999999970197678,
+      "transfer": 248616,
+      "encoded": 248316,
+      "decoded": 248316
+    },
+    {
+      "name": "/case/cycles-streamed/assets/optimized-terrain/acfc3ea3c29967833095.webp",
+      "start": 4035.699999999255,
+      "duration": 4.400000002235174,
+      "transfer": 161576,
+      "encoded": 161276,
+      "decoded": 161276
+    },
+    {
+      "name": "/case/cycles-streamed/assets/optimized-terrain/953e8f9f03c8199c9e32.webp",
+      "start": 4240.10000000149,
+      "duration": 3.399999998509884,
+      "transfer": 90704,
+      "encoded": 90404,
+      "decoded": 90404
+    },
+    {
+      "name": "/case/cycles-streamed/assets/optimized-terrain/31a758b067c87b2619d9.webp",
+      "start": 4240.60000000149,
+      "duration": 2,
+      "transfer": 14812,
+      "encoded": 14512,
+      "decoded": 14512
+    },
+    {
+      "name": "/case/cycles-streamed/assets/optimized-terrain/ac09eb014a0192c413b5.webp",
+      "start": 4517.5,
+      "duration": 6.100000001490116,
+      "transfer": 189372,
+      "encoded": 189072,
+      "decoded": 189072
+    },
+    {
+      "name": "/case/cycles-streamed/assets/optimized-terrain/09798b8aeb58a83933c7.webp",
+      "start": 4703,
+      "duration": 2.400000002235174,
+      "transfer": 59830,
+      "encoded": 59530,
+      "decoded": 59530
+    },
+    {
+      "name": "/case/cycles-streamed/assets/optimized-terrain/ab743728001801f4804f.webp",
+      "start": 4745.400000002235,
+      "duration": 3.2999999970197678,
+      "transfer": 299704,
+      "encoded": 299404,
+      "decoded": 299404
+    },
+    {
+      "name": "/case/cycles-streamed/assets/optimized-terrain/0bfe528ffdab981900b7.webp",
+      "start": 4746.400000002235,
+      "duration": 2.399999998509884,
+      "transfer": 103834,
+      "encoded": 103534,
+      "decoded": 103534
+    },
+    {
+      "name": "/case/cycles-streamed/assets/optimized-terrain/0654823e0f87b9ee7cc7.webp",
+      "start": 4967.5,
+      "duration": 6.400000002235174,
+      "transfer": 34398,
+      "encoded": 34098,
+      "decoded": 34098
+    },
+    {
+      "name": "/case/cycles-streamed/assets/optimized-terrain/0bc58741b50732c4b368.webp",
+      "start": 4969.400000002235,
+      "duration": 5.299999997019768,
+      "transfer": 68920,
+      "encoded": 68620,
+      "decoded": 68620
+    },
+    {
+      "name": "/case/cycles-streamed/assets/optimized-terrain/e8e4c31eb189072a33b0.webp",
+      "start": 5009.400000002235,
+      "duration": 3.5,
+      "transfer": 15724,
+      "encoded": 15424,
+      "decoded": 15424
+    },
+    {
+      "name": "/case/cycles-streamed/assets/optimized-terrain/e61b0bbbbd4e608fe652.webp",
+      "start": 5009.900000002235,
+      "duration": 3.099999997764826,
+      "transfer": 68052,
+      "encoded": 67752,
+      "decoded": 67752
+    },
+    {
+      "name": "/case/cycles-streamed/assets/optimized-terrain/8d58ab110fdae60fc4e5.webp",
+      "start": 5539.800000000745,
+      "duration": 4.100000001490116,
+      "transfer": 140652,
+      "encoded": 140352,
+      "decoded": 140352
+    },
+    {
+      "name": "/case/cycles-streamed/assets/optimized-terrain/bf18ea42026686e53f6c.webp",
+      "start": 5583.900000002235,
+      "duration": 2.399999998509884,
+      "transfer": 81384,
+      "encoded": 81084,
+      "decoded": 81084
+    },
+    {
+      "name": "/case/cycles-streamed/assets/optimized-terrain/86727283c43b0d4d15a9.webp",
+      "start": 5624.199999999255,
+      "duration": 2.300000000745058,
+      "transfer": 27542,
+      "encoded": 27242,
+      "decoded": 27242
+    },
+    {
+      "name": "/case/cycles-streamed/assets/optimized-terrain/9861ada70ece165897b3.webp",
+      "start": 5624.900000002235,
+      "duration": 2.699999999254942,
+      "transfer": 119838,
+      "encoded": 119538,
+      "decoded": 119538
+    },
+    {
+      "name": "/case/cycles-streamed/assets/optimized-terrain/c5529b2cf678a87a37ad.webp",
+      "start": 5836.699999999255,
+      "duration": 2.800000000745058,
+      "transfer": 76070,
+      "encoded": 75770,
+      "decoded": 75770
+    },
+    {
+      "name": "/case/cycles-streamed/assets/optimized-terrain/715804469c0ea3d2b94b.webp",
+      "start": 5837.199999999255,
+      "duration": 2.400000002235174,
+      "transfer": 86026,
+      "encoded": 85726,
+      "decoded": 85726
+    },
+    {
+      "name": "/case/cycles-streamed/assets/optimized-terrain/d6eca41e881891243940.webp",
+      "start": 5861.699999999255,
+      "duration": 4.100000001490116,
+      "transfer": 69910,
+      "encoded": 69610,
+      "decoded": 69610
+    },
+    {
+      "name": "/case/cycles-streamed/assets/optimized-terrain/3c277718407b7ec008ed.webp",
+      "start": 5862.400000002235,
+      "duration": 3.5,
+      "transfer": 94250,
+      "encoded": 93950,
+      "decoded": 93950
+    },
+    {
+      "name": "/case/cycles-streamed/assets/optimized-terrain/9dd61b140e00e25c53e4.webp",
+      "start": 6039.400000002235,
+      "duration": 2.2999999970197678,
+      "transfer": 70372,
+      "encoded": 70072,
+      "decoded": 70072
+    },
+    {
+      "name": "/case/cycles-streamed/assets/optimized-terrain/0c5822e4578e5d85a717.webp",
+      "start": 6083.400000002235,
+      "duration": 2,
+      "transfer": 17998,
+      "encoded": 17698,
+      "decoded": 17698
+    },
+    {
+      "name": "/case/cycles-streamed/assets/optimized-terrain/08286f6e8976ac92e67f.webp",
+      "start": 6155.60000000149,
+      "duration": 3.399999998509884,
+      "transfer": 124596,
+      "encoded": 124296,
+      "decoded": 124296
+    },
+    {
+      "name": "/case/cycles-streamed/assets/optimized-terrain/a9452cb34cc2cb4ce6e0.webp",
+      "start": 6156.199999999255,
+      "duration": 3.800000000745058,
+      "transfer": 998,
+      "encoded": 698,
+      "decoded": 698
+    },
+    {
+      "name": "/case/cycles-streamed/assets/optimized-terrain/0807fa0f0340788cabd2.webp",
+      "start": 6164.5,
+      "duration": 2.199999999254942,
+      "transfer": 29562,
+      "encoded": 29262,
+      "decoded": 29262
+    },
+    {
+      "name": "/case/cycles-streamed/assets/optimized-terrain/bc27aa2d05842b90308e.webp",
+      "start": 6165.10000000149,
+      "duration": 3.599999997764826,
+      "transfer": 93978,
+      "encoded": 93678,
+      "decoded": 93678
+    },
+    {
+      "name": "/case/cycles-streamed/assets/optimized-terrain/8e5e9a544d535e02cb58.webp",
+      "start": 6214,
+      "duration": 5,
+      "transfer": 123068,
+      "encoded": 122768,
+      "decoded": 122768
+    },
+    {
+      "name": "/case/cycles-streamed/assets/optimized-terrain/503f35c979f4582d768d.webp",
+      "start": 6214.800000000745,
+      "duration": 3.199999999254942,
+      "transfer": 107068,
+      "encoded": 106768,
+      "decoded": 106768
+    },
+    {
+      "name": "/case/cycles-streamed/assets/optimized-terrain/5e3f14ac1fd8edcf5c34.webp",
+      "start": 6262.5,
+      "duration": 2.300000000745058,
+      "transfer": 69860,
+      "encoded": 69560,
+      "decoded": 69560
+    },
+    {
+      "name": "/case/cycles-streamed/assets/optimized-terrain/4a7d1ce8d6bcfaa64a91.webp",
+      "start": 6440.199999999255,
+      "duration": 2.100000001490116,
+      "transfer": 14162,
+      "encoded": 13862,
+      "decoded": 13862
+    },
+    {
+      "name": "/case/cycles-streamed/assets/optimized-terrain/c44fbc3b0eb726109467.webp",
+      "start": 6501.800000000745,
+      "duration": 2.800000000745058,
+      "transfer": 33600,
+      "encoded": 33300,
+      "decoded": 33300
+    },
+    {
+      "name": "/case/cycles-streamed/assets/optimized-terrain/35c327621bc93113a101.webp",
+      "start": 6502.60000000149,
+      "duration": 2.800000000745058,
+      "transfer": 99334,
+      "encoded": 99034,
+      "decoded": 99034
+    },
+    {
+      "name": "/case/cycles-streamed/assets/optimized-terrain/f129e07934af05c8070d.webp",
+      "start": 6565.300000000745,
+      "duration": 4.300000000745058,
+      "transfer": 165192,
+      "encoded": 164892,
+      "decoded": 164892
+    },
+    {
+      "name": "/case/cycles-streamed/assets/optimized-terrain/84ca0574996b0923f0f1.webp",
+      "start": 6566.199999999255,
+      "duration": 2.2000000029802322,
+      "transfer": 54096,
+      "encoded": 53796,
+      "decoded": 53796
+    },
+    {
+      "name": "/case/cycles-streamed/assets/optimized-terrain/188ac0bddbdf6b1559b1.webp",
+      "start": 6578.199999999255,
+      "duration": 2.900000002235174,
+      "transfer": 88918,
+      "encoded": 88618,
+      "decoded": 88618
+    },
+    {
+      "name": "/case/cycles-streamed/assets/optimized-terrain/ba97c878722b683a5465.webp",
+      "start": 6579.10000000149,
+      "duration": 2.800000000745058,
+      "transfer": 3398,
+      "encoded": 3098,
+      "decoded": 3098
+    },
+    {
+      "name": "/case/cycles-streamed/assets/maps/howling-abyss/stream-dbfe11c13f7972545f67.glb.gz",
+      "start": 7132.10000000149,
+      "duration": 5.599999997764826,
+      "transfer": 10502,
+      "encoded": 10202,
+      "decoded": 10202
+    },
+    {
+      "name": "/case/cycles-streamed/assets/maps/howling-abyss/stream-e43b005cb98982a48ea8.glb.gz",
+      "start": 7132.199999999255,
+      "duration": 5.700000002980232,
+      "transfer": 13099,
+      "encoded": 12799,
+      "decoded": 12799
+    },
+    {
+      "name": "/case/cycles-streamed/assets/maps/howling-abyss/stream-402b16515a06af379a9e.glb.gz",
+      "start": 7132.199999999255,
+      "duration": 7.100000001490116,
+      "transfer": 15779,
+      "encoded": 15479,
+      "decoded": 15479
+    },
+    {
+      "name": "/case/cycles-streamed/assets/maps/howling-abyss/stream-09efc27b6f44aee302f9.glb.gz",
+      "start": 7132.300000000745,
+      "duration": 7.300000000745058,
+      "transfer": 9960,
+      "encoded": 9660,
+      "decoded": 9660
+    },
+    {
+      "name": "/case/cycles-streamed/assets/maps/howling-abyss/stream-21172732121328d6111e.glb.gz",
+      "start": 7132.300000000745,
+      "duration": 7.300000000745058,
+      "transfer": 28250,
+      "encoded": 27950,
+      "decoded": 27950
+    },
+    {
+      "name": "/case/cycles-streamed/assets/maps/howling-abyss/stream-eca21b3f65bc54efd626.glb.gz",
+      "start": 7132.300000000745,
+      "duration": 9.100000001490116,
+      "transfer": 213810,
+      "encoded": 213510,
+      "decoded": 213510
+    },
+    {
+      "name": "/case/cycles-streamed/assets/maps/howling-abyss/stream-6854b2b68fe461bbe250.glb.gz",
+      "start": 7132.5,
+      "duration": 8.400000002235174,
+      "transfer": 16428,
+      "encoded": 16128,
+      "decoded": 16128
+    },
+    {
+      "name": "/case/cycles-streamed/assets/maps/howling-abyss/stream-feb52a7bb18840412dab.glb.gz",
+      "start": 7132.5,
+      "duration": 8.900000002235174,
+      "transfer": 156304,
+      "encoded": 156004,
+      "decoded": 156004
+    },
+    {
+      "name": "/case/cycles-streamed/assets/maps/howling-abyss/stream-de8109944fa63d457dd5.glb.gz",
+      "start": 7166.199999999255,
+      "duration": 3.300000000745058,
+      "transfer": 94506,
+      "encoded": 94206,
+      "decoded": 94206
+    },
+    {
+      "name": "/case/cycles-streamed/assets/maps/howling-abyss/stream-4af4d8a63228cb4c5bfb.glb.gz",
+      "start": 7166.60000000149,
+      "duration": 4.899999998509884,
+      "transfer": 446559,
+      "encoded": 446259,
+      "decoded": 446259
+    },
+    {
+      "name": "/case/cycles-streamed/assets/maps/howling-abyss/stream-87a4b0a887a76fe2e6f9.glb.gz",
+      "start": 7167,
+      "duration": 3.5,
+      "transfer": 15315,
+      "encoded": 15015,
+      "decoded": 15015
+    },
+    {
+      "name": "/case/cycles-streamed/assets/maps/howling-abyss/stream-54cc849723acf62c9ab2.glb.gz",
+      "start": 7167.5,
+      "duration": 3.699999999254942,
+      "transfer": 8665,
+      "encoded": 8365,
+      "decoded": 8365
+    },
+    {
+      "name": "/case/cycles-streamed/assets/optimized-terrain/8f3c2aaa25620ac353da.webp",
+      "start": 7185.300000000745,
+      "duration": 3.899999998509884,
+      "transfer": 85440,
+      "encoded": 85140,
+      "decoded": 85140
+    },
+    {
+      "name": "/case/cycles-streamed/assets/optimized-terrain/e929dd5020cbb9d6be90.webp",
+      "start": 7185.400000002235,
+      "duration": 2.7999999970197678,
+      "transfer": 76148,
+      "encoded": 75848,
+      "decoded": 75848
+    },
+    {
+      "name": "/case/cycles-streamed/assets/optimized-terrain/d937c36e81010ee760f0.webp",
+      "start": 7190.199999999255,
+      "duration": 3.7000000029802322,
+      "transfer": 37654,
+      "encoded": 37354,
+      "decoded": 37354
+    },
+    {
+      "name": "/case/cycles-streamed/assets/audio-delivery/jinx-w-cast-5655577512851b30.ogg",
+      "start": 12492.300000000745,
+      "duration": 4.399999998509884,
+      "transfer": 12890,
+      "encoded": 12590,
+      "decoded": 12590
+    },
+    {
+      "name": "/case/cycles-streamed/assets/audio-delivery/jinx-w-impact-0d4d2a2b2eb33a55.ogg",
+      "start": 12492.400000002235,
+      "duration": 4.699999999254942,
+      "transfer": 24864,
+      "encoded": 24564,
+      "decoded": 24564
+    },
+    {
+      "name": "/case/cycles-streamed/assets/audio-delivery/jinx-w-travel-bf2fd686046d8245.ogg",
+      "start": 12492.400000002235,
+      "duration": 4.799999997019768,
+      "transfer": 20882,
+      "encoded": 20582,
+      "decoded": 20582
+    },
+    {
+      "name": "/case/cycles-streamed/assets/audio-delivery/caitlyn-q-cast-c4faccf159c92160.ogg",
+      "start": 12492.400000002235,
+      "duration": 6.399999998509884,
+      "transfer": 11875,
+      "encoded": 11575,
+      "decoded": 11575
+    },
+    {
+      "name": "/case/cycles-streamed/assets/audio-delivery/caitlyn-q-travel-eafddbdcbc3f08a3.ogg",
+      "start": 12492.5,
+      "duration": 6.5,
+      "transfer": 13660,
+      "encoded": 13360,
+      "decoded": 13360
+    },
+    {
+      "name": "/case/cycles-streamed/assets/audio-delivery/caitlyn-q-impact-5ea2b59f1b7286ef.ogg",
+      "start": 12492.60000000149,
+      "duration": 6.399999998509884,
+      "transfer": 16624,
+      "encoded": 16324,
+      "decoded": 16324
+    },
+    {
+      "name": "/case/cycles-streamed/assets/audio-delivery/jayce-q-cast-aa8eb7caa1dbc26a.ogg",
+      "start": 12492.60000000149,
+      "duration": 6.899999998509884,
+      "transfer": 15293,
+      "encoded": 14993,
+      "decoded": 14993
+    },
+    {
+      "name": "/case/cycles-streamed/assets/audio-delivery/jayce-q-travel-dcbd274812369534.ogg",
+      "start": 12492.699999999255,
+      "duration": 6.900000002235174,
+      "transfer": 14201,
+      "encoded": 13901,
+      "decoded": 13901
+    },
+    {
+      "name": "/case/cycles-streamed/assets/audio-delivery/jayce-q-impact-3815a928b1671c1f.ogg",
+      "start": 12522.800000000745,
+      "duration": 3,
+      "transfer": 20769,
+      "encoded": 20469,
+      "decoded": 20469
+    },
+    {
+      "name": "/case/cycles-streamed/assets/audio-delivery/jinx-r-cast-729c304a3e0664f4.ogg",
+      "start": 12523.300000000745,
+      "duration": 2.699999999254942,
+      "transfer": 10524,
+      "encoded": 10224,
+      "decoded": 10224
+    },
+    {
+      "name": "/case/cycles-streamed/assets/audio-delivery/jinx-r-travel-f558543f24c34558.ogg",
+      "start": 12523.60000000149,
+      "duration": 3.599999997764826,
+      "transfer": 60416,
+      "encoded": 60116,
+      "decoded": 60116
+    },
+    {
+      "name": "/case/cycles-streamed/assets/audio-delivery/jinx-r-impact-2ce871b7da90f305.ogg",
+      "start": 12524,
+      "duration": 4.199999999254942,
+      "transfer": 33915,
+      "encoded": 33615,
+      "decoded": 33615
+    },
+    {
+      "name": "/case/cycles-streamed/assets/audio-delivery/lux-q-cast-3edb4097528d8c1e.ogg",
+      "start": 12524.10000000149,
+      "duration": 4.199999999254942,
+      "transfer": 16142,
+      "encoded": 15842,
+      "decoded": 15842
+    },
+    {
+      "name": "/case/cycles-streamed/assets/audio-delivery/lux-q-travel-b777251cc7399522.ogg",
+      "start": 12524.199999999255,
+      "duration": 4.200000002980232,
+      "transfer": 27988,
+      "encoded": 27688,
+      "decoded": 27688
+    },
+    {
+      "name": "/case/cycles-streamed/assets/audio-delivery/lux-q-impact-aa7eeebb41b3d0d6.ogg",
+      "start": 12530.10000000149,
+      "duration": 3.199999999254942,
+      "transfer": 27719,
+      "encoded": 27419,
+      "decoded": 27419
+    },
+    {
+      "name": "/case/cycles-streamed/assets/audio-delivery/morgana-q-cast-3081daa0ef0aea9e.ogg",
+      "start": 12530.5,
+      "duration": 3,
+      "transfer": 21296,
+      "encoded": 20996,
+      "decoded": 20996
+    },
+    {
+      "name": "/case/cycles-streamed/assets/audio-delivery/morgana-q-travel-a0c2ce14fd8b433d.ogg",
+      "start": 12539.400000002235,
+      "duration": 4.5,
+      "transfer": 24605,
+      "encoded": 24305,
+      "decoded": 24305
+    },
+    {
+      "name": "/case/cycles-streamed/assets/audio-delivery/morgana-q-impact-e1af089503125c3b.ogg",
+      "start": 12539.699999999255,
+      "duration": 4.400000002235174,
+      "transfer": 37523,
+      "encoded": 37223,
+      "decoded": 37223
+    },
+    {
+      "name": "/case/cycles-streamed/assets/audio-delivery/ashe-r-cast-0f24051c314750cc.ogg",
+      "start": 12540.10000000149,
+      "duration": 5.699999999254942,
+      "transfer": 18231,
+      "encoded": 17931,
+      "decoded": 17931
+    },
+    {
+      "name": "/case/cycles-streamed/assets/audio-delivery/ashe-r-travel-0d26868ede551518.ogg",
+      "start": 12540.699999999255,
+      "duration": 5.800000000745058,
+      "transfer": 29244,
+      "encoded": 28944,
+      "decoded": 28944
+    },
+    {
+      "name": "/case/cycles-streamed/assets/audio-delivery/ashe-r-impact-bb999386fbb0ee99.ogg",
+      "start": 12541.199999999255,
+      "duration": 5.400000002235174,
+      "transfer": 56580,
+      "encoded": 56280,
+      "decoded": 56280
+    },
+    {
+      "name": "/case/cycles-streamed/assets/audio-delivery/ezreal-q-cast-932465cfbf2beaed.ogg",
+      "start": 12541.5,
+      "duration": 5.199999999254942,
+      "transfer": 12103,
+      "encoded": 11803,
+      "decoded": 11803
+    },
+    {
+      "name": "/case/cycles-streamed/assets/audio-delivery/ezreal-q-travel-7d34ddb61407780d.ogg",
+      "start": 12550.699999999255,
+      "duration": 4.300000000745058,
+      "transfer": 19679,
+      "encoded": 19379,
+      "decoded": 19379
+    },
+    {
+      "name": "/case/cycles-streamed/assets/audio-delivery/ezreal-q-impact-48e40bc256286b44.ogg",
+      "start": 12551.199999999255,
+      "duration": 3.900000002235174,
+      "transfer": 15742,
+      "encoded": 15442,
+      "decoded": 15442
+    },
+    {
+      "name": "/case/cycles-streamed/assets/audio-delivery/sion-r-warning-3b04402c4e5f0734.ogg",
+      "start": 12559.5,
+      "duration": 6.199999999254942,
+      "transfer": 69962,
+      "encoded": 69662,
+      "decoded": 69662
+    },
+    {
+      "name": "/case/cycles-streamed/assets/audio-delivery/briar-r-warning-c2e1f1b431731520.ogg",
+      "start": 12560,
+      "duration": 4.300000000745058,
+      "transfer": 95394,
+      "encoded": 95094,
+      "decoded": 95094
+    },
+    {
+      "name": "/case/cycles-streamed/assets/audio-delivery/nidalee-q-cast-da0f3b6be2c2890d.ogg",
+      "start": 12560.400000002235,
+      "duration": 5.099999997764826,
+      "transfer": 26515,
+      "encoded": 26215,
+      "decoded": 26215
+    },
+    {
+      "name": "/case/cycles-streamed/assets/audio-delivery/nidalee-q-travel-54edeeb06b36487d.ogg",
+      "start": 12560.699999999255,
+      "duration": 4.800000000745058,
+      "transfer": 27003,
+      "encoded": 26703,
+      "decoded": 26703
+    },
+    {
+      "name": "/case/cycles-streamed/assets/audio-delivery/nidalee-q-impact-eae299d135e13c67.ogg",
+      "start": 12561.199999999255,
+      "duration": 4.5,
+      "transfer": 18948,
+      "encoded": 18648,
+      "decoded": 18648
+    },
+    {
+      "name": "/case/cycles-streamed/assets/audio-delivery/ashe-w-cast-a131710a09807963.ogg",
+      "start": 12561.800000000745,
+      "duration": 6.199999999254942,
+      "transfer": 19570,
+      "encoded": 19270,
+      "decoded": 19270
+    },
+    {
+      "name": "/case/cycles-streamed/assets/audio-delivery/ashe-w-travel-acfb4ba04a87acf0.ogg",
+      "start": 12570.10000000149,
+      "duration": 5.899999998509884,
+      "transfer": 20364,
+      "encoded": 20064,
+      "decoded": 20064
+    },
+    {
+      "name": "/case/cycles-streamed/assets/audio-delivery/ashe-w-impact-7a30d27dbc86075d.ogg",
+      "start": 12571,
+      "duration": 5.100000001490116,
+      "transfer": 16232,
+      "encoded": 15932,
+      "decoded": 15932
+    },
+    {
+      "name": "/case/cycles-streamed/assets/audio-delivery/blitzcrank-q-cast-d206051a0fd3e530.ogg",
+      "start": 12581.300000000745,
+      "duration": 13,
+      "transfer": 9898,
+      "encoded": 9598,
+      "decoded": 9598
+    },
+    {
+      "name": "/case/cycles-streamed/assets/audio-delivery/blitzcrank-q-impact-3b7ce894f82be187.ogg",
+      "start": 12582.300000000745,
+      "duration": 14.399999998509884,
+      "transfer": 11245,
+      "encoded": 10945,
+      "decoded": 10945
+    },
+    {
+      "name": "/case/cycles-streamed/assets/audio-delivery/blitzcrank-q-travel-133e2fb2b7de1080.ogg",
+      "start": 12581.900000002235,
+      "duration": 15.699999999254942,
+      "transfer": 16799,
+      "encoded": 16499,
+      "decoded": 16499
+    },
+    {
+      "name": "/case/cycles-streamed/assets/audio-delivery/lux-r-cast-fd9bba922ab15786.ogg",
+      "start": 12582.60000000149,
+      "duration": 18.199999999254942,
+      "transfer": 43640,
+      "encoded": 43340,
+      "decoded": 43340
+    },
+    {
+      "name": "/case/cycles-streamed/assets/audio-delivery/lux-r-travel-ccfab1c0297a711d.ogg",
+      "start": 12582.800000000745,
+      "duration": 14.899999998509884,
+      "transfer": 43938,
+      "encoded": 43638,
+      "decoded": 43638
+    },
+    {
+      "name": "/case/cycles-streamed/assets/audio-delivery/lux-r-impact-62d5aa31cc9894c3.ogg",
+      "start": 12583,
+      "duration": 18,
+      "transfer": 43844,
+      "encoded": 43544,
+      "decoded": 43544
+    },
+    {
+      "name": "/case/cycles-streamed/assets/audio-delivery/xerath-w-cast-ed26a94a1e226b25.ogg",
+      "start": 12586.199999999255,
+      "duration": 14.900000002235174,
+      "transfer": 12816,
+      "encoded": 12516,
+      "decoded": 12516
+    },
+    {
+      "name": "/case/cycles-streamed/assets/audio-delivery/xerath-w-travel-20afe2f6056968e7.ogg",
+      "start": 12586.699999999255,
+      "duration": 16,
+      "transfer": 28511,
+      "encoded": 28211,
+      "decoded": 28211
+    },
+    {
+      "name": "/case/cycles-streamed/assets/audio-delivery/xerath-r-cast-f38ff16ecab6633d.ogg",
+      "start": 12598.800000000745,
+      "duration": 5,
+      "transfer": 22034,
+      "encoded": 21734,
+      "decoded": 21734
+    },
+    {
+      "name": "/case/cycles-streamed/assets/audio-delivery/xerath-r-travel-356d3ef1e04a89f8.ogg",
+      "start": 12605.900000002235,
+      "duration": 2.7999999970197678,
+      "transfer": 18938,
+      "encoded": 18638,
+      "decoded": 18638
+    },
+    {
+      "name": "/case/cycles-streamed/assets/audio-delivery/veigar-w-cast-d238f9162f69572a.ogg",
+      "start": 12607.900000002235,
+      "duration": 4.899999998509884,
+      "transfer": 24071,
+      "encoded": 23771,
+      "decoded": 23771
+    },
+    {
+      "name": "/case/cycles-streamed/assets/audio-delivery/veigar-w-travel-8b6e5b96425093b6.ogg",
+      "start": 12608.300000000745,
+      "duration": 3.100000001490116,
+      "transfer": 28099,
+      "encoded": 27799,
+      "decoded": 27799
+    },
+    {
+      "name": "/case/cycles-streamed/assets/maps/howling-abyss/stream-c911e226486517fecca1.glb.gz",
+      "start": 12666.60000000149,
+      "duration": 3.099999997764826,
+      "transfer": 8965,
+      "encoded": 8665,
+      "decoded": 8665
+    },
+    {
+      "name": "/case/cycles-streamed/assets/maps/howling-abyss/stream-277d7a1a1eb52f6e5f24.glb.gz",
+      "start": 12666.60000000149,
+      "duration": 4.099999997764826,
+      "transfer": 8229,
+      "encoded": 7929,
+      "decoded": 7929
+    },
+    {
+      "name": "/case/cycles-streamed/assets/maps/howling-abyss/stream-452dc1b56f5aa4742ba8.glb.gz",
+      "start": 12666.699999999255,
+      "duration": 4.300000000745058,
+      "transfer": 52654,
+      "encoded": 52354,
+      "decoded": 52354
+    },
+    {
+      "name": "/case/cycles-streamed/assets/maps/howling-abyss/stream-80e27fed8e9f8f854433.glb.gz",
+      "start": 12666.800000000745,
+      "duration": 4.300000000745058,
+      "transfer": 11729,
+      "encoded": 11429,
+      "decoded": 11429
+    },
+    {
+      "name": "/case/cycles-streamed/assets/maps/howling-abyss/stream-7ab652c99c51e709d08e.glb.gz",
+      "start": 12666.800000000745,
+      "duration": 4.300000000745058,
+      "transfer": 65077,
+      "encoded": 64777,
+      "decoded": 64777
+    },
+    {
+      "name": "/case/cycles-streamed/assets/maps/howling-abyss/stream-c2cedda19d6aaf2037ca.glb.gz",
+      "start": 12666.900000002235,
+      "duration": 4.5,
+      "transfer": 106894,
+      "encoded": 106594,
+      "decoded": 106594
+    },
+    {
+      "name": "/case/cycles-streamed/assets/maps/howling-abyss/stream-446505ab471ffe8da1fe.glb.gz",
+      "start": 12666.900000002235,
+      "duration": 6.699999999254942,
+      "transfer": 15899,
+      "encoded": 15599,
+      "decoded": 15599
+    },
+    {
+      "name": "/case/cycles-streamed/assets/maps/howling-abyss/stream-91c4b762299196eecfaa.glb.gz",
+      "start": 12666.900000002235,
+      "duration": 7.399999998509884,
+      "transfer": 177588,
+      "encoded": 177288,
+      "decoded": 177288
+    },
+    {
+      "name": "/case/cycles-streamed/assets/maps/howling-abyss/stream-7bc723da3c07ec7deeec.glb.gz",
+      "start": 12703.10000000149,
+      "duration": 3.599999997764826,
+      "transfer": 118489,
+      "encoded": 118189,
+      "decoded": 118189
+    },
+    {
+      "name": "/case/cycles-streamed/assets/maps/howling-abyss/stream-a0c6fa2dfd263578442a.glb.gz",
+      "start": 12703.699999999255,
+      "duration": 2.800000000745058,
+      "transfer": 85034,
+      "encoded": 84734,
+      "decoded": 84734
+    },
+    {
+      "name": "/case/cycles-streamed/assets/maps/howling-abyss/stream-bc88e4db89ad363ac7cc.glb.gz",
+      "start": 12704.10000000149,
+      "duration": 4.899999998509884,
+      "transfer": 1654,
+      "encoded": 1354,
+      "decoded": 1354
+    },
+    {
+      "name": "/case/cycles-streamed/assets/maps/howling-abyss/stream-4974b2ea30bd9489625e.glb.gz",
+      "start": 12704.900000002235,
+      "duration": 5,
+      "transfer": 2215,
+      "encoded": 1915,
+      "decoded": 1915
+    },
+    {
+      "name": "/case/cycles-streamed/assets/maps/howling-abyss/stream-8348aae4c5de31f1f431.glb.gz",
+      "start": 12705.60000000149,
+      "duration": 5.300000000745058,
+      "transfer": 76671,
+      "encoded": 76371,
+      "decoded": 76371
+    },
+    {
+      "name": "/case/cycles-streamed/assets/maps/howling-abyss/stream-4bbf10a156dbf2597a6f.glb.gz",
+      "start": 12706.5,
+      "duration": 5.400000002235174,
+      "transfer": 191248,
+      "encoded": 190948,
+      "decoded": 190948
+    },
+    {
+      "name": "/case/cycles-streamed/assets/maps/howling-abyss/stream-f101724b71315db6bb1c.glb.gz",
+      "start": 12707.5,
+      "duration": 5.800000000745058,
+      "transfer": 226889,
+      "encoded": 226589,
+      "decoded": 226589
+    },
+    {
+      "name": "/case/cycles-streamed/assets/maps/howling-abyss/stream-a8a7735fa28e30640d1b.glb.gz",
+      "start": 12708.300000000745,
+      "duration": 4.300000000745058,
+      "transfer": 230844,
+      "encoded": 230544,
+      "decoded": 230544
+    },
+    {
+      "name": "/case/cycles-streamed/assets/maps/howling-abyss/stream-61def1dad6ebd1eafac0.glb.gz",
+      "start": 12721.60000000149,
+      "duration": 2.5,
+      "transfer": 4919,
+      "encoded": 4619,
+      "decoded": 4619
+    },
+    {
+      "name": "/case/cycles-streamed/assets/maps/howling-abyss/stream-7db31034372bbcc4aa46.glb.gz",
+      "start": 12722.400000002235,
+      "duration": 2.599999997764826,
+      "transfer": 13335,
+      "encoded": 13035,
+      "decoded": 13035
+    },
+    {
+      "name": "/case/cycles-streamed/assets/maps/howling-abyss/stream-58b9819dfe64e6cd3f22.glb.gz",
+      "start": 12723.400000002235,
+      "duration": 3.5,
+      "transfer": 355524,
+      "encoded": 355224,
+      "decoded": 355224
+    },
+    {
+      "name": "/case/cycles-streamed/assets/maps/howling-abyss/stream-c5acf83b6a64cda3267d.glb.gz",
+      "start": 12724,
+      "duration": 2.800000000745058,
+      "transfer": 3954,
+      "encoded": 3654,
+      "decoded": 3654
+    },
+    {
+      "name": "/case/cycles-streamed/assets/maps/howling-abyss/stream-6caa41845f32a694fb12.glb.gz",
+      "start": 12724.60000000149,
+      "duration": 4.5,
+      "transfer": 172888,
+      "encoded": 172588,
+      "decoded": 172588
+    },
+    {
+      "name": "/case/cycles-streamed/assets/maps/howling-abyss/stream-6990f38c6475b4485035.glb.gz",
+      "start": 12725.60000000149,
+      "duration": 8.399999998509884,
+      "transfer": 341696,
+      "encoded": 341396,
+      "decoded": 341396
+    },
+    {
+      "name": "/case/cycles-streamed/assets/maps/howling-abyss/stream-37ab97992e584c55c3bc.glb.gz",
+      "start": 12727,
+      "duration": 6.199999999254942,
+      "transfer": 95969,
+      "encoded": 95669,
+      "decoded": 95669
+    },
+    {
+      "name": "/case/cycles-streamed/assets/optimized-terrain/4eb346d1c79a57ff88c2.webp",
+      "start": 12740.300000000745,
+      "duration": 2.199999999254942,
+      "transfer": 37450,
+      "encoded": 37150,
+      "decoded": 37150
+    },
+    {
+      "name": "/case/cycles-streamed/assets/optimized-terrain/d736e2f9f41de04d6ec9.webp",
+      "start": 12800.60000000149,
+      "duration": 4.699999999254942,
+      "transfer": 115966,
+      "encoded": 115666,
+      "decoded": 115666
+    },
+    {
+      "name": "/case/cycles-streamed/assets/optimized-terrain/13280d9f6318a6d06b48.webp",
+      "start": 12800.699999999255,
+      "duration": 8.5,
+      "transfer": 18112,
+      "encoded": 17812,
+      "decoded": 17812
+    },
+    {
+      "name": "/case/cycles-streamed/assets/optimized-terrain/8c4cc0435825a5f48c3d.webp",
+      "start": 12800.699999999255,
+      "duration": 8.5,
+      "transfer": 47488,
+      "encoded": 47188,
+      "decoded": 47188
+    },
+    {
+      "name": "/case/cycles-streamed/assets/optimized-terrain/140fe6ab094df8f52481.webp",
+      "start": 12800.800000000745,
+      "duration": 8.5,
+      "transfer": 24134,
+      "encoded": 23834,
+      "decoded": 23834
+    },
+    {
+      "name": "/case/cycles-streamed/assets/optimized-terrain/69738a0a6b559bf221c8.webp",
+      "start": 12800.800000000745,
+      "duration": 10.699999999254942,
+      "transfer": 8936,
+      "encoded": 8636,
+      "decoded": 8636
+    },
+    {
+      "name": "/case/cycles-streamed/assets/optimized-terrain/272c296c55b857a66d21.webp",
+      "start": 12808.10000000149,
+      "duration": 4.899999998509884,
+      "transfer": 91504,
+      "encoded": 91204,
+      "decoded": 91204
+    },
+    {
+      "name": "/case/cycles-streamed/assets/maps/howling-abyss/stream-9f00fef7fd9f2dc07e46.glb.gz",
+      "start": 12902.699999999255,
+      "duration": 2.900000002235174,
+      "transfer": 2221,
+      "encoded": 1921,
+      "decoded": 1921
+    },
+    {
+      "name": "/case/cycles-streamed/assets/maps/howling-abyss/stream-e79a121fd4ec82a8f526.glb.gz",
+      "start": 12902.800000000745,
+      "duration": 3.600000001490116,
+      "transfer": 3943,
+      "encoded": 3643,
+      "decoded": 3643
+    },
+    {
+      "name": "/case/cycles-streamed/assets/maps/howling-abyss/stream-b0d0505d8f2a3bc15472.glb.gz",
+      "start": 12902.800000000745,
+      "duration": 3.699999999254942,
+      "transfer": 10373,
+      "encoded": 10073,
+      "decoded": 10073
+    },
+    {
+      "name": "/case/cycles-streamed/assets/maps/howling-abyss/stream-94862f85e8963583d97b.glb.gz",
+      "start": 12906.400000002235,
+      "duration": 3.699999999254942,
+      "transfer": 46797,
+      "encoded": 46497,
+      "decoded": 46497
+    },
+    {
+      "name": "/case/cycles-streamed/assets/maps/howling-abyss/stream-02e0add13e1233b7115a.glb.gz",
+      "start": 12906.900000002235,
+      "duration": 3.199999999254942,
+      "transfer": 2968,
+      "encoded": 2668,
+      "decoded": 2668
+    },
+    {
+      "name": "/case/cycles-streamed/assets/maps/howling-abyss/stream-cff7b06acae53e57f239.glb.gz",
+      "start": 12907.300000000745,
+      "duration": 3.800000000745058,
+      "transfer": 3703,
+      "encoded": 3403,
+      "decoded": 3403
+    },
+    {
+      "name": "/case/cycles-streamed/assets/maps/howling-abyss/stream-556ca13bb9f5bf232a5e.glb.gz",
+      "start": 12907.5,
+      "duration": 4.900000002235174,
+      "transfer": 406870,
+      "encoded": 406570,
+      "decoded": 406570
+    },
+    {
+      "name": "/case/cycles-streamed/assets/maps/howling-abyss/stream-9b74db52f921d789400a.glb.gz",
+      "start": 12907.800000000745,
+      "duration": 3.399999998509884,
+      "transfer": 5395,
+      "encoded": 5095,
+      "decoded": 5095
+    },
+    {
+      "name": "/case/cycles-streamed/assets/maps/howling-abyss/stream-a4eb0b136266425bf2de.glb.gz",
+      "start": 12973.699999999255,
+      "duration": 2.5,
+      "transfer": 29190,
+      "encoded": 28890,
+      "decoded": 28890
+    },
+    {
+      "name": "/case/cycles-streamed/assets/maps/howling-abyss/stream-a9cdaa5ee36615ee73c6.glb.gz",
+      "start": 15942.400000002235,
+      "duration": 2.699999999254942,
+      "transfer": 146945,
+      "encoded": 146645,
+      "decoded": 146645
+    },
+    {
+      "name": "/case/cycles-streamed/assets/maps/howling-abyss/stream-dc9c6bcfad31c8c73139.glb.gz",
+      "start": 15942.400000002235,
+      "duration": 2.599999997764826,
+      "transfer": 92836,
+      "encoded": 92536,
+      "decoded": 92536
+    }
+  ],
+  "network": {
+    "mbps": 0,
+    "latencyMs": 0,
+    "simulation": "shared server byte budget; not real WAN shaping"
+  }
+}

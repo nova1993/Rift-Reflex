@@ -14,6 +14,7 @@ mod environment;
 mod league_vfx;
 mod vfx_material;
 mod rift;
+mod streaming_rules;
 mod navigation;
 mod view_rules;
 mod projectile_visuals;
@@ -61,6 +62,7 @@ struct Input {
     zoom: f32,
     preview_center: [f32;2],
     auto: bool,
+    audio_ready:Option<bool>,
     target: Option<[f32; 2]>,
     aspect: f32,
     quality: u32,
@@ -452,7 +454,8 @@ fn setup(w: &mut World) {
         Transform::from_rotation(Quat::from_euler(EulerRot::XYZ, -1.1, -0.6, 0.)),
     ));
     let mut g = w.remove_resource::<Game>().unwrap();
-    reset(w, &mut g, 0, 5, 1, false, 180., 0);
+    let initial:Input=serde_json::from_str(&input_json()).unwrap_or_default();
+    reset(w, &mut g, initial.champ, 5, 1, false, 180., initial.arena);
     w.insert_resource(g);
 }
 fn despawn(w: &mut World, e: Entity) {
@@ -602,6 +605,7 @@ fn tick(w: &mut World) {
     let mut g = w.remove_resource::<Game>().unwrap();
     g.clock += dt;
     let inp: Input = serde_json::from_str(&input_json()).unwrap_or_default();
+    w.insert_resource(dodge::AssetDemand{tier:inp.tier.min(10),arena:inp.run_mode=="arena",review:if inp.run_mode=="practice"{inp.review_spell}else{None},fixture:if inp.run_mode=="practice"{inp.review_fixture}else{0}});
     if let Some(speed)=inp.review_speed.filter(|v|v.is_finite()) {
         w.resource_mut::<Time<Virtual>>().set_relative_speed(speed.clamp(0.1,1.));
     }
@@ -747,16 +751,22 @@ fn tick(w: &mut World) {
         }
         _ => {}
     }
+    // Refresh the required terrain region even while gameplay waits for assets.
+    // Otherwise a newly selected camera/arena can deadlock its own readiness.
+    update_camera(w, &mut g, &inp, dt);
+    if g.zone==5 {rift::stream(w,&g);}
     if g.mode == 1 {
         if (g.zone == 5 && !rift::ready(w))
+            || inp.audio_ready==Some(false)
             || !g.model_ready
             || !training::effects_ready(w,&g)
-            || (g.drill.is_some() && !dodge::ready(w))
+            || (g.drill.is_some() && !dodge::ready(w,&g))
         {
+            publish(w,&mut g);
             w.insert_resource(g);
             return;
         }
-        if g.resume_remaining>0. {g.resume_remaining=(g.resume_remaining-dt).max(0.);update_camera(w,&mut g,&inp,dt);publish(w,&mut g);w.insert_resource(g);return;}
+        if g.resume_remaining>0. {g.resume_remaining=(g.resume_remaining-dt).max(0.);publish(w,&mut g);w.insert_resource(g);return;}
         g.time += dt;
         g.spawn -= dt;
         g.attack -= dt;
@@ -1142,7 +1152,6 @@ fn tick(w: &mut World) {
             g.attacking && g.mode == 1,
         );
     }
-    update_camera(w, &mut g, &inp, dt);
     g.ui -= dt;
     if g.ui <= 0. {
         g.ui = 0.1;

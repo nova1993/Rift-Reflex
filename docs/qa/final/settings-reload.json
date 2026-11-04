@@ -1,0 +1,84 @@
+[
+  {
+    "checked": false,
+    "id": "quality",
+    "value": "0"
+  },
+  {
+    "checked": false,
+    "id": "sound",
+    "value": "on"
+  },
+  {
+    "checked": false,
+    "id": "",
+    "pref": "cameraSensitivity",
+    "value": "1.1"
+  },
+  {
+    "checked": false,
+    "id": "",
+    "pref": "edgeSpeed",
+    "value": "21"
+  },
+  {
+    "checked": false,
+    "id": "",
+    "pref": "steerMs",
+    "value": "80"
+  },
+  {
+    "checked": false,
+    "id": "",
+    "pref": "hudScale",
+    "value": "1.05"
+  },
+  {
+    "checked": false,
+    "id": "",
+    "pref": "cursorSize",
+    "value": "1.05"
+  },
+  {
+    "binding": "lockKey",
+    "checked": false,
+    "id": "",
+    "value": "L"
+  },
+  {
+    "binding": "followKey",
+    "checked": false,
+    "id": "",
+    "value": "G"
+  },
+  {
+    "checked": true,
+    "id": "",
+    "pref": "swap",
+    "value": "on"
+  },
+  {
+    "checked": false,
+    "id": "",
+    "pref": "master",
+    "value": "0.8"
+  },
+  {
+    "checked": false,
+    "id": "",
+    "pref": "effects",
+    "value": "0.75"
+  },
+  {
+    "checked": false,
+    "id": "",
+    "pref": "voices",
+    "value": "0.85"
+  },
+  {
+    "checked": false,
+    "id": "",
+    "pref": "music",
+    "value": "0.35"
+  }
+]

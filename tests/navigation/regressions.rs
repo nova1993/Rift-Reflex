@@ -1,4 +1,6 @@
 #![allow(dead_code)]
+#[path="../../src/streaming_rules.rs"]
+mod streaming_rules;
 #[path="../../src/xp_rules.rs"]
 mod xp_rules;
 #[path="../../src/achievement_rules.rs"]

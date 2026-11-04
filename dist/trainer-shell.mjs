@@ -1,3 +1,4 @@
+import {browserStorage} from './browser-storage.mjs';
 import {mountGlobalRecords} from './global-records.mjs';
 import {mountTrainingXp} from './training-xp.mjs';
 import {createArenaMode} from './arena-mode.mjs';
@@ -29,7 +30,7 @@ export function mountTrainer(api){
   lane:'M13 54 30 9h20L33 54Z M22 54 39 9 M10 54h27 M27 9h27',
   river:'M10 12c32-9 47 7 25 19S11 50 53 52 M10 23c20-6 25-2 15 4S0 60 53 62'
  };
- let profileMode=BUILD_MODE,profile=readProfile(localStorage,profileMode),tier=profile.rank,stage=0,roster=[],uiAssets={},replay=[],lastSample=-1,runId=Date.now().toString(36),seenResult='',cameraPoint=null,mouse=[0,0],overUI=false;
+ let profileMode=BUILD_MODE,profile=readProfile(browserStorage,profileMode),tier=profile.rank,stage=0,roster=[],uiAssets={},replay=[],lastSample=-1,runId=Date.now().toString(36),seenResult='',cameraPoint=null,mouse=[0,0],overUI=false;
  const trainingXp=mountTrainingXp();
  const globalRecords=mountGlobalRecords({modal:api.modal,getName:()=>profile.name,getCompleted:()=>profile.completed,names:api.names});
  let rankStart=rankWindow(tier)[0];
@@ -37,7 +38,7 @@ export function mountTrainer(api){
  let saveError='';
  const saveText=()=>saveError||'Progress saves automatically in this browser.';
  const saveNotice=()=>'<p class="autosave-note" data-save-status role="status">'+saveText()+'</p>';
- const write=()=>{try{localStorage.setItem('rift-reflex-v4-'+profileMode,JSON.stringify(profile));saveError='';}catch{saveError='Browser storage is unavailable. Changes could not be saved.';$('#saveStatus').textContent=saveError;}document.querySelectorAll('[data-save-status]').forEach(n=>{n.textContent=saveText();n.classList.toggle('save-error',!!saveError);});updateProfile();return !saveError;};
+ const write=()=>{try{browserStorage.setItem('rift-reflex-v4-'+profileMode,JSON.stringify(profile));saveError='';}catch{saveError='Browser storage is unavailable. Changes could not be saved.';$('#saveStatus').textContent=saveError;}document.querySelectorAll('[data-save-status]').forEach(n=>{n.textContent=saveText();n.classList.toggle('save-error',!!saveError);});updateProfile();return !saveError;};
  const header=$('#menu header');
  header.querySelector('.brand').innerHTML='<img src="assets/reflex-diff-logo.svg" alt=""> <span>REFLEX DIFF</span>';
  header.append(el('div',{class:'profile-summary'},'<button id="rankProfile" aria-label="Open training profile"><span class="profile-medallion"></span><small id="earnedRankName">Copper</small></button><button id="displayName" type="button" title="Click to edit your name" aria-label="Edit player name">Summoner</button><input id="profileNameInput" aria-label="Player name" maxlength="24" autocomplete="off" spellcheck="false" hidden><span id="profileNameFeedback" class="sr-only" role="status"></span>'));
@@ -144,6 +145,7 @@ export function mountTrainer(api){
  window.addEventListener('pagehide',()=>{if(unsavedPlaytime>0)write();});
  render();
  return {
+  selection(){return {tier,run_mode:arenaMode.active?'arena':profileMode};},
   canLaunch(){return arenaMode.active||tierAvailable(profile,tier);},
   onLaunch(){checkpointSeen=0;currentRunAwards=[];trainingXp.start();globalRecords.start();},
   advanceTier(s){if(!canAdvanceTier(s,profile.rank))return false;advanceAwards=[...currentRunAwards];tier=nextTier(s.drill,true);rankStart=rankWindow(tier)[0];stage=0;travelTarget=null;travelFollow=false;render();return true;},
@@ -180,7 +182,7 @@ export function mountTrainer(api){
     $('#objectiveClock').textContent=view.clockText;
     $('#objectiveInstruction').textContent=view.instruction;
     objective.dataset.objective=key;objective.classList.toggle('pit-timer',view.illustrated);objective.classList.toggle('overtime',!!d.enraged);objective.classList.toggle('out-of-bounds',view.returning);
-    $('#objectiveMove').hidden=!travel&&!view.returning;$('#objectiveMove').disabled=s.mode!=='play';
+    $('#objectiveMove').hidden=!travel&&!view.returning;$('#objectiveMove').disabled=s.mode!=='play'||!s.trainingReady;
     objective.classList.toggle('urgent',view.urgent);
    }
    if(s.mode==='play'&&s.time<lastSample){replay=[];lastSample=-1;runId=Date.now().toString(36);}

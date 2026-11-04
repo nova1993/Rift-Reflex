@@ -1,3 +1,4 @@
+import {browserStorage} from './browser-storage.mjs';
 import {cleanMastery,masteryLevel,awardRun,runXp,REWARDS,earnedRewards} from './arena-rewards.mjs';
 const KEY='rift-reflex-arena-v1';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -9,9 +10,9 @@ export function cleanArena(value={}) {
 }
 const duration=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
 export function createArenaMode({onChange,modal}){
- let data;try{data=cleanArena(JSON.parse(localStorage.getItem(KEY)||'{}'));}catch{data=cleanArena();}
+ let data;try{data=cleanArena(JSON.parse(browserStorage.getItem(KEY)||'{}'));}catch{data=cleanArena();}
  const $=s=>document.querySelector(s);
- const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(data));}catch{const n=$('#arenaSaveStatus');if(n)n.textContent='Storage is unavailable. This result could not be saved.';}};
+ const save=()=>{try{browserStorage.setItem(KEY,JSON.stringify(data));}catch{const n=$('#arenaSaveStatus');if(n)n.textContent='Storage is unavailable. This result could not be saved.';}};
  const mode=$('.training-kind');mode.classList.add('mode-switch');mode.setAttribute('aria-label','Training mode');
  mode.innerHTML='<button type="button" data-game-mode="challenges">Challenges</button><button type="button" data-game-mode="arena">ARAM <span>NEW</span></button>';
  const panel=document.createElement('section');panel.id='arenaSetup';panel.hidden=true;panel.className='arena-setup';$('.rank-showcase').after(panel);

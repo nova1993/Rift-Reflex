@@ -34,8 +34,19 @@ pub fn flank_speed(tier:usize)->f32{0.035+tier.min(10) as f32*0.013}
 pub fn overtime(phase:u8,stage:usize,remaining:f32)->bool{phase==0&&stage>0&&remaining<=0.}
 pub fn windwall_blocks(spell:usize)->bool{spell!=10&&!crate::arena_rules::stationary(spell)}
 pub fn pressure(enraged:bool)->f32{if enraged{11.}else{1.}}
+/// Overtime adds real, long-range pressure from stationary brush casters.
+/// Keep authored missile range/speed; only the director's cadence changes.
+pub const SIEGE_SPELLS:[usize;3]=[3,6,15];
+pub fn siege(enraged:bool,travel:bool,spell:usize)->bool{enraged&&travel&&SIEGE_SPELLS.contains(&spell)}
+pub fn cast_range(authored:f32,enraged:bool,travel:bool,spell:usize)->f32{
+    if siege(enraged,travel,spell){authored}else{authored.min(12.5)}
+}
 #[cfg(test)] mod tests {
  use super::*;
+ #[test] fn overtime_globals_reach_a_player_waiting_at_the_previous_objective(){
+  for spell in SIEGE_SPELLS{assert!(cast_range(50.,true,true,spell)>30.);assert_eq!(cast_range(50.,false,true,spell),12.5);assert!(!siege(true,false,spell));}
+  assert_eq!(cast_range(13.,true,true,1),12.5);
+ }
  #[test] fn xerath_ground_strikes_unlock_in_ranked_tiers(){assert!(!roster(2).contains(&14));for t in 3..=10{assert!(roster(t).contains(&14));}assert!(!roster(7).contains(&15));for t in 8..=10{assert!(encounter_roster(t,0).contains(&15));}for i in [11,12,13,16,17]{assert!(!roster(10).contains(&i));}assert!(!windwall_blocks(14)&&!windwall_blocks(15));}
  #[test] fn higher_tiers_add_champions_without_removing_earlier_threats(){
   assert_eq!(roster(0),vec![0,1,2]);assert!(roster(3).contains(&7));assert!(roster(4).contains(&8));

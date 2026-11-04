@@ -90,11 +90,16 @@ fn update_models(w: &mut World) {
     }
     let mut bank = w.remove_resource::<ModelBank>().unwrap();
     let g=w.resource::<Game>();
-    let mut needed=vec![training::visual(g),0,3,4,15,16,17,18,19,20,21,22,23,24,25];
+    let spells=dodge::required(w,g,true);
+    let mut needed=vec![training::visual(g)];
+    needed.extend(spells.iter().map(|&s|dodge::model_for(s)));
+    let mut effects=vec![training::effects_player(g),11];
+    effects.extend(spells.iter().map(|&s|dodge::effects_for(s)));
     if g.player==8{needed.extend([13,15]);}
     if g.expedition{needed.extend(0..names.len());}
     let server=w.resource::<AssetServer>();
     for i in needed {if bank.handles[i]==Handle::default(){bank.handles[i]=server.load(format!("models/{}.glb",names[i]));}}
+    for champ in effects{league_vfx::request(w,champ);}
     for i in 0..bank.handles.len() {
         if bank.loaded[i].is_some() {
             continue;

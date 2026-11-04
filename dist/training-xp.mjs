@@ -1,3 +1,4 @@
+import {browserStorage} from './browser-storage.mjs';
 export const XP_KEY='reflex-diff-xp-v1';
 export function xpLevel(value){const xp=Number.isSafeInteger(value)&&value>0?Math.min(value,1e12):0;const level=Math.floor((1+Math.sqrt(1+8*xp/250))/2);const start=250*(level-1)*level/2,end=250*level*(level+1)/2;return {xp,level,start,end,progress:(xp-start)/(end-start)};}
 export function createXpLedger(storage){
@@ -5,7 +6,7 @@ export function createXpLedger(storage){
  let previous=0;
  return {get total(){return xp;},reset(){previous=0;},update(value){if(!Number.isSafeInteger(value)||value<0||value>3000000)return 0;const delta=Math.max(0,value-previous);previous=value;if(delta){xp=Math.min(1e12,xp+delta);try{storage.setItem(XP_KEY,JSON.stringify({version:1,xp}));}catch{}}return delta;}};
 }
-export function mountTrainingXp(storage=localStorage){
+export function mountTrainingXp(storage=browserStorage){
  const ledger=createXpLedger(storage),meter=document.createElement('aside'),floats=document.createElement('div');let rendered='';
  meter.id='trainingXp';meter.hidden=true;floats.id='xpFloats';floats.setAttribute('aria-hidden','true');document.body.append(meter,floats);
  return {ledger,start(){ledger.reset();},summary(){const l=xpLevel(ledger.total);return `<div class="xp-summary"><strong>TRAINING LEVEL ${l.level}</strong><span>${l.xp.toLocaleString()} XP</span><progress value="${l.xp-l.start}" max="${l.end-l.start}"></progress><small>${(l.end-l.xp).toLocaleString()} XP to level ${l.level+1} · Rank is earned by completing tiers.</small></div>`;},onState(s){

@@ -1,0 +1,47 @@
+{
+  "base": "https://169167d4.rift-reflex.pages.dev",
+  "at": "2026-11-04T09:31:55.656Z",
+  "rows": [
+    {
+      "path": "/",
+      "status": 200,
+      "type": "text/html; charset=utf-8",
+      "cache": "no-cache",
+      "length": null
+    },
+    {
+      "path": "/asset-packs.json",
+      "status": 200,
+      "type": "application/json",
+      "cache": "no-cache",
+      "length": null
+    },
+    {
+      "path": "/pkg/engine-81f24b80ccc256e318fd.wasm.gz",
+      "status": 200,
+      "type": "application/gzip",
+      "cache": "public, max-age=31536000, immutable",
+      "length": null
+    },
+    {
+      "path": "/assets/optimized-terrain/1c241572199bca75a907.webp",
+      "status": 200,
+      "type": "image/webp",
+      "cache": "public, max-age=31536000, immutable",
+      "length": null
+    },
+    {
+      "path": "/not-a-real-asset-qa.png",
+      "status": 404,
+      "type": "text/html; charset=utf-8",
+      "cache": "no-store",
+      "length": null
+    }
+  ],
+  "legacy": {
+    "path": "/assets/rift/textures/022445e82205ab11.webp",
+    "status": 200,
+    "type": "image/webp",
+    "bytes": 78356
+  }
+}

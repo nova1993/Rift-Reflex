@@ -1,0 +1,90 @@
+{
+  "tenmb-baseline": {
+    "menu": 150514.6000000015,
+    "engine": 11230.200000001118,
+    "play": 157956.40000000037,
+    "encounter": 159594.1000000015,
+    "firstCast": 161104.80000000075,
+    "transferMB": 193.648618,
+    "requests": 558,
+    "runs": [
+      {
+        "clickMs": 150514.70000000112,
+        "readyMs": 157956.40000000037,
+        "startDelayMs": 7441.699999999255,
+        "champ": 10,
+        "tier": 0
+      }
+    ],
+    "largest": [
+      {
+        "name": "/case/tenmb-baseline/pkg/arcane_survivors_bg.wasm.gz",
+        "MB": 8.870083
+      },
+      {
+        "name": "/case/tenmb-baseline/assets/bundles/vfx-mobility-dbc7c7ab84066c8d.bin.gz",
+        "MB": 4.151077
+      },
+      {
+        "name": "/case/tenmb-baseline/assets/bundles/vfx-reference-338f2b8ef49652dd.bin.gz",
+        "MB": 4.134649
+      },
+      {
+        "name": "/case/tenmb-baseline/assets/bundles/vfx-original-85edc8a000e1b2f6.bin.gz",
+        "MB": 4.070372
+      },
+      {
+        "name": "/case/tenmb-baseline/assets/bundles/vfx-expanded-e2dc42c505dd79b4.bin.gz",
+        "MB": 2.650622
+      },
+      {
+        "name": "/case/tenmb-baseline/assets/models/Briar.glb.gz",
+        "MB": 2.642994
+      }
+    ]
+  },
+  "final-cold": {
+    "menu": 1516.2999999988824,
+    "engine": 11056.900000000373,
+    "play": 38705.09999999963,
+    "encounter": 40584.40000000037,
+    "firstCast": 42777.79999999888,
+    "transferMB": 47.058136,
+    "requests": 318,
+    "runs": [
+      {
+        "clickMs": 2476.5,
+        "readyMs": 38705.09999999963,
+        "startDelayMs": 36228.59999999963,
+        "champ": 10,
+        "tier": 0
+      }
+    ],
+    "largest": [
+      {
+        "name": "/case/final/pkg/engine-81f24b80ccc256e318fd.wasm.gz",
+        "MB": 8.886138
+      },
+      {
+        "name": "/case/final/assets/models/Caitlyn.glb.gz?v=b776d3e35e658755",
+        "MB": 1.778988
+      },
+      {
+        "name": "/case/final/assets/models/Yasuo.glb.gz?v=43480ea09ab575f1",
+        "MB": 1.450218
+      },
+      {
+        "name": "/case/final/assets/rift/structures/turret-red.glb.gz?v=a365cb9eb1f57fba",
+        "MB": 1.350844
+      },
+      {
+        "name": "/case/final/assets/models/Jinx.glb.gz?v=de4962a05da06bd3",
+        "MB": 1.309899
+      },
+      {
+        "name": "/case/final/assets/models/Jayce.glb.gz?v=9e8b56b6c368e5d3",
+        "MB": 1.047619
+      }
+    ]
+  }
+}

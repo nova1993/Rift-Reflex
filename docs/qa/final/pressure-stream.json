@@ -1,0 +1,4760 @@
+{
+  "label": "pressure-stream",
+  "atMs": 39235.20000000112,
+  "marks": {
+    "longTasks": [
+      {
+        "start": 202.2000000011176,
+        "duration": 103
+      },
+      {
+        "start": 473,
+        "duration": 81
+      },
+      {
+        "start": 580.8000000007451,
+        "duration": 88
+      },
+      {
+        "start": 671.5,
+        "duration": 73
+      },
+      {
+        "start": 755.4000000003725,
+        "duration": 304
+      },
+      {
+        "start": 1207.300000000745,
+        "duration": 445
+      },
+      {
+        "start": 1654,
+        "duration": 136
+      },
+      {
+        "start": 2063,
+        "duration": 88
+      },
+      {
+        "start": 2289.800000000745,
+        "duration": 68
+      },
+      {
+        "start": 2365.800000000745,
+        "duration": 52
+      },
+      {
+        "start": 2418.10000000149,
+        "duration": 51
+      },
+      {
+        "start": 2596.9000000003725,
+        "duration": 124
+      },
+      {
+        "start": 3038.2000000011176,
+        "duration": 51
+      },
+      {
+        "start": 3294.10000000149,
+        "duration": 84
+      },
+      {
+        "start": 3544.800000000745,
+        "duration": 58
+      },
+      {
+        "start": 3634.2000000011176,
+        "duration": 57
+      },
+      {
+        "start": 4209.9000000003725,
+        "duration": 52
+      },
+      {
+        "start": 4263.4000000003725,
+        "duration": 66
+      },
+      {
+        "start": 4330.10000000149,
+        "duration": 72
+      },
+      {
+        "start": 4450.4000000003725,
+        "duration": 62
+      },
+      {
+        "start": 4580.700000001118,
+        "duration": 54
+      },
+      {
+        "start": 4635.700000001118,
+        "duration": 53
+      },
+      {
+        "start": 4946.800000000745,
+        "duration": 63
+      },
+      {
+        "start": 5127.300000000745,
+        "duration": 61
+      },
+      {
+        "start": 5463.300000000745,
+        "duration": 62
+      },
+      {
+        "start": 5525.700000001118,
+        "duration": 51
+      },
+      {
+        "start": 5674.10000000149,
+        "duration": 63
+      },
+      {
+        "start": 6025,
+        "duration": 54
+      },
+      {
+        "start": 6635.9000000003725,
+        "duration": 54
+      },
+      {
+        "start": 6738.60000000149,
+        "duration": 74
+      },
+      {
+        "start": 7015.300000000745,
+        "duration": 76
+      },
+      {
+        "start": 7264.60000000149,
+        "duration": 62
+      },
+      {
+        "start": 7363.300000000745,
+        "duration": 55
+      },
+      {
+        "start": 7418.4000000003725,
+        "duration": 63
+      },
+      {
+        "start": 7649.9000000003725,
+        "duration": 51
+      },
+      {
+        "start": 7804.10000000149,
+        "duration": 61
+      },
+      {
+        "start": 8173.200000001118,
+        "duration": 63
+      },
+      {
+        "start": 8361.300000000745,
+        "duration": 54
+      },
+      {
+        "start": 8416,
+        "duration": 56
+      },
+      {
+        "start": 8472.700000001118,
+        "duration": 51
+      },
+      {
+        "start": 20199.300000000745,
+        "duration": 82
+      },
+      {
+        "start": 20648.800000000745,
+        "duration": 61
+      },
+      {
+        "start": 20711.900000000373,
+        "duration": 59
+      },
+      {
+        "start": 20777.700000001118,
+        "duration": 56
+      },
+      {
+        "start": 20841.300000000745,
+        "duration": 51
+      },
+      {
+        "start": 20892.800000000745,
+        "duration": 695
+      },
+      {
+        "start": 21991,
+        "duration": 53
+      },
+      {
+        "start": 22233,
+        "duration": 54
+      },
+      {
+        "start": 22369.300000000745,
+        "duration": 61
+      },
+      {
+        "start": 22925.300000000745,
+        "duration": 59
+      },
+      {
+        "start": 23350.5,
+        "duration": 52
+      },
+      {
+        "start": 23478.10000000149,
+        "duration": 65
+      },
+      {
+        "start": 23543.700000001118,
+        "duration": 57
+      },
+      {
+        "start": 23989.400000000373,
+        "duration": 52
+      },
+      {
+        "start": 25371.900000000373,
+        "duration": 412
+      },
+      {
+        "start": 25835.300000000745,
+        "duration": 95
+      },
+      {
+        "start": 25986.10000000149,
+        "duration": 102
+      },
+      {
+        "start": 26141.400000000373,
+        "duration": 309
+      },
+      {
+        "start": 27027.10000000149,
+        "duration": 121
+      },
+      {
+        "start": 27248.700000001118,
+        "duration": 176
+      },
+      {
+        "start": 31415.60000000149,
+        "duration": 66
+      },
+      {
+        "start": 31515.800000000745,
+        "duration": 54
+      },
+      {
+        "start": 31570.5,
+        "duration": 58
+      },
+      {
+        "start": 32079.700000001118,
+        "duration": 57
+      }
+    ],
+    "usableMenuMs": 1653.2000000011176,
+    "firstEngineStateMs": 1661.300000000745,
+    "firstModelReadyMs": 5939.800000000745,
+    "assetsReadyMs": 5939.800000000745,
+    "firstPlayableMs": 22866.400000000373,
+    "firstCastMs": 28951.200000001118
+  },
+  "runs": [],
+  "matrix": [
+    {
+      "kind": "overtime-pressure",
+      "index": 1,
+      "at": 31343.900000000373,
+      "mode": "play",
+      "time": 6.083357810974121,
+      "champ": 10,
+      "drill": {
+        "achievementCheckpoints": [],
+        "ambushers": 3,
+        "arena": 0,
+        "best": 0,
+        "briarPhase": "idle",
+        "briarTime": 1.5,
+        "brushAmbushers": 3,
+        "casters": [],
+        "casts": 3,
+        "challengeStage": 1,
+        "cleanDodges": 0,
+        "combat": null,
+        "completedLocations": 1,
+        "difficulty": 0,
+        "dodged": 0,
+        "encounterTime": 0,
+        "enraged": true,
+        "fatalHit": false,
+        "flashUses": 0,
+        "guides": true,
+        "hitLimit": 7,
+        "hits": 1,
+        "jukeWindows": 0,
+        "last": "Jinx · Super Mega Death Rocket!",
+        "location": "Baron pit",
+        "minimumThreats": 12,
+        "mobilityReview": 0,
+        "next": 0.21272729337215424,
+        "objective": [
+          -24.93000030517578,
+          29.709999084472656
+        ],
+        "oracleRemaining": 0,
+        "oracleUsed": [
+          false,
+          false
+        ],
+        "outside": 0,
+        "passed": false,
+        "pattern": 1,
+        "phase": 0,
+        "pressure": 11,
+        "rateTarget": 65,
+        "reached": false,
+        "reason": "",
+        "remaining": 0,
+        "runMode": "review",
+        "score": 0,
+        "stage": 1,
+        "streak": 0,
+        "threats": [
+          {
+            "age": 0.6500000357627869,
+            "direction": [
+              0.8944331407546997,
+              -0.447201669216156
+            ],
+            "id": 1,
+            "pos": [
+              -17.87759780883789,
+              9.135982513427734
+            ],
+            "radius": 0.6499999761581421,
+            "spell": 3
+          }
+        ],
+        "tier": 0,
+        "tierName": "Copper",
+        "visualReview": true,
+        "wave": 2,
+        "xp": 0,
+        "xpZone": {
+          "center": [
+            -24.93000030517578,
+            29.709999084472656
+          ],
+          "radius": 3,
+          "reward": 10
+        }
+      },
+      "resources": {
+        "effects": {
+          "cachedMaterials": 1089,
+          "effectAssets": 887,
+          "requestedChampions": 12
+        },
+        "entities": 2848,
+        "images": 690,
+        "materials": 222,
+        "meshes": 325
+      },
+      "heap": 83870398,
+      "frames": {
+        "samples": 350,
+        "seconds": 6.122299999999996,
+        "p50": 13.30000000000291,
+        "p95": 26.799999999999272,
+        "p99": 120.09999999999854,
+        "max": 213.5,
+        "over50": 13
+      },
+      "addedCasts": 3,
+      "simulationSeconds": 3.8500258922576904
+    },
+    {
+      "kind": "overtime-pressure",
+      "index": 2,
+      "at": 38732.90000000037,
+      "mode": "play",
+      "time": 6.666698932647705,
+      "champ": 10,
+      "drill": {
+        "achievementCheckpoints": [],
+        "ambushers": 8,
+        "arena": 0,
+        "best": 0,
+        "briarPhase": "idle",
+        "briarTime": 1.5,
+        "brushAmbushers": 8,
+        "casters": [],
+        "casts": 3,
+        "challengeStage": 2,
+        "cleanDodges": 0,
+        "combat": null,
+        "completedLocations": 2,
+        "difficulty": 0,
+        "dodged": 0,
+        "encounterTime": 0,
+        "enraged": true,
+        "fatalHit": false,
+        "flashUses": 0,
+        "guides": true,
+        "hitLimit": 7,
+        "hits": 2,
+        "jukeWindows": 0,
+        "last": "Jinx · Super Mega Death Rocket!",
+        "location": "Dragon pit",
+        "minimumThreats": 12,
+        "mobilityReview": 0,
+        "next": 0.19606062769889832,
+        "objective": [
+          23.376737594604492,
+          -31.022388458251953
+        ],
+        "oracleRemaining": 0,
+        "oracleUsed": [
+          false,
+          false
+        ],
+        "outside": 0,
+        "passed": false,
+        "pattern": 1,
+        "phase": 0,
+        "pressure": 11,
+        "rateTarget": 65,
+        "reached": false,
+        "reason": "",
+        "remaining": 0,
+        "runMode": "review",
+        "score": 0,
+        "stage": 1,
+        "streak": 0,
+        "threats": [],
+        "tier": 0,
+        "tierName": "Copper",
+        "visualReview": true,
+        "wave": 3,
+        "xp": 0,
+        "xpZone": {
+          "center": [
+            23.376737594604492,
+            -31.022388458251953
+          ],
+          "radius": 3,
+          "reward": 10
+        }
+      },
+      "resources": {
+        "effects": {
+          "cachedMaterials": 4292,
+          "effectAssets": 887,
+          "requestedChampions": 12
+        },
+        "entities": 3270,
+        "images": 697,
+        "materials": 233,
+        "meshes": 331
+      },
+      "heap": 97443030,
+      "frames": {
+        "samples": 816,
+        "seconds": 12.844799999999996,
+        "p50": 13.30000000000291,
+        "p95": 26.69999999999709,
+        "p99": 80,
+        "max": 213.5,
+        "over50": 15
+      },
+      "addedCasts": 3,
+      "simulationSeconds": 4.433367013931274
+    },
+    {
+      "kind": "pressure-complete",
+      "index": 0,
+      "at": 39234.60000000149,
+      "mode": "menu",
+      "time": 0,
+      "champ": 10,
+      "drill": null,
+      "resources": {
+        "effects": {
+          "cachedMaterials": 4323,
+          "effectAssets": 887,
+          "requestedChampions": 12
+        },
+        "entities": 2381,
+        "images": 697,
+        "materials": 231,
+        "meshes": 329
+      },
+      "heap": 109710912,
+      "frames": {
+        "samples": 817,
+        "seconds": 12.858199999999997,
+        "p50": 13.30000000000291,
+        "p95": 26.69999999999709,
+        "p99": 80,
+        "max": 213.5,
+        "over50": 15
+      }
+    }
+  ],
+  "frames": {
+    "samples": 817,
+    "seconds": 12.858199999999997,
+    "p50": 13.30000000000291,
+    "p95": 26.69999999999709,
+    "p99": 80,
+    "max": 213.5,
+    "over50": 15
+  },
+  "errors": [],
+  "environment": {
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+    "cores": 12,
+    "deviceMemory": 16,
+    "gpu": {
+      "vendor": "nvidia",
+      "architecture": "ampere",
+      "device": "",
+      "description": ""
+    },
+    "viewport": [
+      1280,
+      720
+    ],
+    "dpr": 1,
+    "heap": {
+      "used": 109710912,
+      "total": 135312244
+    }
+  },
+  "current": {
+    "mode": "menu",
+    "time": 0,
+    "champ": 10,
+    "trainingReady": true,
+    "modelReady": true,
+    "drill": null,
+    "resources": {
+      "effects": {
+        "cachedMaterials": 4323,
+        "effectAssets": 887,
+        "requestedChampions": 12
+      },
+      "entities": 2381,
+      "images": 697,
+      "materials": 231,
+      "meshes": 329
+    }
+  },
+  "resources": [
+    {
+      "name": "/__qa/harness.mjs",
+      "start": 28.300000000745058,
+      "duration": 86,
+      "transfer": 12596,
+      "encoded": 12296,
+      "decoded": 12296
+    },
+    {
+      "name": "/case/pressure-stream/style.css",
+      "start": 28.600000001490116,
+      "duration": 87,
+      "transfer": 39995,
+      "encoded": 39695,
+      "decoded": 39695
+    },
+    {
+      "name": "/case/pressure-stream/reflex.css",
+      "start": 28.700000001117587,
+      "duration": 87,
+      "transfer": 15154,
+      "encoded": 14854,
+      "decoded": 14854
+    },
+    {
+      "name": "/case/pressure-stream/home.css",
+      "start": 28.700000001117587,
+      "duration": 87.19999999925494,
+      "transfer": 34383,
+      "encoded": 34083,
+      "decoded": 34083
+    },
+    {
+      "name": "/case/pressure-stream/responsive.css",
+      "start": 28.700000001117587,
+      "duration": 87.19999999925494,
+      "transfer": 10909,
+      "encoded": 10609,
+      "decoded": 10609
+    },
+    {
+      "name": "/case/pressure-stream/champion-difficulty.css",
+      "start": 28.90000000037253,
+      "duration": 86.59999999962747,
+      "transfer": 2900,
+      "encoded": 2600,
+      "decoded": 2600
+    },
+    {
+      "name": "/case/pressure-stream/lobby-polish.css",
+      "start": 28.90000000037253,
+      "duration": 108.40000000037253,
+      "transfer": 9824,
+      "encoded": 9524,
+      "decoded": 9524
+    },
+    {
+      "name": "/case/pressure-stream/ranked-lobby.css",
+      "start": 28.90000000037253,
+      "duration": 108.5,
+      "transfer": 29689,
+      "encoded": 29389,
+      "decoded": 29389
+    },
+    {
+      "name": "/case/pressure-stream/assets/fonts/spiegel-regular.otf",
+      "start": 29,
+      "duration": 108.80000000074506,
+      "transfer": 129264,
+      "encoded": 128964,
+      "decoded": 128964
+    },
+    {
+      "name": "/case/pressure-stream/arena-mode.css",
+      "start": 29.200000001117587,
+      "duration": 116.5,
+      "transfer": 9307,
+      "encoded": 9007,
+      "decoded": 9007
+    },
+    {
+      "name": "/case/pressure-stream/gold-client.css",
+      "start": 29.200000001117587,
+      "duration": 116.69999999925494,
+      "transfer": 22872,
+      "encoded": 22572,
+      "decoded": 22572
+    },
+    {
+      "name": "/case/pressure-stream/assets/fonts/beaufortforlol-medium.otf",
+      "start": 29.200000001117587,
+      "duration": 131.2999999988824,
+      "transfer": 84484,
+      "encoded": 84184,
+      "decoded": 84184
+    },
+    {
+      "name": "/case/pressure-stream/global-records.css",
+      "start": 29.300000000745058,
+      "duration": 130.40000000037253,
+      "transfer": 2695,
+      "encoded": 2395,
+      "decoded": 2395
+    },
+    {
+      "name": "/case/pressure-stream/classic-menu.css",
+      "start": 29.300000000745058,
+      "duration": 130.80000000074506,
+      "transfer": 10504,
+      "encoded": 10204,
+      "decoded": 10204
+    },
+    {
+      "name": "/case/pressure-stream/community-links.css",
+      "start": 29.300000000745058,
+      "duration": 131,
+      "transfer": 4487,
+      "encoded": 4187,
+      "decoded": 4187
+    },
+    {
+      "name": "/case/pressure-stream/menu-i18n.css",
+      "start": 29.5,
+      "duration": 133.10000000149012,
+      "transfer": 2833,
+      "encoded": 2533,
+      "decoded": 2533
+    },
+    {
+      "name": "/case/pressure-stream/rank-dialog.css",
+      "start": 29.5,
+      "duration": 133.5,
+      "transfer": 4782,
+      "encoded": 4482,
+      "decoded": 4482
+    },
+    {
+      "name": "/case/pressure-stream/boot-reflex.css",
+      "start": 29.600000001490116,
+      "duration": 138.39999999850988,
+      "transfer": 3382,
+      "encoded": 3082,
+      "decoded": 3082
+    },
+    {
+      "name": "/case/pressure-stream/objective-polish.css",
+      "start": 29.600000001490116,
+      "duration": 138.69999999925494,
+      "transfer": 1497,
+      "encoded": 1197,
+      "decoded": 1197
+    },
+    {
+      "name": "/case/pressure-stream/assets/reflex-diff-logo.svg",
+      "start": 29.700000001117587,
+      "duration": 140.90000000037253,
+      "transfer": 1341,
+      "encoded": 1041,
+      "decoded": 1041
+    },
+    {
+      "name": "/case/pressure-stream/assets/loader-riven-poster.jpg",
+      "start": 29.700000001117587,
+      "duration": 141.19999999925494,
+      "transfer": 31406,
+      "encoded": 31106,
+      "decoded": 31106
+    },
+    {
+      "name": "/case/pressure-stream/community-links.mjs",
+      "start": 29.800000000745058,
+      "duration": 139.09999999962747,
+      "transfer": 4666,
+      "encoded": 4366,
+      "decoded": 4366
+    },
+    {
+      "name": "/case/pressure-stream/trainer.js",
+      "start": 29.800000000745058,
+      "duration": 139.09999999962747,
+      "transfer": 40087,
+      "encoded": 39787,
+      "decoded": 39787
+    },
+    {
+      "name": "/case/pressure-stream/assets/fonts/beaufortforlol-bold.otf",
+      "start": 211.7000000011176,
+      "duration": 97.79999999888241,
+      "transfer": 85632,
+      "encoded": 85332,
+      "decoded": 85332
+    },
+    {
+      "name": "/case/pressure-stream/assets/fonts/spiegel-bold.otf",
+      "start": 211.7000000011176,
+      "duration": 98.90000000037253,
+      "transfer": 132136,
+      "encoded": 131836,
+      "decoded": 131836
+    },
+    {
+      "name": "/case/pressure-stream/menu-i18n.mjs",
+      "start": 312.90000000037253,
+      "duration": 6.5,
+      "transfer": 5955,
+      "encoded": 5655,
+      "decoded": 5655
+    },
+    {
+      "name": "/case/pressure-stream/browser-storage.mjs",
+      "start": 313.1000000014901,
+      "duration": 6.5,
+      "transfer": 1169,
+      "encoded": 869,
+      "decoded": 869
+    },
+    {
+      "name": "/case/pressure-stream/champion-difficulty.mjs",
+      "start": 313.1000000014901,
+      "duration": 6.599999999627471,
+      "transfer": 2231,
+      "encoded": 1931,
+      "decoded": 1931
+    },
+    {
+      "name": "/case/pressure-stream/progression.mjs",
+      "start": 313.1000000014901,
+      "duration": 6.799999998882413,
+      "transfer": 5721,
+      "encoded": 5421,
+      "decoded": 5421
+    },
+    {
+      "name": "/case/pressure-stream/boot-screen.mjs",
+      "start": 313.1000000014901,
+      "duration": 8.799999998882413,
+      "transfer": 3755,
+      "encoded": 3455,
+      "decoded": 3455
+    },
+    {
+      "name": "/case/pressure-stream/arena-mode.mjs",
+      "start": 313.1000000014901,
+      "duration": 9.299999998882413,
+      "transfer": 10643,
+      "encoded": 10343,
+      "decoded": 10343
+    },
+    {
+      "name": "/case/pressure-stream/result-rank.mjs",
+      "start": 313.1000000014901,
+      "duration": 11.299999998882413,
+      "transfer": 2683,
+      "encoded": 2383,
+      "decoded": 2383
+    },
+    {
+      "name": "/case/pressure-stream/frame.mjs",
+      "start": 313.2000000011176,
+      "duration": 11.299999998882413,
+      "transfer": 581,
+      "encoded": 281,
+      "decoded": 281
+    },
+    {
+      "name": "/case/pressure-stream/responsive.mjs",
+      "start": 313.2000000011176,
+      "duration": 11.599999999627471,
+      "transfer": 1560,
+      "encoded": 1260,
+      "decoded": 1260
+    },
+    {
+      "name": "/case/pressure-stream/vfx-review.mjs",
+      "start": 313.2000000011176,
+      "duration": 11.900000000372529,
+      "transfer": 7543,
+      "encoded": 7243,
+      "decoded": 7243
+    },
+    {
+      "name": "/case/pressure-stream/diagnostics.mjs",
+      "start": 313.30000000074506,
+      "duration": 13.900000000372529,
+      "transfer": 1558,
+      "encoded": 1258,
+      "decoded": 1258
+    },
+    {
+      "name": "/case/pressure-stream/trainer-shell.mjs",
+      "start": 313.30000000074506,
+      "duration": 14,
+      "transfer": 33657,
+      "encoded": 33357,
+      "decoded": 33357
+    },
+    {
+      "name": "/case/pressure-stream/trainer-save.mjs",
+      "start": 313.30000000074506,
+      "duration": 18.699999999254942,
+      "transfer": 2053,
+      "encoded": 1753,
+      "decoded": 1753
+    },
+    {
+      "name": "/case/pressure-stream/threat-audio.mjs",
+      "start": 313.30000000074506,
+      "duration": 19.300000000745058,
+      "transfer": 5104,
+      "encoded": 4804,
+      "decoded": 4804
+    },
+    {
+      "name": "/case/pressure-stream/asset-packs.mjs",
+      "start": 313.30000000074506,
+      "duration": 19.5,
+      "transfer": 4372,
+      "encoded": 4072,
+      "decoded": 4072
+    },
+    {
+      "name": "/case/pressure-stream/playtime.mjs",
+      "start": 323,
+      "duration": 12.400000000372529,
+      "transfer": 2051,
+      "encoded": 1751,
+      "decoded": 1751
+    },
+    {
+      "name": "/case/pressure-stream/stage-achievements.mjs",
+      "start": 323.1000000014901,
+      "duration": 14.199999999254942,
+      "transfer": 5815,
+      "encoded": 5515,
+      "decoded": 5515
+    },
+    {
+      "name": "/case/pressure-stream/arena-rewards.mjs",
+      "start": 324.90000000037253,
+      "duration": 11.800000000745058,
+      "transfer": 2474,
+      "encoded": 2174,
+      "decoded": 2174
+    },
+    {
+      "name": "/case/pressure-stream/lobby-ranks.mjs",
+      "start": 328.7000000011176,
+      "duration": 8.299999998882413,
+      "transfer": 1538,
+      "encoded": 1238,
+      "decoded": 1238
+    },
+    {
+      "name": "/case/pressure-stream/frame-timings.mjs",
+      "start": 330,
+      "duration": 7.100000001490116,
+      "transfer": 1060,
+      "encoded": 760,
+      "decoded": 760
+    },
+    {
+      "name": "/case/pressure-stream/menu-locales.mjs",
+      "start": 322.7000000011176,
+      "duration": 19.299999998882413,
+      "transfer": 109707,
+      "encoded": 109407,
+      "decoded": 109407
+    },
+    {
+      "name": "/case/pressure-stream/global-records.mjs",
+      "start": 330.2000000011176,
+      "duration": 13.299999998882413,
+      "transfer": 7278,
+      "encoded": 6978,
+      "decoded": 6978
+    },
+    {
+      "name": "/case/pressure-stream/profile-crest.mjs",
+      "start": 330.30000000074506,
+      "duration": 13.400000000372529,
+      "transfer": 2236,
+      "encoded": 1936,
+      "decoded": 1936
+    },
+    {
+      "name": "/case/pressure-stream/objective-hud.mjs",
+      "start": 330.30000000074506,
+      "duration": 14.400000000372529,
+      "transfer": 1474,
+      "encoded": 1174,
+      "decoded": 1174
+    },
+    {
+      "name": "/case/pressure-stream/achievements.mjs",
+      "start": 330.30000000074506,
+      "duration": 14.599999999627471,
+      "transfer": 4853,
+      "encoded": 4553,
+      "decoded": 4553
+    },
+    {
+      "name": "/case/pressure-stream/training-xp.mjs",
+      "start": 330.30000000074506,
+      "duration": 14.5,
+      "transfer": 2971,
+      "encoded": 2671,
+      "decoded": 2671
+    },
+    {
+      "name": "/case/pressure-stream/profile-crest-assets.mjs",
+      "start": 345.1000000014901,
+      "duration": 2.5,
+      "transfer": 3076,
+      "encoded": 2776,
+      "decoded": 2776
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/minimap.png",
+      "start": 368.2000000011176,
+      "duration": 14.599999999627471,
+      "transfer": 536267,
+      "encoded": 535967,
+      "decoded": 535967
+    },
+    {
+      "name": "/case/pressure-stream/assets/ui-original/ranks/iron.png",
+      "start": 368.2000000011176,
+      "duration": 8.900000000372529,
+      "transfer": 61991,
+      "encoded": 61691,
+      "decoded": 61691
+    },
+    {
+      "name": "/case/pressure-stream/assets/copper-rank.webp",
+      "start": 368.2000000011176,
+      "duration": 9,
+      "transfer": 42396,
+      "encoded": 42096,
+      "decoded": 42096
+    },
+    {
+      "name": "/case/pressure-stream/assets/ui-original/ranks/bronze.png",
+      "start": 368.30000000074506,
+      "duration": 9.5,
+      "transfer": 106308,
+      "encoded": 106008,
+      "decoded": 106008
+    },
+    {
+      "name": "/case/pressure-stream/assets/ui-original/ranks/silver.png",
+      "start": 368.30000000074506,
+      "duration": 13.199999999254942,
+      "transfer": 148658,
+      "encoded": 148358,
+      "decoded": 148358
+    },
+    {
+      "name": "/case/pressure-stream/assets/ui-original/ranks/gold.png",
+      "start": 368.40000000037253,
+      "duration": 13.300000000745058,
+      "transfer": 172304,
+      "encoded": 172004,
+      "decoded": 172004
+    },
+    {
+      "name": "/case/pressure-stream/assets/champion-Yasuo.png",
+      "start": 368.40000000037253,
+      "duration": 14.800000000745058,
+      "transfer": 309,
+      "encoded": 9,
+      "decoded": 9
+    },
+    {
+      "name": "/case/pressure-stream/assets/SummonerFlash.png",
+      "start": 368.40000000037253,
+      "duration": 19,
+      "transfer": 6703,
+      "encoded": 6403,
+      "decoded": 6403
+    },
+    {
+      "name": "/case/pressure-stream/assets/SummonerHaste.png",
+      "start": 368.5,
+      "duration": 18.90000000037253,
+      "transfer": 5366,
+      "encoded": 5066,
+      "decoded": 5066
+    },
+    {
+      "name": "/case/pressure-stream/assets/ui-original/camera/locked-default.png",
+      "start": 368.7000000011176,
+      "duration": 19.699999999254942,
+      "transfer": 996,
+      "encoded": 696,
+      "decoded": 696
+    },
+    {
+      "name": "/case/pressure-stream/assets/ui-original/cursors/hover_precise.png",
+      "start": 368.7000000011176,
+      "duration": 19.799999998882413,
+      "transfer": 12779,
+      "encoded": 12479,
+      "decoded": 12479
+    },
+    {
+      "name": "/case/pressure-stream/assets/ui-original/roster.json",
+      "start": 359.2000000011176,
+      "duration": 2.900000000372529,
+      "transfer": 53180,
+      "encoded": 52880,
+      "decoded": 52880
+    },
+    {
+      "name": "/case/pressure-stream/asset-packs.json",
+      "start": 366.6000000014901,
+      "duration": 7,
+      "transfer": 395633,
+      "encoded": 395333,
+      "decoded": 395333
+    },
+    {
+      "name": "/case/pressure-stream/assets/champions.json",
+      "start": 366.7000000011176,
+      "duration": 3.599999999627471,
+      "transfer": 17728,
+      "encoded": 17428,
+      "decoded": 17428
+    },
+    {
+      "name": "/case/pressure-stream/community-links.json",
+      "start": 377.40000000037253,
+      "duration": 9.599999999627471,
+      "transfer": 389,
+      "encoded": 89,
+      "decoded": 89
+    },
+    {
+      "name": "/case/pressure-stream/assets/mobility/icons/Yasuo.png",
+      "start": 468.30000000074506,
+      "duration": 7.699999999254942,
+      "transfer": 28513,
+      "encoded": 28213,
+      "decoded": 28213
+    },
+    {
+      "name": "/case/pressure-stream/assets/mobility/icons/Riven.png",
+      "start": 468.40000000037253,
+      "duration": 7.800000000745058,
+      "transfer": 28293,
+      "encoded": 27993,
+      "decoded": 27993
+    },
+    {
+      "name": "/case/pressure-stream/assets/mobility/icons/Nidalee.png",
+      "start": 468.40000000037253,
+      "duration": 10.300000000745058,
+      "transfer": 26377,
+      "encoded": 26077,
+      "decoded": 26077
+    },
+    {
+      "name": "/case/pressure-stream/assets/champion-Ekko.png",
+      "start": 468.40000000037253,
+      "duration": 10.599999999627471,
+      "transfer": 26811,
+      "encoded": 26511,
+      "decoded": 26511
+    },
+    {
+      "name": "/case/pressure-stream/assets/mobility/icons/Ahri.png",
+      "start": 468.5,
+      "duration": 10.600000001490116,
+      "transfer": 28811,
+      "encoded": 28511,
+      "decoded": 28511
+    },
+    {
+      "name": "/case/pressure-stream/assets/ui-original/portraits/81.png",
+      "start": 468.5,
+      "duration": 10.800000000745058,
+      "transfer": 31076,
+      "encoded": 30776,
+      "decoded": 30776
+    },
+    {
+      "name": "/case/pressure-stream/assets/champion-Caitlyn.png",
+      "start": 468.5,
+      "duration": 16.5,
+      "transfer": 26276,
+      "encoded": 25976,
+      "decoded": 25976
+    },
+    {
+      "name": "/case/pressure-stream/assets/champion-Vi.png",
+      "start": 468.6000000014901,
+      "duration": 18.59999999962747,
+      "transfer": 33658,
+      "encoded": 33358,
+      "decoded": 33358
+    },
+    {
+      "name": "/case/pressure-stream/assets/champion-Jayce.png",
+      "start": 468.6000000014901,
+      "duration": 19.799999998882413,
+      "transfer": 23852,
+      "encoded": 23552,
+      "decoded": 23552
+    },
+    {
+      "name": "/case/pressure-stream/assets/mobility/icons/Sylas.png",
+      "start": 468.6000000014901,
+      "duration": 19.899999998509884,
+      "transfer": 27592,
+      "encoded": 27292,
+      "decoded": 27292
+    },
+    {
+      "name": "/case/pressure-stream/assets/champion-Jinx.png",
+      "start": 468.6000000014901,
+      "duration": 20,
+      "transfer": 28238,
+      "encoded": 27938,
+      "decoded": 27938
+    },
+    {
+      "name": "/case/pressure-stream/assets/champion-Viktor.png",
+      "start": 468.7000000011176,
+      "duration": 25.699999999254942,
+      "transfer": 30830,
+      "encoded": 30530,
+      "decoded": 30530
+    },
+    {
+      "name": "/case/pressure-stream/assets/mobility/icons/YasuoQ1Wrapper.png",
+      "start": 470.1000000014901,
+      "duration": 26,
+      "transfer": 6154,
+      "encoded": 5854,
+      "decoded": 5854
+    },
+    {
+      "name": "/case/pressure-stream/assets/mobility/icons/YasuoW.png",
+      "start": 470.2000000011176,
+      "duration": 26.09999999962747,
+      "transfer": 6132,
+      "encoded": 5832,
+      "decoded": 5832
+    },
+    {
+      "name": "/case/pressure-stream/assets/mobility/icons/YasuoE.png",
+      "start": 470.40000000037253,
+      "duration": 26,
+      "transfer": 6536,
+      "encoded": 6236,
+      "decoded": 6236
+    },
+    {
+      "name": "/case/pressure-stream/assets/mobility/icons/YasuoR.png",
+      "start": 470.40000000037253,
+      "duration": 26.300000000745058,
+      "transfer": 6608,
+      "encoded": 6308,
+      "decoded": 6308
+    },
+    {
+      "name": "/case/pressure-stream/assets/fonts/spiegel-semibold.otf",
+      "start": 484.40000000037253,
+      "duration": 89.80000000074506,
+      "transfer": 130464,
+      "encoded": 130164,
+      "decoded": 130164
+    },
+    {
+      "name": "/case/pressure-stream/pkg/arcane_survivors.js",
+      "start": 562.4000000003725,
+      "duration": 13.5,
+      "transfer": 104126,
+      "encoded": 103826,
+      "decoded": 103826
+    },
+    {
+      "name": "/case/pressure-stream/pkg/engine-b87d5c1f79842ef90f53.wasm.gz",
+      "start": 471.90000000037253,
+      "duration": 205.2000000011176,
+      "transfer": 8883202,
+      "encoded": 8882902,
+      "decoded": 8882902
+    },
+    {
+      "name": "/case/pressure-stream/assets/reflex-diff-logo.svg",
+      "start": 1126.5,
+      "duration": 2.200000001117587,
+      "transfer": 0,
+      "encoded": 1041,
+      "decoded": 1041
+    },
+    {
+      "name": "/case/pressure-stream/assets/environment/piltover-stonewall.png?v=5d055cec712e0a28f709",
+      "start": 1650.2000000011176,
+      "duration": 6.099999999627471,
+      "transfer": 13223,
+      "encoded": 12923,
+      "decoded": 12923
+    },
+    {
+      "name": "/case/pressure-stream/assets/environment/zaun-stone.png?v=5d055cec712e0a28f709",
+      "start": 1650.4000000003725,
+      "duration": 6.900000000372529,
+      "transfer": 65212,
+      "encoded": 64912,
+      "decoded": 64912
+    },
+    {
+      "name": "/case/pressure-stream/assets/environment/piltover-mosaic.png?v=5d055cec712e0a28f709",
+      "start": 1650.4000000003725,
+      "duration": 9.400000000372529,
+      "transfer": 80474,
+      "encoded": 80174,
+      "decoded": 80174
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx/glow-soft.png?v=5d055cec712e0a28f709",
+      "start": 1650.5,
+      "duration": 8.800000000745058,
+      "transfer": 6048,
+      "encoded": 5748,
+      "decoded": 5748
+    },
+    {
+      "name": "/case/pressure-stream/assets/environment/zaun-metal-grate.png?v=5d055cec712e0a28f709",
+      "start": 1650.5,
+      "duration": 9,
+      "transfer": 7800,
+      "encoded": 7500,
+      "decoded": 7500
+    },
+    {
+      "name": "/case/pressure-stream/assets/environment/wood-planks.png?v=5d055cec712e0a28f709",
+      "start": 1650.5,
+      "duration": 9.100000001490116,
+      "transfer": 64674,
+      "encoded": 64374,
+      "decoded": 64374
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx/sparks-jinx.png?v=5d055cec712e0a28f709",
+      "start": 1650.7000000011176,
+      "duration": 11.099999999627471,
+      "transfer": 3192,
+      "encoded": 2892,
+      "decoded": 2892
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx/ring-ekko.png?v=5d055cec712e0a28f709",
+      "start": 1650.7000000011176,
+      "duration": 11.299999998882413,
+      "transfer": 55141,
+      "encoded": 54841,
+      "decoded": 54841
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx/hit-flash-ekko.png?v=5d055cec712e0a28f709",
+      "start": 1840.800000000745,
+      "duration": 19.5,
+      "transfer": 20725,
+      "encoded": 20425,
+      "decoded": 20425
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx/lightning-jinx.png?v=5d055cec712e0a28f709",
+      "start": 1842.4000000003725,
+      "duration": 19.59999999962747,
+      "transfer": 16205,
+      "encoded": 15905,
+      "decoded": 15905
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx/laser-viktor.png?v=5d055cec712e0a28f709",
+      "start": 1843.6000000014901,
+      "duration": 18.59999999962747,
+      "transfer": 15120,
+      "encoded": 14820,
+      "decoded": 14820
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx/smoke-atlas-2x2.png?v=5d055cec712e0a28f709",
+      "start": 1844.2000000011176,
+      "duration": 20.09999999962747,
+      "transfer": 226173,
+      "encoded": 225873,
+      "decoded": 225873
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx/rune-ring-ekko.png?v=5d055cec712e0a28f709",
+      "start": 1844.7000000011176,
+      "duration": 17.799999998882413,
+      "transfer": 53230,
+      "encoded": 52930,
+      "decoded": 52930
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx/slash-ekko.png?v=5d055cec712e0a28f709",
+      "start": 1845.300000000745,
+      "duration": 18.699999999254942,
+      "transfer": 44421,
+      "encoded": 44121,
+      "decoded": 44121
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx/impact-cross-viktor.png?v=5d055cec712e0a28f709",
+      "start": 1845.6000000014901,
+      "duration": 18.899999998509884,
+      "transfer": 5208,
+      "encoded": 4908,
+      "decoded": 4908
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx/beam-jayce.png?v=5d055cec712e0a28f709",
+      "start": 1846.1000000014901,
+      "duration": 20.299999998882413,
+      "transfer": 49470,
+      "encoded": 49170,
+      "decoded": 49170
+    },
+    {
+      "name": "/case/pressure-stream/assets/oracle/device.glb.gz?v=d3450c5730ca4683",
+      "start": 1882.9000000003725,
+      "duration": 4.599999999627471,
+      "transfer": 16872,
+      "encoded": 16572,
+      "decoded": 16572
+    },
+    {
+      "name": "/case/pressure-stream/assets/oracle/radar.png?v=5d055cec712e0a28f709",
+      "start": 1883.7000000011176,
+      "duration": 3.900000000372529,
+      "transfer": 10129,
+      "encoded": 9829,
+      "decoded": 9829
+    },
+    {
+      "name": "/case/pressure-stream/assets/oracle/beam.glb.gz?v=a56d49b8a443e2d9",
+      "start": 1884.1000000014901,
+      "duration": 3.599999999627471,
+      "transfer": 10442,
+      "encoded": 10142,
+      "decoded": 10142
+    },
+    {
+      "name": "/case/pressure-stream/assets/oracle/beam.png?v=5d055cec712e0a28f709",
+      "start": 1884.9000000003725,
+      "duration": 5.099999999627471,
+      "transfer": 35759,
+      "encoded": 35459,
+      "decoded": 35459
+    },
+    {
+      "name": "/case/pressure-stream/assets/models/Jinx.glb.gz?v=de4962a05da06bd3",
+      "start": 1886.2000000011176,
+      "duration": 15.799999998882413,
+      "transfer": 1309899,
+      "encoded": 1309599,
+      "decoded": 1309599
+    },
+    {
+      "name": "/case/pressure-stream/assets/models/Yasuo.glb.gz?v=43480ea09ab575f1",
+      "start": 1885.7000000011176,
+      "duration": 29.199999999254942,
+      "transfer": 1450218,
+      "encoded": 1449918,
+      "decoded": 1449918
+    },
+    {
+      "name": "/case/pressure-stream/assets/models/Caitlyn.glb.gz?v=b776d3e35e658755",
+      "start": 1886.5,
+      "duration": 28.800000000745058,
+      "transfer": 1778988,
+      "encoded": 1778688,
+      "decoded": 1778688
+    },
+    {
+      "name": "/case/pressure-stream/assets/models/Jayce.glb.gz?v=9e8b56b6c368e5d3",
+      "start": 1887.2000000011176,
+      "duration": 18.90000000037253,
+      "transfer": 1047619,
+      "encoded": 1047319,
+      "decoded": 1047319
+    },
+    {
+      "name": "/case/pressure-stream/assets/bundles/yasuo-7d1f2e52c0d8e772.bin.gz",
+      "start": 1906,
+      "duration": 20.40000000037253,
+      "transfer": 519887,
+      "encoded": 519587,
+      "decoded": 519587
+    },
+    {
+      "name": "/case/pressure-stream/assets/bundles/yasuo-7edafa296d738610.bin.gz",
+      "start": 1907.300000000745,
+      "duration": 21.90000000037253,
+      "transfer": 500079,
+      "encoded": 499779,
+      "decoded": 499779
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-yasuo/meshes/yasuo_base_e_big_tonado-e343ef.glb.gz?v=d7d3dd46059563ef",
+      "start": 1908.1000000014901,
+      "duration": 7.399999998509884,
+      "transfer": 11515,
+      "encoded": 11215,
+      "decoded": 11215
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-yasuo/meshes/yasuo_base_e_big_tonado_shape-7d15ad.glb.gz?v=36d54677e9f39201",
+      "start": 1908.800000000745,
+      "duration": 15.800000000745058,
+      "transfer": 10360,
+      "encoded": 10060,
+      "decoded": 10060
+    },
+    {
+      "name": "/case/pressure-stream/assets/bundles/yasuo-d7cd460e2cf40524.bin.gz",
+      "start": 1914.2000000011176,
+      "duration": 16.199999999254942,
+      "transfer": 437664,
+      "encoded": 437364,
+      "decoded": 437364
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-yasuo/meshes/yasuo_base_q_ground_rock-471188.glb.gz?v=07c9ab59a884b046",
+      "start": 1921.4000000003725,
+      "duration": 8,
+      "transfer": 2513,
+      "encoded": 2213,
+      "decoded": 2213
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-yasuo/meshes/yasuo_base_q_tornado_blade_cas-5a7858.glb.gz?v=682b44c0ea7b70da",
+      "start": 1938.2000000011176,
+      "duration": 3.099999999627471,
+      "transfer": 3905,
+      "encoded": 3605,
+      "decoded": 3605
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-yasuo/meshes/yasuo_base_q_second_swirl-3d3623.glb.gz?v=b0042c02f72a7102",
+      "start": 1940.5,
+      "duration": 4.700000001117587,
+      "transfer": 9341,
+      "encoded": 9041,
+      "decoded": 9041
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-yasuo/meshes/yasuo_w_windwall_mesh-735071.glb.gz?v=e1fbd22cbb1b5684",
+      "start": 1956.300000000745,
+      "duration": 5,
+      "transfer": 5766,
+      "encoded": 5466,
+      "decoded": 5466
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-yasuo/meshes/yasuo_w_windwall_side_mesh-11b2ae.glb.gz?v=0977d8cf16434824",
+      "start": 1961,
+      "duration": 2.800000000745058,
+      "transfer": 10388,
+      "encoded": 10088,
+      "decoded": 10088
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-yasuo/meshes/yasuo_w_windwall_behind_mesh-5ecc5c.glb.gz?v=b9b0ee7d98cad5eb",
+      "start": 1975.7000000011176,
+      "duration": 8.799999998882413,
+      "transfer": 5413,
+      "encoded": 5113,
+      "decoded": 5113
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-yasuo/meshes/yasuo_w_windwall_top_mesh-bb5917.glb.gz?v=84eace43fb46eeb1",
+      "start": 1978.2000000011176,
+      "duration": 6.199999999254942,
+      "transfer": 3856,
+      "encoded": 3556,
+      "decoded": 3556
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-yasuo/meshes/yasuo_base_e_q_blade_trail-87e5d0.glb.gz?v=b0d24e4df58f1ff3",
+      "start": 2005.4000000003725,
+      "duration": 4.200000001117587,
+      "transfer": 28994,
+      "encoded": 28694,
+      "decoded": 28694
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-yasuo/meshes/yasuo_base_e_dash_afterimage-d73ea0.glb.gz?v=7128213c4c307c6f",
+      "start": 2015.9000000003725,
+      "duration": 3.300000000745058,
+      "transfer": 99203,
+      "encoded": 98903,
+      "decoded": 98903
+    },
+    {
+      "name": "/case/pressure-stream/assets/bundles/summoner-cd1f3e1b3662f064.bin.gz",
+      "start": 2021.1000000014901,
+      "duration": 4.599999999627471,
+      "transfer": 442239,
+      "encoded": 441939,
+      "decoded": 441939
+    },
+    {
+      "name": "/case/pressure-stream/assets/bundles/ekko-summoner-7ffd7567d98ad96f.bin.gz",
+      "start": 2059.10000000149,
+      "duration": 2.599999999627471,
+      "transfer": 36959,
+      "encoded": 36659,
+      "decoded": 36659
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-mobility/meshes/sand_cylinder-4c0f0f.glb.gz?v=b1c31eb760040fcc",
+      "start": 2208.4000000003725,
+      "duration": 4.200000001117587,
+      "transfer": 6962,
+      "encoded": 6662,
+      "decoded": 6662
+    },
+    {
+      "name": "/case/pressure-stream/assets/ui-original/click/movement_indicator.png?v=5d055cec712e0a28f709",
+      "start": 2209.10000000149,
+      "duration": 4.199999999254942,
+      "transfer": 33811,
+      "encoded": 33511,
+      "decoded": 33511
+    },
+    {
+      "name": "/case/pressure-stream/assets/ui-original/click/movement_indicator4.glb.gz?v=ae28afa177dca527",
+      "start": 2266.10000000149,
+      "duration": 2.399999998509884,
+      "transfer": 9790,
+      "encoded": 9490,
+      "decoded": 9490
+    },
+    {
+      "name": "/case/pressure-stream/assets/ui-original/click/line03.png?v=5d055cec712e0a28f709",
+      "start": 2268.2000000011176,
+      "duration": 2.299999998882413,
+      "transfer": 404,
+      "encoded": 104,
+      "decoded": 104
+    },
+    {
+      "name": "/case/pressure-stream/assets/ui-original/click/color-movetogreen.png?v=5d055cec712e0a28f709",
+      "start": 2271.2000000011176,
+      "duration": 2.299999998882413,
+      "transfer": 472,
+      "encoded": 172,
+      "decoded": 172
+    },
+    {
+      "name": "/case/pressure-stream/assets/ui-original/click/shockwavetrail.glb.gz?v=b8744658621bb3c7",
+      "start": 2288.9000000003725,
+      "duration": 3.900000000372529,
+      "transfer": 1843,
+      "encoded": 1543,
+      "decoded": 1543
+    },
+    {
+      "name": "/case/pressure-stream/assets/bundles/jinx-bfb242f2b3f2d540.bin.gz",
+      "start": 2364.7000000011176,
+      "duration": 7.199999999254942,
+      "transfer": 467870,
+      "encoded": 467570,
+      "decoded": 467570
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-original/meshes/jinx_base_q_ring-462a0e.glb.gz?v=f3734ed3e175a958",
+      "start": 2487.5,
+      "duration": 4.100000001490116,
+      "transfer": 7316,
+      "encoded": 7016,
+      "decoded": 7016
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-original/meshes/jinx_base_q_circle-7b378a.glb.gz?v=4b7412b7d525ec30",
+      "start": 2518.10000000149,
+      "duration": 4.299999998882413,
+      "transfer": 12653,
+      "encoded": 12353,
+      "decoded": 12353
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-original/meshes/shockwave-22dabc.glb.gz?v=9ce6b36082e8c0f3",
+      "start": 2519,
+      "duration": 3.300000000745058,
+      "transfer": 8090,
+      "encoded": 7790,
+      "decoded": 7790
+    },
+    {
+      "name": "/case/pressure-stream/assets/bundles/jinx-3499712ca54418f9.bin.gz",
+      "start": 2564.7000000011176,
+      "duration": 3,
+      "transfer": 219164,
+      "encoded": 218864,
+      "decoded": 218864
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-original/meshes/jinx_q_rocket-7399d4.glb.gz?v=491085506cadd4c1",
+      "start": 2574.10000000149,
+      "duration": 4.099999999627471,
+      "transfer": 7374,
+      "encoded": 7074,
+      "decoded": 7074
+    },
+    {
+      "name": "/case/pressure-stream/assets/bundles/jinx-508728d2573d038a.bin.gz",
+      "start": 2575.300000000745,
+      "duration": 8.900000000372529,
+      "transfer": 495441,
+      "encoded": 495141,
+      "decoded": 495141
+    },
+    {
+      "name": "/case/pressure-stream/assets/bundles/jinx-c238bbe2a28056dd.bin.gz",
+      "start": 2576.4000000003725,
+      "duration": 12.300000000745058,
+      "transfer": 499103,
+      "encoded": 498803,
+      "decoded": 498803
+    },
+    {
+      "name": "/case/pressure-stream/assets/bundles/jinx-99e82e52269fd80d.bin.gz",
+      "start": 2582.800000000745,
+      "duration": 9.099999999627471,
+      "transfer": 518729,
+      "encoded": 518429,
+      "decoded": 518429
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-expanded/meshes/arrow01-f7ba3e.glb.gz?v=8397229f0c51ef42",
+      "start": 2596.10000000149,
+      "duration": 3.599999999627471,
+      "transfer": 3291,
+      "encoded": 2991,
+      "decoded": 2991
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-original/meshes/jinx_e_fire-605c3f.glb.gz?v=5382c562fea416c0",
+      "start": 2723.7000000011176,
+      "duration": 4.400000000372529,
+      "transfer": 17068,
+      "encoded": 16768,
+      "decoded": 16768
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-original/meshes/arrow01-f7ba3e.glb.gz?v=8397229f0c51ef42",
+      "start": 2724.60000000149,
+      "duration": 5,
+      "transfer": 3291,
+      "encoded": 2991,
+      "decoded": 2991
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-original/meshes/jinx-base-chomper.glb.gz?v=51c374c782fbcd41",
+      "start": 2729.5,
+      "duration": 6.200000001117587,
+      "transfer": 594884,
+      "encoded": 594584,
+      "decoded": 594584
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-expanded/meshes/jinx_r_mis-222246.glb.gz?v=5fe8bee209cc974b",
+      "start": 2735,
+      "duration": 7.900000000372529,
+      "transfer": 17106,
+      "encoded": 16806,
+      "decoded": 16806
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-expanded/meshes/jinx_base_r_tar_sphere_geo-9e0f11.glb.gz?v=3fca52aa87eec73e",
+      "start": 2750.2000000011176,
+      "duration": 6.5,
+      "transfer": 62788,
+      "encoded": 62488,
+      "decoded": 62488
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-expanded/meshes/shockwave-22dabc.glb.gz?v=9ce6b36082e8c0f3",
+      "start": 2769.5,
+      "duration": 4.200000001117587,
+      "transfer": 8090,
+      "encoded": 7790,
+      "decoded": 7790
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-expanded/meshes/jinx_shockwave_invert-4f9097.glb.gz?v=e3d3640023e9d3ae",
+      "start": 2772.300000000745,
+      "duration": 2.800000000745058,
+      "transfer": 8404,
+      "encoded": 8104,
+      "decoded": 8104
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-expanded/meshes/jinx_base_q_circle-7b378a.glb.gz?v=4b7412b7d525ec30",
+      "start": 2776.9000000003725,
+      "duration": 2.700000001117587,
+      "transfer": 12653,
+      "encoded": 12353,
+      "decoded": 12353
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-expanded/meshes/jinx_base_r_dome_01-0db31c.glb.gz?v=76ec4d852a404e61",
+      "start": 2794.4000000003725,
+      "duration": 3.099999999627471,
+      "transfer": 4356,
+      "encoded": 4056,
+      "decoded": 4056
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-original/meshes/jinx_bullet_shell-c27882.glb.gz?v=1c5a3de8200d770b",
+      "start": 2797.300000000745,
+      "duration": 3.199999999254942,
+      "transfer": 2336,
+      "encoded": 2036,
+      "decoded": 2036
+    },
+    {
+      "name": "/case/pressure-stream/assets/bundles/caitlyn-2b719e28c0f3af0f.bin.gz",
+      "start": 2800.800000000745,
+      "duration": 7.5,
+      "transfer": 486668,
+      "encoded": 486368,
+      "decoded": 486368
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-expanded/meshes/caitlyn_base_qvfx_rg-74342d.glb.gz?v=fd23b76e24e79dcd",
+      "start": 2803.2000000011176,
+      "duration": 5.299999998882413,
+      "transfer": 21636,
+      "encoded": 21336,
+      "decoded": 21336
+    },
+    {
+      "name": "/case/pressure-stream/assets/bundles/caitlyn-a5a783beca2c840b.bin.gz",
+      "start": 2815.10000000149,
+      "duration": 5.599999999627471,
+      "transfer": 519971,
+      "encoded": 519671,
+      "decoded": 519671
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-expanded/meshes/caitlyn_base_q_swirl_side-637210.glb.gz?v=22881b06eaaa8c23",
+      "start": 2855.300000000745,
+      "duration": 3.699999999254942,
+      "transfer": 2230,
+      "encoded": 1930,
+      "decoded": 1930
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-expanded/meshes/caitlyn_base_mis_mesh-622049.glb.gz?v=0ab17527b9c0aecd",
+      "start": 2856.2000000011176,
+      "duration": 4.900000000372529,
+      "transfer": 5368,
+      "encoded": 5068,
+      "decoded": 5068
+    },
+    {
+      "name": "/case/pressure-stream/assets/bundles/caitlyn-1a327e8bae583280.bin.gz",
+      "start": 2862.7000000011176,
+      "duration": 5.199999999254942,
+      "transfer": 516880,
+      "encoded": 516580,
+      "decoded": 516580
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-original/meshes/morgana_w_beam_mesh-d90c41.glb.gz?v=5712e2bcd4ba2c83",
+      "start": 2913.300000000745,
+      "duration": 3.699999999254942,
+      "transfer": 1214,
+      "encoded": 914,
+      "decoded": 914
+    },
+    {
+      "name": "/case/pressure-stream/assets/bundles/caitlyn-f4dd24c0559dc1d9.bin.gz",
+      "start": 2914.4000000003725,
+      "duration": 4.800000000745058,
+      "transfer": 258295,
+      "encoded": 257995,
+      "decoded": 257995
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-original/meshes/cone-15f206.glb.gz?v=4b4b05b2fe1cf999",
+      "start": 2918.800000000745,
+      "duration": 5.599999999627471,
+      "transfer": 4360,
+      "encoded": 4060,
+      "decoded": 4060
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-original/meshes/morgana_w_cone_mesh-a2ad33.glb.gz?v=e81ebbe231ee9490",
+      "start": 2920.300000000745,
+      "duration": 5.699999999254942,
+      "transfer": 5929,
+      "encoded": 5629,
+      "decoded": 5629
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-original/meshes/w_spreadmesh-f82e5d.glb.gz?v=51dd90af8cea6e21",
+      "start": 3014.60000000149,
+      "duration": 3.599999999627471,
+      "transfer": 5448,
+      "encoded": 5148,
+      "decoded": 5148
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-original/meshes/w_decalmesh-56ed22.glb.gz?v=6bd3cc36bc933156",
+      "start": 3103.4000000003725,
+      "duration": 4,
+      "transfer": 892,
+      "encoded": 592,
+      "decoded": 592
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-original/meshes/caitlyn_base_entrapment_tar_netting_a-9778f8.glb.gz?v=97ea0a139f58f725",
+      "start": 3104.10000000149,
+      "duration": 3.399999998509884,
+      "transfer": 1356,
+      "encoded": 1056,
+      "decoded": 1056
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-original/meshes/caitlyn_base_entrapment_tar_netting_b-775101.glb.gz?v=73da5d382cc3b3e2",
+      "start": 3111.60000000149,
+      "duration": 8.199999999254942,
+      "transfer": 1370,
+      "encoded": 1070,
+      "decoded": 1070
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-original/meshes/caitlyn_base_entrapment_tar_spike-8d5297.glb.gz?v=cb1515e87b2d970c",
+      "start": 3171.300000000745,
+      "duration": 3.5,
+      "transfer": 2052,
+      "encoded": 1752,
+      "decoded": 1752
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-original/meshes/caitlyn_base_entrapment_mis_net-b86aab.glb.gz?v=14d7a6471659bbbe",
+      "start": 3172.60000000149,
+      "duration": 3.699999999254942,
+      "transfer": 39459,
+      "encoded": 39159,
+      "decoded": 39159
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-original/meshes/caitlyn_base_mis_mesh-622049.glb.gz?v=0ab17527b9c0aecd",
+      "start": 3174.7000000011176,
+      "duration": 2.900000000372529,
+      "transfer": 5368,
+      "encoded": 5068,
+      "decoded": 5068
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-original/meshes/caitlyn_base_mesh_01-baf660.glb.gz?v=78d9e267f9280662",
+      "start": 3175.2000000011176,
+      "duration": 4.099999999627471,
+      "transfer": 5774,
+      "encoded": 5474,
+      "decoded": 5474
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-original/meshes/dome-138e9c.glb.gz?v=753eca5a19659eaf",
+      "start": 3179,
+      "duration": 4,
+      "transfer": 8608,
+      "encoded": 8308,
+      "decoded": 8308
+    },
+    {
+      "name": "/case/pressure-stream/assets/bundles/jayce-0d6be93d3b4faa77.bin.gz",
+      "start": 3202.5,
+      "duration": 8.400000000372529,
+      "transfer": 499076,
+      "encoded": 498776,
+      "decoded": 498776
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-expanded/meshes/jayce_base_q_dome_01-0ce5f6.glb.gz?v=76ec4d852a404e61",
+      "start": 3203.4000000003725,
+      "duration": 4.099999999627471,
+      "transfer": 4356,
+      "encoded": 4056,
+      "decoded": 4056
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-expanded/meshes/jayce_base_flatsphere_mesh-b338ca.glb.gz?v=0ca6b3fef351f2da",
+      "start": 3208,
+      "duration": 7.800000000745058,
+      "transfer": 2321,
+      "encoded": 2021,
+      "decoded": 2021
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-expanded/meshes/shield_tiled_mesh-3950d6.glb.gz?v=49234ac55243c5d6",
+      "start": 3239.800000000745,
+      "duration": 3.300000000745058,
+      "transfer": 6665,
+      "encoded": 6365,
+      "decoded": 6365
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-expanded/meshes/jayce_lightningdisc-c15635.glb.gz?v=219a4c747dbeaf11",
+      "start": 3290.4000000003725,
+      "duration": 6.099999999627471,
+      "transfer": 2306,
+      "encoded": 2006,
+      "decoded": 2006
+    },
+    {
+      "name": "/case/pressure-stream/assets/bundles/jayce-032ee7e1009e8fb4.bin.gz",
+      "start": 3291.800000000745,
+      "duration": 8.199999999254942,
+      "transfer": 514227,
+      "encoded": 513927,
+      "decoded": 513927
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-expanded/meshes/jayce_base_flatdisc-047a38.glb.gz?v=946c55251e23ba9b",
+      "start": 3292.300000000745,
+      "duration": 6.400000000372529,
+      "transfer": 4315,
+      "encoded": 4015,
+      "decoded": 4015
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-expanded/meshes/jayce_shockwavesphere_mesh-d9d559.glb.gz?v=730c459fbaf40764",
+      "start": 3293.4000000003725,
+      "duration": 5.599999999627471,
+      "transfer": 11150,
+      "encoded": 10850,
+      "decoded": 10850
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-expanded/meshes/jayce_lightningcyl-a3a5ff.glb.gz?v=43f08ec091e7ecee",
+      "start": 3406,
+      "duration": 4.400000000372529,
+      "transfer": 2039,
+      "encoded": 1739,
+      "decoded": 1739
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-expanded/meshes/jayce_lightningtorus-31face.glb.gz?v=edd414aae3245152",
+      "start": 3410.300000000745,
+      "duration": 3.5,
+      "transfer": 3638,
+      "encoded": 3338,
+      "decoded": 3338
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-original/meshes/jayce_shockwavesphere_mesh-d9d559.glb.gz?v=730c459fbaf40764",
+      "start": 3411.7000000011176,
+      "duration": 2.699999999254942,
+      "transfer": 11150,
+      "encoded": 10850,
+      "decoded": 10850
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-original/meshes/jayce_base_flatdisc-047a38.glb.gz?v=946c55251e23ba9b",
+      "start": 3446.60000000149,
+      "duration": 4.099999999627471,
+      "transfer": 4315,
+      "encoded": 4015,
+      "decoded": 4015
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-original/meshes/jayce_lightningdisc-c15635.glb.gz?v=219a4c747dbeaf11",
+      "start": 3451.4000000003725,
+      "duration": 3.900000000372529,
+      "transfer": 2306,
+      "encoded": 2006,
+      "decoded": 2006
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-original/meshes/jayce_lightningcyl-a3a5ff.glb.gz?v=43f08ec091e7ecee",
+      "start": 3453,
+      "duration": 3.700000001117587,
+      "transfer": 2039,
+      "encoded": 1739,
+      "decoded": 1739
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-original/meshes/jayce_lightningtorus-31face.glb.gz?v=edd414aae3245152",
+      "start": 3453.800000000745,
+      "duration": 5,
+      "transfer": 3638,
+      "encoded": 3338,
+      "decoded": 3338
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-original/meshes/jayce_shockwavedisc-57e41e.glb.gz?v=7f4d1ca43027d708",
+      "start": 3455.7000000011176,
+      "duration": 3.900000000372529,
+      "transfer": 8100,
+      "encoded": 7800,
+      "decoded": 7800
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-original/meshes/jayce_hyper_charge_blasts-a2a3e1.glb.gz?v=197689e1667fb663",
+      "start": 3476.10000000149,
+      "duration": 4.599999999627471,
+      "transfer": 876,
+      "encoded": 576,
+      "decoded": 576
+    },
+    {
+      "name": "/case/pressure-stream/assets/bundles/jayce-4d8f9a978d8fb07f.bin.gz",
+      "start": 3481.300000000745,
+      "duration": 5.400000000372529,
+      "transfer": 49296,
+      "encoded": 48996,
+      "decoded": 48996
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-original/meshes/jayce_wall_ball-5b4919.glb.gz?v=6dcc712e80a0be89",
+      "start": 3482,
+      "duration": 3.100000001490116,
+      "transfer": 10531,
+      "encoded": 10231,
+      "decoded": 10231
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-original/meshes/jayce_base_q_dome_01-0ce5f6.glb.gz?v=76ec4d852a404e61",
+      "start": 3498.4000000003725,
+      "duration": 5.5,
+      "transfer": 4356,
+      "encoded": 4056,
+      "decoded": 4056
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-original/meshes/jayce_wave_mesh-c454b6.glb.gz?v=e6523bb970f46764",
+      "start": 3500.7000000011176,
+      "duration": 4.5,
+      "transfer": 1873,
+      "encoded": 1573,
+      "decoded": 1573
+    },
+    {
+      "name": "/case/pressure-stream/assets/shaders/league_vfx.wgsl?v=5d055cec712e0a28f709",
+      "start": 3501.7000000011176,
+      "duration": 5.299999998882413,
+      "transfer": 3313,
+      "encoded": 3013,
+      "decoded": 3013
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/stream-b2c1e06c46ec369daca8.glb.gz",
+      "start": 3502.2000000011176,
+      "duration": 5.699999999254942,
+      "transfer": 89824,
+      "encoded": 89524,
+      "decoded": 89524
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/stream-1cde6d6da7a6073c07b5.glb.gz",
+      "start": 3502.7000000011176,
+      "duration": 7,
+      "transfer": 85933,
+      "encoded": 85633,
+      "decoded": 85633
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/stream-26a9369e0eef62b5c2b1.glb.gz",
+      "start": 3540.7000000011176,
+      "duration": 5.5,
+      "transfer": 150716,
+      "encoded": 150416,
+      "decoded": 150416
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/stream-92afffbdd11d3683b069.glb.gz",
+      "start": 3542.5,
+      "duration": 7.900000000372529,
+      "transfer": 360284,
+      "encoded": 359984,
+      "decoded": 359984
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/stream-b6d9eca6f6f47ace52b9.glb.gz",
+      "start": 3543.4000000003725,
+      "duration": 5.5,
+      "transfer": 48555,
+      "encoded": 48255,
+      "decoded": 48255
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/stream-bcd4ea2371e028845cf3.glb.gz",
+      "start": 3629.800000000745,
+      "duration": 4.699999999254942,
+      "transfer": 28178,
+      "encoded": 27878,
+      "decoded": 27878
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/stream-18f285792201d9197b57.glb.gz",
+      "start": 3630.7000000011176,
+      "duration": 4,
+      "transfer": 5361,
+      "encoded": 5061,
+      "decoded": 5061
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/stream-d004701124d372e4c946.glb.gz",
+      "start": 3631.10000000149,
+      "duration": 7.099999999627471,
+      "transfer": 168901,
+      "encoded": 168601,
+      "decoded": 168601
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/stream-b7c0a811b05cf3d44268.glb.gz",
+      "start": 3632.10000000149,
+      "duration": 6.399999998509884,
+      "transfer": 6612,
+      "encoded": 6312,
+      "decoded": 6312
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/stream-5318460ea25f7eb56c92.glb.gz",
+      "start": 3633.10000000149,
+      "duration": 6.799999998882413,
+      "transfer": 4943,
+      "encoded": 4643,
+      "decoded": 4643
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/stream-d70b61c66c8533d56afe.glb.gz",
+      "start": 3697.2000000011176,
+      "duration": 10.5,
+      "transfer": 851768,
+      "encoded": 851468,
+      "decoded": 851468
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/stream-5afff56a264216e66f29.glb.gz",
+      "start": 3700.2000000011176,
+      "duration": 7,
+      "transfer": 157813,
+      "encoded": 157513,
+      "decoded": 157513
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/stream-4d316cfdf34edaca2a00.glb.gz",
+      "start": 3701.5,
+      "duration": 6.100000001490116,
+      "transfer": 102968,
+      "encoded": 102668,
+      "decoded": 102668
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/stream-4aafaeb1872a817bfb6c.glb.gz",
+      "start": 3724.300000000745,
+      "duration": 5.199999999254942,
+      "transfer": 3225,
+      "encoded": 2925,
+      "decoded": 2925
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/stream-3e242f83088b48560584.glb.gz",
+      "start": 3725.9000000003725,
+      "duration": 3.700000001117587,
+      "transfer": 36603,
+      "encoded": 36303,
+      "decoded": 36303
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/stream-08974474d3d87d0d3d4a.glb.gz",
+      "start": 3727.10000000149,
+      "duration": 7,
+      "transfer": 585235,
+      "encoded": 584935,
+      "decoded": 584935
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/stream-5ab13674dacf45ecc86a.glb.gz",
+      "start": 3728.7000000011176,
+      "duration": 7.5,
+      "transfer": 426171,
+      "encoded": 425871,
+      "decoded": 425871
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/stream-3df6efb4d054ef765150.glb.gz",
+      "start": 3729.300000000745,
+      "duration": 8.599999999627471,
+      "transfer": 308726,
+      "encoded": 308426,
+      "decoded": 308426
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/stream-b587781b6cc61f1cdf75.glb.gz",
+      "start": 3749.60000000149,
+      "duration": 7.799999998882413,
+      "transfer": 4971,
+      "encoded": 4671,
+      "decoded": 4671
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/structures/fountain-blue.glb.gz?v=f8daf457f1783d7c",
+      "start": 3751.9000000003725,
+      "duration": 10.099999999627471,
+      "transfer": 706977,
+      "encoded": 706677,
+      "decoded": 706677
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/structures/nexus-blue.glb.gz?v=52b6273276c6cd7e",
+      "start": 3753.800000000745,
+      "duration": 13.5,
+      "transfer": 1123834,
+      "encoded": 1123534,
+      "decoded": 1123534
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/structures/turret-blue.glb.gz?v=3760670bf5c1f243",
+      "start": 3783.4000000003725,
+      "duration": 10.599999999627471,
+      "transfer": 1046399,
+      "encoded": 1046099,
+      "decoded": 1046099
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/structures/inhibitor-blue.glb.gz?v=7e724c16363c9d69",
+      "start": 3785.2000000011176,
+      "duration": 9,
+      "transfer": 409927,
+      "encoded": 409627,
+      "decoded": 409627
+    },
+    {
+      "name": "/case/pressure-stream/assets/models/Ashe.glb.gz?v=28c4b6c7ddf7bcee",
+      "start": 3787.2000000011176,
+      "duration": 14.599999999627471,
+      "transfer": 971280,
+      "encoded": 970980,
+      "decoded": 970980
+    },
+    {
+      "name": "/case/pressure-stream/assets/bundles/ashe-ba388fcf4bafe4b7.bin.gz",
+      "start": 3790.4000000003725,
+      "duration": 18.200000001117587,
+      "transfer": 231697,
+      "encoded": 231397,
+      "decoded": 231397
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-reference/meshes/ashe_base_aa_arrow-561d83.glb.gz?v=805f03aa9fc820a4",
+      "start": 3792.5,
+      "duration": 7.600000001490116,
+      "transfer": 7250,
+      "encoded": 6950,
+      "decoded": 6950
+    },
+    {
+      "name": "/case/pressure-stream/assets/bundles/ashe-d5038ec5f5c1f9fe.bin.gz",
+      "start": 3838.7000000011176,
+      "duration": 8.299999998882413,
+      "transfer": 509533,
+      "encoded": 509233,
+      "decoded": 509233
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-enemies/meshes/ashe_base_r_arrow-1508cb.glb.gz?v=580138d3ae0a0a97",
+      "start": 3840.7000000011176,
+      "duration": 5.199999999254942,
+      "transfer": 7075,
+      "encoded": 6775,
+      "decoded": 6775
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-enemies/meshes/ashe_base_ba_windtunnelmesh02-696f57.glb.gz?v=fae087c47a1ad211",
+      "start": 3844,
+      "duration": 7.700000001117587,
+      "transfer": 4242,
+      "encoded": 3942,
+      "decoded": 3942
+    },
+    {
+      "name": "/case/pressure-stream/assets/oracle/device.png?v=5d055cec712e0a28f709",
+      "start": 3886.800000000745,
+      "duration": 4,
+      "transfer": 162923,
+      "encoded": 162623,
+      "decoded": 162623
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/08b7feeb38a82da24ea3.webp",
+      "start": 3898.300000000745,
+      "duration": 5.599999999627471,
+      "transfer": 155596,
+      "encoded": 155296,
+      "decoded": 155296
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/dbce98e14a0963b05732.webp",
+      "start": 3901.10000000149,
+      "duration": 5.099999999627471,
+      "transfer": 119192,
+      "encoded": 118892,
+      "decoded": 118892
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/669390f7d023f733e103.webp",
+      "start": 3902.7000000011176,
+      "duration": 18.5,
+      "transfer": 110366,
+      "encoded": 110066,
+      "decoded": 110066
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/afabfc481608fe2f936b.webp",
+      "start": 3904.9000000003725,
+      "duration": 17.59999999962747,
+      "transfer": 171068,
+      "encoded": 170768,
+      "decoded": 170768
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/4c8ba7858ef80258efe2.webp",
+      "start": 3960.9000000003725,
+      "duration": 4.599999999627471,
+      "transfer": 239338,
+      "encoded": 239038,
+      "decoded": 239038
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/0889425383adb6b83dfd.webp",
+      "start": 3961.9000000003725,
+      "duration": 5.700000001117587,
+      "transfer": 179970,
+      "encoded": 179670,
+      "decoded": 179670
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/962e8a7992de8716c31e.webp",
+      "start": 3977.800000000745,
+      "duration": 4.099999999627471,
+      "transfer": 95100,
+      "encoded": 94800,
+      "decoded": 94800
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/e865a3d13843a92ec747.webp",
+      "start": 4008.9000000003725,
+      "duration": 3.400000000372529,
+      "transfer": 31058,
+      "encoded": 30758,
+      "decoded": 30758
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/fa471ed9b6ee5cac5548.webp",
+      "start": 4024.5,
+      "duration": 4.700000001117587,
+      "transfer": 121882,
+      "encoded": 121582,
+      "decoded": 121582
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/e0b95c97c8f6fe61deb3.webp",
+      "start": 4025.60000000149,
+      "duration": 5.799999998882413,
+      "transfer": 230042,
+      "encoded": 229742,
+      "decoded": 229742
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/5a4ecd492bd00577f25d.webp",
+      "start": 4027,
+      "duration": 4.600000001490116,
+      "transfer": 107332,
+      "encoded": 107032,
+      "decoded": 107032
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/77b175f2ca375e7dc974.webp",
+      "start": 4055,
+      "duration": 3.900000000372529,
+      "transfer": 124112,
+      "encoded": 123812,
+      "decoded": 123812
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/0cc989b9669e3b9810a7.webp",
+      "start": 4099.5,
+      "duration": 3.400000000372529,
+      "transfer": 10474,
+      "encoded": 10174,
+      "decoded": 10174
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/f515e0c1ba85157f905d.webp",
+      "start": 4150,
+      "duration": 6.300000000745058,
+      "transfer": 252300,
+      "encoded": 252000,
+      "decoded": 252000
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/52c9fcb6459563b23b25.webp",
+      "start": 4449.300000000745,
+      "duration": 4.099999999627471,
+      "transfer": 219784,
+      "encoded": 219484,
+      "decoded": 219484
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/49f40f6d339457dbfe0c.webp",
+      "start": 4578,
+      "duration": 4.900000000372529,
+      "transfer": 219320,
+      "encoded": 219020,
+      "decoded": 219020
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/96ee7acad8c0490e4de3.webp",
+      "start": 4825.200000001118,
+      "duration": 4,
+      "transfer": 155706,
+      "encoded": 155406,
+      "decoded": 155406
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/093bce724d4d2d7bf24c.webp",
+      "start": 4826.200000001118,
+      "duration": 4.299999998882413,
+      "transfer": 124232,
+      "encoded": 123932,
+      "decoded": 123932
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/dfb1e27c545ff3e37bb3.webp",
+      "start": 4826.800000000745,
+      "duration": 3.900000000372529,
+      "transfer": 17968,
+      "encoded": 17668,
+      "decoded": 17668
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/96990759dd713bbcee90.webp",
+      "start": 4836.60000000149,
+      "duration": 4,
+      "transfer": 160140,
+      "encoded": 159840,
+      "decoded": 159840
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/5fd9161885aa4be59376.webp",
+      "start": 4898.300000000745,
+      "duration": 5.300000000745058,
+      "transfer": 230052,
+      "encoded": 229752,
+      "decoded": 229752
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/31ab7dbc4dc3dd64e13f.webp",
+      "start": 4899.5,
+      "duration": 11.5,
+      "transfer": 287214,
+      "encoded": 286914,
+      "decoded": 286914
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/ced3d66ec7914e117cf3.webp",
+      "start": 5073.4000000003725,
+      "duration": 3.900000000372529,
+      "transfer": 243762,
+      "encoded": 243462,
+      "decoded": 243462
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/a87953ceefbe385bd06a.webp",
+      "start": 5123.9000000003725,
+      "duration": 3.900000000372529,
+      "transfer": 216306,
+      "encoded": 216006,
+      "decoded": 216006
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/0e8548cdcea2fe531ea2.webp",
+      "start": 5294,
+      "duration": 5.600000001490116,
+      "transfer": 129584,
+      "encoded": 129284,
+      "decoded": 129284
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/bea587938f9e04fb55f7.webp",
+      "start": 5295.10000000149,
+      "duration": 6.099999999627471,
+      "transfer": 34882,
+      "encoded": 34582,
+      "decoded": 34582
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/structures/fountain-blue.glb.gz?v=f8daf457f1783d7c",
+      "start": 5295.700000001118,
+      "duration": 7.199999999254942,
+      "transfer": 0,
+      "encoded": 706677,
+      "decoded": 706677
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/structures/nexus-blue.glb.gz?v=52b6273276c6cd7e",
+      "start": 5296.60000000149,
+      "duration": 7.199999999254942,
+      "transfer": 0,
+      "encoded": 1123534,
+      "decoded": 1123534
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/structures/turret-blue.glb.gz?v=3760670bf5c1f243",
+      "start": 5380.10000000149,
+      "duration": 6.5,
+      "transfer": 0,
+      "encoded": 1046099,
+      "decoded": 1046099
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/structures/inhibitor-blue.glb.gz?v=7e724c16363c9d69",
+      "start": 5381.5,
+      "duration": 3.900000000372529,
+      "transfer": 0,
+      "encoded": 409627,
+      "decoded": 409627
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/stream-021747e67637ba29833c.glb.gz",
+      "start": 5931.700000001118,
+      "duration": 9.099999999627471,
+      "transfer": 28848,
+      "encoded": 28548,
+      "decoded": 28548
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/stream-4a7b5a71ac7f227499bd.glb.gz",
+      "start": 5931.800000000745,
+      "duration": 8.099999999627471,
+      "transfer": 2589,
+      "encoded": 2289,
+      "decoded": 2289
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/stream-55998efb73e09a2c88e0.glb.gz",
+      "start": 5931.800000000745,
+      "duration": 8.800000000745058,
+      "transfer": 2928,
+      "encoded": 2628,
+      "decoded": 2628
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/stream-e2981cac63663b450027.glb.gz",
+      "start": 5931.9000000003725,
+      "duration": 11.200000001117587,
+      "transfer": 10801,
+      "encoded": 10501,
+      "decoded": 10501
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/stream-6cd5bcfe8bf3dfceb04f.glb.gz",
+      "start": 5931.9000000003725,
+      "duration": 12.300000000745058,
+      "transfer": 166498,
+      "encoded": 166198,
+      "decoded": 166198
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/stream-12253380cbcdcc834612.glb.gz",
+      "start": 5932,
+      "duration": 12.400000000372529,
+      "transfer": 168867,
+      "encoded": 168567,
+      "decoded": 168567
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/stream-51897a5007b1270f1d92.glb.gz",
+      "start": 5932.10000000149,
+      "duration": 14.299999998882413,
+      "transfer": 5669,
+      "encoded": 5369,
+      "decoded": 5369
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/stream-cadb176c04ce16d3244d.glb.gz",
+      "start": 5932.10000000149,
+      "duration": 15.399999998509884,
+      "transfer": 553276,
+      "encoded": 552976,
+      "decoded": 552976
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/stream-ee50c1a31658300054b7.glb.gz",
+      "start": 6157.4000000003725,
+      "duration": 8.700000001117587,
+      "transfer": 482426,
+      "encoded": 482126,
+      "decoded": 482126
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/stream-a96c961ca6d7ec430284.glb.gz",
+      "start": 6158.60000000149,
+      "duration": 8.899999998509884,
+      "transfer": 338755,
+      "encoded": 338455,
+      "decoded": 338455
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/stream-b8d1c65a72cb6b64da89.glb.gz",
+      "start": 6159.300000000745,
+      "duration": 13.400000000372529,
+      "transfer": 269635,
+      "encoded": 269335,
+      "decoded": 269335
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/stream-fc31337ec21d8f160266.glb.gz",
+      "start": 6159.9000000003725,
+      "duration": 10.800000000745058,
+      "transfer": 101198,
+      "encoded": 100898,
+      "decoded": 100898
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/stream-0145003a64b90add65ea.glb.gz",
+      "start": 6161.200000001118,
+      "duration": 11.900000000372529,
+      "transfer": 326187,
+      "encoded": 325887,
+      "decoded": 325887
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/stream-7c966761d3c0543ca5f5.glb.gz",
+      "start": 6163.60000000149,
+      "duration": 14.099999999627471,
+      "transfer": 372746,
+      "encoded": 372446,
+      "decoded": 372446
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/stream-2bcf4174c3da8abcb43a.glb.gz",
+      "start": 6164.9000000003725,
+      "duration": 11.300000000745058,
+      "transfer": 95408,
+      "encoded": 95108,
+      "decoded": 95108
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/stream-1278361e63173906ccf0.glb.gz",
+      "start": 6167,
+      "duration": 12.200000001117587,
+      "transfer": 354823,
+      "encoded": 354523,
+      "decoded": 354523
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/stream-ecd3185b3a8b7d001196.glb.gz",
+      "start": 6210.700000001118,
+      "duration": 7,
+      "transfer": 209750,
+      "encoded": 209450,
+      "decoded": 209450
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/structures/turret-red.glb.gz?v=a365cb9eb1f57fba",
+      "start": 6213,
+      "duration": 15.600000001490116,
+      "transfer": 1350844,
+      "encoded": 1350544,
+      "decoded": 1350544
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/98c391c46540f6c2bba6.webp",
+      "start": 6284.200000001118,
+      "duration": 7.099999999627471,
+      "transfer": 95788,
+      "encoded": 95488,
+      "decoded": 95488
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/7e313f4af72a0de96192.webp",
+      "start": 6284.700000001118,
+      "duration": 5.599999999627471,
+      "transfer": 124088,
+      "encoded": 123788,
+      "decoded": 123788
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/eb5caf81ea664ec8f5c6.webp",
+      "start": 6285.10000000149,
+      "duration": 7.299999998882413,
+      "transfer": 96236,
+      "encoded": 95936,
+      "decoded": 95936
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/10728153cfe9c886ecf5.webp",
+      "start": 6286.10000000149,
+      "duration": 6.5,
+      "transfer": 100322,
+      "encoded": 100022,
+      "decoded": 100022
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/2ec0515572c2d99dce40.webp",
+      "start": 6287.5,
+      "duration": 7.300000000745058,
+      "transfer": 284580,
+      "encoded": 284280,
+      "decoded": 284280
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/f63b85dcf0c044ccbb94.webp",
+      "start": 6290.5,
+      "duration": 6.5,
+      "transfer": 81816,
+      "encoded": 81516,
+      "decoded": 81516
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/30a07b4f74b6a0f11c37.webp",
+      "start": 6297.9000000003725,
+      "duration": 4.200000001117587,
+      "transfer": 76876,
+      "encoded": 76576,
+      "decoded": 76576
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/3ed13050b8e2105e969c.webp",
+      "start": 6302.9000000003725,
+      "duration": 3.300000000745058,
+      "transfer": 85546,
+      "encoded": 85246,
+      "decoded": 85246
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/00e8e6e5df16a63efa7b.webp",
+      "start": 6355.9000000003725,
+      "duration": 3.800000000745058,
+      "transfer": 78856,
+      "encoded": 78556,
+      "decoded": 78556
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/481d38175e3dbe8e193a.webp",
+      "start": 6356.60000000149,
+      "duration": 5.099999999627471,
+      "transfer": 202528,
+      "encoded": 202228,
+      "decoded": 202228
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/d708dbf196f849e77fb2.webp",
+      "start": 6360.700000001118,
+      "duration": 5.799999998882413,
+      "transfer": 113664,
+      "encoded": 113364,
+      "decoded": 113364
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/122321d2c3d95efcdfa1.webp",
+      "start": 6361.4000000003725,
+      "duration": 3.5,
+      "transfer": 83976,
+      "encoded": 83676,
+      "decoded": 83676
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/08a7f73b666c81f9ef67.webp",
+      "start": 6365.4000000003725,
+      "duration": 4.599999999627471,
+      "transfer": 114486,
+      "encoded": 114186,
+      "decoded": 114186
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/dab2d332718b35dbdad5.webp",
+      "start": 6366.4000000003725,
+      "duration": 5.200000001117587,
+      "transfer": 125840,
+      "encoded": 125540,
+      "decoded": 125540
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/0a9d8e63e5e6738cb5bd.webp",
+      "start": 6370.5,
+      "duration": 4.900000000372529,
+      "transfer": 190788,
+      "encoded": 190488,
+      "decoded": 190488
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/ede6241e6c93d7c992f3.webp",
+      "start": 6380.800000000745,
+      "duration": 4.5,
+      "transfer": 163192,
+      "encoded": 162892,
+      "decoded": 162892
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/a86fcdf6241633f91dca.webp",
+      "start": 6895,
+      "duration": 5.200000001117587,
+      "transfer": 208508,
+      "encoded": 208208,
+      "decoded": 208208
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/6cae9efda62a1c3978b1.webp",
+      "start": 6896.200000001118,
+      "duration": 5.599999999627471,
+      "transfer": 160438,
+      "encoded": 160138,
+      "decoded": 160138
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/e6949a30b2fb24e330f3.webp",
+      "start": 6896.9000000003725,
+      "duration": 8.099999999627471,
+      "transfer": 133762,
+      "encoded": 133462,
+      "decoded": 133462
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/c3824d2f103e0243dec1.webp",
+      "start": 6897.5,
+      "duration": 7.700000001117587,
+      "transfer": 94514,
+      "encoded": 94214,
+      "decoded": 94214
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/f46e5772cf6b8c259d37.webp",
+      "start": 6932.700000001118,
+      "duration": 10.699999999254942,
+      "transfer": 631776,
+      "encoded": 631476,
+      "decoded": 631476
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/b8bc962e0b6c667499a7.webp",
+      "start": 6934.9000000003725,
+      "duration": 6.599999999627471,
+      "transfer": 195832,
+      "encoded": 195532,
+      "decoded": 195532
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/dd2bc0b5296e24d7d5b7.webp",
+      "start": 6977.60000000149,
+      "duration": 6,
+      "transfer": 69804,
+      "encoded": 69504,
+      "decoded": 69504
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/9c18b7c9dfd3cbe66721.webp",
+      "start": 6978.9000000003725,
+      "duration": 5.900000000372529,
+      "transfer": 73442,
+      "encoded": 73142,
+      "decoded": 73142
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/adfcbcd40c1a71b80fac.webp",
+      "start": 7537,
+      "duration": 6.900000000372529,
+      "transfer": 218496,
+      "encoded": 218196,
+      "decoded": 218196
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/aa00080fcdd150775b68.webp",
+      "start": 7537.9000000003725,
+      "duration": 7,
+      "transfer": 192204,
+      "encoded": 191904,
+      "decoded": 191904
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/8372739c018169149e64.webp",
+      "start": 7539,
+      "duration": 17.700000001117587,
+      "transfer": 77844,
+      "encoded": 77544,
+      "decoded": 77544
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/8ea3843b88fdea500aa7.webp",
+      "start": 7539.9000000003725,
+      "duration": 19.59999999962747,
+      "transfer": 166132,
+      "encoded": 165832,
+      "decoded": 165832
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/ffb946be700efa73dfca.webp",
+      "start": 7541.9000000003725,
+      "duration": 19.90000000037253,
+      "transfer": 96352,
+      "encoded": 96052,
+      "decoded": 96052
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/8947ad6f0127d79bb225.webp",
+      "start": 7544.300000000745,
+      "duration": 17.59999999962747,
+      "transfer": 106234,
+      "encoded": 105934,
+      "decoded": 105934
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/9d335831fe9935ceeb00.webp",
+      "start": 7560.5,
+      "duration": 6.600000001490116,
+      "transfer": 224426,
+      "encoded": 224126,
+      "decoded": 224126
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/5b8cefd57e9977c1461f.webp",
+      "start": 7561.4000000003725,
+      "duration": 7.5,
+      "transfer": 248636,
+      "encoded": 248336,
+      "decoded": 248336
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/795d07e4267156bb370c.webp",
+      "start": 7990.10000000149,
+      "duration": 3.299999998882413,
+      "transfer": 88830,
+      "encoded": 88530,
+      "decoded": 88530
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/structures/turret-red.glb.gz?v=a365cb9eb1f57fba",
+      "start": 8022.800000000745,
+      "duration": 6.300000000745058,
+      "transfer": 0,
+      "encoded": 1350544,
+      "decoded": 1350544
+    },
+    {
+      "name": "/case/pressure-stream/assets/loader-riven.mp4?v=bt709",
+      "start": 404.30000000074506,
+      "duration": 15773.5,
+      "transfer": 300,
+      "encoded": 0,
+      "decoded": 0
+    },
+    {
+      "name": "/case/pressure-stream/assets/audio-delivery/jinx-w-cast-5655577512851b30.ogg",
+      "start": 19967.5,
+      "duration": 9.5,
+      "transfer": 12890,
+      "encoded": 12590,
+      "decoded": 12590
+    },
+    {
+      "name": "/case/pressure-stream/assets/audio-delivery/jinx-w-travel-bf2fd686046d8245.ogg",
+      "start": 19967.60000000149,
+      "duration": 11.299999998882413,
+      "transfer": 20882,
+      "encoded": 20582,
+      "decoded": 20582
+    },
+    {
+      "name": "/case/pressure-stream/assets/audio-delivery/caitlyn-q-cast-c4faccf159c92160.ogg",
+      "start": 19967.700000001118,
+      "duration": 11.400000000372529,
+      "transfer": 11875,
+      "encoded": 11575,
+      "decoded": 11575
+    },
+    {
+      "name": "/case/pressure-stream/assets/audio-delivery/jinx-w-impact-0d4d2a2b2eb33a55.ogg",
+      "start": 19967.700000001118,
+      "duration": 11.5,
+      "transfer": 24864,
+      "encoded": 24564,
+      "decoded": 24564
+    },
+    {
+      "name": "/case/pressure-stream/assets/audio-delivery/caitlyn-q-travel-eafddbdcbc3f08a3.ogg",
+      "start": 19967.800000000745,
+      "duration": 11.5,
+      "transfer": 13660,
+      "encoded": 13360,
+      "decoded": 13360
+    },
+    {
+      "name": "/case/pressure-stream/assets/audio-delivery/caitlyn-q-impact-5ea2b59f1b7286ef.ogg",
+      "start": 19968,
+      "duration": 11.400000000372529,
+      "transfer": 16624,
+      "encoded": 16324,
+      "decoded": 16324
+    },
+    {
+      "name": "/case/pressure-stream/assets/audio-delivery/jayce-q-cast-aa8eb7caa1dbc26a.ogg",
+      "start": 19968.10000000149,
+      "duration": 14.299999998882413,
+      "transfer": 15293,
+      "encoded": 14993,
+      "decoded": 14993
+    },
+    {
+      "name": "/case/pressure-stream/assets/audio-delivery/jayce-q-travel-dcbd274812369534.ogg",
+      "start": 19968.10000000149,
+      "duration": 15.899999998509884,
+      "transfer": 14201,
+      "encoded": 13901,
+      "decoded": 13901
+    },
+    {
+      "name": "/case/pressure-stream/assets/audio-delivery/jayce-q-impact-3815a928b1671c1f.ogg",
+      "start": 20003.10000000149,
+      "duration": 4.799999998882413,
+      "transfer": 20769,
+      "encoded": 20469,
+      "decoded": 20469
+    },
+    {
+      "name": "/case/pressure-stream/assets/audio-delivery/jinx-r-cast-729c304a3e0664f4.ogg",
+      "start": 20016,
+      "duration": 5.200000001117587,
+      "transfer": 10524,
+      "encoded": 10224,
+      "decoded": 10224
+    },
+    {
+      "name": "/case/pressure-stream/assets/audio-delivery/jinx-r-travel-f558543f24c34558.ogg",
+      "start": 20016.300000000745,
+      "duration": 5.099999999627471,
+      "transfer": 60416,
+      "encoded": 60116,
+      "decoded": 60116
+    },
+    {
+      "name": "/case/pressure-stream/assets/audio-delivery/jinx-r-impact-2ce871b7da90f305.ogg",
+      "start": 20016.60000000149,
+      "duration": 7,
+      "transfer": 33915,
+      "encoded": 33615,
+      "decoded": 33615
+    },
+    {
+      "name": "/case/pressure-stream/assets/audio-delivery/lux-q-cast-3edb4097528d8c1e.ogg",
+      "start": 20016.900000000373,
+      "duration": 7,
+      "transfer": 16142,
+      "encoded": 15842,
+      "decoded": 15842
+    },
+    {
+      "name": "/case/pressure-stream/assets/audio-delivery/lux-q-travel-b777251cc7399522.ogg",
+      "start": 20017.400000000373,
+      "duration": 8.300000000745058,
+      "transfer": 27988,
+      "encoded": 27688,
+      "decoded": 27688
+    },
+    {
+      "name": "/case/pressure-stream/assets/audio-delivery/lux-q-impact-aa7eeebb41b3d0d6.ogg",
+      "start": 20017.800000000745,
+      "duration": 10,
+      "transfer": 27719,
+      "encoded": 27419,
+      "decoded": 27419
+    },
+    {
+      "name": "/case/pressure-stream/assets/audio-delivery/morgana-q-cast-3081daa0ef0aea9e.ogg",
+      "start": 20018,
+      "duration": 10.100000001490116,
+      "transfer": 21296,
+      "encoded": 20996,
+      "decoded": 20996
+    },
+    {
+      "name": "/case/pressure-stream/assets/audio-delivery/morgana-q-travel-a0c2ce14fd8b433d.ogg",
+      "start": 20028.300000000745,
+      "duration": 3.699999999254942,
+      "transfer": 24605,
+      "encoded": 24305,
+      "decoded": 24305
+    },
+    {
+      "name": "/case/pressure-stream/assets/audio-delivery/morgana-q-impact-e1af089503125c3b.ogg",
+      "start": 20038.300000000745,
+      "duration": 10,
+      "transfer": 37523,
+      "encoded": 37223,
+      "decoded": 37223
+    },
+    {
+      "name": "/case/pressure-stream/assets/audio-delivery/ashe-r-cast-0f24051c314750cc.ogg",
+      "start": 20038.700000001118,
+      "duration": 7.799999998882413,
+      "transfer": 18231,
+      "encoded": 17931,
+      "decoded": 17931
+    },
+    {
+      "name": "/case/pressure-stream/assets/audio-delivery/ashe-r-travel-0d26868ede551518.ogg",
+      "start": 20039.10000000149,
+      "duration": 9.599999999627471,
+      "transfer": 29244,
+      "encoded": 28944,
+      "decoded": 28944
+    },
+    {
+      "name": "/case/pressure-stream/assets/audio-delivery/ashe-r-impact-bb999386fbb0ee99.ogg",
+      "start": 20039.5,
+      "duration": 9,
+      "transfer": 56580,
+      "encoded": 56280,
+      "decoded": 56280
+    },
+    {
+      "name": "/case/pressure-stream/assets/audio-delivery/ezreal-q-cast-932465cfbf2beaed.ogg",
+      "start": 20040.10000000149,
+      "duration": 11.099999999627471,
+      "transfer": 12103,
+      "encoded": 11803,
+      "decoded": 11803
+    },
+    {
+      "name": "/case/pressure-stream/assets/audio-delivery/ezreal-q-travel-7d34ddb61407780d.ogg",
+      "start": 20040.60000000149,
+      "duration": 10.299999998882413,
+      "transfer": 19679,
+      "encoded": 19379,
+      "decoded": 19379
+    },
+    {
+      "name": "/case/pressure-stream/assets/audio-delivery/ezreal-q-impact-48e40bc256286b44.ogg",
+      "start": 20040.900000000373,
+      "duration": 10.5,
+      "transfer": 15742,
+      "encoded": 15442,
+      "decoded": 15442
+    },
+    {
+      "name": "/case/pressure-stream/assets/audio-delivery/sion-r-warning-3b04402c4e5f0734.ogg",
+      "start": 20052.800000000745,
+      "duration": 25.800000000745058,
+      "transfer": 69962,
+      "encoded": 69662,
+      "decoded": 69662
+    },
+    {
+      "name": "/case/pressure-stream/assets/audio-delivery/briar-r-warning-c2e1f1b431731520.ogg",
+      "start": 20080,
+      "duration": 5.300000000745058,
+      "transfer": 95394,
+      "encoded": 95094,
+      "decoded": 95094
+    },
+    {
+      "name": "/case/pressure-stream/assets/audio-delivery/nidalee-q-cast-da0f3b6be2c2890d.ogg",
+      "start": 20080.700000001118,
+      "duration": 7.699999999254942,
+      "transfer": 26515,
+      "encoded": 26215,
+      "decoded": 26215
+    },
+    {
+      "name": "/case/pressure-stream/assets/audio-delivery/nidalee-q-travel-54edeeb06b36487d.ogg",
+      "start": 20081.400000000373,
+      "duration": 7.200000001117587,
+      "transfer": 27003,
+      "encoded": 26703,
+      "decoded": 26703
+    },
+    {
+      "name": "/case/pressure-stream/assets/audio-delivery/nidalee-q-impact-eae299d135e13c67.ogg",
+      "start": 20081.800000000745,
+      "duration": 9.199999999254942,
+      "transfer": 18948,
+      "encoded": 18648,
+      "decoded": 18648
+    },
+    {
+      "name": "/case/pressure-stream/assets/audio-delivery/ashe-w-cast-a131710a09807963.ogg",
+      "start": 20082.10000000149,
+      "duration": 9.099999999627471,
+      "transfer": 19570,
+      "encoded": 19270,
+      "decoded": 19270
+    },
+    {
+      "name": "/case/pressure-stream/assets/audio-delivery/ashe-w-travel-acfb4ba04a87acf0.ogg",
+      "start": 20082.400000000373,
+      "duration": 10.900000000372529,
+      "transfer": 20364,
+      "encoded": 20064,
+      "decoded": 20064
+    },
+    {
+      "name": "/case/pressure-stream/assets/audio-delivery/ashe-w-impact-7a30d27dbc86075d.ogg",
+      "start": 20082.60000000149,
+      "duration": 10.5,
+      "transfer": 16232,
+      "encoded": 15932,
+      "decoded": 15932
+    },
+    {
+      "name": "/case/pressure-stream/assets/audio-delivery/blitzcrank-q-cast-d206051a0fd3e530.ogg",
+      "start": 20094.60000000149,
+      "duration": 7.799999998882413,
+      "transfer": 9898,
+      "encoded": 9598,
+      "decoded": 9598
+    },
+    {
+      "name": "/case/pressure-stream/assets/audio-delivery/blitzcrank-q-travel-133e2fb2b7de1080.ogg",
+      "start": 20111.200000001118,
+      "duration": 5.099999999627471,
+      "transfer": 16799,
+      "encoded": 16499,
+      "decoded": 16499
+    },
+    {
+      "name": "/case/pressure-stream/assets/audio-delivery/blitzcrank-q-impact-3b7ce894f82be187.ogg",
+      "start": 20111.800000000745,
+      "duration": 4.199999999254942,
+      "transfer": 11245,
+      "encoded": 10945,
+      "decoded": 10945
+    },
+    {
+      "name": "/case/pressure-stream/assets/audio-delivery/lux-r-cast-fd9bba922ab15786.ogg",
+      "start": 20112.5,
+      "duration": 5.100000001490116,
+      "transfer": 43640,
+      "encoded": 43340,
+      "decoded": 43340
+    },
+    {
+      "name": "/case/pressure-stream/assets/audio-delivery/lux-r-travel-ccfab1c0297a711d.ogg",
+      "start": 20112.900000000373,
+      "duration": 5.800000000745058,
+      "transfer": 43938,
+      "encoded": 43638,
+      "decoded": 43638
+    },
+    {
+      "name": "/case/pressure-stream/assets/audio-delivery/lux-r-impact-62d5aa31cc9894c3.ogg",
+      "start": 20125.300000000745,
+      "duration": 7,
+      "transfer": 43844,
+      "encoded": 43544,
+      "decoded": 43544
+    },
+    {
+      "name": "/case/pressure-stream/assets/audio-delivery/xerath-w-cast-ed26a94a1e226b25.ogg",
+      "start": 20125.700000001118,
+      "duration": 3.699999999254942,
+      "transfer": 12816,
+      "encoded": 12516,
+      "decoded": 12516
+    },
+    {
+      "name": "/case/pressure-stream/assets/audio-delivery/xerath-w-travel-20afe2f6056968e7.ogg",
+      "start": 20126,
+      "duration": 3.5,
+      "transfer": 28511,
+      "encoded": 28211,
+      "decoded": 28211
+    },
+    {
+      "name": "/case/pressure-stream/assets/audio-delivery/xerath-r-cast-f38ff16ecab6633d.ogg",
+      "start": 20126.60000000149,
+      "duration": 12.599999999627471,
+      "transfer": 22034,
+      "encoded": 21734,
+      "decoded": 21734
+    },
+    {
+      "name": "/case/pressure-stream/assets/audio-delivery/xerath-r-travel-356d3ef1e04a89f8.ogg",
+      "start": 20138.200000001118,
+      "duration": 7.5,
+      "transfer": 18938,
+      "encoded": 18638,
+      "decoded": 18638
+    },
+    {
+      "name": "/case/pressure-stream/assets/audio-delivery/veigar-w-cast-d238f9162f69572a.ogg",
+      "start": 20138.60000000149,
+      "duration": 6.799999998882413,
+      "transfer": 24071,
+      "encoded": 23771,
+      "decoded": 23771
+    },
+    {
+      "name": "/case/pressure-stream/assets/audio-delivery/veigar-w-travel-8b6e5b96425093b6.ogg",
+      "start": 20139,
+      "duration": 9.400000000372529,
+      "transfer": 28099,
+      "encoded": 27799,
+      "decoded": 27799
+    },
+    {
+      "name": "/case/pressure-stream/assets/objective-badges-original.png",
+      "start": 20253.10000000149,
+      "duration": 19.199999999254942,
+      "transfer": 1375215,
+      "encoded": 1374915,
+      "decoded": 1374915
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/stream-c7e0a1548c25654f052e.glb.gz",
+      "start": 20253.800000000745,
+      "duration": 10,
+      "transfer": 753283,
+      "encoded": 752983,
+      "decoded": 752983
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/stream-8f4612a874e7bf1b2ef8.glb.gz",
+      "start": 20253.900000000373,
+      "duration": 7,
+      "transfer": 14948,
+      "encoded": 14648,
+      "decoded": 14648
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/stream-3631bf77a6f14866f9ba.glb.gz",
+      "start": 20254,
+      "duration": 9.700000001117587,
+      "transfer": 65327,
+      "encoded": 65027,
+      "decoded": 65027
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/stream-5cd25e28ac639de3b790.glb.gz",
+      "start": 20254.400000000373,
+      "duration": 9.800000000745058,
+      "transfer": 60848,
+      "encoded": 60548,
+      "decoded": 60548
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/stream-05a3bd2a04b60d3dd79c.glb.gz",
+      "start": 20254.60000000149,
+      "duration": 12.899999998509884,
+      "transfer": 101631,
+      "encoded": 101331,
+      "decoded": 101331
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/stream-98f20aab766d2a770185.glb.gz",
+      "start": 20254.700000001118,
+      "duration": 14,
+      "transfer": 247621,
+      "encoded": 247321,
+      "decoded": 247321
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/stream-f8b6facce5f65480b3bd.glb.gz",
+      "start": 20254.800000000745,
+      "duration": 12.900000000372529,
+      "transfer": 3098,
+      "encoded": 2798,
+      "decoded": 2798
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/stream-f6e3dd34fed20e9e145c.glb.gz",
+      "start": 20254.900000000373,
+      "duration": 15.200000001117587,
+      "transfer": 260792,
+      "encoded": 260492,
+      "decoded": 260492
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/stream-77fe5708c8d75cdd4e71.glb.gz",
+      "start": 20287.200000001118,
+      "duration": 3.299999998882413,
+      "transfer": 60780,
+      "encoded": 60480,
+      "decoded": 60480
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/stream-1d1f79c713de2435bbe3.glb.gz",
+      "start": 20288.300000000745,
+      "duration": 5.099999999627471,
+      "transfer": 453221,
+      "encoded": 452921,
+      "decoded": 452921
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/stream-0bda23d8a15cb9607540.glb.gz",
+      "start": 20290.200000001118,
+      "duration": 6.099999999627471,
+      "transfer": 461536,
+      "encoded": 461236,
+      "decoded": 461236
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/stream-b1d562a97b69716563e4.glb.gz",
+      "start": 20291.200000001118,
+      "duration": 7.299999998882413,
+      "transfer": 78036,
+      "encoded": 77736,
+      "decoded": 77736
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/stream-8340d07d381e50e40874.glb.gz",
+      "start": 20292.5,
+      "duration": 7.600000001490116,
+      "transfer": 222412,
+      "encoded": 222112,
+      "decoded": 222112
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/stream-aa4f47ab2c3f1798552c.glb.gz",
+      "start": 20294.60000000149,
+      "duration": 5.299999998882413,
+      "transfer": 4321,
+      "encoded": 4021,
+      "decoded": 4021
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/stream-6035b5e86c5bd2a395da.glb.gz",
+      "start": 20296.60000000149,
+      "duration": 3.699999999254942,
+      "transfer": 86416,
+      "encoded": 86116,
+      "decoded": 86116
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/stream-ebdec8c253490b01631d.glb.gz",
+      "start": 20297.700000001118,
+      "duration": 6.199999999254942,
+      "transfer": 150998,
+      "encoded": 150698,
+      "decoded": 150698
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/stream-a8f2b7a87d6c889b6afa.glb.gz",
+      "start": 20312.400000000373,
+      "duration": 3.200000001117587,
+      "transfer": 160833,
+      "encoded": 160533,
+      "decoded": 160533
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/stream-c870e267b5efdbc77b6f.glb.gz",
+      "start": 20313.800000000745,
+      "duration": 4.400000000372529,
+      "transfer": 404898,
+      "encoded": 404598,
+      "decoded": 404598
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/stream-7efb0db431ba1601703c.glb.gz",
+      "start": 20315.900000000373,
+      "duration": 4.400000000372529,
+      "transfer": 325613,
+      "encoded": 325313,
+      "decoded": 325313
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/stream-b5c9436f23834f0f9523.glb.gz",
+      "start": 20323.400000000373,
+      "duration": 9.5,
+      "transfer": 168755,
+      "encoded": 168455,
+      "decoded": 168455
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/stream-dd1f7697516d12b7a6c9.glb.gz",
+      "start": 20325.700000001118,
+      "duration": 12.599999999627471,
+      "transfer": 269629,
+      "encoded": 269329,
+      "decoded": 269329
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/stream-7d6b7eeb0c88cc2468c1.glb.gz",
+      "start": 20328.300000000745,
+      "duration": 8.099999999627471,
+      "transfer": 19299,
+      "encoded": 18999,
+      "decoded": 18999
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/stream-80ccf4aa4d680f32c25f.glb.gz",
+      "start": 20329.700000001118,
+      "duration": 8.900000000372529,
+      "transfer": 83086,
+      "encoded": 82786,
+      "decoded": 82786
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/stream-2db1e8fafc399250ec4f.glb.gz",
+      "start": 20335.200000001118,
+      "duration": 8,
+      "transfer": 46029,
+      "encoded": 45729,
+      "decoded": 45729
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/stream-9147693a327dbf6c972a.glb.gz",
+      "start": 20378,
+      "duration": 5,
+      "transfer": 135716,
+      "encoded": 135416,
+      "decoded": 135416
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/structures/fountain-red.glb.gz?v=1f50bb1463342bdc",
+      "start": 20385.60000000149,
+      "duration": 4.599999999627471,
+      "transfer": 386419,
+      "encoded": 386119,
+      "decoded": 386119
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/structures/nexus-red.glb.gz?v=3f79b72284a41a6c",
+      "start": 20387.400000000373,
+      "duration": 6.800000000745058,
+      "transfer": 980722,
+      "encoded": 980422,
+      "decoded": 980422
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/structures/inhibitor-red.glb.gz?v=e05c22039eaf5016",
+      "start": 20392.300000000745,
+      "duration": 7.900000000372529,
+      "transfer": 276257,
+      "encoded": 275957,
+      "decoded": 275957
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/1fa931d747671541f737.webp",
+      "start": 20394.300000000745,
+      "duration": 7.599999999627471,
+      "transfer": 88170,
+      "encoded": 87870,
+      "decoded": 87870
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/e2ba110e73fe9cfea323.webp",
+      "start": 20395.400000000373,
+      "duration": 6.400000000372529,
+      "transfer": 66862,
+      "encoded": 66562,
+      "decoded": 66562
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/114191ebe6517c1452a8.webp",
+      "start": 20397.900000000373,
+      "duration": 5.700000001117587,
+      "transfer": 48020,
+      "encoded": 47720,
+      "decoded": 47720
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/b5ccaae1fc771f070a2c.webp",
+      "start": 20406.200000001118,
+      "duration": 2.799999998882413,
+      "transfer": 137298,
+      "encoded": 136998,
+      "decoded": 136998
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/4d6e1fb0b48030695029.webp",
+      "start": 20427,
+      "duration": 3.5,
+      "transfer": 182252,
+      "encoded": 181952,
+      "decoded": 181952
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/f7e335a3f973d68e7899.webp",
+      "start": 20430.300000000745,
+      "duration": 3.900000000372529,
+      "transfer": 185384,
+      "encoded": 185084,
+      "decoded": 185084
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/6599d2a8f509d13a1166.webp",
+      "start": 20435.400000000373,
+      "duration": 2.900000000372529,
+      "transfer": 137794,
+      "encoded": 137494,
+      "decoded": 137494
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/285306cd240dfd38ab2a.webp",
+      "start": 20440.700000001118,
+      "duration": 4.5,
+      "transfer": 201078,
+      "encoded": 200778,
+      "decoded": 200778
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/353aee6ab41570e7f273.webp",
+      "start": 20442,
+      "duration": 8.100000001490116,
+      "transfer": 223588,
+      "encoded": 223288,
+      "decoded": 223288
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/2425291e080dab00e46f.webp",
+      "start": 20442.60000000149,
+      "duration": 8.599999999627471,
+      "transfer": 96742,
+      "encoded": 96442,
+      "decoded": 96442
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/58527aa98f29b873d12e.webp",
+      "start": 20444.200000001118,
+      "duration": 8.199999999254942,
+      "transfer": 99500,
+      "encoded": 99200,
+      "decoded": 99200
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/67095a99e84af269510e.webp",
+      "start": 20448.800000000745,
+      "duration": 5.400000000372529,
+      "transfer": 164332,
+      "encoded": 164032,
+      "decoded": 164032
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/b9edca67495014cf7054.webp",
+      "start": 20631.300000000745,
+      "duration": 3.400000000372529,
+      "transfer": 128766,
+      "encoded": 128466,
+      "decoded": 128466
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/71c6a922e847419dad08.webp",
+      "start": 20632.400000000373,
+      "duration": 4,
+      "transfer": 221212,
+      "encoded": 220912,
+      "decoded": 220912
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/1d32f007a28e9fabbfb3.webp",
+      "start": 20638.10000000149,
+      "duration": 3.199999999254942,
+      "transfer": 201568,
+      "encoded": 201268,
+      "decoded": 201268
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/d9f51b855241317aa562.webp",
+      "start": 20647.400000000373,
+      "duration": 4.300000000745058,
+      "transfer": 294720,
+      "encoded": 294420,
+      "decoded": 294420
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/fb6cd9de0d1ee0ec6ca9.webp",
+      "start": 20648.400000000373,
+      "duration": 3,
+      "transfer": 116272,
+      "encoded": 115972,
+      "decoded": 115972
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/ca17273d3662fef6e787.webp",
+      "start": 20711.10000000149,
+      "duration": 2.799999998882413,
+      "transfer": 112226,
+      "encoded": 111926,
+      "decoded": 111926
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/7cf0a671d405679cb249.webp",
+      "start": 20771.60000000149,
+      "duration": 4.399999998509884,
+      "transfer": 164652,
+      "encoded": 164352,
+      "decoded": 164352
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/2a697694f624b7b22420.webp",
+      "start": 20777.200000001118,
+      "duration": 2.599999999627471,
+      "transfer": 255916,
+      "encoded": 255616,
+      "decoded": 255616
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/29ae112ed9c16cadf833.webp",
+      "start": 21753.300000000745,
+      "duration": 6.199999999254942,
+      "transfer": 203548,
+      "encoded": 203248,
+      "decoded": 203248
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/8909ac4ad8e813b5d450.webp",
+      "start": 21818.60000000149,
+      "duration": 3.799999998882413,
+      "transfer": 275544,
+      "encoded": 275244,
+      "decoded": 275244
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/ddddf627a072ae199962.webp",
+      "start": 21826.200000001118,
+      "duration": 5.699999999254942,
+      "transfer": 197842,
+      "encoded": 197542,
+      "decoded": 197542
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/ff7bb5c70f2607a25c5d.webp",
+      "start": 21828.60000000149,
+      "duration": 4.599999999627471,
+      "transfer": 118096,
+      "encoded": 117796,
+      "decoded": 117796
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/290182b041e7c96ac81a.webp",
+      "start": 21829.5,
+      "duration": 4.800000000745058,
+      "transfer": 163918,
+      "encoded": 163618,
+      "decoded": 163618
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/67d173dffdc9ab98030c.webp",
+      "start": 21837.300000000745,
+      "duration": 2.800000000745058,
+      "transfer": 88210,
+      "encoded": 87910,
+      "decoded": 87910
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/b3b8ff71afc9423f1141.webp",
+      "start": 21899.300000000745,
+      "duration": 4.900000000372529,
+      "transfer": 102542,
+      "encoded": 102242,
+      "decoded": 102242
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/b34d93ffe04655f8b4ef.webp",
+      "start": 21941.700000001118,
+      "duration": 3.5,
+      "transfer": 95176,
+      "encoded": 94876,
+      "decoded": 94876
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/863a8223ffe3fdaad609.webp",
+      "start": 22232.400000000373,
+      "duration": 4.599999999627471,
+      "transfer": 131120,
+      "encoded": 130820,
+      "decoded": 130820
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/d82f809d451424abd2eb.webp",
+      "start": 22287.700000001118,
+      "duration": 5.099999999627471,
+      "transfer": 199560,
+      "encoded": 199260,
+      "decoded": 199260
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/structures/fountain-red.glb.gz?v=1f50bb1463342bdc",
+      "start": 22289.200000001118,
+      "duration": 3.799999998882413,
+      "transfer": 0,
+      "encoded": 386119,
+      "decoded": 386119
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/structures/nexus-red.glb.gz?v=3f79b72284a41a6c",
+      "start": 22290,
+      "duration": 7.100000001490116,
+      "transfer": 0,
+      "encoded": 980422,
+      "decoded": 980422
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/structures/inhibitor-red.glb.gz?v=e05c22039eaf5016",
+      "start": 22291,
+      "duration": 5.100000001490116,
+      "transfer": 0,
+      "encoded": 275957,
+      "decoded": 275957
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/stream-0e6474411853175d8db5.glb.gz",
+      "start": 22879.60000000149,
+      "duration": 17.299999998882413,
+      "transfer": 419185,
+      "encoded": 418885,
+      "decoded": 418885
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/stream-54855ee685f0c7b8d32c.glb.gz",
+      "start": 22879.700000001118,
+      "duration": 16.09999999962747,
+      "transfer": 111592,
+      "encoded": 111292,
+      "decoded": 111292
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/stream-56bdfbd08f31524796c7.glb.gz",
+      "start": 22879.700000001118,
+      "duration": 20.40000000037253,
+      "transfer": 727538,
+      "encoded": 727238,
+      "decoded": 727238
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/stream-2670375a8e5b779bdc64.glb.gz",
+      "start": 22879.700000001118,
+      "duration": 18.699999999254942,
+      "transfer": 463984,
+      "encoded": 463684,
+      "decoded": 463684
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/stream-ccf6b916456f2c212ea5.glb.gz",
+      "start": 22879.800000000745,
+      "duration": 8.699999999254942,
+      "transfer": 3839,
+      "encoded": 3539,
+      "decoded": 3539
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/stream-b35d3001141c940bfbd9.glb.gz",
+      "start": 22879.900000000373,
+      "duration": 9.900000000372529,
+      "transfer": 77747,
+      "encoded": 77447,
+      "decoded": 77447
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/f0c8ad88a727d841d8f9.webp",
+      "start": 23199.700000001118,
+      "duration": 8,
+      "transfer": 20880,
+      "encoded": 20580,
+      "decoded": 20580
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/c7338a921d8ec280ef18.webp",
+      "start": 23199.700000001118,
+      "duration": 14.199999999254942,
+      "transfer": 131590,
+      "encoded": 131290,
+      "decoded": 131290
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/bcce48eece0ca29275fa.webp",
+      "start": 23199.900000000373,
+      "duration": 20.09999999962747,
+      "transfer": 247154,
+      "encoded": 246854,
+      "decoded": 246854
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/873da8b779b7361cd39f.webp",
+      "start": 23200.300000000745,
+      "duration": 14,
+      "transfer": 104304,
+      "encoded": 104004,
+      "decoded": 104004
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/91447920934e59e8ea6c.webp",
+      "start": 23201.400000000373,
+      "duration": 17,
+      "transfer": 141888,
+      "encoded": 141588,
+      "decoded": 141588
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/808124eb88af0dbd37ae.webp",
+      "start": 23202.400000000373,
+      "duration": 21.59999999962747,
+      "transfer": 157026,
+      "encoded": 156726,
+      "decoded": 156726
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/50f1d1a1901ca9e159e6.webp",
+      "start": 23202.5,
+      "duration": 21.800000000745058,
+      "transfer": 145974,
+      "encoded": 145674,
+      "decoded": 145674
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/1c241572199bca75a907.webp",
+      "start": 23210,
+      "duration": 16.5,
+      "transfer": 78656,
+      "encoded": 78356,
+      "decoded": 78356
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/d6a217c0a4705f062a3d.webp",
+      "start": 23276.5,
+      "duration": 11.400000000372529,
+      "transfer": 215416,
+      "encoded": 215116,
+      "decoded": 215116
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/bb786339fbea61ae18af.webp",
+      "start": 23277,
+      "duration": 8.800000000745058,
+      "transfer": 125728,
+      "encoded": 125428,
+      "decoded": 125428
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/5c7bd37b8fa2ac6bad85.webp",
+      "start": 23277.800000000745,
+      "duration": 10.199999999254942,
+      "transfer": 123962,
+      "encoded": 123662,
+      "decoded": 123662
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/e64aa6b948e417eea56d.webp",
+      "start": 23278.400000000373,
+      "duration": 9.300000000745058,
+      "transfer": 18394,
+      "encoded": 18094,
+      "decoded": 18094
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/dccc605442ff3ad1e151.webp",
+      "start": 23279.10000000149,
+      "duration": 13.5,
+      "transfer": 78172,
+      "encoded": 77872,
+      "decoded": 77872
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/0aebb4fbf34f93d877d9.webp",
+      "start": 23279.900000000373,
+      "duration": 13,
+      "transfer": 138040,
+      "encoded": 137740,
+      "decoded": 137740
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/cde15cde767339164e3b.webp",
+      "start": 23280.700000001118,
+      "duration": 13,
+      "transfer": 139976,
+      "encoded": 139676,
+      "decoded": 139676
+    },
+    {
+      "name": "/case/pressure-stream/assets/models/Lux.glb.gz?v=f20378bf53b3ca39",
+      "start": 25142.200000001118,
+      "duration": 6.400000000372529,
+      "transfer": 630882,
+      "encoded": 630582,
+      "decoded": 630582
+    },
+    {
+      "name": "/case/pressure-stream/assets/models/Morgana.glb.gz?v=f032bd4c2311b9b7",
+      "start": 25142.200000001118,
+      "duration": 35.19999999925494,
+      "transfer": 1156216,
+      "encoded": 1155916,
+      "decoded": 1155916
+    },
+    {
+      "name": "/case/pressure-stream/assets/models/Ezreal.glb.gz?v=f930ce184c6ecd53",
+      "start": 25142.300000000745,
+      "duration": 23.59999999962747,
+      "transfer": 1124811,
+      "encoded": 1124511,
+      "decoded": 1124511
+    },
+    {
+      "name": "/case/pressure-stream/assets/models/Sion.glb.gz?v=c1c4dfb0b7322487",
+      "start": 25142.300000000745,
+      "duration": 31.09999999962747,
+      "transfer": 802236,
+      "encoded": 801936,
+      "decoded": 801936
+    },
+    {
+      "name": "/case/pressure-stream/assets/bundles/lux-457689ea68192067.bin.gz",
+      "start": 25142.400000000373,
+      "duration": 35.5,
+      "transfer": 520368,
+      "encoded": 520068,
+      "decoded": 520068
+    },
+    {
+      "name": "/case/pressure-stream/assets/models/Briar.glb.gz?v=a4de47a5e2c53da1",
+      "start": 25142.300000000745,
+      "duration": 61.90000000037253,
+      "transfer": 2642994,
+      "encoded": 2642694,
+      "decoded": 2642694
+    },
+    {
+      "name": "/case/pressure-stream/assets/models/Xerath.glb.gz?v=3b2e42bf35942db2",
+      "start": 25142.400000000373,
+      "duration": 50.40000000037253,
+      "transfer": 1458207,
+      "encoded": 1457907,
+      "decoded": 1457907
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-enemies/meshes/lux_base_q_portaledge_circle-20a5ee.glb.gz?v=282f26ec4b092f76",
+      "start": 25142.5,
+      "duration": 35.600000001490116,
+      "transfer": 7279,
+      "encoded": 6979,
+      "decoded": 6979
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-enemies/meshes/lux_base_q_circle_fixed-fea62c.glb.gz?v=ac07199ed223ffec",
+      "start": 25182.800000000745,
+      "duration": 10.5,
+      "transfer": 4482,
+      "encoded": 4182,
+      "decoded": 4182
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-enemies/meshes/lux_base_expo_cylinder-823251.glb.gz?v=e0f6468e9dc92b7c",
+      "start": 25194.800000000745,
+      "duration": 6.199999999254942,
+      "transfer": 1649,
+      "encoded": 1349,
+      "decoded": 1349
+    },
+    {
+      "name": "/case/pressure-stream/assets/bundles/lux-xerath-9b05ffe7ab135bc1.bin.gz",
+      "start": 25197,
+      "duration": 12.5,
+      "transfer": 490,
+      "encoded": 190,
+      "decoded": 190
+    },
+    {
+      "name": "/case/pressure-stream/assets/bundles/lux-d05ddaeda9bc228b.bin.gz",
+      "start": 25200.400000000373,
+      "duration": 11.800000000745058,
+      "transfer": 7673,
+      "encoded": 7373,
+      "decoded": 7373
+    },
+    {
+      "name": "/case/pressure-stream/assets/bundles/morgana-5d5f92998d4310a6.bin.gz",
+      "start": 25202.5,
+      "duration": 12.400000000372529,
+      "transfer": 520762,
+      "encoded": 520462,
+      "decoded": 520462
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-enemies/meshes/morgana_base_q_mis_energydisc-fd4c2a.glb.gz?v=8b0b7255ba7e5b7e",
+      "start": 25225.800000000745,
+      "duration": 3.300000000745058,
+      "transfer": 10604,
+      "encoded": 10304,
+      "decoded": 10304
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-enemies/meshes/morgana_base_q_mis_sideswerve-7eb893.glb.gz?v=be6ce2b00b88e80d",
+      "start": 25235.60000000149,
+      "duration": 3.399999998509884,
+      "transfer": 6565,
+      "encoded": 6265,
+      "decoded": 6265
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-enemies/meshes/morgana_base_q_mis-d24f76.glb.gz?v=a0b7e794d67131ea",
+      "start": 25255.900000000373,
+      "duration": 5.300000000745058,
+      "transfer": 12278,
+      "encoded": 11978,
+      "decoded": 11978
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-enemies/meshes/morgana_base_q_mis_energyflame-6512f3.glb.gz?v=3b69b97dd8f34b7e",
+      "start": 25274.60000000149,
+      "duration": 4.899999998509884,
+      "transfer": 17622,
+      "encoded": 17322,
+      "decoded": 17322
+    },
+    {
+      "name": "/case/pressure-stream/assets/bundles/morgana-8a61d9c0635742cf.bin.gz",
+      "start": 25285.300000000745,
+      "duration": 4.199999999254942,
+      "transfer": 133361,
+      "encoded": 133061,
+      "decoded": 133061
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-enemies/meshes/morgana_base_q_skirt-8811fd.glb.gz?v=1570f5008b434027",
+      "start": 25288.800000000745,
+      "duration": 4.900000000372529,
+      "transfer": 5334,
+      "encoded": 5034,
+      "decoded": 5034
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-enemies/meshes/morgana_base_e_shield_skirt_mesh-df417c.glb.gz?v=ed8bd7b15b240203",
+      "start": 25289.5,
+      "duration": 4.300000000745058,
+      "transfer": 7714,
+      "encoded": 7414,
+      "decoded": 7414
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-enemies/meshes/morgana_base_q_groundring-344765.glb.gz?v=4bc43a27947b3b88",
+      "start": 25291.400000000373,
+      "duration": 3.900000000372529,
+      "transfer": 2515,
+      "encoded": 2215,
+      "decoded": 2215
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-enemies/meshes/morgana_base_q_cas_swirl-10c37c.glb.gz?v=a46db6654e037258",
+      "start": 25328.300000000745,
+      "duration": 3.699999999254942,
+      "transfer": 2708,
+      "encoded": 2408,
+      "decoded": 2408
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-enemies/meshes/morgana_base_q_cas_ribbon-29c12d.glb.gz?v=6b97b309cb653249",
+      "start": 25333.5,
+      "duration": 3.5,
+      "transfer": 4009,
+      "encoded": 3709,
+      "decoded": 3709
+    },
+    {
+      "name": "/case/pressure-stream/assets/bundles/ezreal-4b6ad345b72e5da3.bin.gz",
+      "start": 25355.5,
+      "duration": 6.700000001117587,
+      "transfer": 520504,
+      "encoded": 520204,
+      "decoded": 520204
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-enemies-expanded/meshes/ezreal_q_bow_left-de3952.glb.gz?v=e59931275ed344b1",
+      "start": 25814.60000000149,
+      "duration": 3,
+      "transfer": 8722,
+      "encoded": 8422,
+      "decoded": 8422
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-enemies-expanded/meshes/ezreal_q_bow_right-77a24f.glb.gz?v=3afd0f5ae88f247c",
+      "start": 25966.60000000149,
+      "duration": 4,
+      "transfer": 8615,
+      "encoded": 8315,
+      "decoded": 8315
+    },
+    {
+      "name": "/case/pressure-stream/assets/bundles/ezreal-fa38ae1c53592505.bin.gz",
+      "start": 25968.700000001118,
+      "duration": 2.900000000372529,
+      "transfer": 19179,
+      "encoded": 18879,
+      "decoded": 18879
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-enemies-expanded/meshes/ezreal_base_q_mis-7b3d77.glb.gz?v=3bdfe9ea0ec00a7e",
+      "start": 25984.5,
+      "duration": 3.900000000372529,
+      "transfer": 4680,
+      "encoded": 4380,
+      "decoded": 4380
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-enemies-expanded/meshes/ezreal_q_cas-6dc702.glb.gz?v=731bd656c0d32a78",
+      "start": 25985.200000001118,
+      "duration": 2.900000000372529,
+      "transfer": 5143,
+      "encoded": 4843,
+      "decoded": 4843
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-arena/meshes/ezvgu_tristana_skin12_z_praxisring-717459.glb.gz?v=300b9450bd54b9d8",
+      "start": 26134.700000001118,
+      "duration": 5.5,
+      "transfer": 2923,
+      "encoded": 2623,
+      "decoded": 2623
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-arena/meshes/ezreal_base_w_mis-cc5544.glb.gz?v=3c395f0993fa3da7",
+      "start": 26136.5,
+      "duration": 5,
+      "transfer": 9747,
+      "encoded": 9447,
+      "decoded": 9447
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-arena/meshes/ezreal_w_cas-fe934e.glb.gz?v=b19cf930fda2a674",
+      "start": 26482.300000000745,
+      "duration": 6.599999999627471,
+      "transfer": 5625,
+      "encoded": 5325,
+      "decoded": 5325
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-arena/meshes/ezreal_base_q_mis-7b3d77.glb.gz?v=3bdfe9ea0ec00a7e",
+      "start": 26486.900000000373,
+      "duration": 3.900000000372529,
+      "transfer": 4680,
+      "encoded": 4380,
+      "decoded": 4380
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-arena/meshes/ezreal_r_cas_noodles-ed8bec.glb.gz?v=6bfaa874587d4c61",
+      "start": 26503.400000000373,
+      "duration": 3.700000001117587,
+      "transfer": 29951,
+      "encoded": 29651,
+      "decoded": 29651
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-arena/meshes/ezreal_base_bow-29a596.glb.gz?v=b49a926ee2e3c509",
+      "start": 26504.200000001118,
+      "duration": 3,
+      "transfer": 17700,
+      "encoded": 17400,
+      "decoded": 17400
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-arena/meshes/ezreal_r_cas_pulse-ab04b8.glb.gz?v=80ad7985a62b1c86",
+      "start": 26534.300000000745,
+      "duration": 5.400000000372529,
+      "transfer": 3723,
+      "encoded": 3423,
+      "decoded": 3423
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-arena/meshes/ezreal_base_r_mis-faf405.glb.gz?v=f38f49b757d51155",
+      "start": 26535.200000001118,
+      "duration": 4.299999998882413,
+      "transfer": 3306,
+      "encoded": 3006,
+      "decoded": 3006
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-arena/meshes/ezreal_base_r_mis_tail-78a63d.glb.gz?v=2bbeec6b00f55f29",
+      "start": 26539.300000000745,
+      "duration": 3.800000000745058,
+      "transfer": 3516,
+      "encoded": 3216,
+      "decoded": 3216
+    },
+    {
+      "name": "/case/pressure-stream/assets/bundles/briar-05a87eaa611692be.bin.gz",
+      "start": 26540.200000001118,
+      "duration": 4.900000000372529,
+      "transfer": 520028,
+      "encoded": 519728,
+      "decoded": 519728
+    },
+    {
+      "name": "/case/pressure-stream/assets/bundles/briar-e6c3525289680bef.bin.gz",
+      "start": 26566.800000000745,
+      "duration": 4.599999999627471,
+      "transfer": 149664,
+      "encoded": 149364,
+      "decoded": 149364
+    },
+    {
+      "name": "/case/pressure-stream/assets/bundles/briar-2c502503ee98c078.bin.gz",
+      "start": 26567.60000000149,
+      "duration": 6.799999998882413,
+      "transfer": 522178,
+      "encoded": 521878,
+      "decoded": 521878
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-enemies-expanded/meshes/aurelionsol_skin01_r_comet_coremesh-b19680.glb.gz?v=fc3931c862eaebe6",
+      "start": 26569.400000000373,
+      "duration": 4.599999999627471,
+      "transfer": 7828,
+      "encoded": 7528,
+      "decoded": 7528
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-enemies-expanded/meshes/briar_base_r_smokeringmesh-ad3e73.glb.gz?v=9ce6b36082e8c0f3",
+      "start": 26570.200000001118,
+      "duration": 9,
+      "transfer": 8090,
+      "encoded": 7790,
+      "decoded": 7790
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-enemies-expanded/meshes/briar_base_r_gem-f31b92.glb.gz?v=b473c2a4eda540d5",
+      "start": 26594.60000000149,
+      "duration": 3.299999998882413,
+      "transfer": 2560,
+      "encoded": 2260,
+      "decoded": 2260
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-enemies-expanded/meshes/briar_base_r_fireskirt-02635d.glb.gz?v=3cc93ef66071249b",
+      "start": 26595.200000001118,
+      "duration": 3.799999998882413,
+      "transfer": 3471,
+      "encoded": 3171,
+      "decoded": 3171
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-enemies-expanded/meshes/briar_base_r_fireskirt_flat-fb56f0.glb.gz?v=bb01d597eabd73ef",
+      "start": 26596.10000000149,
+      "duration": 3.899999998509884,
+      "transfer": 1527,
+      "encoded": 1227,
+      "decoded": 1227
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-enemies-expanded/meshes/briar_base_r_tubenoise-8baa1c.glb.gz?v=b926a28807c08428",
+      "start": 26597.900000000373,
+      "duration": 5.099999999627471,
+      "transfer": 5658,
+      "encoded": 5358,
+      "decoded": 5358
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-enemies-expanded/meshes/briar_base_r_gem_shard1-cedeb1.glb.gz?v=c08a9f9bb8d5f567",
+      "start": 26638.5,
+      "duration": 6.200000001117587,
+      "transfer": 1950,
+      "encoded": 1650,
+      "decoded": 1650
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-enemies-expanded/meshes/briar_base_r_gem_firel-2717ba.glb.gz?v=c505b9dc970a6085",
+      "start": 26641.10000000149,
+      "duration": 5.899999998509884,
+      "transfer": 1345,
+      "encoded": 1045,
+      "decoded": 1045
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-enemies-expanded/meshes/briar_base_r_gem_shine-77cf66.glb.gz?v=bca392c039b23026",
+      "start": 26642.5,
+      "duration": 5.700000001117587,
+      "transfer": 3020,
+      "encoded": 2720,
+      "decoded": 2720
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-enemies-expanded/meshes/briar_base_r_centeredge-def107.glb.gz?v=8edd0a15960efd36",
+      "start": 26645.5,
+      "duration": 3.600000001490116,
+      "transfer": 7831,
+      "encoded": 7531,
+      "decoded": 7531
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-enemies-expanded/meshes/briar_base_r_extradecal_polarcyl-57638d.glb.gz?v=750f60b22cd77415",
+      "start": 26674.60000000149,
+      "duration": 5.099999999627471,
+      "transfer": 4118,
+      "encoded": 3818,
+      "decoded": 3818
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-enemies-expanded/meshes/briar_base_r_extradecal_dirplanes-f07a97.glb.gz?v=cdc0d73c050c9f52",
+      "start": 26678,
+      "duration": 4.300000000745058,
+      "transfer": 3174,
+      "encoded": 2874,
+      "decoded": 2874
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-enemies-expanded/meshes/briar_r_aoe_edge-77e2cf.glb.gz?v=c58839daf71e76ac",
+      "start": 26679.300000000745,
+      "duration": 5.800000000745058,
+      "transfer": 2741,
+      "encoded": 2441,
+      "decoded": 2441
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-enemies-expanded/meshes/briar_base_r_groundrune-d9c533.glb.gz?v=bfd3419d90afa8e2",
+      "start": 26679.800000000745,
+      "duration": 5.400000000372529,
+      "transfer": 2989,
+      "encoded": 2689,
+      "decoded": 2689
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-enemies-expanded/meshes/vex_base_w_praxis-9fce6b.glb.gz?v=300b9450bd54b9d8",
+      "start": 26708.5,
+      "duration": 4.100000001490116,
+      "transfer": 2923,
+      "encoded": 2623,
+      "decoded": 2623
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-enemies-expanded/meshes/briar_base_r_cas_shockwave-3f9189.glb.gz?v=6ea1120190e99b6f",
+      "start": 26709.800000000745,
+      "duration": 3.699999999254942,
+      "transfer": 4318,
+      "encoded": 4018,
+      "decoded": 4018
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-enemies-expanded/meshes/briar_base_r_comet_coremesh-086e87.glb.gz?v=fc3931c862eaebe6",
+      "start": 26710.5,
+      "duration": 3.600000001490116,
+      "transfer": 7828,
+      "encoded": 7528,
+      "decoded": 7528
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-enemies-expanded/meshes/briar_r_explosion_warpcenter-169da0.glb.gz?v=158cc424dd1d34a9",
+      "start": 26711.200000001118,
+      "duration": 4,
+      "transfer": 10124,
+      "encoded": 9824,
+      "decoded": 9824
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-enemies-expanded/meshes/fiddlesticks_base_p_sweeper_edge-3e5514.glb.gz?v=65358adb28afed2f",
+      "start": 26758.800000000745,
+      "duration": 6.400000000372529,
+      "transfer": 9617,
+      "encoded": 9317,
+      "decoded": 9317
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-enemies-expanded/meshes/briar_base_r_tendril-097f52.glb.gz?v=77ed130db936cf5c",
+      "start": 26759.60000000149,
+      "duration": 5.199999999254942,
+      "transfer": 7969,
+      "encoded": 7669,
+      "decoded": 7669
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-enemies-expanded/meshes/briar_base_e_mouth_polarcyl-c1dd9d.glb.gz?v=d86728ceb5dae142",
+      "start": 26760.200000001118,
+      "duration": 6.400000000372529,
+      "transfer": 4393,
+      "encoded": 4093,
+      "decoded": 4093
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-enemies-expanded/meshes/gwen_base_w_birthcastmesh02-36a730.glb.gz?v=9c6ab08e262d5b0c",
+      "start": 26761.10000000149,
+      "duration": 6.199999999254942,
+      "transfer": 20652,
+      "encoded": 20352,
+      "decoded": 20352
+    },
+    {
+      "name": "/case/pressure-stream/assets/bundles/sion-8e71f44413af3c57.bin.gz",
+      "start": 26815.900000000373,
+      "duration": 6.599999999627471,
+      "transfer": 418968,
+      "encoded": 418668,
+      "decoded": 418668
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-enemies-expanded/meshes/sion_base_r_cas_mesh_sonicwave-053249.glb.gz?v=a3032826c4cabccb",
+      "start": 26816.5,
+      "duration": 3.100000001490116,
+      "transfer": 10308,
+      "encoded": 10008,
+      "decoded": 10008
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-enemies-expanded/meshes/sion_base_r_cas_mesh_sonicwave_bigger-665444.glb.gz?v=3d43c1ebac8843b8",
+      "start": 26817,
+      "duration": 3.600000001490116,
+      "transfer": 1422,
+      "encoded": 1122,
+      "decoded": 1122
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-enemies-expanded/meshes/sion_base_r_cas_mesh_wake-8fbfb7.glb.gz?v=d348a8ef4e1fc89c",
+      "start": 26817.60000000149,
+      "duration": 3.399999998509884,
+      "transfer": 9324,
+      "encoded": 9024,
+      "decoded": 9024
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-enemies-expanded/meshes/sion_base_r_explo_outerring-5b51c5.glb.gz?v=4d7b79fa0276410f",
+      "start": 26843.900000000373,
+      "duration": 5.400000000372529,
+      "transfer": 10048,
+      "encoded": 9748,
+      "decoded": 9748
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-enemies-expanded/meshes/sion_base_r_explosion_coneburst-f1faae.glb.gz?v=854b9935d5a34ee4",
+      "start": 26844.700000001118,
+      "duration": 5.299999998882413,
+      "transfer": 5912,
+      "encoded": 5612,
+      "decoded": 5612
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-enemies-expanded/meshes/sion_base_r_hit_rock-ffbf4f.glb.gz?v=7b8609889e70cc1b",
+      "start": 26845.200000001118,
+      "duration": 4.699999999254942,
+      "transfer": 4618,
+      "encoded": 4318,
+      "decoded": 4318
+    },
+    {
+      "name": "/case/pressure-stream/assets/bundles/xerath-786cd6d068601253.bin.gz",
+      "start": 26845.700000001118,
+      "duration": 6.099999999627471,
+      "transfer": 411265,
+      "encoded": 410965,
+      "decoded": 410965
+    },
+    {
+      "name": "/case/pressure-stream/assets/bundles/xerath-a853cc3d1ec5246b.bin.gz",
+      "start": 26865.5,
+      "duration": 8.400000000372529,
+      "transfer": 465188,
+      "encoded": 464888,
+      "decoded": 464888
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-reference/meshes/saucer9-cc0c1a.glb.gz?v=cb465124142ae085",
+      "start": 26866.400000000373,
+      "duration": 5,
+      "transfer": 1811,
+      "encoded": 1511,
+      "decoded": 1511
+    },
+    {
+      "name": "/case/pressure-stream/assets/bundles/xerath-9744d905b6c494ac.bin.gz",
+      "start": 26867,
+      "duration": 6.800000000745058,
+      "transfer": 246968,
+      "encoded": 246668,
+      "decoded": 246668
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-reference/meshes/xerath_base_z_warpedsphere-0d6777.glb.gz?v=d7368a68ec84a89e",
+      "start": 26868.900000000373,
+      "duration": 5.300000000745058,
+      "transfer": 18739,
+      "encoded": 18439,
+      "decoded": 18439
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-reference/meshes/xerath_base_z_praxisring-f0fb41.glb.gz?v=300b9450bd54b9d8",
+      "start": 26890.60000000149,
+      "duration": 3.899999998509884,
+      "transfer": 2923,
+      "encoded": 2623,
+      "decoded": 2623
+    },
+    {
+      "name": "/case/pressure-stream/assets/vfx-reference/meshes/common_janna_wind_funnel-ad99fb.glb.gz?v=6f026fac18efd935",
+      "start": 26891.200000001118,
+      "duration": 3.400000000372529,
+      "transfer": 2418,
+      "encoded": 2118,
+      "decoded": 2118
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/stream-c4324ad431d8141dea73.glb.gz",
+      "start": 31369.700000001118,
+      "duration": 3.900000000372529,
+      "transfer": 1480,
+      "encoded": 1180,
+      "decoded": 1180
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/stream-4e5846569b1a56b6a3f2.glb.gz",
+      "start": 31369.800000000745,
+      "duration": 4.199999999254942,
+      "transfer": 104292,
+      "encoded": 103992,
+      "decoded": 103992
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/stream-a4ddb1209afa5ec90fec.glb.gz",
+      "start": 31369.800000000745,
+      "duration": 6.400000000372529,
+      "transfer": 207483,
+      "encoded": 207183,
+      "decoded": 207183
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/ee85259481e8d94b7eaf.webp",
+      "start": 31411,
+      "duration": 3.100000001490116,
+      "transfer": 86368,
+      "encoded": 86068,
+      "decoded": 86068
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/bf3d2e52acc5c5525970.webp",
+      "start": 31413.200000001118,
+      "duration": 4.299999998882413,
+      "transfer": 219054,
+      "encoded": 218754,
+      "decoded": 218754
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/1c977ad81dbba9e0e691.webp",
+      "start": 31414.60000000149,
+      "duration": 4.399999998509884,
+      "transfer": 256594,
+      "encoded": 256294,
+      "decoded": 256294
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/stream-577c9c27b75908702ace.glb.gz",
+      "start": 31946.900000000373,
+      "duration": 18.90000000037253,
+      "transfer": 480385,
+      "encoded": 480085,
+      "decoded": 480085
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/stream-36ee5031d6eabb1c817c.glb.gz",
+      "start": 31947,
+      "duration": 4.900000000372529,
+      "transfer": 116045,
+      "encoded": 115745,
+      "decoded": 115745
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/stream-c9fc982badf2f7ac0b3e.glb.gz",
+      "start": 31947.10000000149,
+      "duration": 6.699999999254942,
+      "transfer": 254667,
+      "encoded": 254367,
+      "decoded": 254367
+    },
+    {
+      "name": "/case/pressure-stream/assets/rift/stream-9a9444e74eeb9a1ea0dd.glb.gz",
+      "start": 32008.400000000373,
+      "duration": 4.5,
+      "transfer": 401361,
+      "encoded": 401061,
+      "decoded": 401061
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/c8dcc1607eb86ed343cd.webp",
+      "start": 32016.400000000373,
+      "duration": 4.800000000745058,
+      "transfer": 147420,
+      "encoded": 147120,
+      "decoded": 147120
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/2fcba2df7dd79b313760.webp",
+      "start": 32019,
+      "duration": 3.700000001117587,
+      "transfer": 143894,
+      "encoded": 143594,
+      "decoded": 143594
+    },
+    {
+      "name": "/case/pressure-stream/assets/optimized-terrain/d436b44569ff43098bdb.webp",
+      "start": 32033.700000001118,
+      "duration": 3.199999999254942,
+      "transfer": 120654,
+      "encoded": 120354,
+      "decoded": 120354
+    }
+  ],
+  "network": {
+    "mbps": 0,
+    "latencyMs": 0,
+    "simulation": "shared server byte budget; not real WAN shaping"
+  }
+}

@@ -852,7 +852,7 @@ fn update_camera(w: &mut World, g: &mut Game, inp: &Input, dt: f32) {
             desired+=shift;target+=shift;
         }
         if let Some(mut tr) = w.get_mut::<Transform>(id) {
-            tr.translation = tr.translation.lerp(desired, 1. - (-dt * 22.).exp());
+            tr.translation = if !g.model_ready {desired}else{tr.translation.lerp(desired, 1. - (-dt * 22.).exp())};
             *tr = tr.looking_at(target, Vec3::Y);
             tr.scale=if g.drill.is_some(){view_rules::SCALE}else{Vec3::ONE};
         }
@@ -927,6 +927,6 @@ fn publish(w: &World, g: &mut Game) {
         .find(|e| e.boss)
         .map(|e| json!({"hp":e.hp.max(0.),"max":e.max}));
     let s = g.stats;
-    send_state(&json!({"controlScreen":project(g.pos+Vec3::Y*2.8),"moveTarget":g.target.map(|t|[t.x,t.z]),"camera":[g.camera_focus.x,g.camera_focus.z],"resume":g.resume_remaining,"drill":dodge::state(w,g),"mobility":training::state(g),"expedition":g.expedition,"explored":g.explored,"bonuses":g.bonuses,"mode":(["menu","play","upgrade","paused","dead","win"][g.mode as usize]),"champ":g.player,"zone":g.zone,"build":g.build,"time":g.time,"duration":g.duration,"hp":g.hp,"maxhp":s.hp,"mana":g.mana,"shield":g.shield,"level":g.level,"xp":g.xp,"need":g.need(),"kills":g.kills,"gold":g.gold,"ranks":g.rank,"cooldowns":g.cd,"items":g.inventory,"choices":g.choices,"stats":{"ad":s.ad,"ap":s.ap,"armor":s.armor,"mr":s.mr,"haste":s.haste,"crit":s.crit,"lethality":s.lethality,"speed":s.speed},"pos":[g.pos.x,g.pos.z],"enemies":enemies,"bars":bars,"numbers":nums,"boss":boss,"rocket":g.rocket,"hammer":g.hammer,"message":g.message,"events":g.events,"trainingReady":g.model_ready&&training::effects_ready(w,g)&&dodge::ready(w)&&rift::ready(w),"modelReady":g.model_ready && training::effects_ready(w,g) && (g.zone!=5 || rift::ready(w))}).to_string());
+    send_state(&json!({"resources":{"entities":w.entities().count_spawned(),"meshes":w.resource::<Assets<Mesh>>().len(),"images":w.resource::<Assets<Image>>().len(),"materials":w.resource::<Assets<StandardMaterial>>().len(),"effects":league_vfx::diagnostics(w)},"controlScreen":project(g.pos+Vec3::Y*2.8),"moveTarget":g.target.map(|t|[t.x,t.z]),"camera":[g.camera_focus.x,g.camera_focus.z],"resume":g.resume_remaining,"drill":dodge::state(w,g),"mobility":training::state(g),"expedition":g.expedition,"explored":g.explored,"bonuses":g.bonuses,"mode":(["menu","play","upgrade","paused","dead","win"][g.mode as usize]),"champ":g.player,"zone":g.zone,"build":g.build,"time":g.time,"duration":g.duration,"hp":g.hp,"maxhp":s.hp,"mana":g.mana,"shield":g.shield,"level":g.level,"xp":g.xp,"need":g.need(),"kills":g.kills,"gold":g.gold,"ranks":g.rank,"cooldowns":g.cd,"items":g.inventory,"choices":g.choices,"stats":{"ad":s.ad,"ap":s.ap,"armor":s.armor,"mr":s.mr,"haste":s.haste,"crit":s.crit,"lethality":s.lethality,"speed":s.speed},"pos":[g.pos.x,g.pos.z],"enemies":enemies,"bars":bars,"numbers":nums,"boss":boss,"rocket":g.rocket,"hammer":g.hammer,"message":g.message,"events":g.events,"trainingReady":g.model_ready&&training::effects_ready(w,g)&&dodge::ready(w,g)&&rift::ready(w),"modelReady":g.model_ready && training::effects_ready(w,g) && (g.zone!=5 || rift::ready(w))}).to_string());
     g.events.clear();
 }

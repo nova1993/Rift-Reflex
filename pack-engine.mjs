@@ -1,7 +1,13 @@
 import {readFileSync,writeFileSync,unlinkSync} from 'node:fs';
 import {gzipSync} from 'node:zlib';
+import {createHash} from 'node:crypto';
 const path = new URL('./dist/pkg/arcane_survivors_bg.wasm', import.meta.url);
 const compressed=gzipSync(readFileSync(path),{level:9});
 writeFileSync(new URL('./dist/pkg/arcane_survivors_bg.wasm.gz',import.meta.url),compressed);
+const hash=createHash('sha256').update(compressed).digest('hex').slice(0,20);
+const file=`pkg/engine-${hash}.wasm.gz`;
+writeFileSync(new URL('./dist/'+file,import.meta.url),compressed);
+const indexPath=new URL('./dist/asset-packs.json',import.meta.url),manifest=JSON.parse(readFileSync(indexPath));
+manifest.engine={file,bytes:compressed.length};writeFileSync(indexPath,JSON.stringify(manifest));
 unlinkSync(path);
 console.log(`Engine packaged: ${(compressed.length/1048576).toFixed(1)} MB`);

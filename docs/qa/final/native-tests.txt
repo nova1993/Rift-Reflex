@@ -1,0 +1,79 @@
+   Compiling rift-navigation-regressions v0.1.0 (C:\Users\EM\Documents\Codex\2026-10-30\i-x20\outputs\arcane-survivors\tests\navigation)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.73s
+     Running unittests regressions.rs (C:\Users\EM\Documents\Codex\2026-10-30\i-x20\work\nav-test-target\debug\deps\rift_navigation_regressions-2ded0fdb21ba4f6c.exe)
+
+running 71 tests
+test achievement_rules::tests::every_successful_slot_has_the_correct_category ... ok
+test achievement_rules::tests::failed_final_checkpoint_is_not_a_clear ... ok
+test achievement_rules::tests::usage_before_arrival_counts_and_next_stage_starts_fresh ... ok
+test achievement_rules::tests::long_aram_run_retains_bounded_checkpoint_history ... ok
+test arena_rules::tests::close_pass_is_not_collision_or_far_miss ... ok
+test arena_rules::tests::beam_is_a_segment_and_ground_hits_use_committed_center ... ok
+test arena_rules::tests::escalating_rosters_keep_reference_spells_only ... ok
+test arena_rules::tests::multiplier_rewards_risk_and_caps_streak ... ok
+test arena_rules::tests::supported_health_and_healing_are_bounded ... ok
+test arena_rules::tests::volley_has_nine_symmetric_arrows_and_ground_spells_are_not_missiles ... ok
+test boundary_rules::tests::returning_resets_grace_and_six_seconds_expires ... ok
+test boundary_rules::tests::routes_allow_travel_but_not_escape ... ok
+test challenge_rules::tests::harmless_shots_do_not_qualify ... ok
+test challenge_rules::tests::hit_allowance_is_inclusive ... ok
+test briar_rules::tests::lunge_tracks_a_moving_target_and_cannot_overshoot ... ok
+test briar_rules::tests::paused_lunge_and_contact_are_stable ... ok
+test challenge_rules::tests::no_empty_or_unfinished_pass ... ok
+test challenge_rules::tests::release_does_not_unlock_by_selection ... ok
+test control_rules::tests::briar_fear_locks_actions_for_full_duration_and_releases ... ok
+test control_rules::tests::overlap_does_not_shorten_or_add_durations ... ok
+test control_rules::tests::root_holds_for_full_duration_and_releases ... ok
+test control_rules::tests::roots_block_mobility_and_flash_without_silencing_q_or_ghost ... ok
+test control_rules::tests::sion_contact_stun_lasts_and_has_bounded_duration ... ok
+test control_rules::tests::slows_reduce_speed_without_blocking_spells_and_expire ... ok
+test control_rules::tests::stun_blocks_actions_and_non_cc_shots_do_not_root ... ok
+test dodge_rules::tests::beginner_travel_is_not_a_hidden_failure_timer ... ok
+test dodge_rules::tests::diagonal_speed_is_not_faster ... ok
+test dodge_rules::tests::every_skillshot_including_ashe_uses_the_hit_allowance ... ok
+test dodge_rules::tests::fast_shot_crosses_player_between_frames ... ok
+test dodge_rules::tests::global_shot_behind_player_does_not_block_new_casts ... ok
+test dodge_rules::tests::juke_windows_require_five_distinct_misses_within_eight_seconds ... ok
+test dodge_rules::tests::parallel_paths_are_a_true_miss ... ok
+test dodge_rules::tests::player_can_cross_a_projectile_between_frames ... ok
+test dodge_rules::tests::short_click_stops_without_overshoot ... ok
+test dodge_rules::tests::simultaneous_crossing_not_just_intersecting_paths ... ok
+test encounter_rules::tests::apex_requires_more_than_repeating_one_dodge ... ok
+test encounter_rules::tests::every_rank_increases_real_cast_pressure ... ok
+test encounter_rules::tests::new_ultimates_cannot_be_lost_to_crowded_pit_placement ... ok
+test encounter_rules::tests::higher_tiers_add_champions_without_removing_earlier_threats ... ok
+test encounter_rules::tests::overtime_globals_reach_a_player_waiting_at_the_previous_objective ... ok
+test encounter_rules::tests::pit_clock_zero_triggers_exactly_one_thousand_percent_more_pressure ... ok
+test encounter_rules::tests::travel_remains_dodgeable_and_prediction_is_bounded ... ok
+test encounter_rules::tests::ultimate_roster_and_windwall_preserve_body_versus_missile_rules ... ok
+test encounter_rules::tests::xerath_ground_strikes_unlock_in_ranked_tiers ... ok
+test infinite_rules::tests::waves_keep_growing_after_tier_cap ... ok
+test navigation::hop_tests::brush_detection_is_local_and_does_not_grant_normal_visibility ... ok
+test navigation::hop_tests::separate_obstacles_and_unsafe_elevation_do_not_become_one_jump ... ok
+test navigation::hop_tests::thick_walls_blocked_landings_distant_takeoffs_and_edges_cannot_be_hopped ... ok
+test navigation::hop_tests::thin_wall_hop_has_clear_landing_while_ground_dash_stays_blocked ... ok
+test navigation::hop_tests::third_q_can_take_off_when_previous_qs_stopped_at_wall ... ok
+test oracle_rules::tests::aram_and_non_mid_brushes_never_activate ... ok
+test oracle_rules::tests::each_mid_bush_triggers_once_in_either_order ... ok
+test oracle_rules::tests::paused_sweep_does_not_expire_and_new_run_resets ... ok
+test projectile_visuals::tests::original_missile_axes_stay_aligned_at_every_heading_and_roll ... ok
+test rewind_rules::tests::rewind_follows_corner_not_a_straight_shortcut ... ok
+test streaming_rules::tests::nearby_ground_ignores_height_and_margin_prefetches ... ok
+test projectile_visuals::tests::volley_follow_roots_keep_each_arrow_horizontal_and_aligned ... ok
+test streaming_rules::tests::visible_and_crossing_boxes_are_kept ... ok
+test tests::four_landmarks_match_minimap_quadrants ... ok
+test tests::mouse_rays_round_trip_and_preserve_screen_directions ... ok
+test vfx_curves::tests::authored_curves_preserve_endpoints_interpolation_and_fallback ... ok
+test windwall_rules::tests::wall_faces_cursor_and_spans_perpendicular_at_every_heading ... ok
+test xp_rules::tests::inside_near_and_far_rewards ... ok
+test xp_rules::tests::zone_stays_near_objective_and_never_jumps ... ok
+test tests::oracle_uses_only_the_two_original_mid_brush_regions_at_entry ... ok
+test tests::pit_casters_have_separate_destinations_between_casts ... ok
+test tests::casters_can_reposition_from_old_wall_occluded_spawns ... ok
+test tests::original_rift_has_a_valid_short_wall_jump_near_mid ... ok
+test tests::whole_level_walks_mid_baron_dragon_without_teleporting ... ok
+test tests::both_river_routes_supply_separate_real_brush_ambushes ... ok
+test tests::both_pits_support_full_roster_at_arrival ... ok
+
+test result: ok. 71 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+

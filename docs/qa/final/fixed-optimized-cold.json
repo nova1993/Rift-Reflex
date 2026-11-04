@@ -1,0 +1,3037 @@
+{
+  "label": "fixed-optimized-cold",
+  "atMs": 149818.90000000037,
+  "marks": {
+    "usableMenuMs": 2617.800000000745,
+    "longTasks": [
+      {
+        "start": 17328.800000000745,
+        "duration": 256
+      },
+      {
+        "start": 17626.800000000745,
+        "duration": 319
+      },
+      {
+        "start": 17946.800000000745,
+        "duration": 110
+      },
+      {
+        "start": 27063.599999999627,
+        "duration": 50
+      },
+      {
+        "start": 47836.699999999255,
+        "duration": 83
+      },
+      {
+        "start": 64172.199999999255,
+        "duration": 96
+      },
+      {
+        "start": 66904,
+        "duration": 102
+      },
+      {
+        "start": 83320.5,
+        "duration": 53
+      },
+      {
+        "start": 87209,
+        "duration": 51
+      },
+      {
+        "start": 87422.19999999925,
+        "duration": 51
+      },
+      {
+        "start": 91331.59999999963,
+        "duration": 53
+      },
+      {
+        "start": 94288.19999999925,
+        "duration": 62
+      },
+      {
+        "start": 94370.30000000075,
+        "duration": 52
+      },
+      {
+        "start": 96210.5,
+        "duration": 52
+      },
+      {
+        "start": 96837.90000000037,
+        "duration": 51
+      },
+      {
+        "start": 97125.5,
+        "duration": 75
+      }
+    ],
+    "firstEngineStateMs": 17951.599999999627,
+    "firstModelReadyMs": 97216.09999999963,
+    "assetsReadyMs": 97216.09999999963
+  },
+  "runs": [],
+  "matrix": [],
+  "frames": {
+    "samples": 0,
+    "seconds": 0,
+    "p50": null,
+    "p95": null,
+    "p99": null,
+    "over50": 0
+  },
+  "errors": [],
+  "environment": {
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+    "cores": 12,
+    "deviceMemory": 16,
+    "gpu": {
+      "vendor": "nvidia",
+      "architecture": "ampere",
+      "device": "",
+      "description": ""
+    },
+    "viewport": [
+      1280,
+      720
+    ],
+    "dpr": 1,
+    "heap": {
+      "used": 66404969,
+      "total": 100554549
+    }
+  },
+  "current": {
+    "mode": "menu",
+    "time": 0,
+    "champ": 10,
+    "trainingReady": true,
+    "modelReady": true,
+    "drill": null,
+    "resources": {
+      "effects": {
+        "cachedMaterials": 5,
+        "effectAssets": 460,
+        "requestedChampions": 5
+      },
+      "entities": 2484,
+      "images": 428,
+      "materials": 209,
+      "meshes": 285
+    }
+  },
+  "resources": [
+    {
+      "name": "/__qa/harness.mjs",
+      "start": 141.30000000074506,
+      "duration": 57.59999999962747,
+      "transfer": 11204,
+      "encoded": 10904,
+      "decoded": 10904
+    },
+    {
+      "name": "/case/fixed-optimized-cold/responsive.css",
+      "start": 141.5,
+      "duration": 232,
+      "transfer": 10909,
+      "encoded": 10609,
+      "decoded": 10609
+    },
+    {
+      "name": "/case/fixed-optimized-cold/reflex.css",
+      "start": 141.5,
+      "duration": 232.30000000074506,
+      "transfer": 15154,
+      "encoded": 14854,
+      "decoded": 14854
+    },
+    {
+      "name": "/case/fixed-optimized-cold/style.css",
+      "start": 141.5,
+      "duration": 279.5,
+      "transfer": 39995,
+      "encoded": 39695,
+      "decoded": 39695
+    },
+    {
+      "name": "/case/fixed-optimized-cold/home.css",
+      "start": 141.5,
+      "duration": 295.09999999962747,
+      "transfer": 34383,
+      "encoded": 34083,
+      "decoded": 34083
+    },
+    {
+      "name": "/case/fixed-optimized-cold/champion-difficulty.css",
+      "start": 141.59999999962747,
+      "duration": 179.90000000037253,
+      "transfer": 2900,
+      "encoded": 2600,
+      "decoded": 2600
+    },
+    {
+      "name": "/case/fixed-optimized-cold/lobby-polish.css",
+      "start": 141.59999999962747,
+      "duration": 216.80000000074506,
+      "transfer": 9824,
+      "encoded": 9524,
+      "decoded": 9524
+    },
+    {
+      "name": "/case/fixed-optimized-cold/arena-mode.css",
+      "start": 141.59999999962747,
+      "duration": 326,
+      "transfer": 9307,
+      "encoded": 9007,
+      "decoded": 9007
+    },
+    {
+      "name": "/case/fixed-optimized-cold/ranked-lobby.css",
+      "start": 141.59999999962747,
+      "duration": 356.90000000037253,
+      "transfer": 29689,
+      "encoded": 29389,
+      "decoded": 29389
+    },
+    {
+      "name": "/case/fixed-optimized-cold/classic-menu.css",
+      "start": 141.69999999925494,
+      "duration": 356.90000000037253,
+      "transfer": 10504,
+      "encoded": 10204,
+      "decoded": 10204
+    },
+    {
+      "name": "/case/fixed-optimized-cold/gold-client.css",
+      "start": 141.69999999925494,
+      "duration": 372.90000000037253,
+      "transfer": 22872,
+      "encoded": 22572,
+      "decoded": 22572
+    },
+    {
+      "name": "/case/fixed-optimized-cold/global-records.css",
+      "start": 141.69999999925494,
+      "duration": 374,
+      "transfer": 2695,
+      "encoded": 2395,
+      "decoded": 2395
+    },
+    {
+      "name": "/case/fixed-optimized-cold/community-links.css",
+      "start": 141.69999999925494,
+      "duration": 389,
+      "transfer": 4487,
+      "encoded": 4187,
+      "decoded": 4187
+    },
+    {
+      "name": "/case/fixed-optimized-cold/menu-i18n.css",
+      "start": 141.69999999925494,
+      "duration": 420.6000000014901,
+      "transfer": 2833,
+      "encoded": 2533,
+      "decoded": 2533
+    },
+    {
+      "name": "/case/fixed-optimized-cold/boot-reflex.css",
+      "start": 141.69999999925494,
+      "duration": 451.7000000011176,
+      "transfer": 3382,
+      "encoded": 3082,
+      "decoded": 3082
+    },
+    {
+      "name": "/case/fixed-optimized-cold/rank-dialog.css",
+      "start": 141.69999999925494,
+      "duration": 452,
+      "transfer": 4782,
+      "encoded": 4482,
+      "decoded": 4482
+    },
+    {
+      "name": "/case/fixed-optimized-cold/objective-polish.css",
+      "start": 141.80000000074506,
+      "duration": 467.5,
+      "transfer": 1497,
+      "encoded": 1197,
+      "decoded": 1197
+    },
+    {
+      "name": "/case/fixed-optimized-cold/community-links.mjs",
+      "start": 141.90000000037253,
+      "duration": 562.4000000003725,
+      "transfer": 4666,
+      "encoded": 4366,
+      "decoded": 4366
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/reflex-diff-logo.svg",
+      "start": 141.80000000074506,
+      "duration": 563.0999999996275,
+      "transfer": 1341,
+      "encoded": 1041,
+      "decoded": 1041
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/loader-riven-poster.jpg",
+      "start": 141.80000000074506,
+      "duration": 657.5,
+      "transfer": 31406,
+      "encoded": 31106,
+      "decoded": 31106
+    },
+    {
+      "name": "/case/fixed-optimized-cold/menu-i18n.mjs",
+      "start": 705,
+      "duration": 126.40000000037253,
+      "transfer": 5955,
+      "encoded": 5655,
+      "decoded": 5655
+    },
+    {
+      "name": "/case/fixed-optimized-cold/trainer.js",
+      "start": 141.80000000074506,
+      "duration": 705.5999999996275,
+      "transfer": 39219,
+      "encoded": 38919,
+      "decoded": 38919
+    },
+    {
+      "name": "/case/fixed-optimized-cold/browser-storage.mjs",
+      "start": 848.5999999996275,
+      "duration": 95.20000000111759,
+      "transfer": 1169,
+      "encoded": 869,
+      "decoded": 869
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/fonts/beaufortforlol-medium.otf",
+      "start": 141.59999999962747,
+      "duration": 849.8000000007451,
+      "transfer": 84484,
+      "encoded": 84184,
+      "decoded": 84184
+    },
+    {
+      "name": "/case/fixed-optimized-cold/arena-mode.mjs",
+      "start": 848.5999999996275,
+      "duration": 223,
+      "transfer": 10643,
+      "encoded": 10343,
+      "decoded": 10343
+    },
+    {
+      "name": "/case/fixed-optimized-cold/progression.mjs",
+      "start": 848.5999999996275,
+      "duration": 286.90000000037253,
+      "transfer": 5721,
+      "encoded": 5421,
+      "decoded": 5421
+    },
+    {
+      "name": "/case/fixed-optimized-cold/boot-screen.mjs",
+      "start": 848.5999999996275,
+      "duration": 319.5,
+      "transfer": 3755,
+      "encoded": 3455,
+      "decoded": 3455
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/fonts/beaufortforlol-bold.otf",
+      "start": 722.5,
+      "duration": 509.30000000074506,
+      "transfer": 85632,
+      "encoded": 85332,
+      "decoded": 85332
+    },
+    {
+      "name": "/case/fixed-optimized-cold/champion-difficulty.mjs",
+      "start": 848.5999999996275,
+      "duration": 385,
+      "transfer": 2231,
+      "encoded": 1931,
+      "decoded": 1931
+    },
+    {
+      "name": "/case/fixed-optimized-cold/result-rank.mjs",
+      "start": 848.5999999996275,
+      "duration": 415.40000000037253,
+      "transfer": 2683,
+      "encoded": 2383,
+      "decoded": 2383
+    },
+    {
+      "name": "/case/fixed-optimized-cold/responsive.mjs",
+      "start": 848.6999999992549,
+      "duration": 479.6000000014901,
+      "transfer": 1560,
+      "encoded": 1260,
+      "decoded": 1260
+    },
+    {
+      "name": "/case/fixed-optimized-cold/vfx-review.mjs",
+      "start": 848.6999999992549,
+      "duration": 494.90000000037253,
+      "transfer": 7543,
+      "encoded": 7243,
+      "decoded": 7243
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/fonts/spiegel-regular.otf",
+      "start": 141.59999999962747,
+      "duration": 1202.0999999996275,
+      "transfer": 129264,
+      "encoded": 128964,
+      "decoded": 128964
+    },
+    {
+      "name": "/case/fixed-optimized-cold/frame.mjs",
+      "start": 848.6999999992549,
+      "duration": 511.30000000074506,
+      "transfer": 581,
+      "encoded": 281,
+      "decoded": 281
+    },
+    {
+      "name": "/case/fixed-optimized-cold/diagnostics.mjs",
+      "start": 848.8000000007451,
+      "duration": 575.2999999988824,
+      "transfer": 1558,
+      "encoded": 1258,
+      "decoded": 1258
+    },
+    {
+      "name": "/case/fixed-optimized-cold/menu-locales.mjs",
+      "start": 832.4000000003725,
+      "duration": 607.2999999988824,
+      "transfer": 109707,
+      "encoded": 109407,
+      "decoded": 109407
+    },
+    {
+      "name": "/case/fixed-optimized-cold/threat-audio.mjs",
+      "start": 848.8000000007451,
+      "duration": 606.8999999985099,
+      "transfer": 4920,
+      "encoded": 4620,
+      "decoded": 4620
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/fonts/spiegel-bold.otf",
+      "start": 722.5999999996275,
+      "duration": 733.3000000007451,
+      "transfer": 132136,
+      "encoded": 131836,
+      "decoded": 131836
+    },
+    {
+      "name": "/case/fixed-optimized-cold/asset-packs.mjs",
+      "start": 848.8000000007451,
+      "duration": 625.8999999985099,
+      "transfer": 4372,
+      "encoded": 4072,
+      "decoded": 4072
+    },
+    {
+      "name": "/case/fixed-optimized-cold/trainer-shell.mjs",
+      "start": 848.8000000007451,
+      "duration": 638.0999999996275,
+      "transfer": 33657,
+      "encoded": 33357,
+      "decoded": 33357
+    },
+    {
+      "name": "/case/fixed-optimized-cold/trainer-save.mjs",
+      "start": 848.8000000007451,
+      "duration": 670,
+      "transfer": 2053,
+      "encoded": 1753,
+      "decoded": 1753
+    },
+    {
+      "name": "/case/fixed-optimized-cold/arena-rewards.mjs",
+      "start": 1072.5999999996275,
+      "duration": 462,
+      "transfer": 2474,
+      "encoded": 2174,
+      "decoded": 2174
+    },
+    {
+      "name": "/case/fixed-optimized-cold/playtime.mjs",
+      "start": 1136.5,
+      "duration": 414.30000000074506,
+      "transfer": 2051,
+      "encoded": 1751,
+      "decoded": 1751
+    },
+    {
+      "name": "/case/fixed-optimized-cold/stage-achievements.mjs",
+      "start": 1136.5,
+      "duration": 414.40000000037253,
+      "transfer": 5815,
+      "encoded": 5515,
+      "decoded": 5515
+    },
+    {
+      "name": "/case/fixed-optimized-cold/lobby-ranks.mjs",
+      "start": 1265.199999999255,
+      "duration": 301.40000000037253,
+      "transfer": 1538,
+      "encoded": 1238,
+      "decoded": 1238
+    },
+    {
+      "name": "/case/fixed-optimized-cold/frame-timings.mjs",
+      "start": 1425.199999999255,
+      "duration": 157.5,
+      "transfer": 1060,
+      "encoded": 760,
+      "decoded": 760
+    },
+    {
+      "name": "/case/fixed-optimized-cold/global-records.mjs",
+      "start": 1487.800000000745,
+      "duration": 125.19999999925494,
+      "transfer": 7278,
+      "encoded": 6978,
+      "decoded": 6978
+    },
+    {
+      "name": "/case/fixed-optimized-cold/training-xp.mjs",
+      "start": 1487.9000000003725,
+      "duration": 140.69999999925494,
+      "transfer": 2971,
+      "encoded": 2671,
+      "decoded": 2671
+    },
+    {
+      "name": "/case/fixed-optimized-cold/objective-hud.mjs",
+      "start": 1487.9000000003725,
+      "duration": 156.19999999925494,
+      "transfer": 1474,
+      "encoded": 1174,
+      "decoded": 1174
+    },
+    {
+      "name": "/case/fixed-optimized-cold/profile-crest.mjs",
+      "start": 1487.9000000003725,
+      "duration": 156.19999999925494,
+      "transfer": 2236,
+      "encoded": 1936,
+      "decoded": 1936
+    },
+    {
+      "name": "/case/fixed-optimized-cold/achievements.mjs",
+      "start": 1488,
+      "duration": 172,
+      "transfer": 4853,
+      "encoded": 4553,
+      "decoded": 4553
+    },
+    {
+      "name": "/case/fixed-optimized-cold/profile-crest-assets.mjs",
+      "start": 1645.4000000003725,
+      "duration": 93.5,
+      "transfer": 3076,
+      "encoded": 2776,
+      "decoded": 2776
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/champions.json",
+      "start": 1746.5,
+      "duration": 182,
+      "transfer": 17728,
+      "encoded": 17428,
+      "decoded": 17428
+    },
+    {
+      "name": "/case/fixed-optimized-cold/community-links.json",
+      "start": 1752.0999999996275,
+      "duration": 271.59999999962747,
+      "transfer": 389,
+      "encoded": 89,
+      "decoded": 89
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/ui-original/roster.json",
+      "start": 1744.9000000003725,
+      "duration": 389.5,
+      "transfer": 53180,
+      "encoded": 52880,
+      "decoded": 52880
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/copper-rank.webp",
+      "start": 1747.300000000745,
+      "duration": 387.19999999925494,
+      "transfer": 42396,
+      "encoded": 42096,
+      "decoded": 42096
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/ui-original/ranks/iron.png",
+      "start": 1747.300000000745,
+      "duration": 467.19999999925494,
+      "transfer": 61991,
+      "encoded": 61691,
+      "decoded": 61691
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/mobility/icons/Sylas.png",
+      "start": 1931.5,
+      "duration": 456,
+      "transfer": 27592,
+      "encoded": 27292,
+      "decoded": 27292
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/champion-Viktor.png",
+      "start": 1931.5999999996275,
+      "duration": 595.8000000007451,
+      "transfer": 30830,
+      "encoded": 30530,
+      "decoded": 30530
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/champion-Jayce.png",
+      "start": 1931.5999999996275,
+      "duration": 801.9000000003725,
+      "transfer": 23852,
+      "encoded": 23552,
+      "decoded": 23552
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/champion-Vi.png",
+      "start": 1931.5,
+      "duration": 849.0999999996275,
+      "transfer": 33658,
+      "encoded": 33358,
+      "decoded": 33358
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/mobility/icons/Riven.png",
+      "start": 1931.5,
+      "duration": 1087.300000000745,
+      "transfer": 28293,
+      "encoded": 27993,
+      "decoded": 27993
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/champion-Caitlyn.png",
+      "start": 1931.5,
+      "duration": 1118.5999999996275,
+      "transfer": 26276,
+      "encoded": 25976,
+      "decoded": 25976
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/fonts/spiegel-semibold.otf",
+      "start": 1955.699999999255,
+      "duration": 1094.2000000011176,
+      "transfer": 130464,
+      "encoded": 130164,
+      "decoded": 130164
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/mobility/icons/YasuoW.png",
+      "start": 1932.199999999255,
+      "duration": 1196.4000000003725,
+      "transfer": 6132,
+      "encoded": 5832,
+      "decoded": 5832
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/mobility/icons/YasuoE.png",
+      "start": 1932.199999999255,
+      "duration": 1226.5,
+      "transfer": 6536,
+      "encoded": 6236,
+      "decoded": 6236
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/mobility/icons/YasuoR.png",
+      "start": 1932.199999999255,
+      "duration": 1241.6000000014901,
+      "transfer": 6608,
+      "encoded": 6308,
+      "decoded": 6308
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/ui-original/ranks/gold.png",
+      "start": 1747.4000000003725,
+      "duration": 1457.5999999996275,
+      "transfer": 172304,
+      "encoded": 172004,
+      "decoded": 172004
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/mobility/icons/YasuoQ1Wrapper.png",
+      "start": 1932.0999999996275,
+      "duration": 1302.800000000745,
+      "transfer": 6154,
+      "encoded": 5854,
+      "decoded": 5854
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/SummonerFlash.png",
+      "start": 1747.5,
+      "duration": 1601.0999999996275,
+      "transfer": 6703,
+      "encoded": 6403,
+      "decoded": 6403
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/mobility/icons/Ahri.png",
+      "start": 1931.5,
+      "duration": 1480.4000000003725,
+      "transfer": 28811,
+      "encoded": 28511,
+      "decoded": 28511
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/ui-original/portraits/81.png",
+      "start": 1931.5,
+      "duration": 1495.4000000003725,
+      "transfer": 31076,
+      "encoded": 30776,
+      "decoded": 30776
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/champion-Ekko.png",
+      "start": 1931.5,
+      "duration": 1527.300000000745,
+      "transfer": 26811,
+      "encoded": 26511,
+      "decoded": 26511
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/mobility/icons/Yasuo.png",
+      "start": 1931.4000000003725,
+      "duration": 1606.699999999255,
+      "transfer": 28513,
+      "encoded": 28213,
+      "decoded": 28213
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/SummonerHaste.png",
+      "start": 1747.5,
+      "duration": 1917.300000000745,
+      "transfer": 5366,
+      "encoded": 5066,
+      "decoded": 5066
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/mobility/icons/Nidalee.png",
+      "start": 1931.5,
+      "duration": 1733.5,
+      "transfer": 26377,
+      "encoded": 26077,
+      "decoded": 26077
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/champion-Yasuo.png",
+      "start": 1747.5,
+      "duration": 1919.5,
+      "transfer": 309,
+      "encoded": 9,
+      "decoded": 9
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/champion-Jinx.png",
+      "start": 1931.5,
+      "duration": 1779.199999999255,
+      "transfer": 28238,
+      "encoded": 27938,
+      "decoded": 27938
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/ui-original/camera/locked-default.png",
+      "start": 1747.5,
+      "duration": 2059.0999999996275,
+      "transfer": 996,
+      "encoded": 696,
+      "decoded": 696
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/ui-original/cursors/hover_precise.png",
+      "start": 1747.5,
+      "duration": 2074.5999999996275,
+      "transfer": 12779,
+      "encoded": 12479,
+      "decoded": 12479
+    },
+    {
+      "name": "/case/fixed-optimized-cold/asset-packs.json",
+      "start": 1746.4000000003725,
+      "duration": 2265.5999999996275,
+      "transfer": 351915,
+      "encoded": 351615,
+      "decoded": 351615
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/ui-original/ranks/bronze.png",
+      "start": 1747.300000000745,
+      "duration": 2450.699999999255,
+      "transfer": 106308,
+      "encoded": 106008,
+      "decoded": 106008
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/ui-original/ranks/silver.png",
+      "start": 1747.4000000003725,
+      "duration": 2847.2999999988824,
+      "transfer": 148658,
+      "encoded": 148358,
+      "decoded": 148358
+    },
+    {
+      "name": "/case/fixed-optimized-cold/pkg/arcane_survivors.js",
+      "start": 4106.0999999996275,
+      "duration": 662.9000000003725,
+      "transfer": 104126,
+      "encoded": 103826,
+      "decoded": 103826
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/rift/minimap.png",
+      "start": 1747.199999999255,
+      "duration": 3116.7000000011176,
+      "transfer": 536267,
+      "encoded": 535967,
+      "decoded": 535967
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/reflex-diff-logo.svg",
+      "start": 4866.5999999996275,
+      "duration": 1.5,
+      "transfer": 0,
+      "encoded": 1041,
+      "decoded": 1041
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/ui-original/ranks/platinum.png",
+      "start": 7881.4000000003725,
+      "duration": 965.9000000003725,
+      "transfer": 153632,
+      "encoded": 153332,
+      "decoded": 153332
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/ui-original/ranks/emerald.png",
+      "start": 7881.5,
+      "duration": 997.8000000007451,
+      "transfer": 156514,
+      "encoded": 156214,
+      "decoded": 156214
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/ui-original/ranks/grandmaster.png",
+      "start": 7881.5,
+      "duration": 1390.800000000745,
+      "transfer": 212534,
+      "encoded": 212234,
+      "decoded": 212234
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/ui-original/ranks/master.png",
+      "start": 7881.5,
+      "duration": 1534.800000000745,
+      "transfer": 182546,
+      "encoded": 182246,
+      "decoded": 182246
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/ui-original/ranks/diamond.png",
+      "start": 7881.5,
+      "duration": 1630.800000000745,
+      "transfer": 186756,
+      "encoded": 186456,
+      "decoded": 186456
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/ui-original/ranks/challenger.png",
+      "start": 7881.5999999996275,
+      "duration": 2045,
+      "transfer": 229802,
+      "encoded": 229502,
+      "decoded": 229502
+    },
+    {
+      "name": "/case/fixed-optimized-cold/pkg/engine-dc362a44addd1fff2e91.wasm.gz",
+      "start": 4014.199999999255,
+      "duration": 13313.900000000373,
+      "transfer": 8872245,
+      "encoded": 8871945,
+      "decoded": 8871945
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/environment/zaun-metal-grate.png?v=87385cb19a4c22e3425e",
+      "start": 17944.199999999255,
+      "duration": 132.40000000037253,
+      "transfer": 7800,
+      "encoded": 7500,
+      "decoded": 7500
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/environment/piltover-stonewall.png?v=87385cb19a4c22e3425e",
+      "start": 17943.900000000373,
+      "duration": 164.7999999988824,
+      "transfer": 13223,
+      "encoded": 12923,
+      "decoded": 12923
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/vfx/glow-soft.png?v=87385cb19a4c22e3425e",
+      "start": 17944.199999999255,
+      "duration": 164.40000000037253,
+      "transfer": 6048,
+      "encoded": 5748,
+      "decoded": 5748
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/vfx/sparks-jinx.png?v=87385cb19a4c22e3425e",
+      "start": 17944.300000000745,
+      "duration": 228.69999999925494,
+      "transfer": 3192,
+      "encoded": 2892,
+      "decoded": 2892
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/vfx/hit-flash-ekko.png?v=87385cb19a4c22e3425e",
+      "start": 18105.900000000373,
+      "duration": 258.59999999962747,
+      "transfer": 20725,
+      "encoded": 20425,
+      "decoded": 20425
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/environment/zaun-stone.png?v=87385cb19a4c22e3425e",
+      "start": 17944,
+      "duration": 436.40000000037253,
+      "transfer": 65212,
+      "encoded": 64912,
+      "decoded": 64912
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/vfx/lightning-jinx.png?v=87385cb19a4c22e3425e",
+      "start": 18112.300000000745,
+      "duration": 300.19999999925494,
+      "transfer": 16205,
+      "encoded": 15905,
+      "decoded": 15905
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/environment/wood-planks.png?v=87385cb19a4c22e3425e",
+      "start": 17944.099999999627,
+      "duration": 468.7000000011176,
+      "transfer": 64674,
+      "encoded": 64374,
+      "decoded": 64374
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/vfx/ring-ekko.png?v=87385cb19a4c22e3425e",
+      "start": 17944.300000000745,
+      "duration": 516.0999999996275,
+      "transfer": 55141,
+      "encoded": 54841,
+      "decoded": 54841
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/environment/piltover-mosaic.png?v=87385cb19a4c22e3425e",
+      "start": 17944.099999999627,
+      "duration": 516.4000000003725,
+      "transfer": 80474,
+      "encoded": 80174,
+      "decoded": 80174
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/vfx/laser-viktor.png?v=87385cb19a4c22e3425e",
+      "start": 18112.900000000373,
+      "duration": 379.40000000037253,
+      "transfer": 15120,
+      "encoded": 14820,
+      "decoded": 14820
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/vfx/impact-cross-viktor.png?v=87385cb19a4c22e3425e",
+      "start": 18413.900000000373,
+      "duration": 189.5,
+      "transfer": 5208,
+      "encoded": 4908,
+      "decoded": 4908
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/vfx/slash-ekko.png?v=87385cb19a4c22e3425e",
+      "start": 18381.199999999255,
+      "duration": 363,
+      "transfer": 44421,
+      "encoded": 44121,
+      "decoded": 44121
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/vfx/rune-ring-ekko.png?v=87385cb19a4c22e3425e",
+      "start": 18365.5,
+      "duration": 441.90000000037253,
+      "transfer": 53230,
+      "encoded": 52930,
+      "decoded": 52930
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/vfx/beam-jayce.png?v=87385cb19a4c22e3425e",
+      "start": 18419,
+      "duration": 452.5,
+      "transfer": 49470,
+      "encoded": 49170,
+      "decoded": 49170
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/loader-riven.mp4?v=bt709",
+      "start": 1768,
+      "duration": 17330.199999999255,
+      "transfer": 300,
+      "encoded": 0,
+      "decoded": 0
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/vfx/smoke-atlas-2x2.png?v=87385cb19a4c22e3425e",
+      "start": 18178.199999999255,
+      "duration": 1585.300000000745,
+      "transfer": 226173,
+      "encoded": 225873,
+      "decoded": 225873
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/rift/rift-chunk-01.glb.gz?v=458afdf9415e06af",
+      "start": 18462.199999999255,
+      "duration": 3989.60000000149,
+      "transfer": 649935,
+      "encoded": 649635,
+      "decoded": 649635
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/rift/rift-chunk-00.glb.gz?v=ab3de1174d79925b",
+      "start": 18461.599999999627,
+      "duration": 6260.800000000745,
+      "transfer": 772020,
+      "encoded": 771720,
+      "decoded": 771720
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/rift/rift-chunk-05.glb.gz?v=4b9ed130194619ac",
+      "start": 18808.300000000745,
+      "duration": 8185.799999998882,
+      "transfer": 1226396,
+      "encoded": 1226096,
+      "decoded": 1226096
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/rift/rift-chunk-03.glb.gz?v=4b66c7bbf43bacac",
+      "start": 18604.800000000745,
+      "duration": 11199.39999999851,
+      "transfer": 1870997,
+      "encoded": 1870697,
+      "decoded": 1870697
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/rift/rift-chunk-04.glb.gz?v=132642804b8b575f",
+      "start": 18745.199999999255,
+      "duration": 12367.900000000373,
+      "transfer": 1129342,
+      "encoded": 1129042,
+      "decoded": 1129042
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/rift/rift-chunk-06.glb.gz?v=ab840a6a097cfb9f",
+      "start": 18872.699999999255,
+      "duration": 16202.700000001118,
+      "transfer": 1795654,
+      "encoded": 1795354,
+      "decoded": 1795354
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/rift/rift-chunk-02.glb.gz?v=2fb80196aa831b7a",
+      "start": 18493.099999999627,
+      "duration": 17492.800000000745,
+      "transfer": 1775736,
+      "encoded": 1775436,
+      "decoded": 1775436
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/rift/rift-chunk-10.glb.gz?v=b5e2698b69e3f494",
+      "start": 27000.5,
+      "duration": 9775.900000000373,
+      "transfer": 957473,
+      "encoded": 957173,
+      "decoded": 957173
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/rift/rift-chunk-08.glb.gz?v=1c0d6aa4e313be34",
+      "start": 22453.400000000373,
+      "duration": 14369.900000000373,
+      "transfer": 1673919,
+      "encoded": 1673619,
+      "decoded": 1673619
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/rift/rift-chunk-07.glb.gz?v=3c3572937b26b715",
+      "start": 19766.099999999627,
+      "duration": 18869,
+      "transfer": 1612630,
+      "encoded": 1612330,
+      "decoded": 1612330
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/rift/rift-chunk-14.glb.gz?v=a1f691c57641f348",
+      "start": 35988.199999999255,
+      "duration": 6428,
+      "transfer": 506270,
+      "encoded": 505970,
+      "decoded": 505970
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/rift/rift-chunk-11.glb.gz?v=00a3e302224b7b5e",
+      "start": 29811.699999999255,
+      "duration": 12699.60000000149,
+      "transfer": 1140036,
+      "encoded": 1139736,
+      "decoded": 1139736
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/rift/rift-chunk-09.glb.gz?v=728a4103fad29ef2",
+      "start": 24727.599999999627,
+      "duration": 19795.400000000373,
+      "transfer": 1524268,
+      "encoded": 1523968,
+      "decoded": 1523968
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/rift/structures/fountain-red.glb.gz?v=1f50bb1463342bdc",
+      "start": 36831.300000000745,
+      "duration": 7963.799999998882,
+      "transfer": 386419,
+      "encoded": 386119,
+      "decoded": 386119
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/rift/rift-chunk-13.glb.gz?v=55bbc1ef312dd773",
+      "start": 35080.300000000745,
+      "duration": 11345.099999999627,
+      "transfer": 1639787,
+      "encoded": 1639487,
+      "decoded": 1639487
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/rift/rift-chunk-12.glb.gz?v=eb0af604928ec24d",
+      "start": 31118.800000000745,
+      "duration": 16324.5,
+      "transfer": 1208238,
+      "encoded": 1207938,
+      "decoded": 1207938
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/rift/rift-chunk-15.glb.gz?v=f28d37d81f5c9823",
+      "start": 36777.800000000745,
+      "duration": 10744.89999999851,
+      "transfer": 1133891,
+      "encoded": 1133591,
+      "decoded": 1133591
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/rift/structures/fountain-blue.glb.gz?v=f8daf457f1783d7c",
+      "start": 38644.40000000037,
+      "duration": 9084.299999998882,
+      "transfer": 706977,
+      "encoded": 706677,
+      "decoded": 706677
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/rift/structures/inhibitor-red.glb.gz?v=e05c22039eaf5016",
+      "start": 47449.40000000037,
+      "duration": 1964.7999999988824,
+      "transfer": 276257,
+      "encoded": 275957,
+      "decoded": 275957
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/oracle/device.glb.gz?v=d3450c5730ca4683",
+      "start": 47535.09999999963,
+      "duration": 2066.300000000745,
+      "transfer": 16872,
+      "encoded": 16572,
+      "decoded": 16572
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/oracle/radar.png?v=87385cb19a4c22e3425e",
+      "start": 47740.5,
+      "duration": 2082.0999999996275,
+      "transfer": 10129,
+      "encoded": 9829,
+      "decoded": 9829
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/oracle/beam.glb.gz?v=a56d49b8a443e2d9",
+      "start": 49424.40000000037,
+      "duration": 620,
+      "transfer": 10442,
+      "encoded": 10142,
+      "decoded": 10142
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/oracle/beam.png?v=87385cb19a4c22e3425e",
+      "start": 49611.800000000745,
+      "duration": 934.6999999992549,
+      "transfer": 35759,
+      "encoded": 35459,
+      "decoded": 35459
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/rift/structures/inhibitor-blue.glb.gz?v=7e724c16363c9d69",
+      "start": 46434.59999999963,
+      "duration": 4445.200000001118,
+      "transfer": 409927,
+      "encoded": 409627,
+      "decoded": 409627
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/rift/structures/nexus-blue.glb.gz?v=52b6273276c6cd7e",
+      "start": 42513,
+      "duration": 9360.699999999255,
+      "transfer": 1123834,
+      "encoded": 1123534,
+      "decoded": 1123534
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/rift/structures/nexus-red.glb.gz?v=3f79b72284a41a6c",
+      "start": 42417.699999999255,
+      "duration": 10398.400000000373,
+      "transfer": 980722,
+      "encoded": 980422,
+      "decoded": 980422
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/rift/structures/turret-red.glb.gz?v=a365cb9eb1f57fba",
+      "start": 44802.5,
+      "duration": 11085.800000000745,
+      "transfer": 1350844,
+      "encoded": 1350544,
+      "decoded": 1350544
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/rift/structures/turret-blue.glb.gz?v=3760670bf5c1f243",
+      "start": 44524.800000000745,
+      "duration": 11710.5,
+      "transfer": 1046399,
+      "encoded": 1046099,
+      "decoded": 1046099
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/models/Jinx.glb.gz?v=de4962a05da06bd3",
+      "start": 50050.59999999963,
+      "duration": 8556.800000000745,
+      "transfer": 1309899,
+      "encoded": 1309599,
+      "decoded": 1309599
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/models/Jayce.glb.gz?v=9e8b56b6c368e5d3",
+      "start": 50891.300000000745,
+      "duration": 8146.89999999851,
+      "transfer": 1047619,
+      "encoded": 1047319,
+      "decoded": 1047319
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/vfx-yasuo/meshes/yasuo_base_e_big_tonado-e343ef.glb.gz?v=d7d3dd46059563ef",
+      "start": 56245,
+      "duration": 2937.300000000745,
+      "transfer": 11515,
+      "encoded": 11215,
+      "decoded": 11215
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/bundles/yasuo-7edafa296d738610.bin.gz",
+      "start": 52827,
+      "duration": 6403.199999999255,
+      "transfer": 500079,
+      "encoded": 499779,
+      "decoded": 499779
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/vfx-yasuo/meshes/yasuo_base_q_second_swirl-3d3623.glb.gz?v=b0042c02f72a7102",
+      "start": 58611.40000000037,
+      "duration": 699,
+      "transfer": 9341,
+      "encoded": 9041,
+      "decoded": 9041
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/vfx-yasuo/meshes/yasuo_base_e_big_tonado_shape-7d15ad.glb.gz?v=36d54677e9f39201",
+      "start": 59043.90000000037,
+      "duration": 346.40000000037253,
+      "transfer": 10360,
+      "encoded": 10060,
+      "decoded": 10060
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/vfx-yasuo/meshes/yasuo_base_q_ground_rock-471188.glb.gz?v=07c9ab59a884b046",
+      "start": 59183.40000000037,
+      "duration": 254,
+      "transfer": 2513,
+      "encoded": 2213,
+      "decoded": 2213
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/vfx-yasuo/meshes/yasuo_base_q_tornado_blade_cas-5a7858.glb.gz?v=682b44c0ea7b70da",
+      "start": 59238.59999999963,
+      "duration": 247.09999999962747,
+      "transfer": 3905,
+      "encoded": 3605,
+      "decoded": 3605
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/vfx-yasuo/meshes/yasuo_w_windwall_mesh-735071.glb.gz?v=e1fbd22cbb1b5684",
+      "start": 59332.59999999963,
+      "duration": 248.80000000074506,
+      "transfer": 5766,
+      "encoded": 5466,
+      "decoded": 5466
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/vfx-yasuo/meshes/yasuo_w_windwall_side_mesh-11b2ae.glb.gz?v=0977d8cf16434824",
+      "start": 59399.09999999963,
+      "duration": 246.2000000011176,
+      "transfer": 10388,
+      "encoded": 10088,
+      "decoded": 10088
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/vfx-yasuo/meshes/yasuo_w_windwall_behind_mesh-5ecc5c.glb.gz?v=b9b0ee7d98cad5eb",
+      "start": 59440.40000000037,
+      "duration": 252.90000000037253,
+      "transfer": 5413,
+      "encoded": 5113,
+      "decoded": 5113
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/vfx-yasuo/meshes/yasuo_w_windwall_top_mesh-bb5917.glb.gz?v=84eace43fb46eeb1",
+      "start": 59491.5,
+      "duration": 282,
+      "transfer": 3856,
+      "encoded": 3556,
+      "decoded": 3556
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/vfx-yasuo/meshes/yasuo_base_e_q_blade_trail-87e5d0.glb.gz?v=b0d24e4df58f1ff3",
+      "start": 59584.199999999255,
+      "duration": 428.40000000037253,
+      "transfer": 28994,
+      "encoded": 28694,
+      "decoded": 28694
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/bundles/yasuo-d7cd460e2cf40524.bin.gz",
+      "start": 51878.40000000037,
+      "duration": 8166.0999999996275,
+      "transfer": 437664,
+      "encoded": 437364,
+      "decoded": 437364
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/bundles/ekko-summoner-7ffd7567d98ad96f.bin.gz",
+      "start": 59774.699999999255,
+      "duration": 573.8000000007451,
+      "transfer": 36959,
+      "encoded": 36659,
+      "decoded": 36659
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/vfx-yasuo/meshes/yasuo_base_e_dash_afterimage-d73ea0.glb.gz?v=7128213c4c307c6f",
+      "start": 59650.5,
+      "duration": 794.1999999992549,
+      "transfer": 99203,
+      "encoded": 98903,
+      "decoded": 98903
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/vfx-mobility/meshes/sand_cylinder-4c0f0f.glb.gz?v=b1c31eb760040fcc",
+      "start": 60015.199999999255,
+      "duration": 445.30000000074506,
+      "transfer": 6962,
+      "encoded": 6662,
+      "decoded": 6662
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/ui-original/click/movement_indicator4.glb.gz?v=ae28afa177dca527",
+      "start": 60357.90000000037,
+      "duration": 246.69999999925494,
+      "transfer": 9790,
+      "encoded": 9490,
+      "decoded": 9490
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/ui-original/click/line03.png?v=87385cb19a4c22e3425e",
+      "start": 60453.5,
+      "duration": 247.59999999962747,
+      "transfer": 404,
+      "encoded": 104,
+      "decoded": 104
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/ui-original/click/movement_indicator.png?v=87385cb19a4c22e3425e",
+      "start": 60056.59999999963,
+      "duration": 724,
+      "transfer": 33811,
+      "encoded": 33511,
+      "decoded": 33511
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/ui-original/click/color-movetogreen.png?v=87385cb19a4c22e3425e",
+      "start": 60467.699999999255,
+      "duration": 329.2000000011176,
+      "transfer": 472,
+      "encoded": 172,
+      "decoded": 172
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/ui-original/click/shockwavetrail.glb.gz?v=b8744658621bb3c7",
+      "start": 60615.5,
+      "duration": 261.59999999962747,
+      "transfer": 1843,
+      "encoded": 1543,
+      "decoded": 1543
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/bundles/summoner-cd1f3e1b3662f064.bin.gz",
+      "start": 59704.59999999963,
+      "duration": 3023.9000000003725,
+      "transfer": 442239,
+      "encoded": 441939,
+      "decoded": 441939
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/bundles/yasuo-7d1f2e52c0d8e772.bin.gz",
+      "start": 55893.90000000037,
+      "duration": 7121.699999999255,
+      "transfer": 519887,
+      "encoded": 519587,
+      "decoded": 519587
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/vfx-original/meshes/jinx_q_rocket-7399d4.glb.gz?v=491085506cadd4c1",
+      "start": 60882.59999999963,
+      "duration": 2277,
+      "transfer": 7374,
+      "encoded": 7074,
+      "decoded": 7074
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/vfx-original/meshes/jinx_base_q_ring-462a0e.glb.gz?v=f3734ed3e175a958",
+      "start": 62733,
+      "duration": 602.6999999992549,
+      "transfer": 7316,
+      "encoded": 7016,
+      "decoded": 7016
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/vfx-original/meshes/jinx_base_q_circle-7b378a.glb.gz?v=4b7412b7d525ec30",
+      "start": 63023.40000000037,
+      "duration": 528.9000000003725,
+      "transfer": 12653,
+      "encoded": 12353,
+      "decoded": 12353
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/vfx-original/meshes/shockwave-22dabc.glb.gz?v=9ce6b36082e8c0f3",
+      "start": 63163.300000000745,
+      "duration": 560.3999999985099,
+      "transfer": 8090,
+      "encoded": 7790,
+      "decoded": 7790
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/models/Yasuo.glb.gz?v=43480ea09ab575f1",
+      "start": 49826.40000000037,
+      "duration": 14256.599999999627,
+      "transfer": 1450218,
+      "encoded": 1449918,
+      "decoded": 1449918
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/bundles/jinx-508728d2573d038a.bin.gz",
+      "start": 60788.5,
+      "duration": 3454.5999999996275,
+      "transfer": 495441,
+      "encoded": 495141,
+      "decoded": 495141
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/bundles/jinx-3499712ca54418f9.bin.gz",
+      "start": 60816.800000000745,
+      "duration": 3474.2999999988824,
+      "transfer": 219164,
+      "encoded": 218864,
+      "decoded": 218864
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/vfx-expanded/meshes/arrow01-f7ba3e.glb.gz?v=8397229f0c51ef42",
+      "start": 63737.09999999963,
+      "duration": 633.2000000011176,
+      "transfer": 3291,
+      "encoded": 2991,
+      "decoded": 2991
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/vfx-original/meshes/arrow01-f7ba3e.glb.gz?v=8397229f0c51ef42",
+      "start": 64096.5,
+      "duration": 290.30000000074506,
+      "transfer": 3291,
+      "encoded": 2991,
+      "decoded": 2991
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/vfx-original/meshes/jinx_e_fire-605c3f.glb.gz?v=5382c562fea416c0",
+      "start": 64306.199999999255,
+      "duration": 288.30000000074506,
+      "transfer": 17068,
+      "encoded": 16768,
+      "decoded": 16768
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/bundles/jinx-bfb242f2b3f2d540.bin.gz",
+      "start": 60708.5,
+      "duration": 3965.9000000003725,
+      "transfer": 467870,
+      "encoded": 467570,
+      "decoded": 467570
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/vfx-expanded/meshes/jinx_base_r_dome_01-0db31c.glb.gz?v=76ec4d852a404e61",
+      "start": 64405.40000000037,
+      "duration": 285.40000000037253,
+      "transfer": 4356,
+      "encoded": 4056,
+      "decoded": 4056
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/vfx-expanded/meshes/shockwave-22dabc.glb.gz?v=9ce6b36082e8c0f3",
+      "start": 64599.5,
+      "duration": 203,
+      "transfer": 8090,
+      "encoded": 7790,
+      "decoded": 7790
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/vfx-expanded/meshes/jinx_shockwave_invert-4f9097.glb.gz?v=e3d3640023e9d3ae",
+      "start": 64679.90000000037,
+      "duration": 250.59999999962747,
+      "transfer": 8404,
+      "encoded": 8104,
+      "decoded": 8104
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/vfx-expanded/meshes/jinx_base_q_circle-7b378a.glb.gz?v=4b7412b7d525ec30",
+      "start": 64709.40000000037,
+      "duration": 397.19999999925494,
+      "transfer": 12653,
+      "encoded": 12353,
+      "decoded": 12353
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/vfx-expanded/meshes/jinx_base_r_tar_sphere_geo-9e0f11.glb.gz?v=3fca52aa87eec73e",
+      "start": 64427.59999999963,
+      "duration": 805.7000000011176,
+      "transfer": 62788,
+      "encoded": 62488,
+      "decoded": 62488
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/vfx-expanded/meshes/jinx_r_mis-222246.glb.gz?v=5fe8bee209cc974b",
+      "start": 64809,
+      "duration": 503.40000000037253,
+      "transfer": 17106,
+      "encoded": 16806,
+      "decoded": 16806
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/vfx-original/meshes/jinx_bullet_shell-c27882.glb.gz?v=1c5a3de8200d770b",
+      "start": 64938.40000000037,
+      "duration": 390.2999999988824,
+      "transfer": 2336,
+      "encoded": 2036,
+      "decoded": 2036
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/vfx-expanded/meshes/caitlyn_base_qvfx_rg-74342d.glb.gz?v=fd23b76e24e79dcd",
+      "start": 65244.40000000037,
+      "duration": 289.90000000037253,
+      "transfer": 21636,
+      "encoded": 21336,
+      "decoded": 21336
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/bundles/jinx-c238bbe2a28056dd.bin.gz",
+      "start": 63337.199999999255,
+      "duration": 3402.4000000003725,
+      "transfer": 499103,
+      "encoded": 498803,
+      "decoded": 498803
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/models/Caitlyn.glb.gz?v=b776d3e35e658755",
+      "start": 50556.800000000745,
+      "duration": 16262.89999999851,
+      "transfer": 1778988,
+      "encoded": 1778688,
+      "decoded": 1778688
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/vfx-expanded/meshes/caitlyn_base_q_swirl_side-637210.glb.gz?v=22881b06eaaa8c23",
+      "start": 65353.09999999963,
+      "duration": 1513.5999999996275,
+      "transfer": 2230,
+      "encoded": 1930,
+      "decoded": 1930
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/vfx-expanded/meshes/caitlyn_base_mis_mesh-622049.glb.gz?v=0ab17527b9c0aecd",
+      "start": 65538.19999999925,
+      "duration": 1392.4000000003725,
+      "transfer": 5368,
+      "encoded": 5068,
+      "decoded": 5068
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/vfx-original/meshes/morgana_w_beam_mesh-d90c41.glb.gz?v=5712e2bcd4ba2c83",
+      "start": 66830.09999999963,
+      "duration": 228.59999999962747,
+      "transfer": 1214,
+      "encoded": 914,
+      "decoded": 914
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/bundles/jinx-99e82e52269fd80d.bin.gz",
+      "start": 63554.300000000745,
+      "duration": 4204.699999999255,
+      "transfer": 518729,
+      "encoded": 518429,
+      "decoded": 518429
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/vfx-original/meshes/cone-15f206.glb.gz?v=4b4b05b2fe1cf999",
+      "start": 67039.09999999963,
+      "duration": 832.4000000003725,
+      "transfer": 4360,
+      "encoded": 4060,
+      "decoded": 4060
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/vfx-original/meshes/morgana_w_cone_mesh-a2ad33.glb.gz?v=e81ebbe231ee9490",
+      "start": 67067.69999999925,
+      "duration": 931.5,
+      "transfer": 5929,
+      "encoded": 5629,
+      "decoded": 5629
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/vfx-original/meshes/w_spreadmesh-f82e5d.glb.gz?v=51dd90af8cea6e21",
+      "start": 67763.59999999963,
+      "duration": 362.7000000011176,
+      "transfer": 5448,
+      "encoded": 5148,
+      "decoded": 5148
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/vfx-original/meshes/w_decalmesh-56ed22.glb.gz?v=6bd3cc36bc933156",
+      "start": 67891,
+      "duration": 330.30000000074506,
+      "transfer": 892,
+      "encoded": 592,
+      "decoded": 592
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/vfx-original/meshes/jinx-base-chomper.glb.gz?v=51c374c782fbcd41",
+      "start": 64288.90000000037,
+      "duration": 4043.7999999988824,
+      "transfer": 594884,
+      "encoded": 594584,
+      "decoded": 594584
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/vfx-original/meshes/caitlyn_base_entrapment_tar_netting_a-9778f8.glb.gz?v=97ea0a139f58f725",
+      "start": 68009,
+      "duration": 325,
+      "transfer": 1356,
+      "encoded": 1056,
+      "decoded": 1056
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/vfx-original/meshes/caitlyn_base_entrapment_tar_netting_b-775101.glb.gz?v=73da5d382cc3b3e2",
+      "start": 68139.69999999925,
+      "duration": 289.40000000037253,
+      "transfer": 1370,
+      "encoded": 1070,
+      "decoded": 1070
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/vfx-original/meshes/caitlyn_base_entrapment_tar_spike-8d5297.glb.gz?v=cb1515e87b2d970c",
+      "start": 68246.30000000075,
+      "duration": 182.89999999850988,
+      "transfer": 2052,
+      "encoded": 1752,
+      "decoded": 1752
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/vfx-original/meshes/caitlyn_base_mis_mesh-622049.glb.gz?v=0ab17527b9c0aecd",
+      "start": 68356.30000000075,
+      "duration": 200.09999999962747,
+      "transfer": 5368,
+      "encoded": 5068,
+      "decoded": 5068
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/vfx-original/meshes/caitlyn_base_mesh_01-baf660.glb.gz?v=78d9e267f9280662",
+      "start": 68450.5,
+      "duration": 232.80000000074506,
+      "transfer": 5774,
+      "encoded": 5474,
+      "decoded": 5474
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/vfx-original/meshes/dome-138e9c.glb.gz?v=753eca5a19659eaf",
+      "start": 68451.19999999925,
+      "duration": 388.1000000014901,
+      "transfer": 8608,
+      "encoded": 8308,
+      "decoded": 8308
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/vfx-original/meshes/caitlyn_base_entrapment_mis_net-b86aab.glb.gz?v=14d7a6471659bbbe",
+      "start": 68340.90000000037,
+      "duration": 513.7999999988824,
+      "transfer": 39459,
+      "encoded": 39159,
+      "decoded": 39159
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/bundles/caitlyn-2b719e28c0f3af0f.bin.gz",
+      "start": 65110.40000000037,
+      "duration": 3856.4000000003725,
+      "transfer": 486668,
+      "encoded": 486368,
+      "decoded": 486368
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/vfx-expanded/meshes/jayce_base_flatsphere_mesh-b338ca.glb.gz?v=0ca6b3fef351f2da",
+      "start": 68688.30000000075,
+      "duration": 294.3999999985099,
+      "transfer": 2321,
+      "encoded": 2021,
+      "decoded": 2021
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/bundles/caitlyn-f4dd24c0559dc1d9.bin.gz",
+      "start": 66882.19999999925,
+      "duration": 2116.5,
+      "transfer": 258295,
+      "encoded": 257995,
+      "decoded": 257995
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/bundles/caitlyn-a5a783beca2c840b.bin.gz",
+      "start": 65326.300000000745,
+      "duration": 3704.39999999851,
+      "transfer": 519971,
+      "encoded": 519671,
+      "decoded": 519671
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/vfx-expanded/meshes/shield_tiled_mesh-3950d6.glb.gz?v=49234ac55243c5d6",
+      "start": 68849.09999999963,
+      "duration": 229.7000000011176,
+      "transfer": 6665,
+      "encoded": 6365,
+      "decoded": 6365
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/vfx-original/meshes/jayce_shockwavesphere_mesh-d9d559.glb.gz?v=730c459fbaf40764",
+      "start": 68970.90000000037,
+      "duration": 155.09999999962747,
+      "transfer": 11150,
+      "encoded": 10850,
+      "decoded": 10850
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/vfx-original/meshes/jayce_base_flatdisc-047a38.glb.gz?v=946c55251e23ba9b",
+      "start": 68986,
+      "duration": 141,
+      "transfer": 4315,
+      "encoded": 4015,
+      "decoded": 4015
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/vfx-expanded/meshes/jayce_lightningdisc-c15635.glb.gz?v=219a4c747dbeaf11",
+      "start": 69014.80000000075,
+      "duration": 159.59999999962747,
+      "transfer": 2306,
+      "encoded": 2006,
+      "decoded": 2006
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/vfx-expanded/meshes/jayce_base_flatdisc-047a38.glb.gz?v=946c55251e23ba9b",
+      "start": 69061.5,
+      "duration": 160.69999999925494,
+      "transfer": 4315,
+      "encoded": 4015,
+      "decoded": 4015
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/vfx-expanded/meshes/jayce_shockwavesphere_mesh-d9d559.glb.gz?v=730c459fbaf40764",
+      "start": 69101.80000000075,
+      "duration": 152,
+      "transfer": 11150,
+      "encoded": 10850,
+      "decoded": 10850
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/vfx-expanded/meshes/jayce_lightningcyl-a3a5ff.glb.gz?v=43f08ec091e7ecee",
+      "start": 69146.90000000037,
+      "duration": 123.40000000037253,
+      "transfer": 2039,
+      "encoded": 1739,
+      "decoded": 1739
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/vfx-expanded/meshes/jayce_lightningtorus-31face.glb.gz?v=edd414aae3245152",
+      "start": 69179.69999999925,
+      "duration": 138.60000000149012,
+      "transfer": 3638,
+      "encoded": 3338,
+      "decoded": 3338
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/vfx-expanded/meshes/jayce_base_q_dome_01-0ce5f6.glb.gz?v=76ec4d852a404e61",
+      "start": 69198.5,
+      "duration": 151.90000000037253,
+      "transfer": 4356,
+      "encoded": 4056,
+      "decoded": 4056
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/vfx-original/meshes/jayce_lightningdisc-c15635.glb.gz?v=219a4c747dbeaf11",
+      "start": 69240.30000000075,
+      "duration": 126.29999999888241,
+      "transfer": 2306,
+      "encoded": 2006,
+      "decoded": 2006
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/vfx-original/meshes/jayce_lightningcyl-a3a5ff.glb.gz?v=43f08ec091e7ecee",
+      "start": 69267.80000000075,
+      "duration": 146.5,
+      "transfer": 2039,
+      "encoded": 1739,
+      "decoded": 1739
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/vfx-original/meshes/jayce_lightningtorus-31face.glb.gz?v=edd414aae3245152",
+      "start": 69297,
+      "duration": 149.40000000037253,
+      "transfer": 3638,
+      "encoded": 3338,
+      "decoded": 3338
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/vfx-original/meshes/jayce_shockwavedisc-57e41e.glb.gz?v=7f4d1ca43027d708",
+      "start": 69338.69999999925,
+      "duration": 139.10000000149012,
+      "transfer": 8100,
+      "encoded": 7800,
+      "decoded": 7800
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/vfx-original/meshes/jayce_hyper_charge_blasts-a2a3e1.glb.gz?v=197689e1667fb663",
+      "start": 69365.90000000037,
+      "duration": 144.5,
+      "transfer": 876,
+      "encoded": 576,
+      "decoded": 576
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/vfx-original/meshes/jayce_wall_ball-5b4919.glb.gz?v=6dcc712e80a0be89",
+      "start": 69435.90000000037,
+      "duration": 202,
+      "transfer": 10531,
+      "encoded": 10231,
+      "decoded": 10231
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/vfx-original/meshes/jayce_base_q_dome_01-0ce5f6.glb.gz?v=76ec4d852a404e61",
+      "start": 69463.09999999963,
+      "duration": 159.09999999962747,
+      "transfer": 4356,
+      "encoded": 4056,
+      "decoded": 4056
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/bundles/jayce-4d8f9a978d8fb07f.bin.gz",
+      "start": 69394.59999999963,
+      "duration": 339.30000000074506,
+      "transfer": 49296,
+      "encoded": 48996,
+      "decoded": 48996
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/vfx-original/meshes/jayce_wave_mesh-c454b6.glb.gz?v=e6523bb970f46764",
+      "start": 69490,
+      "duration": 228.40000000037253,
+      "transfer": 1873,
+      "encoded": 1573,
+      "decoded": 1573
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/shaders/league_vfx.wgsl?v=87385cb19a4c22e3425e",
+      "start": 69532.59999999963,
+      "duration": 297.5,
+      "transfer": 3313,
+      "encoded": 3013,
+      "decoded": 3013
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/bundles/caitlyn-1a327e8bae583280.bin.gz",
+      "start": 66750.90000000037,
+      "duration": 3143.0999999996275,
+      "transfer": 516880,
+      "encoded": 516580,
+      "decoded": 516580
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/ee85259481e8d94b7eaf.webp",
+      "start": 69638.90000000037,
+      "duration": 653.5999999996275,
+      "transfer": 86368,
+      "encoded": 86068,
+      "decoded": 86068
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/7e313f4af72a0de96192.webp",
+      "start": 69745.19999999925,
+      "duration": 931.1000000014901,
+      "transfer": 124088,
+      "encoded": 123788,
+      "decoded": 123788
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/fa471ed9b6ee5cac5548.webp",
+      "start": 69652.5,
+      "duration": 1263.800000000745,
+      "transfer": 121882,
+      "encoded": 121582,
+      "decoded": 121582
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/db418618bd31ff823cf1.webp",
+      "start": 69746,
+      "duration": 1917.9000000003725,
+      "transfer": 236852,
+      "encoded": 236552,
+      "decoded": 236552
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/bundles/jayce-0d6be93d3b4faa77.bin.gz",
+      "start": 68558.80000000075,
+      "duration": 3521.199999999255,
+      "transfer": 499076,
+      "encoded": 498776,
+      "decoded": 498776
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/e0b95c97c8f6fe61deb3.webp",
+      "start": 69905,
+      "duration": 2207.0999999996275,
+      "transfer": 230042,
+      "encoded": 229742,
+      "decoded": 229742
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/08b7feeb38a82da24ea3.webp",
+      "start": 70300.59999999963,
+      "duration": 2066.0999999996275,
+      "transfer": 155596,
+      "encoded": 155296,
+      "decoded": 155296
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/bundles/jayce-032ee7e1009e8fb4.bin.gz",
+      "start": 68863.19999999925,
+      "duration": 3518.9000000003725,
+      "transfer": 514227,
+      "encoded": 513927,
+      "decoded": 513927
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/669390f7d023f733e103.webp",
+      "start": 70685.30000000075,
+      "duration": 1820,
+      "transfer": 110366,
+      "encoded": 110066,
+      "decoded": 110066
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/1c977ad81dbba9e0e691.webp",
+      "start": 69839,
+      "duration": 2761.5999999996275,
+      "transfer": 256594,
+      "encoded": 256294,
+      "decoded": 256294
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/e865a3d13843a92ec747.webp",
+      "start": 72424.80000000075,
+      "duration": 445.5,
+      "transfer": 31058,
+      "encoded": 30758,
+      "decoded": 30758
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/962e8a7992de8716c31e.webp",
+      "start": 72086.5,
+      "duration": 1207.699999999255,
+      "transfer": 95100,
+      "encoded": 94800,
+      "decoded": 94800
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/afabfc481608fe2f936b.webp",
+      "start": 70927.59999999963,
+      "duration": 2460.7000000011176,
+      "transfer": 171068,
+      "encoded": 170768,
+      "decoded": 170768
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/0889425383adb6b83dfd.webp",
+      "start": 72117.90000000037,
+      "duration": 1413.4000000003725,
+      "transfer": 179970,
+      "encoded": 179670,
+      "decoded": 179670
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/dbce98e14a0963b05732.webp",
+      "start": 72379.69999999925,
+      "duration": 1220,
+      "transfer": 119192,
+      "encoded": 118892,
+      "decoded": 118892
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/093bce724d4d2d7bf24c.webp",
+      "start": 72536,
+      "duration": 1190.300000000745,
+      "transfer": 124232,
+      "encoded": 123932,
+      "decoded": 123932
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/4c8ba7858ef80258efe2.webp",
+      "start": 71672.5,
+      "duration": 2082.199999999255,
+      "transfer": 239338,
+      "encoded": 239038,
+      "decoded": 239038
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/dfb1e27c545ff3e37bb3.webp",
+      "start": 73394.19999999925,
+      "duration": 392.30000000074506,
+      "transfer": 17968,
+      "encoded": 17668,
+      "decoded": 17668
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/98c391c46540f6c2bba6.webp",
+      "start": 72611.19999999925,
+      "duration": 1380.1000000014901,
+      "transfer": 95788,
+      "encoded": 95488,
+      "decoded": 95488
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/eb5caf81ea664ec8f5c6.webp",
+      "start": 72886.80000000075,
+      "duration": 1168.5999999996275,
+      "transfer": 96236,
+      "encoded": 95936,
+      "decoded": 95936
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/10728153cfe9c886ecf5.webp",
+      "start": 73301,
+      "duration": 1121.300000000745,
+      "transfer": 100322,
+      "encoded": 100022,
+      "decoded": 100022
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/96990759dd713bbcee90.webp",
+      "start": 73535.90000000037,
+      "duration": 1157.5,
+      "transfer": 160140,
+      "encoded": 159840,
+      "decoded": 159840
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/0cc989b9669e3b9810a7.webp",
+      "start": 74065.80000000075,
+      "duration": 786.7999999988824,
+      "transfer": 10474,
+      "encoded": 10174,
+      "decoded": 10174
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/1fa931d747671541f737.webp",
+      "start": 74432.90000000037,
+      "duration": 1024.4000000003725,
+      "transfer": 88170,
+      "encoded": 87870,
+      "decoded": 87870
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/31ab7dbc4dc3dd64e13f.webp",
+      "start": 73734.90000000037,
+      "duration": 1849.199999999255,
+      "transfer": 287214,
+      "encoded": 286914,
+      "decoded": 286914
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/ced3d66ec7914e117cf3.webp",
+      "start": 73791.69999999925,
+      "duration": 1808.5,
+      "transfer": 243762,
+      "encoded": 243462,
+      "decoded": 243462
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/e2ba110e73fe9cfea323.webp",
+      "start": 74698.90000000037,
+      "duration": 1204.4000000003725,
+      "transfer": 66862,
+      "encoded": 66562,
+      "decoded": 66562
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/5fd9161885aa4be59376.webp",
+      "start": 73609.40000000037,
+      "duration": 2326,
+      "transfer": 230052,
+      "encoded": 229752,
+      "decoded": 229752
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/114191ebe6517c1452a8.webp",
+      "start": 74855.80000000075,
+      "duration": 1318.2999999988824,
+      "transfer": 48020,
+      "encoded": 47720,
+      "decoded": 47720
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/a87953ceefbe385bd06a.webp",
+      "start": 74002.5,
+      "duration": 2297.699999999255,
+      "transfer": 216306,
+      "encoded": 216006,
+      "decoded": 216006
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/2ec0515572c2d99dce40.webp",
+      "start": 73791,
+      "duration": 2524.4000000003725,
+      "transfer": 284580,
+      "encoded": 284280,
+      "decoded": 284280
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/b5ccaae1fc771f070a2c.webp",
+      "start": 75468.59999999963,
+      "duration": 1178.5,
+      "transfer": 137298,
+      "encoded": 136998,
+      "decoded": 136998
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/d436b44569ff43098bdb.webp",
+      "start": 75912.69999999925,
+      "duration": 1036.5,
+      "transfer": 120654,
+      "encoded": 120354,
+      "decoded": 120354
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/4d6e1fb0b48030695029.webp",
+      "start": 75592.19999999925,
+      "duration": 1549.300000000745,
+      "transfer": 182252,
+      "encoded": 181952,
+      "decoded": 181952
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/77b175f2ca375e7dc974.webp",
+      "start": 76179.30000000075,
+      "duration": 962,
+      "transfer": 124112,
+      "encoded": 123812,
+      "decoded": 123812
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/5a4ecd492bd00577f25d.webp",
+      "start": 75959.90000000037,
+      "duration": 1290,
+      "transfer": 107332,
+      "encoded": 107032,
+      "decoded": 107032
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/f7e335a3f973d68e7899.webp",
+      "start": 75652.09999999963,
+      "duration": 1755.800000000745,
+      "transfer": 185384,
+      "encoded": 185084,
+      "decoded": 185084
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/30a07b4f74b6a0f11c37.webp",
+      "start": 77150.69999999925,
+      "duration": 783.2000000011176,
+      "transfer": 76876,
+      "encoded": 76576,
+      "decoded": 76576
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/f63b85dcf0c044ccbb94.webp",
+      "start": 77150,
+      "duration": 1004,
+      "transfer": 81816,
+      "encoded": 81516,
+      "decoded": 81516
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/f515e0c1ba85157f905d.webp",
+      "start": 76366,
+      "duration": 2121.199999999255,
+      "transfer": 252300,
+      "encoded": 252000,
+      "decoded": 252000
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/52c9fcb6459563b23b25.webp",
+      "start": 76648.09999999963,
+      "duration": 1902.9000000003725,
+      "transfer": 219784,
+      "encoded": 219484,
+      "decoded": 219484
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/49f40f6d339457dbfe0c.webp",
+      "start": 76309.40000000037,
+      "duration": 2273.699999999255,
+      "transfer": 219320,
+      "encoded": 219020,
+      "decoded": 219020
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/96ee7acad8c0490e4de3.webp",
+      "start": 76950.19999999925,
+      "duration": 1633,
+      "transfer": 155706,
+      "encoded": 155406,
+      "decoded": 155406
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/122321d2c3d95efcdfa1.webp",
+      "start": 77261.90000000037,
+      "duration": 1337.0999999996275,
+      "transfer": 83976,
+      "encoded": 83676,
+      "decoded": 83676
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/08a7f73b666c81f9ef67.webp",
+      "start": 77418.80000000075,
+      "duration": 1530.0999999996275,
+      "transfer": 114486,
+      "encoded": 114186,
+      "decoded": 114186
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/3ed13050b8e2105e969c.webp",
+      "start": 77939.30000000075,
+      "duration": 1056.8999999985099,
+      "transfer": 85546,
+      "encoded": 85246,
+      "decoded": 85246
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/00e8e6e5df16a63efa7b.webp",
+      "start": 78156,
+      "duration": 1127,
+      "transfer": 78856,
+      "encoded": 78556,
+      "decoded": 78556
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/6599d2a8f509d13a1166.webp",
+      "start": 78488.19999999925,
+      "duration": 1000.6000000014901,
+      "transfer": 137794,
+      "encoded": 137494,
+      "decoded": 137494
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/353aee6ab41570e7f273.webp",
+      "start": 78623.40000000037,
+      "duration": 1403.5999999996275,
+      "transfer": 223588,
+      "encoded": 223288,
+      "decoded": 223288
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/ede6241e6c93d7c992f3.webp",
+      "start": 78624.80000000075,
+      "duration": 1402.2999999988824,
+      "transfer": 163192,
+      "encoded": 162892,
+      "decoded": 162892
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/285306cd240dfd38ab2a.webp",
+      "start": 78558,
+      "duration": 1786.9000000003725,
+      "transfer": 201078,
+      "encoded": 200778,
+      "decoded": 200778
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/a86fcdf6241633f91dca.webp",
+      "start": 78952.69999999925,
+      "duration": 1884.300000000745,
+      "transfer": 208508,
+      "encoded": 208208,
+      "decoded": 208208
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/481d38175e3dbe8e193a.webp",
+      "start": 78624.09999999963,
+      "duration": 2244.9000000003725,
+      "transfer": 202528,
+      "encoded": 202228,
+      "decoded": 202228
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/6cae9efda62a1c3978b1.webp",
+      "start": 78999.19999999925,
+      "duration": 1870,
+      "transfer": 160438,
+      "encoded": 160138,
+      "decoded": 160138
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/e6949a30b2fb24e330f3.webp",
+      "start": 79285.90000000037,
+      "duration": 1615,
+      "transfer": 133762,
+      "encoded": 133462,
+      "decoded": 133462
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/c3824d2f103e0243dec1.webp",
+      "start": 79499.5,
+      "duration": 1417.5999999996275,
+      "transfer": 94514,
+      "encoded": 94214,
+      "decoded": 94214
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/d708dbf196f849e77fb2.webp",
+      "start": 80033.59999999963,
+      "duration": 1026.5,
+      "transfer": 113664,
+      "encoded": 113364,
+      "decoded": 113364
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/1c241572199bca75a907.webp",
+      "start": 80898.09999999963,
+      "duration": 572.7000000011176,
+      "transfer": 78656,
+      "encoded": 78356,
+      "decoded": 78356
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/dab2d332718b35dbdad5.webp",
+      "start": 80034.40000000037,
+      "duration": 1547.5,
+      "transfer": 125840,
+      "encoded": 125540,
+      "decoded": 125540
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/0a9d8e63e5e6738cb5bd.webp",
+      "start": 80846.69999999925,
+      "duration": 1228.300000000745,
+      "transfer": 190788,
+      "encoded": 190488,
+      "decoded": 190488
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/bb786339fbea61ae18af.webp",
+      "start": 81092.19999999925,
+      "duration": 1317,
+      "transfer": 125728,
+      "encoded": 125428,
+      "decoded": 125428
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/b8bc962e0b6c667499a7.webp",
+      "start": 80353.80000000075,
+      "duration": 2135.39999999851,
+      "transfer": 195832,
+      "encoded": 195532,
+      "decoded": 195532
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/bf3d2e52acc5c5525970.webp",
+      "start": 80997.19999999925,
+      "duration": 1604,
+      "transfer": 219054,
+      "encoded": 218754,
+      "decoded": 218754
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/f0c8ad88a727d841d8f9.webp",
+      "start": 82410.19999999925,
+      "duration": 507.7000000011176,
+      "transfer": 20880,
+      "encoded": 20580,
+      "decoded": 20580
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/5c7bd37b8fa2ac6bad85.webp",
+      "start": 81474.19999999925,
+      "duration": 1539.800000000745,
+      "transfer": 123962,
+      "encoded": 123662,
+      "decoded": 123662
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/d6a217c0a4705f062a3d.webp",
+      "start": 81008.40000000037,
+      "duration": 2293.7999999988824,
+      "transfer": 215416,
+      "encoded": 215116,
+      "decoded": 215116
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/8947ad6f0127d79bb225.webp",
+      "start": 82606.90000000037,
+      "duration": 1109.9000000003725,
+      "transfer": 106234,
+      "encoded": 105934,
+      "decoded": 105934
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/21fe142880225adeed07.webp",
+      "start": 82076.09999999963,
+      "duration": 1991.800000000745,
+      "transfer": 250120,
+      "encoded": 249820,
+      "decoded": 249820
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/c7338a921d8ec280ef18.webp",
+      "start": 82497.59999999963,
+      "duration": 1729.0999999996275,
+      "transfer": 131590,
+      "encoded": 131290,
+      "decoded": 131290
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/bcce48eece0ca29275fa.webp",
+      "start": 81590,
+      "duration": 3115.699999999255,
+      "transfer": 247154,
+      "encoded": 246854,
+      "decoded": 246854
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/1d32f007a28e9fabbfb3.webp",
+      "start": 82923.19999999925,
+      "duration": 1830.5,
+      "transfer": 201568,
+      "encoded": 201268,
+      "decoded": 201268
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/9d335831fe9935ceeb00.webp",
+      "start": 83016.40000000037,
+      "duration": 2451.199999999255,
+      "transfer": 224426,
+      "encoded": 224126,
+      "decoded": 224126
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/fb6cd9de0d1ee0ec6ca9.webp",
+      "start": 84234.19999999925,
+      "duration": 1297.7000000011176,
+      "transfer": 116272,
+      "encoded": 115972,
+      "decoded": 115972
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/795d07e4267156bb370c.webp",
+      "start": 84072,
+      "duration": 1523.5999999996275,
+      "transfer": 88830,
+      "encoded": 88530,
+      "decoded": 88530
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/f46e5772cf6b8c259d37.webp",
+      "start": 80897.09999999963,
+      "duration": 4938.700000001118,
+      "transfer": 631776,
+      "encoded": 631476,
+      "decoded": 631476
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/5b8cefd57e9977c1461f.webp",
+      "start": 83308.19999999925,
+      "duration": 2638.9000000003725,
+      "transfer": 248636,
+      "encoded": 248336,
+      "decoded": 248336
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/b0beb0f1d3243ccc49e5.webp",
+      "start": 84714.30000000075,
+      "duration": 1392,
+      "transfer": 91716,
+      "encoded": 91416,
+      "decoded": 91416
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/d9f51b855241317aa562.webp",
+      "start": 83717.90000000037,
+      "duration": 2626.2999999988824,
+      "transfer": 294720,
+      "encoded": 294420,
+      "decoded": 294420
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/4f596b96b2215d39777a.webp",
+      "start": 85474.30000000075,
+      "duration": 1123.8999999985099,
+      "transfer": 153374,
+      "encoded": 153074,
+      "decoded": 153074
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/00b1de4a87352f6b5c2d.webp",
+      "start": 85604,
+      "duration": 1282.199999999255,
+      "transfer": 141472,
+      "encoded": 141172,
+      "decoded": 141172
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/8d177fd651db77e825e0.webp",
+      "start": 85837,
+      "duration": 1368.699999999255,
+      "transfer": 108922,
+      "encoded": 108622,
+      "decoded": 108622
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/0e8548cdcea2fe531ea2.webp",
+      "start": 85954.5,
+      "duration": 1251.4000000003725,
+      "transfer": 129584,
+      "encoded": 129284,
+      "decoded": 129284
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/7cc767d0447020391d8e.webp",
+      "start": 84774.90000000037,
+      "duration": 2557.9000000003725,
+      "transfer": 231066,
+      "encoded": 230766,
+      "decoded": 230766
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/055c5bb47340eb3ef680.webp",
+      "start": 85541.69999999925,
+      "duration": 1871.2000000011176,
+      "transfer": 198074,
+      "encoded": 197774,
+      "decoded": 197774
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/2425291e080dab00e46f.webp",
+      "start": 86114.5,
+      "duration": 1298.699999999255,
+      "transfer": 96742,
+      "encoded": 96442,
+      "decoded": 96442
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/58527aa98f29b873d12e.webp",
+      "start": 86345.30000000075,
+      "duration": 1243.5,
+      "transfer": 99500,
+      "encoded": 99200,
+      "decoded": 99200
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/67095a99e84af269510e.webp",
+      "start": 86607.90000000037,
+      "duration": 1618.9000000003725,
+      "transfer": 164332,
+      "encoded": 164032,
+      "decoded": 164032
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/b9edca67495014cf7054.webp",
+      "start": 87208.5,
+      "duration": 1050,
+      "transfer": 128766,
+      "encoded": 128466,
+      "decoded": 128466
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/873da8b779b7361cd39f.webp",
+      "start": 87420.90000000037,
+      "duration": 916.5,
+      "transfer": 104304,
+      "encoded": 104004,
+      "decoded": 104004
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/c8dcc1607eb86ed343cd.webp",
+      "start": 86887.19999999925,
+      "duration": 1658.4000000003725,
+      "transfer": 147420,
+      "encoded": 147120,
+      "decoded": 147120
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/2fcba2df7dd79b313760.webp",
+      "start": 87207.80000000075,
+      "duration": 1353.7999999988824,
+      "transfer": 143894,
+      "encoded": 143594,
+      "decoded": 143594
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/71c6a922e847419dad08.webp",
+      "start": 87334.90000000037,
+      "duration": 1767.7999999988824,
+      "transfer": 221212,
+      "encoded": 220912,
+      "decoded": 220912
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/bea587938f9e04fb55f7.webp",
+      "start": 88554.5,
+      "duration": 833.1999999992549,
+      "transfer": 34882,
+      "encoded": 34582,
+      "decoded": 34582
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/ddddf627a072ae199962.webp",
+      "start": 87593.90000000037,
+      "duration": 1937.9000000003725,
+      "transfer": 197842,
+      "encoded": 197542,
+      "decoded": 197542
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/91447920934e59e8ea6c.webp",
+      "start": 87421.80000000075,
+      "duration": 2158,
+      "transfer": 141888,
+      "encoded": 141588,
+      "decoded": 141588
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/e8a55c531e0965b55fe7.webp",
+      "start": 88290.5,
+      "duration": 1305.300000000745,
+      "transfer": 160680,
+      "encoded": 160380,
+      "decoded": 160380
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/ca17273d3662fef6e787.webp",
+      "start": 88359.59999999963,
+      "duration": 1348.2000000011176,
+      "transfer": 112226,
+      "encoded": 111926,
+      "decoded": 111926
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/64292380153bf1a4756d.webp",
+      "start": 88234.5,
+      "duration": 2108.0999999996275,
+      "transfer": 262678,
+      "encoded": 262378,
+      "decoded": 262378
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/dd2bc0b5296e24d7d5b7.webp",
+      "start": 89598.5,
+      "duration": 887.5,
+      "transfer": 69804,
+      "encoded": 69504,
+      "decoded": 69504
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/7cf0a671d405679cb249.webp",
+      "start": 88607.90000000037,
+      "duration": 2050.9000000003725,
+      "transfer": 164652,
+      "encoded": 164352,
+      "decoded": 164352
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/8372739c018169149e64.webp",
+      "start": 89599.69999999925,
+      "duration": 1297.800000000745,
+      "transfer": 77844,
+      "encoded": 77544,
+      "decoded": 77544
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/2a697694f624b7b22420.webp",
+      "start": 89103.69999999925,
+      "duration": 2124.9000000003725,
+      "transfer": 255916,
+      "encoded": 255616,
+      "decoded": 255616
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/29ae112ed9c16cadf833.webp",
+      "start": 89390.59999999963,
+      "duration": 1884.9000000003725,
+      "transfer": 203548,
+      "encoded": 203248,
+      "decoded": 203248
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/9c18b7c9dfd3cbe66721.webp",
+      "start": 89713.30000000075,
+      "duration": 1531.3999999985099,
+      "transfer": 73442,
+      "encoded": 73142,
+      "decoded": 73142
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/8909ac4ad8e813b5d450.webp",
+      "start": 89532.80000000075,
+      "duration": 2013.8999999985099,
+      "transfer": 275544,
+      "encoded": 275244,
+      "decoded": 275244
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/8ea3843b88fdea500aa7.webp",
+      "start": 90343.69999999925,
+      "duration": 1378,
+      "transfer": 166132,
+      "encoded": 165832,
+      "decoded": 165832
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/ffb946be700efa73dfca.webp",
+      "start": 90661.09999999963,
+      "duration": 1220.800000000745,
+      "transfer": 96352,
+      "encoded": 96052,
+      "decoded": 96052
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/808124eb88af0dbd37ae.webp",
+      "start": 90488.90000000037,
+      "duration": 1697.0999999996275,
+      "transfer": 157026,
+      "encoded": 156726,
+      "decoded": 156726
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/50f1d1a1901ca9e159e6.webp",
+      "start": 90901.30000000075,
+      "duration": 1745.3999999985099,
+      "transfer": 145974,
+      "encoded": 145674,
+      "decoded": 145674
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/adfcbcd40c1a71b80fac.webp",
+      "start": 91232.09999999963,
+      "duration": 1477.4000000003725,
+      "transfer": 218496,
+      "encoded": 218196,
+      "decoded": 218196
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/29d7b9c6141d2ceca12a.webp",
+      "start": 91554.90000000037,
+      "duration": 1264.699999999255,
+      "transfer": 89690,
+      "encoded": 89390,
+      "decoded": 89390
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/18fc39edb3872e5cead6.webp",
+      "start": 91727.80000000075,
+      "duration": 1092,
+      "transfer": 91286,
+      "encoded": 90986,
+      "decoded": 90986
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/aa00080fcdd150775b68.webp",
+      "start": 91289.40000000037,
+      "duration": 1815.0999999996275,
+      "transfer": 192204,
+      "encoded": 191904,
+      "decoded": 191904
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/f5347afdabbbfadd2826.webp",
+      "start": 91290.30000000075,
+      "duration": 1878.0999999996275,
+      "transfer": 218404,
+      "encoded": 218104,
+      "decoded": 218104
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/938216dd7ae4807dfc2b.webp",
+      "start": 91890.40000000037,
+      "duration": 1581.2999999988824,
+      "transfer": 134506,
+      "encoded": 134206,
+      "decoded": 134206
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/cde15cde767339164e3b.webp",
+      "start": 92647.59999999963,
+      "duration": 1080.300000000745,
+      "transfer": 139976,
+      "encoded": 139676,
+      "decoded": 139676
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/0aebb4fbf34f93d877d9.webp",
+      "start": 92191.69999999925,
+      "duration": 1776.1000000014901,
+      "transfer": 138040,
+      "encoded": 137740,
+      "decoded": 137740
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/e64aa6b948e417eea56d.webp",
+      "start": 93172.09999999963,
+      "duration": 843.8000000007451,
+      "transfer": 18394,
+      "encoded": 18094,
+      "decoded": 18094
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/6b6640c631ffa8666116.webp",
+      "start": 93111.09999999963,
+      "duration": 1175.5999999996275,
+      "transfer": 124986,
+      "encoded": 124686,
+      "decoded": 124686
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/7086743a4769f1fd6786.webp",
+      "start": 92820.90000000037,
+      "duration": 1528,
+      "transfer": 190714,
+      "encoded": 190414,
+      "decoded": 190414
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/a6e1ded01c3584a8f1cb.webp",
+      "start": 93728.80000000075,
+      "duration": 745.6999999992549,
+      "transfer": 65460,
+      "encoded": 65160,
+      "decoded": 65160
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/3c081ad54f6a568bf255.webp",
+      "start": 93968.90000000037,
+      "duration": 664.6999999992549,
+      "transfer": 45128,
+      "encoded": 44828,
+      "decoded": 44828
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/dccc605442ff3ad1e151.webp",
+      "start": 93475.09999999963,
+      "duration": 1173.5,
+      "transfer": 78172,
+      "encoded": 77872,
+      "decoded": 77872
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/a09192f389f699b46742.webp",
+      "start": 92712.19999999925,
+      "duration": 2208.5,
+      "transfer": 243834,
+      "encoded": 243534,
+      "decoded": 243534
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/f55b14bd38447b7a5967.webp",
+      "start": 92821.5,
+      "duration": 2163.4000000003725,
+      "transfer": 229076,
+      "encoded": 228776,
+      "decoded": 228776
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/6b6e0f8805a3ad5b8df9.webp",
+      "start": 94475.5,
+      "duration": 951.3000000007451,
+      "transfer": 115874,
+      "encoded": 115574,
+      "decoded": 115574
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/0098adda902b5b17c710.webp",
+      "start": 94287.59999999963,
+      "duration": 1362.2000000011176,
+      "transfer": 161046,
+      "encoded": 160746,
+      "decoded": 160746
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/b3b8ff71afc9423f1141.webp",
+      "start": 94679.80000000075,
+      "duration": 986,
+      "transfer": 102542,
+      "encoded": 102242,
+      "decoded": 102242
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/31f636494dfd6c36640d.webp",
+      "start": 94017.80000000075,
+      "duration": 1680,
+      "transfer": 172240,
+      "encoded": 171940,
+      "decoded": 171940
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/ff7bb5c70f2607a25c5d.webp",
+      "start": 94634.59999999963,
+      "duration": 1271.300000000745,
+      "transfer": 118096,
+      "encoded": 117796,
+      "decoded": 117796
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/0cae9ffa4463b633b3f1.webp",
+      "start": 94361.90000000037,
+      "duration": 1719.2999999988824,
+      "transfer": 174894,
+      "encoded": 174594,
+      "decoded": 174594
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/94e7612c6ac4d79400c1.webp",
+      "start": 95650.90000000037,
+      "duration": 526.4000000003725,
+      "transfer": 62166,
+      "encoded": 61866,
+      "decoded": 61866
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/b34d93ffe04655f8b4ef.webp",
+      "start": 94921.80000000075,
+      "duration": 1287.3999999985099,
+      "transfer": 95176,
+      "encoded": 94876,
+      "decoded": 94876
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/863a8223ffe3fdaad609.webp",
+      "start": 95431.59999999963,
+      "duration": 1240,
+      "transfer": 131120,
+      "encoded": 130820,
+      "decoded": 130820
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/67d173dffdc9ab98030c.webp",
+      "start": 95738.80000000075,
+      "duration": 933,
+      "transfer": 88210,
+      "encoded": 87910,
+      "decoded": 87910
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/24013c449833c8e19cc5.webp",
+      "start": 96085.59999999963,
+      "duration": 714.0999999996275,
+      "transfer": 72494,
+      "encoded": 72194,
+      "decoded": 72194
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/290182b041e7c96ac81a.webp",
+      "start": 94986.80000000075,
+      "duration": 1813.0999999996275,
+      "transfer": 163918,
+      "encoded": 163618,
+      "decoded": 163618
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/23f7bef9f8a5f410be6e.webp",
+      "start": 95911.19999999925,
+      "duration": 1142.9000000003725,
+      "transfer": 133006,
+      "encoded": 132706,
+      "decoded": 132706
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/optimized-terrain/d82f809d451424abd2eb.webp",
+      "start": 95698,
+      "duration": 1419.9000000003725,
+      "transfer": 199560,
+      "encoded": 199260,
+      "decoded": 199260
+    },
+    {
+      "name": "/case/fixed-optimized-cold/assets/oracle/device.png?v=87385cb19a4c22e3425e",
+      "start": 96178.69999999925,
+      "duration": 1017.3000000007451,
+      "transfer": 162923,
+      "encoded": 162623,
+      "decoded": 162623
+    }
+  ],
+  "network": {
+    "mbps": 10,
+    "latencyMs": 80,
+    "simulation": "shared server byte budget; not real WAN shaping"
+  }
+}

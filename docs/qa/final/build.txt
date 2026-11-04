@@ -1,0 +1,37 @@
+   Compiling arcane-survivors v0.1.0 (C:\Users\EM\Documents\Codex\2026-10-30\i-x20\outputs\arcane-survivors)
+warning: field `practice_only` is never read
+  --> src\dodge.rs:22:77
+   |
+14 | struct Spell {
+   |        ----- field in this struct
+...
+22 |     range:f32, cooldown:f32, model:usize, scale:f32, idle:usize, run:usize, practice_only:bool,
+   |                                                                             ^^^^^^^^^^^^^
+   |
+   = note: `Spell` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `fake_cast` is never used
+  --> src\training_rules.rs:18:8
+   |
+18 | pub fn fake_cast(difficulty: usize, roll: f32) -> bool { difficulty == 3 && roll < 0.24 }
+   |        ^^^^^^^^^
+
+warning: function `interval` is never used
+  --> src\training_rules.rs:19:8
+   |
+19 | pub fn interval(difficulty: usize, stage: u32) -> f32 {
+   |        ^^^^^^^^
+
+warning: method `near_brush` is never used
+  --> src\navigation.rs:76:12
+   |
+55 | impl Navigation {
+   | --------------- method in this implementation
+...
+76 |     pub fn near_brush(&self,pos:Vec3,radius:f32)->bool{
+   |            ^^^^^^^^^^
+
+warning: `arcane-survivors` (bin "arcane-survivors") generated 4 warnings
+    Finished `release` profile [optimized] target(s) in 27.20s
+Engine packaged: 8.5 MB

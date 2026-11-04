@@ -93,6 +93,10 @@ struct Asset {
 }
 #[derive(Resource)]
 struct Bank {
+    manifest: Manifest,
+    quad: Handle<Mesh>,
+    requested: [bool;21],
+    warmed: std::collections::HashSet<u8>,
     review_layer: u8,
     assets: Vec<Asset>,
     groups: HashMap<(usize, usize, String), Vec<usize>>,
@@ -183,7 +187,8 @@ pub fn setup(w: &mut World) {
     ))
     .expect("validated League recipes");
     let quad = w.resource_mut::<Assets<Mesh>>().add(Rectangle::new(1., 1.));
-    let mut bank = Bank {
+    let bank = Bank {
+        manifest, quad, requested:[false;21], warmed:Default::default(),
         review_layer: 0,
         assets: vec![],
         groups: HashMap::new(),
@@ -193,11 +198,16 @@ pub fn setup(w: &mut World) {
         solid_meshes: HashMap::new(),
         seed: 789131,
     };
-    for (champ, name) in ["Jinx", "Vi", "Ekko", "Caitlyn", "Jayce", "Viktor", "Yasuo", "Riven", "Ahri", "Nidalee", "Sylas", "Summoner", "Lux", "Morgana", "Ashe", "Ezreal", "Briar", "Sion", "Blitzcrank", "Xerath", "Veigar"]
-        .iter()
-        .enumerate()
-    {
-        if let Some(spells) = manifest.champions.get(*name) {
+    w.insert_resource(bank);
+}
+/// Idempotent, demand-driven loading. Asset handles stay alive across retries.
+pub fn request(w:&mut World,champ:usize) {
+    const NAMES:[&str;21]=["Jinx", "Vi", "Ekko", "Caitlyn", "Jayce", "Viktor", "Yasuo", "Riven", "Ahri", "Nidalee", "Sylas", "Summoner", "Lux", "Morgana", "Ashe", "Ezreal", "Briar", "Sion", "Blitzcrank", "Xerath", "Veigar"];
+    if champ>=NAMES.len() || w.resource::<Bank>().requested[champ]{return;}
+    let mut bank=w.remove_resource::<Bank>().unwrap();
+    bank.requested[champ]=true;
+    let quad=bank.quad.clone();
+    if let Some(spells) = bank.manifest.champions.remove(NAMES[champ]) {
             for (k, key) in ["Q", "W", "E", "R", "BA"].iter().enumerate() {
                 if let Some(phases) = spells.get(*key) {
                     for (phase, recipes) in phases {
@@ -233,10 +243,9 @@ pub fn setup(w: &mut World) {
                 }
             }
         }
-    }
     w.insert_resource(bank);
     // Pre-create representative blend pipelines while the menu is visible.
-    let mut warmed = std::collections::HashSet::new();
+    let mut warmed = w.resource::<Bank>().warmed.clone();
     let ids: Vec<usize> = w
         .resource::<Bank>()
         .assets
@@ -246,6 +255,7 @@ pub fn setup(w: &mut World) {
         .filter(|(_, a)| warmed.insert(a.recipe.source_blend_mode))
         .map(|(i, _)| i)
         .collect();
+    w.resource_mut::<Bank>().warmed=warmed;
     for id in ids {
         let mat = material(w, id, 16, 0, 8);
         let mesh = w.resource::<Bank>().assets[id].mesh.clone();
@@ -261,6 +271,7 @@ pub fn setup(w: &mut World) {
 }
 pub fn ready(w: &World, champ: usize) -> bool {
     let b = w.resource::<Bank>();
+    if !b.requested.get(champ).copied().unwrap_or(false){return false;}
     b.groups
         .iter()
         .filter(|((c, _, _), _)| *c == champ)
@@ -465,7 +476,9 @@ fn spawn_particle(w: &mut World, id: usize, pos: Vec3, dir: Vec3, follow: Option
     }
 }
 pub fn clear(w: &mut World) {
-    if let Some(mut bank)=w.get_resource_mut::<Bank>(){bank.materials.clear();bank.solids.clear();}
+    // Reuse identical GPU materials on retry. Bound retained curve/atlas variants
+    // instead of rebuilding every material after every short training attempt.
+    if let Some(mut bank)=w.get_resource_mut::<Bank>(){if bank.materials.len()>8192{bank.materials.clear();}if bank.solids.len()>2048{bank.solids.clear();}}
     let ids: Vec<Entity> = w
         .query_filtered::<Entity, Or<(With<Emitter>, With<Particle>, With<Trail>)>>()
         .iter(w)
@@ -473,6 +486,10 @@ pub fn clear(w: &mut World) {
     for e in ids {
         w.entity_mut(e).despawn();
     }
+}
+pub fn diagnostics(w:&World)->serde_json::Value{
+ let b=w.resource::<Bank>();
+ serde_json::json!({"requestedChampions":b.requested.iter().filter(|v|**v).count(),"effectAssets":b.assets.len(),"cachedMaterials":b.materials.len()+b.solids.len()})
 }
 pub fn stop_bound(w: &mut World, parent: Entity) {
     let emitters:Vec<_>=w.query::<(Entity,&Emitter)>().iter(w).filter(|(_,e)|e.follow==Some(parent)).map(|(id,_)|id).collect();

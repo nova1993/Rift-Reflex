@@ -5,7 +5,7 @@ pub const HITS: [u32;11] = [7,6,6,5,5,4,4,3,2,1,0];
 pub const RATES: [u32;11] = [65,70,75,80,84,87,90,93,96,98,100];
 pub const CONCURRENT: [usize;11] = [1,2,2,2,3,3,4,4,4,5,6];
 pub fn tier(v:usize)->usize {v.min(10)}
-pub fn allowed(mode:&str, selected:usize, earned:usize)->bool {mode=="testing" || selected<=earned.min(10)}
+pub fn allowed(_mode:&str, selected:usize, earned:usize)->bool {selected<=earned.min(10)}
 pub fn minimum_threats(tier:usize)->u32 {[12,14,16,20,24,28,32,36,48,56,64][tier.min(10)]}
 pub fn location(stage:usize,arena:usize)->&'static str {
  if arena==0{["Mid lane","Baron pit","Dragon pit"][stage.min(2)]}
@@ -30,5 +30,5 @@ pub fn qualified(origin:[f32;2],direction:[f32;2],point:[f32;2],range:f32,radius
  #[test] fn hit_allowance_is_inclusive(){assert!(pass(0,7,20,true,true));assert!(!pass(0,8,30,true,true));}
  #[test] fn no_empty_or_unfinished_pass(){assert!(!pass(0,0,0,true,true));assert!(!pass(0,0,20,false,true));assert!(!pass(0,0,20,true,false));}
  #[test] fn harmless_shots_do_not_qualify(){assert!(qualified([0.,0.],[1.,0.],[4.,0.],10.,0.5));assert!(!qualified([0.,0.],[1.,0.],[4.,3.],10.,0.5));assert!(!qualified([0.,0.],[1.,0.],[-4.,0.],10.,0.5));}
- #[test] fn release_does_not_unlock_by_selection(){assert!(allowed("testing",10,0));assert!(!allowed("release",10,0));assert!(allowed("release",0,0));}
+ #[test] fn release_does_not_unlock_by_selection(){assert!(!allowed("testing",10,0));assert!(!allowed("release",10,0));assert!(allowed("release",0,0));}
 }

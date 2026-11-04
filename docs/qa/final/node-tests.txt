@@ -1,0 +1,56 @@
+Achievements: original thresholds, tokens, map scoping, duplicate prevention, save round-trip and profile isolation passed
+✔ tests\achievements.test.mjs (180.4228ms)
+ARAM Arena: settings, persistence, independent scores, safe results and no rank unlocks pass
+ARAM mastery: XP, levels, titles, duplicate prevention and round-trip pass
+✔ tests\arena-mode.test.mjs (204.1915ms)
+Lossless textures: 997 original files verified in 60 bundles
+Transport: concurrent downloads, reuse, model compatibility, cancellation, retry and fallback pass
+✔ tests\asset-transport.test.mjs (764.3277ms)
+{"files":2456,"packedGlbs":463,"effectEmitters":1459,"archiveMiB":222.44,"largestFileMiB":8.47}
+✔ tests\assets.test.mjs (2436.4211ms)
+Difficulty: simulation/menu/save parity, every tier harder, apex boundaries, complete ladder and legacy Silver preserved.
+✔ tests\difficulty.test.mjs (222.3999ms)
+Frame timings: stable cadence, bounded window, long stalls, invalid samples and new-run reset pass
+✔ tests\frame-timings.test.mjs (172.5797ms)
+PASS: all ranks, locked tiers, final tier, reload/rename, 500 XP levels, idempotent XP, private tokens, board cache and single run submission
+✔ tests\global-records.test.mjs (330.5865ms)
+Infinite: isolated progression, long-session saves, result rank and boundary HUD passed
+✔ tests\infinite.test.mjs (216.2163ms)
+Rank lobby: all 11 tiers, locked launches, failed/partial runs, completion, reload/import preservation, browsing, final tier and original crest assets pass.
+✔ tests\lobby-ranks.test.mjs (289.822ms)
+✔ All language options map to complete core-copy packs with matching placeholders (21.509ms)
+✔ Rank requirements localize dynamically without changing numeric rules (3.2574ms)
+✔ Fallback and whitespace preserve original game names, bindings and unknown copy (6.7406ms)
+Objective HUD: Mid arrival, leaving, returning, completion and pit states pass
+✔ tests\objective-hud.test.mjs (221.2061ms)
+Playtime: legacy migration, active clock, pauses, restarts, champion totals, record trimming and save round-trip passed
+✔ tests\playtime.test.mjs (303.8366ms)
+Progression: boundaries, isolated testing, promotion, duplicates, import and validation pass
+✔ tests\progression.test.mjs (254.3133ms)
+Reference spell assets, animation slots, beam timing and green ARAM brush pass
+✔ tests\reference-spells.test.mjs (885.8435ms)
+Next-rank rewards: every tier, original assets, practice, failure and post-promotion repaint pass
+Next-tier controls: all promotions, retry, max tier, practice and preview guards pass
+✔ tests\result-rank.test.mjs (216.3841ms)
+Save schema validation, bounds and round-trip: passed
+Expedition persistence, original Rift record and invalid imported item checks: passed
+✔ tests\save.test.mjs (340.0831ms)
+Stage achievements: restrictions, qualifying clears, stage resets, hard modes, full routes, duplicates, legacy saves, persistence and original assets passed
+✔ tests\stage-achievements.test.mjs (215.2229ms)
+Startup regressions: blocked/corrupt storage, all 11 rank promotions, rejected invalid results, lazy audio and retry reuse passed
+✔ tests\startup-regressions.test.mjs (251.7072ms)
+Streamed terrain preserves all active vertices, indices, materials and pit visibility
+✔ tests\streaming-assets.test.mjs (1117.4305ms)
+Original warning cues: Briar/Sion double-digit event routing and Ezreal lifecycle pass
+Sound preparation: progress, deduplication, cache reuse and timeout recovery pass
+✔ tests\threat-audio.test.mjs (286.3554ms)
+Trainer save validation and round-trip passed
+✔ tests\trainer-save.test.mjs (234.8105ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2487.5169

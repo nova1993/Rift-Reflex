@@ -133,8 +133,24 @@ pub struct Drill {
     center: Vec3,
     pub previous: Vec3,
 }
-pub fn ready(w: &World) -> bool {
-    oracle::ready(w)&&SPELLS.iter().all(|s|league_vfx::ready(w,s.champ)&&w.get_resource::<ModelBank>().is_some_and(|b|b.loaded[s.model].is_some()))
+#[derive(Resource,Default)]
+pub struct AssetDemand {pub tier:usize,pub arena:bool,pub review:Option<usize>,pub fixture:u8}
+pub fn required(w:&World,g:&Game,preload:bool)->Vec<usize>{
+    let demand=w.get_resource::<AssetDemand>();
+    let mut spells=if let Some(d)=&g.drill {
+        if let Some(s)=d.review_spell {vec![s]}
+        else if d.arena_combat.is_some(){arena_rules::roster(d.encounter_time+if preload{10.}else{1./60.})}
+        else {encounter_rules::roster(if d.enraged || d.phase==0 && d.challenge_stage>0 && d.phase_remaining<if preload{10.}else{0.1}{10}else{d.tier})}
+    }else if let Some(a)=demand {
+        if let Some(s)=a.review{vec![s]}else if a.arena{arena_rules::roster(0.)}else{encounter_rules::roster(a.tier)}
+    }else{encounter_rules::roster(0)};
+    if demand.is_some_and(|a|a.fixture>0){spells.push(1);}
+    spells.sort_unstable();spells.dedup();spells.retain(|s|*s<SPELLS.len());spells
+}
+pub fn model_for(spell:usize)->usize{SPELLS[spell].model}
+pub fn effects_for(spell:usize)->usize{SPELLS[spell].champ}
+pub fn ready(w: &World,g:&Game) -> bool {
+    (g.arena!=0||oracle::ready(w))&&required(w,g,false).iter().all(|&i|{let s=SPELLS[i];league_vfx::ready(w,s.champ)&&w.get_resource::<ModelBank>().is_some_and(|b|b.loaded[s.model].is_some())})
 }
 fn ring(w: &mut World, pos: Vec3, radius: f32, color: Color) -> Entity {
     let mesh = w
@@ -165,7 +181,7 @@ pub fn start(w: &mut World, g: &mut Game, inp: &Input) {
     let infinite=inp.run_mode=="infinite";
     let ranked=!combat&&!infinite&&inp.run_mode!="practice"&&!inp.run_mode.is_empty();
     let tier=if combat{arena_rules::tier(0.,inp.difficulty>0)}else{challenge_rules::tier(inp.tier)};
-    if ranked&&!challenge_rules::allowed(if inp.run_mode=="testing"{"testing"}else{"release"},tier,inp.earned_rank){g.mode=0;g.message="Complete the previous tier first".into();return;}
+    if ranked&&!challenge_rules::allowed("release",tier,inp.earned_rank){g.mode=0;g.message="Complete the previous tier first".into();return;}
     g.seed=if inp.seed==0{65712}else{inp.seed};
     g.duration = if combat{86400.}else if infinite{infinite_rules::WAVE_SECONDS}else if ranked{challenge_rules::TIMES[tier]}else{inp.duration.clamp(30.,180.)};
     g.stats.speed = 3.5;
@@ -230,8 +246,9 @@ pub fn clear(w: &mut World, g: &mut Game) {
         for p in d.pursuits{league_vfx::stop_bound(w,p.marker);despawn(w,p.marker);}
         for actor in d.actors{despawn(w,actor.entity);}
         for t in d.threats {
+            for (ray,_,_) in t.rays {league_vfx::stop_bound(w,ray);despawn(w,ray);}
+            league_vfx::stop_bound(w,t.entity);
             despawn(w, t.entity);
-            despawn(w, t.caster);
             despawn(w, t.warning);
         }
         despawn(w, d.ring);
@@ -293,14 +310,16 @@ fn predicted_hit(previous:Vec3,next:Vec3,o:Vec3,dir:Vec3,index:usize,delay:f32,t
     if arena_rules::stationary(index){if time-1./30.>delay{return false;}
         return if arena_rules::area(index){arena_rules::circle_hit([next.x,next.z],[o.x,o.z],s.width+0.45)}else{arena_rules::beam_hit([next.x,next.z],[o.x,o.z],[dir.x,dir.z],s.range,s.width+0.45)};
     }
-    let dirs:Vec<_>=if index==12{arena_rules::volley_angles().map(|a|Quat::from_rotation_y(a)*dir).collect()}else{vec![dir]};
-    dirs.iter().any(|v|{let old=o+*v*s.speed*((time-1./30.)-delay).max(0.);let shot=o+*v*s.speed*(time-delay).max(0.);
-        dodge_rules::swept_hit([previous.x,previous.z],[next.x,next.z],[old.x,old.z],[shot.x,shot.z],s.width+0.45)})
+    let hit=|v:Vec3|{let old=o+v*s.speed*((time-1./30.)-delay).max(0.);let shot=o+v*s.speed*(time-delay).max(0.);
+        dodge_rules::swept_hit([previous.x,previous.z],[next.x,next.z],[old.x,old.z],[shot.x,shot.z],s.width+0.45)};
+    if index==12{arena_rules::volley_angles().any(|a|hit(Quat::from_rotation_y(a)*dir))}else{hit(dir)}
 }
 fn safe_route(g:&Game,d:&Drill,origin:Vec3,dir:Vec3,index:usize)->bool {
-    (0..16).any(|i|{let angle=i as f32*PI/8.;let velocity=Vec3::new(angle.cos(),0.,angle.sin())*g.stats.speed;let mut previous=g.pos;
-        for step in 1..=45{let time=step as f32/30.;let next=g.pos+velocity*(time-g.mobility.control.remaining()).max(0.);
-            if g.nav.as_ref().is_some_and(|n|!n.line_clear(previous,next)){return false;}
+    (0..17).any(|i|{let angle=i as f32*PI/8.;let velocity=if i==16{Vec3::ZERO}else{Vec3::new(angle.cos(),0.,angle.sin())*g.stats.speed};let mut previous=g.pos;
+        for step in 1..=45{let time=step as f32/30.;let delta=velocity*(time-g.mobility.control.remaining()).clamp(0.,1./30.);
+            // Match actual movement: a safe sidestep may stop/slide at a wall.
+            // Rejecting the entire future path at that wall starved all casters.
+            let next=g.nav.as_ref().map_or(previous+delta,|n|n.slide(previous,previous+delta));
             if predicted_hit(previous,next,origin,dir,index,SPELLS[index].windup,time){return false;}
             for t in d.threats.iter().filter(|t|!t.hit&&!t.cancelled&&!t.resolved){if predicted_hit(previous,next,t.pos,t.dir,t.spell_index,t.delay.max(0.),time){return false;}}
             previous=next;
@@ -308,14 +327,23 @@ fn safe_route(g:&Game,d:&Drill,origin:Vec3,dir:Vec3,index:usize)->bool {
     })
 }
 fn spawn(w: &mut World, g: &mut Game, d: &mut Drill, _offset: f32) -> bool {
-    let mut ready:Vec<_>=d.actors.iter().enumerate().filter(|(_,a)|a.hp>0.&&a.next<=0.&&a.recovery<=0.&&g.mobility.targets.iter().all(|t|t.entity!=a.entity||t.airborne<=0.)&&(a.pos-g.pos).with_y(0.).length()<SPELLS[a.spell].range.min(12.5)&&(a.pos-g.pos).with_y(0.).length()>(if a.hold_position{2.5}else{4.})&&g.nav.as_ref().is_none_or(|n|n.visible(a.pos,g.pos))).map(|(i,_)|i).collect();
+    let mut ready:Vec<_>=d.actors.iter().enumerate().filter(|(_,a)|a.hp>0.&&a.next<=0.&&a.recovery<=0.&&g.mobility.targets.iter().all(|t|t.entity!=a.entity||t.airborne<=0.)&&(a.pos-g.pos).with_y(0.).length()<encounter_rules::cast_range(SPELLS[a.spell].range,d.enraged,d.phase==0,a.spell)&&(a.pos-g.pos).with_y(0.).length()>(if a.hold_position{2.5}else{4.})&&(encounter_rules::siege(d.enraged,d.phase==0,a.spell)||g.nav.as_ref().is_none_or(|n|n.visible(a.pos,g.pos)))).map(|(i,_)|i).collect();
     ready.sort_by(|&a,&b|d.actors[a].next.total_cmp(&d.actors[b].next));
     // One unsafe angle must not starve every other ready caster.
-    let Some(actor_index)=ready.into_iter().find(|&i|{let a=&d.actors[i];let target=cast_target(g,d,a.pos,a.spell);let aim=(target-a.pos).with_y(0.).normalize_or_zero();(a.spell==12||arena_rules::stationary(a.spell))||safe_route(g,d,if arena_rules::area(a.spell){target}else{a.pos},aim,a.spell)})else{return false;};
+    let Some(actor_index)=ready.into_iter().find(|&i|{
+        let a=&d.actors[i];
+        // Explicit single-spell inspection must reproduce the authored attack.
+        // Wide arena spells can require mobility. Apply the walking-route guard
+        // to their overlap with another threat, not as a blanket cast veto.
+        let overlapping=d.threats.iter().any(|t|!t.hit&&!t.cancelled&&!t.resolved);
+        if d.review_spell.is_some() || (a.spell>=12 && !overlapping){return true;}
+        let target=cast_target(g,d,a.pos,a.spell);let aim=(target-a.pos).with_y(0.).normalize_or_zero();
+        safe_route(g,d,if arena_rules::area(a.spell){target}else{a.pos},aim,a.spell)
+    })else{return false;};
     let index=d.actors[actor_index].spell;let target=cast_target(g,d,d.actors[actor_index].pos,index);
     let actor=&mut d.actors[actor_index];let spell=SPELLS[index];let origin=actor.pos;let caster=actor.entity;
     let dir=(target-origin).with_y(0.).normalize_or_zero();
-    actor.next=if d.run_mode=="practice"{3.}else{encounter_rules::enemy_cooldown(d.tier,spell.cooldown)};actor.reveal=spell.windup+0.6;actor.recovery=if index==10{16.}else{spell.windup+0.5};actor.path.clear();
+    actor.next=if d.run_mode=="practice"{3.}else{(encounter_rules::enemy_cooldown(if d.enraged{10}else{d.tier},spell.cooldown)/encounter_rules::pressure(d.enraged)).max(1.2)};actor.reveal=spell.windup+0.6;actor.recovery=if index==10{16.}else{spell.windup+0.5};actor.path.clear();
     if let Some(mut tr)=w.get_mut::<Transform>(caster){tr.rotation=Quat::from_rotation_y((-dir.x).atan2(-dir.z));}
     w.entity_mut(caster).insert(Caster{clip:spell.clip,idle:spell.idle,casting:true});
     let pos = if arena_rules::area(index){target+Vec3::Y*0.08}else{origin+Vec3::Y};
@@ -735,7 +763,7 @@ fn spawn_ambushes(w:&mut World,g:&mut Game,d:&mut Drill){
         for pair in route.windows(2){let distance=(pair[1]-pair[0]).with_y(0.).length();if remaining<=distance{anchor=pair[0].lerp(pair[1],remaining/distance.max(0.001));break;}remaining-=distance;anchor=pair[1];}
         let Some(pos)=(if g.arena==0{nav.brush_ambush_position(&route,anchor,&occupied)}else{nav.casting_position(anchor,if i%2==0{0.5}else{PI+0.5},&occupied)})else{continue;};
         occupied.push(pos);
-        let index=roster[(i+d.challenge_stage)%roster.len()];let spell=SPELLS[index];
+        let index=if d.enraged{encounter_rules::SIEGE_SPELLS[i%3]}else{roster[(i+d.challenge_stage)%roster.len()]};let spell=SPELLS[index];
         let entity=art::root(w,pos);if let Some(model)=w.get_resource::<ModelBank>().and_then(|b|b.loaded[spell.model].clone()){attach_model(w,entity,model,spell.scale);}
         w.entity_mut(entity).insert(Caster{clip:spell.clip,idle:spell.idle,casting:false});
         d.actors.push(Actor{hp:3.,respawn:0.,entity,pos,path:Default::default(),spell:index,next:1.5+i as f32*0.6,recovery:0.,known:pos,repath:0.,hold_position:true,reveal:0.});

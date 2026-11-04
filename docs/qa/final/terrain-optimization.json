@@ -1,0 +1,3747 @@
+{
+  "count": 340,
+  "before": 156945406,
+  "after": 44500592,
+  "textures": [
+    {
+      "file": "assets/maps/textures/010db5f0028f9ece1664f326.webp",
+      "original": 325050,
+      "delivery": 90404,
+      "quality": 92,
+      "psnrDb": 43.7779789061331,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/maps/textures/02470b9232b1eeefcd00c778.webp",
+      "original": 464938,
+      "delivery": 317622,
+      "quality": 92,
+      "psnrDb": 49.38350322544611,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "file": "assets/maps/textures/03153fa617de9187d800a2a9.webp",
+      "original": 538332,
+      "delivery": 198088,
+      "quality": 92,
+      "psnrDb": 44.69991453491056,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/maps/textures/0388eacc6625aae9ca13a4b3.webp",
+      "original": 957896,
+      "delivery": 576624,
+      "quality": 92,
+      "psnrDb": 44.325606507312116,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "file": "assets/maps/textures/06ae50d29f5a47ceb5c1042f.webp",
+      "original": 51652,
+      "delivery": 8636,
+      "quality": 92,
+      "psnrDb": 46.82608433134697,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "assets/maps/textures/07b91b6ca57e9ce8f80470d7.webp",
+      "original": 85988,
+      "delivery": 24048,
+      "quality": 92,
+      "psnrDb": 43.773265791051664,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "assets/maps/textures/0873aabf0a4baa56d425b33e.webp",
+      "original": 988444,
+      "delivery": 163624,
+      "quality": 92,
+      "psnrDb": 46.396925733468535,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "file": "assets/maps/textures/092378f4befbea1992382831.webp",
+      "original": 670,
+      "delivery": 188,
+      "quality": 92,
+      "psnrDb": 50.08162430283777,
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "assets/maps/textures/0933101598d0585c5eb57ade.webp",
+      "original": 461468,
+      "delivery": 276778,
+      "quality": 92,
+      "psnrDb": 47.49685902620976,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "file": "assets/maps/textures/0e40a388d0a3256ebc058abe.webp",
+      "original": 239896,
+      "delivery": 62018,
+      "quality": 92,
+      "psnrDb": 43.98935692018857,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/maps/textures/0ecb8b0161002fcd214c5a60.webp",
+      "original": 2122,
+      "delivery": 802,
+      "quality": 92,
+      "psnrDb": 45.63617251047873,
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "assets/maps/textures/0f3b7e70c53af1102317b3a1.webp",
+      "original": 938214,
+      "delivery": 630872,
+      "quality": 92,
+      "psnrDb": 45.65680859542724,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "file": "assets/maps/textures/0f86a8fa71a099497235eb32.webp",
+      "original": 46574,
+      "delivery": 10626,
+      "quality": 92,
+      "psnrDb": 45.49493575188385,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "assets/maps/textures/0fc9655322fe91a76e86f08d.webp",
+      "original": 332210,
+      "delivery": 66608,
+      "quality": 92,
+      "psnrDb": 43.26365415688622,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/maps/textures/103dff03a1c9a22fdc87552e.webp",
+      "original": 9344,
+      "delivery": 2016,
+      "quality": 92,
+      "psnrDb": 46.37226247502129,
+      "size": [
+        256,
+        256
+      ]
+    },
+    {
+      "file": "assets/maps/textures/1201e62535425aa07f242179.webp",
+      "original": 376756,
+      "delivery": 81084,
+      "quality": 92,
+      "psnrDb": 43.29877338440822,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/maps/textures/12d905002631722035c6d150.webp",
+      "original": 577614,
+      "delivery": 122768,
+      "quality": 92,
+      "psnrDb": 42.32132291989545,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/maps/textures/16ab8116f9386e75b92d9b30.webp",
+      "original": 181858,
+      "delivery": 37150,
+      "quality": 92,
+      "psnrDb": 46.5408127182139,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/maps/textures/17812206f592dc8cc0bf5ecb.webp",
+      "original": 147782,
+      "delivery": 45152,
+      "quality": 92,
+      "psnrDb": 46.06602682289743,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/maps/textures/179037897e72560349889368.webp",
+      "original": 618216,
+      "delivery": 396954,
+      "quality": 92,
+      "psnrDb": 47.29932852690267,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "file": "assets/maps/textures/18d6e1f4c343035b151bae2f.webp",
+      "original": 81440,
+      "delivery": 21646,
+      "quality": 92,
+      "psnrDb": 43.98310779280369,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "assets/maps/textures/1b36d3a8befa71feb9663aff.webp",
+      "original": 305394,
+      "delivery": 164892,
+      "quality": 92,
+      "psnrDb": 50.61289018018235,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "file": "assets/maps/textures/1c2f029babb389ad7856e55c.webp",
+      "original": 118560,
+      "delivery": 23834,
+      "quality": 92,
+      "psnrDb": 42.33970954619434,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "assets/maps/textures/1c363d58acb079c6a337417a.webp",
+      "original": 407290,
+      "delivery": 106150,
+      "quality": 92,
+      "psnrDb": 47.947781408126964,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "file": "assets/maps/textures/1e48373a8c257e63a7a03f15.webp",
+      "original": 124706,
+      "delivery": 85140,
+      "quality": 92,
+      "psnrDb": 52.293595670653055,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "file": "assets/maps/textures/1e972ca89699a151f29ffdc4.webp",
+      "original": 237888,
+      "delivery": 183610,
+      "quality": 92,
+      "psnrDb": 53.22921101671194,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "file": "assets/maps/textures/213428efafa5121357a29cb9.webp",
+      "original": 498844,
+      "delivery": 119538,
+      "quality": 92,
+      "psnrDb": 42.12175408770949,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/maps/textures/21c75e34f538afafbef57564.webp",
+      "original": 65414,
+      "delivery": 17698,
+      "quality": 92,
+      "psnrDb": 45.99324995479365,
+      "size": [
+        1024,
+        512
+      ]
+    },
+    {
+      "file": "assets/maps/textures/2203fc25099d3782679a95e5.webp",
+      "original": 355268,
+      "delivery": 103910,
+      "quality": 92,
+      "psnrDb": 43.10195015181748,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/maps/textures/2390c87e8e9744d1586abe1d.webp",
+      "original": 397318,
+      "delivery": 311748,
+      "quality": 92,
+      "psnrDb": 49.9109147056991,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "file": "assets/maps/textures/252afd4276dd8b01836f858d.webp",
+      "original": 187676,
+      "delivery": 32368,
+      "quality": 92,
+      "psnrDb": 42.45467299097874,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "assets/maps/textures/265685338337a1ae1a84949c.webp",
+      "original": 406082,
+      "delivery": 248316,
+      "quality": 92,
+      "psnrDb": 49.180988502549596,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "file": "assets/maps/textures/26daa335d89776dba9a9526e.webp",
+      "original": 27828,
+      "delivery": 9638,
+      "quality": 92,
+      "psnrDb": 42.90297714933483,
+      "size": [
+        256,
+        256
+      ]
+    },
+    {
+      "file": "assets/maps/textures/2705749f7cca08a6945a09cc.webp",
+      "original": 36836,
+      "delivery": 15726,
+      "quality": 92,
+      "psnrDb": 42.335620592714704,
+      "size": [
+        512,
+        256
+      ]
+    },
+    {
+      "file": "assets/maps/textures/274c4b1058d889a9527328da.webp",
+      "original": 484260,
+      "delivery": 103000,
+      "quality": 92,
+      "psnrDb": 48.07958238755819,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "file": "assets/maps/textures/28a5efcb40a6d8d26623f4ad.webp",
+      "original": 55420,
+      "delivery": 19214,
+      "quality": 92,
+      "psnrDb": 44.00685623459407,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "assets/maps/textures/28b80fef4bd8375463ba6fec.webp",
+      "original": 344322,
+      "delivery": 70412,
+      "quality": 92,
+      "psnrDb": 44.071635231402155,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/maps/textures/2ace3aaf88be5da5f98d0934.webp",
+      "original": 2024,
+      "delivery": 1148,
+      "quality": 92,
+      "psnrDb": 42.04581061815473,
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "assets/maps/textures/2daf307131cc044fdd5a339f.webp",
+      "original": 69578,
+      "delivery": 13680,
+      "quality": 92,
+      "psnrDb": 45.39973072818805,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "assets/maps/textures/2e714d3c2fe2cc8e65d1fd97.webp",
+      "original": 118034,
+      "delivery": 39312,
+      "quality": 92,
+      "psnrDb": 44.624982628715564,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/maps/textures/2ed6cd5997ef7f0157ac98e5.webp",
+      "original": 71828,
+      "delivery": 14512,
+      "quality": 92,
+      "psnrDb": 44.829379940275864,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "assets/maps/textures/2f879e87b3d84c2c3e0c9de2.webp",
+      "original": 85314,
+      "delivery": 32882,
+      "quality": 92,
+      "psnrDb": 41.590637569108814,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "assets/maps/textures/32f3536a69752ba7c5abfa0e.webp",
+      "original": 15060,
+      "delivery": 7240,
+      "quality": 92,
+      "psnrDb": 42.68344203523685,
+      "size": [
+        256,
+        256
+      ]
+    },
+    {
+      "file": "assets/maps/textures/3313f7631ce6546e6f090f35.webp",
+      "original": 129064,
+      "delivery": 31776,
+      "quality": 92,
+      "psnrDb": 46.47341369205943,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/maps/textures/3379f56a15d2638323fb9ab2.webp",
+      "original": 353150,
+      "delivery": 101932,
+      "quality": 92,
+      "psnrDb": 41.92300023037882,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/maps/textures/35c1735e5c1025e4958f3f6c.webp",
+      "original": 52022,
+      "delivery": 24080,
+      "quality": 92,
+      "psnrDb": 42.64310900650834,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "assets/maps/textures/39d2669aec37400a3ec321b3.webp",
+      "original": 778576,
+      "delivery": 130338,
+      "quality": 92,
+      "psnrDb": 47.299588888671586,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "file": "assets/maps/textures/3db6f7f67c96011c9d12dbba.webp",
+      "original": 301812,
+      "delivery": 70072,
+      "quality": 92,
+      "psnrDb": 44.07941548127654,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/maps/textures/3e3b519d9c479fa0448876f7.webp",
+      "original": 41900,
+      "delivery": 8322,
+      "quality": 92,
+      "psnrDb": 47.10690689246498,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "assets/maps/textures/3ea04a2c6aba8de6c94ce3e4.webp",
+      "original": 599218,
+      "delivery": 146564,
+      "quality": 92,
+      "psnrDb": 46.5360029778736,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "file": "assets/maps/textures/4008ded6b073f49e833af48c.webp",
+      "original": 188902,
+      "delivery": 152630,
+      "quality": 92,
+      "psnrDb": 54.3389691147653,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "file": "assets/maps/textures/422030c27a34024cfaeee10a.webp",
+      "original": 642612,
+      "delivery": 148736,
+      "quality": 92,
+      "psnrDb": 46.54872655614775,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "file": "assets/maps/textures/43cf7b028ed0a67d60cdfba7.webp",
+      "original": 88618,
+      "delivery": 88618,
+      "quality": "original",
+      "psnrDb": null,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "file": "assets/maps/textures/44e41bda7fe0c443e8e4dcbf.webp",
+      "original": 514644,
+      "delivery": 116618,
+      "quality": 92,
+      "psnrDb": 42.971957878705794,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/maps/textures/48e7681805b082903a56665c.webp",
+      "original": 44,
+      "delivery": 44,
+      "quality": "original",
+      "psnrDb": null,
+      "size": [
+        256,
+        256
+      ]
+    },
+    {
+      "file": "assets/maps/textures/49a0a13ad764bb37cc24a104.webp",
+      "original": 723276,
+      "delivery": 485632,
+      "quality": 92,
+      "psnrDb": 46.607349019400374,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "file": "assets/maps/textures/4b57301a2969630172ffd9bd.webp",
+      "original": 1235358,
+      "delivery": 197510,
+      "quality": 92,
+      "psnrDb": 45.568700252816505,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "file": "assets/maps/textures/4d1f0afcd0340df2bfde9df8.webp",
+      "original": 477296,
+      "delivery": 110058,
+      "quality": 92,
+      "psnrDb": 47.519004627808805,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "file": "assets/maps/textures/4d2778a58abd4d4b214a39eb.webp",
+      "original": 265558,
+      "delivery": 45054,
+      "quality": 92,
+      "psnrDb": 45.004255526803775,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/maps/textures/4d4c9db6f17a9d461c06e96a.webp",
+      "original": 25650,
+      "delivery": 7300,
+      "quality": 92,
+      "psnrDb": 43.242375780950326,
+      "size": [
+        256,
+        256
+      ]
+    },
+    {
+      "file": "assets/maps/textures/4d9af26f787e8a6d1cc8749d.webp",
+      "original": 1122328,
+      "delivery": 192676,
+      "quality": 92,
+      "psnrDb": 45.99334964547951,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "file": "assets/maps/textures/4efc1add91c837601f9bf9b6.webp",
+      "original": 166636,
+      "delivery": 33300,
+      "quality": 92,
+      "psnrDb": 47.08305195855701,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/maps/textures/503e0eb98a7833402d3a4fdb.webp",
+      "original": 362714,
+      "delivery": 83490,
+      "quality": 92,
+      "psnrDb": 47.64758962004488,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "file": "assets/maps/textures/51db0e585ea3ca6711994af7.webp",
+      "original": 153644,
+      "delivery": 47188,
+      "quality": 92,
+      "psnrDb": 40.56233441321564,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "assets/maps/textures/522d1c621ece7f7303ea92c6.webp",
+      "original": 22298,
+      "delivery": 7324,
+      "quality": 92,
+      "psnrDb": 47.656320071806334,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "assets/maps/textures/52de1e954c3fc545b46fa2f7.webp",
+      "original": 8752,
+      "delivery": 3216,
+      "quality": 92,
+      "psnrDb": 42.2733559449522,
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "assets/maps/textures/534e5a38cb64ecfbb8b92b9e.webp",
+      "original": 298046,
+      "delivery": 101556,
+      "quality": 92,
+      "psnrDb": 41.76024476362084,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/maps/textures/5405243e658b8cd3000c914f.webp",
+      "original": 34876,
+      "delivery": 7238,
+      "quality": 92,
+      "psnrDb": 47.099814794854595,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "assets/maps/textures/55cf148526a024a76a457365.webp",
+      "original": 115784,
+      "delivery": 27022,
+      "quality": 92,
+      "psnrDb": 42.69969850462816,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "assets/maps/textures/598512f7bfd37fba02dbd149.webp",
+      "original": 112358,
+      "delivery": 75770,
+      "quality": 92,
+      "psnrDb": 55.03582411430132,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "file": "assets/maps/textures/5d199fd701b6e347ee55e13d.webp",
+      "original": 770282,
+      "delivery": 548130,
+      "quality": 92,
+      "psnrDb": 46.732438585970996,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "file": "assets/maps/textures/5ed3b8974e1a1f7d5da36d15.webp",
+      "original": 395574,
+      "delivery": 86682,
+      "quality": 92,
+      "psnrDb": 47.42245383227355,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "file": "assets/maps/textures/608832aa52e9ffdf0d70353e.webp",
+      "original": 406498,
+      "delivery": 251568,
+      "quality": 92,
+      "psnrDb": 47.52629349198585,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "file": "assets/maps/textures/60a30dd4f87548124cc7a2ec.webp",
+      "original": 545410,
+      "delivery": 189072,
+      "quality": 92,
+      "psnrDb": 49.02119245344561,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "file": "assets/maps/textures/60ce29e072af6a55b0094056.webp",
+      "original": 329152,
+      "delivery": 257938,
+      "quality": 92,
+      "psnrDb": 51.25227637042221,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "file": "assets/maps/textures/659739d93a4f7ed77532eec7.webp",
+      "original": 761074,
+      "delivery": 136770,
+      "quality": 92,
+      "psnrDb": 47.154132740544405,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "file": "assets/maps/textures/67fa9f77456409f6677f8f7f.webp",
+      "original": 451914,
+      "delivery": 307382,
+      "quality": 92,
+      "psnrDb": 46.818467242728474,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "file": "assets/maps/textures/6b453f0383381ff4254d2f64.webp",
+      "original": 36116,
+      "delivery": 12664,
+      "quality": 92,
+      "psnrDb": 45.69629132063977,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "assets/maps/textures/6f95975c1d893762acb52d50.webp",
+      "original": 140352,
+      "delivery": 140352,
+      "quality": "original",
+      "psnrDb": null,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "assets/maps/textures/7281ca6dfb48bc1833b9e08b.webp",
+      "original": 11874,
+      "delivery": 3896,
+      "quality": 92,
+      "psnrDb": 45.144981158236604,
+      "size": [
+        256,
+        256
+      ]
+    },
+    {
+      "file": "assets/maps/textures/72c7266dbd4a1052b602b0d3.webp",
+      "original": 12012,
+      "delivery": 3098,
+      "quality": 92,
+      "psnrDb": 45.66604952212529,
+      "size": [
+        256,
+        256
+      ]
+    },
+    {
+      "file": "assets/maps/textures/733dbeb0777fea5c332bcc43.webp",
+      "original": 293696,
+      "delivery": 56204,
+      "quality": 92,
+      "psnrDb": 44.52837728745333,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/maps/textures/73df30f4c895666d008ac214.webp",
+      "original": 89244,
+      "delivery": 22350,
+      "quality": 92,
+      "psnrDb": 43.38734752925725,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "assets/maps/textures/7689ab65665b7da6f0703166.webp",
+      "original": 414040,
+      "delivery": 103534,
+      "quality": 92,
+      "psnrDb": 43.630334407461376,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/maps/textures/775688b145108894f1b84b96.webp",
+      "original": 76840,
+      "delivery": 24394,
+      "quality": 92,
+      "psnrDb": 43.331413809237546,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "assets/maps/textures/7966187b890702717fa1e712.webp",
+      "original": 907306,
+      "delivery": 175958,
+      "quality": 92,
+      "psnrDb": 46.155765537997,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "file": "assets/maps/textures/79da3e4203895d1733d3d450.webp",
+      "original": 306548,
+      "delivery": 235264,
+      "quality": 92,
+      "psnrDb": 51.67538134940096,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "file": "assets/maps/textures/7c159138d7c099e1322be69d.webp",
+      "original": 218360,
+      "delivery": 69560,
+      "quality": 92,
+      "psnrDb": 43.84828350903653,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/maps/textures/7d29d38fdbe8dfbc9b588672.webp",
+      "original": 698,
+      "delivery": 698,
+      "quality": "original",
+      "psnrDb": null,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "assets/maps/textures/7d32ba4ea0fb1daaff6b4e65.webp",
+      "original": 26448,
+      "delivery": 6930,
+      "quality": 92,
+      "psnrDb": 42.48784240623934,
+      "size": [
+        256,
+        256
+      ]
+    },
+    {
+      "file": "assets/maps/textures/7dd50e1b99104cb0164f95d3.webp",
+      "original": 488806,
+      "delivery": 115666,
+      "quality": 92,
+      "psnrDb": 42.74529955738764,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/maps/textures/7e4a8f1436d5ce85d1cdde84.webp",
+      "original": 737034,
+      "delivery": 434828,
+      "quality": 92,
+      "psnrDb": 46.85207880952123,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "file": "assets/maps/textures/8136732aaba5be8eee78674f.webp",
+      "original": 187328,
+      "delivery": 75872,
+      "quality": 92,
+      "psnrDb": 42.44200808148365,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/maps/textures/832329e8131ee00f220e52fc.webp",
+      "original": 243882,
+      "delivery": 63026,
+      "quality": 92,
+      "psnrDb": 44.84038558413455,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/maps/textures/836084ae1ec3a575635d0439.webp",
+      "original": 285166,
+      "delivery": 62810,
+      "quality": 92,
+      "psnrDb": 45.01483369327771,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/maps/textures/8389deb08579523c8efa7954.webp",
+      "original": 84370,
+      "delivery": 13964,
+      "quality": 92,
+      "psnrDb": 50.99288537128989,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/maps/textures/83d06ac203c6065375b909ad.webp",
+      "original": 123554,
+      "delivery": 37468,
+      "quality": 92,
+      "psnrDb": 46.11033146120184,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/maps/textures/84dc18ebf3a06f8d6b352173.webp",
+      "original": 190986,
+      "delivery": 49046,
+      "quality": 92,
+      "psnrDb": 45.40155662797301,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/maps/textures/85c41ea8459fcb1134d34747.webp",
+      "original": 438796,
+      "delivery": 102382,
+      "quality": 92,
+      "psnrDb": 42.157632180925305,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/maps/textures/86d4d88e6d162763cdaea71a.webp",
+      "original": 123326,
+      "delivery": 123326,
+      "quality": "original",
+      "psnrDb": null,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "file": "assets/maps/textures/872c682919caecb3af524181.webp",
+      "original": 25802,
+      "delivery": 6836,
+      "quality": 92,
+      "psnrDb": 43.07311366217924,
+      "size": [
+        256,
+        256
+      ]
+    },
+    {
+      "file": "assets/maps/textures/881e6e46c287907219f4dfaa.webp",
+      "original": 805370,
+      "delivery": 501542,
+      "quality": 92,
+      "psnrDb": 47.181013789311514,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "file": "assets/maps/textures/888893746882e4badb6c3342.webp",
+      "original": 11980,
+      "delivery": 3814,
+      "quality": 92,
+      "psnrDb": 45.577384121401245,
+      "size": [
+        256,
+        256
+      ]
+    },
+    {
+      "file": "assets/maps/textures/89d8f6a129745de09254f5a0.webp",
+      "original": 291842,
+      "delivery": 71398,
+      "quality": 92,
+      "psnrDb": 44.07618789193603,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/maps/textures/8a2a07d9ccd5d572d7a8ce4c.webp",
+      "original": 53508,
+      "delivery": 29262,
+      "quality": 92,
+      "psnrDb": 40.105778323363324,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "assets/maps/textures/8a823e299c65222992e8ec2d.webp",
+      "original": 40094,
+      "delivery": 23370,
+      "quality": 92,
+      "psnrDb": 41.89980071007474,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "assets/maps/textures/8d7e877595357f10030f9cfc.webp",
+      "original": 485048,
+      "delivery": 75848,
+      "quality": 92,
+      "psnrDb": 48.50890120529464,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "file": "assets/maps/textures/8e098e2fb7ae9ee442adec00.webp",
+      "original": 340874,
+      "delivery": 67752,
+      "quality": 92,
+      "psnrDb": 45.06402126048195,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/maps/textures/8e5c8d484cbedd1befde7246.webp",
+      "original": 5468,
+      "delivery": 3410,
+      "quality": 92,
+      "psnrDb": 46.02269147919934,
+      "size": [
+        256,
+        256
+      ]
+    },
+    {
+      "file": "assets/maps/textures/8ea3ab71809314c6dfa58782.webp",
+      "original": 486008,
+      "delivery": 110470,
+      "quality": 92,
+      "psnrDb": 47.51599408867999,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "file": "assets/maps/textures/8f8a8792b44c50de19d2fb1b.webp",
+      "original": 66542,
+      "delivery": 40496,
+      "quality": 92,
+      "psnrDb": 38.94915451905375,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "assets/maps/textures/8f94877189dcd847a9af8b09.webp",
+      "original": 400354,
+      "delivery": 79910,
+      "quality": 92,
+      "psnrDb": 43.07212924622291,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/maps/textures/913edb0e4713bd2df271d7ba.webp",
+      "original": 96204,
+      "delivery": 28524,
+      "quality": 92,
+      "psnrDb": 42.65384981437773,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "assets/maps/textures/917fcb6eda42a27330f90b35.webp",
+      "original": 673628,
+      "delivery": 119768,
+      "quality": 92,
+      "psnrDb": 47.60228216947841,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "file": "assets/maps/textures/922b8316b7cdd9b52509f00b.webp",
+      "original": 441596,
+      "delivery": 101298,
+      "quality": 92,
+      "psnrDb": 42.51445472656057,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/maps/textures/92bbb20f3f2dce360c19e250.webp",
+      "original": 696816,
+      "delivery": 531030,
+      "quality": 92,
+      "psnrDb": 46.01522513115459,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "file": "assets/maps/textures/93d41ab5c14f03d820b67d06.webp",
+      "original": 153102,
+      "delivery": 41094,
+      "quality": 92,
+      "psnrDb": 45.42153448949171,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/maps/textures/9412e75e8f065feb21342112.webp",
+      "original": 446938,
+      "delivery": 93950,
+      "quality": 92,
+      "psnrDb": 43.7518433042207,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/maps/textures/94b272bd4106d1fea59b3231.webp",
+      "original": 287610,
+      "delivery": 59530,
+      "quality": 92,
+      "psnrDb": 44.12402890019193,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/maps/textures/94e23954416b06084eb18c66.webp",
+      "original": 216908,
+      "delivery": 216908,
+      "quality": "original",
+      "psnrDb": null,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "file": "assets/maps/textures/9577d445957f201e95317fc1.webp",
+      "original": 58506,
+      "delivery": 15424,
+      "quality": 92,
+      "psnrDb": 42.873312665143565,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "assets/maps/textures/9593480989f76a67712cfff4.webp",
+      "original": 259594,
+      "delivery": 49084,
+      "quality": 92,
+      "psnrDb": 43.24845545184117,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/maps/textures/988737e979c8749e73394a73.webp",
+      "original": 73188,
+      "delivery": 16886,
+      "quality": 92,
+      "psnrDb": 44.19333430049298,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "assets/maps/textures/99ed97fd0f73215d8e241eae.webp",
+      "original": 54794,
+      "delivery": 14618,
+      "quality": 92,
+      "psnrDb": 42.946423346966085,
+      "size": [
+        256,
+        512
+      ]
+    },
+    {
+      "file": "assets/maps/textures/9a3c03c846f8f9b37a1b285c.webp",
+      "original": 73418,
+      "delivery": 22706,
+      "quality": 92,
+      "psnrDb": 42.348091240895656,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "assets/maps/textures/9bb917bf9764878769dfd4d9.webp",
+      "original": 359336,
+      "delivery": 254580,
+      "quality": 92,
+      "psnrDb": 53.50447769145443,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "file": "assets/maps/textures/9ca766210e2642dda2c1a383.webp",
+      "original": 54,
+      "delivery": 54,
+      "quality": "original",
+      "psnrDb": null,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "assets/maps/textures/9cb3954b3de8be77b56e87eb.webp",
+      "original": 868076,
+      "delivery": 675638,
+      "quality": 92,
+      "psnrDb": 44.79067308877475,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "file": "assets/maps/textures/9dc79420ccaa805252dd2b5c.webp",
+      "original": 63082,
+      "delivery": 15490,
+      "quality": 92,
+      "psnrDb": 45.31233318170827,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "assets/maps/textures/9e3e91142af4fc7153873e78.webp",
+      "original": 544138,
+      "delivery": 331906,
+      "quality": 92,
+      "psnrDb": 47.18462177510511,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "file": "assets/maps/textures/9ecb5d0782d82991187b9364.webp",
+      "original": 77554,
+      "delivery": 17622,
+      "quality": 92,
+      "psnrDb": 43.247164440643246,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "assets/maps/textures/9f27d624644a23fab845c9af.webp",
+      "original": 408620,
+      "delivery": 280478,
+      "quality": 92,
+      "psnrDb": 46.96211946003426,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "file": "assets/maps/textures/a116404623aad7564ca6ae99.webp",
+      "original": 245772,
+      "delivery": 56660,
+      "quality": 92,
+      "psnrDb": 44.62162641849013,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/maps/textures/a2c9dcf4af2896f81d8b3fa8.webp",
+      "original": 56478,
+      "delivery": 15786,
+      "quality": 92,
+      "psnrDb": 43.99383727800288,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "assets/maps/textures/a3aa93241bc8532ada530b6d.webp",
+      "original": 262618,
+      "delivery": 228640,
+      "quality": 92,
+      "psnrDb": 52.86577329826421,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "file": "assets/maps/textures/a46dd93dcc28a7519a4cd1e6.webp",
+      "original": 216058,
+      "delivery": 63062,
+      "quality": 92,
+      "psnrDb": 44.7842999948498,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/maps/textures/a6cec3e292eac26b68708bd5.webp",
+      "original": 52936,
+      "delivery": 40938,
+      "quality": 92,
+      "psnrDb": 45.53850956217978,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/maps/textures/a75ae695054566579fc60506.webp",
+      "original": 115446,
+      "delivery": 17812,
+      "quality": 92,
+      "psnrDb": 43.880042781237464,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "assets/maps/textures/a75f5b3b8dad26aba251b12a.webp",
+      "original": 498438,
+      "delivery": 106768,
+      "quality": 92,
+      "psnrDb": 43.09152617739183,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/maps/textures/a80be296dfea34864524cd97.webp",
+      "original": 338246,
+      "delivery": 91204,
+      "quality": 92,
+      "psnrDb": 44.331307584049014,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/maps/textures/a8119d2341a25d3ef7e124dd.webp",
+      "original": 818068,
+      "delivery": 564624,
+      "quality": 92,
+      "psnrDb": 45.00476413832658,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "file": "assets/maps/textures/a8af949d75af44eb5ca1377a.webp",
+      "original": 85054,
+      "delivery": 61390,
+      "quality": 92,
+      "psnrDb": 54.78151832568013,
+      "size": [
+        1024,
+        2048
+      ]
+    },
+    {
+      "file": "assets/maps/textures/a92f25e0cacced6ef9835fdb.webp",
+      "original": 796730,
+      "delivery": 653346,
+      "quality": 92,
+      "psnrDb": 45.30366125211252,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "file": "assets/maps/textures/a9837cdffca1c98adcb32fd1.webp",
+      "original": 60748,
+      "delivery": 16726,
+      "quality": 92,
+      "psnrDb": 43.900249556432335,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "assets/maps/textures/aa9d9247507dcbac1f3ddc7f.webp",
+      "original": 965164,
+      "delivery": 663048,
+      "quality": 92,
+      "psnrDb": 46.23135501154593,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "file": "assets/maps/textures/ab33773e925a26f51def819c.webp",
+      "original": 315672,
+      "delivery": 66800,
+      "quality": 92,
+      "psnrDb": 44.70239554728228,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/maps/textures/abbfc0b8a9f043c446ae0c3f.webp",
+      "original": 160068,
+      "delivery": 52058,
+      "quality": 92,
+      "psnrDb": 45.35470686490494,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/maps/textures/ae03b6b0a3c942ef335961a6.webp",
+      "original": 1503618,
+      "delivery": 885958,
+      "quality": 92,
+      "psnrDb": 41.75103040796038,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "file": "assets/maps/textures/b2b8f2ddd3f5229c6d2662e9.webp",
+      "original": 983968,
+      "delivery": 233320,
+      "quality": 92,
+      "psnrDb": 45.688694435714766,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "file": "assets/maps/textures/b311ce5ad477b2685e8025e8.webp",
+      "original": 14570,
+      "delivery": 5900,
+      "quality": 92,
+      "psnrDb": 44.40378894310872,
+      "size": [
+        256,
+        256
+      ]
+    },
+    {
+      "file": "assets/maps/textures/b53a8f9d1558aee07aa6dfe4.webp",
+      "original": 256876,
+      "delivery": 69362,
+      "quality": 92,
+      "psnrDb": 43.79039046933818,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/maps/textures/b590f38b22765b63dc624a0e.webp",
+      "original": 284208,
+      "delivery": 188096,
+      "quality": 92,
+      "psnrDb": 51.41917966716356,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "file": "assets/maps/textures/b5a49fc3dd1ced5288a12102.webp",
+      "original": 74924,
+      "delivery": 20274,
+      "quality": 92,
+      "psnrDb": 43.23838512103443,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "assets/maps/textures/b696d7980dfbe6ef205dc876.webp",
+      "original": 517466,
+      "delivery": 103418,
+      "quality": 92,
+      "psnrDb": 47.593944592436614,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "file": "assets/maps/textures/b83362ecbed0d0e1dc70fd3a.webp",
+      "original": 307528,
+      "delivery": 241228,
+      "quality": 92,
+      "psnrDb": 51.32508747521723,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "file": "assets/maps/textures/ba15da8afe90958fb83508ff.webp",
+      "original": 344602,
+      "delivery": 69600,
+      "quality": 92,
+      "psnrDb": 43.865695136790265,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/maps/textures/ba25e0f1cef3f75a97fcc97d.webp",
+      "original": 20242,
+      "delivery": 8108,
+      "quality": 92,
+      "psnrDb": 45.788107339067146,
+      "size": [
+        512,
+        256
+      ]
+    },
+    {
+      "file": "assets/maps/textures/ba28d2d9b07f8127b1cdde87.webp",
+      "original": 348688,
+      "delivery": 72434,
+      "quality": 92,
+      "psnrDb": 44.29407612763046,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/maps/textures/bab3cb4b8378b692220c4770.webp",
+      "original": 277852,
+      "delivery": 59892,
+      "quality": 92,
+      "psnrDb": 45.091778457524676,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/maps/textures/bc8e651044dd54099373d3a7.webp",
+      "original": 77340,
+      "delivery": 18044,
+      "quality": 92,
+      "psnrDb": 44.78841690994603,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "assets/maps/textures/bce1c8a4425c36b3a7156988.webp",
+      "original": 484118,
+      "delivery": 378284,
+      "quality": 92,
+      "psnrDb": 48.96711270105342,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "file": "assets/maps/textures/be56f0a362b80b172035f100.webp",
+      "original": 37094,
+      "delivery": 15940,
+      "quality": 92,
+      "psnrDb": 44.68938484397873,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "assets/maps/textures/c0c8571c2e4db999c8702476.webp",
+      "original": 75846,
+      "delivery": 53796,
+      "quality": 92,
+      "psnrDb": 46.16921614785425,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "assets/maps/textures/c7004e2ed1502dba9d678b0f.webp",
+      "original": 444010,
+      "delivery": 102082,
+      "quality": 92,
+      "psnrDb": 43.44102742438505,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/maps/textures/c73916d02e3a232ac0f81441.webp",
+      "original": 19544,
+      "delivery": 8400,
+      "quality": 92,
+      "psnrDb": 45.95726217312531,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "assets/maps/textures/c80a8f4d9ec17bcf29951536.webp",
+      "original": 26190,
+      "delivery": 6874,
+      "quality": 92,
+      "psnrDb": 47.66954907054465,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "assets/maps/textures/c81ae94cca15487d07b9d3f6.webp",
+      "original": 117742,
+      "delivery": 117742,
+      "quality": "original",
+      "psnrDb": null,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "file": "assets/maps/textures/cd4f73db74ce537ee8793519.webp",
+      "original": 85640,
+      "delivery": 45134,
+      "quality": 92,
+      "psnrDb": 40.9189940440821,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "assets/maps/textures/cd9000835f299d1bdfed9804.webp",
+      "original": 254880,
+      "delivery": 69132,
+      "quality": 92,
+      "psnrDb": 49.245005379205665,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "file": "assets/maps/textures/cd9f7571044a4b2bc0f87032.webp",
+      "original": 442728,
+      "delivery": 93678,
+      "quality": 92,
+      "psnrDb": 43.84931106482513,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/maps/textures/cf8ef84a61fb1b354dbb644c.webp",
+      "original": 8486,
+      "delivery": 8486,
+      "quality": "original",
+      "psnrDb": null,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "assets/maps/textures/d1eee6bc2d3facda24a5da75.webp",
+      "original": 228296,
+      "delivery": 69610,
+      "quality": 92,
+      "psnrDb": 43.363137506175235,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/maps/textures/d23808df9ad8e86597a5dbb2.webp",
+      "original": 343662,
+      "delivery": 67992,
+      "quality": 92,
+      "psnrDb": 44.225314774174365,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/maps/textures/d354b61e1eb69b05058dd744.webp",
+      "original": 743700,
+      "delivery": 139562,
+      "quality": 92,
+      "psnrDb": 46.98745287644038,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "file": "assets/maps/textures/d54697b2081e7d7da6c4fa85.webp",
+      "original": 116268,
+      "delivery": 82358,
+      "quality": 92,
+      "psnrDb": 38.881568394122844,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/maps/textures/d577b172f10fa2b864f4ac84.webp",
+      "original": 53994,
+      "delivery": 21352,
+      "quality": 92,
+      "psnrDb": 45.277029346227586,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "assets/maps/textures/d5b442f801a8fd8aa8bc1720.webp",
+      "original": 36400,
+      "delivery": 13862,
+      "quality": 92,
+      "psnrDb": 42.03629239293103,
+      "size": [
+        256,
+        256
+      ]
+    },
+    {
+      "file": "assets/maps/textures/d5e71dcbe8db83d0a4c7f6f9.webp",
+      "original": 80236,
+      "delivery": 18314,
+      "quality": 92,
+      "psnrDb": 44.30350166344253,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "assets/maps/textures/d68c66e7404edf966f13fc50.webp",
+      "original": 509902,
+      "delivery": 118110,
+      "quality": 92,
+      "psnrDb": 42.8977155202936,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/maps/textures/d79aa45149a3f15c9902babd.webp",
+      "original": 811998,
+      "delivery": 146604,
+      "quality": 92,
+      "psnrDb": 46.7934000284921,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "file": "assets/maps/textures/dcd92756ab36251220e6f3a4.webp",
+      "original": 261258,
+      "delivery": 68620,
+      "quality": 92,
+      "psnrDb": 43.685235898622494,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/maps/textures/dee8072adc4b9750268bcfe7.webp",
+      "original": 215566,
+      "delivery": 33036,
+      "quality": 92,
+      "psnrDb": 46.17022801765114,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/maps/textures/df7a5d906b112e9c9acc8abc.webp",
+      "original": 47506,
+      "delivery": 9044,
+      "quality": 92,
+      "psnrDb": 46.080867259927345,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "assets/maps/textures/e386a2dcbb8a349d8a0618f6.webp",
+      "original": 46512,
+      "delivery": 37354,
+      "quality": 92,
+      "psnrDb": 40.48679132184121,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/maps/textures/e44ace9bf3d7628539f0c1fa.webp",
+      "original": 1452504,
+      "delivery": 299404,
+      "quality": 92,
+      "psnrDb": 44.15214910184186,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "file": "assets/maps/textures/e4ac675549600dd2258b439a.webp",
+      "original": 571804,
+      "delivery": 287388,
+      "quality": 92,
+      "psnrDb": 47.757706609215155,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "file": "assets/maps/textures/e58d22623153ce86ef341c0d.webp",
+      "original": 402352,
+      "delivery": 99034,
+      "quality": 92,
+      "psnrDb": 43.90219395224379,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/maps/textures/e70cd12720311617ce17ee3c.webp",
+      "original": 23532,
+      "delivery": 7846,
+      "quality": 92,
+      "psnrDb": 42.834025917110374,
+      "size": [
+        256,
+        256
+      ]
+    },
+    {
+      "file": "assets/maps/textures/ea70a2cd44e17528ec07bbbf.webp",
+      "original": 684746,
+      "delivery": 124288,
+      "quality": 92,
+      "psnrDb": 47.436775898182276,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "file": "assets/maps/textures/eaa7d511c5b893b5c1d530ff.webp",
+      "original": 157070,
+      "delivery": 74656,
+      "quality": 92,
+      "psnrDb": 45.746786685003016,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/maps/textures/eb6b400925feb929d7080ce8.webp",
+      "original": 179184,
+      "delivery": 27242,
+      "quality": 92,
+      "psnrDb": 47.58142573544898,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/maps/textures/ec459cead5e4eecf9d9ca57a.webp",
+      "original": 491700,
+      "delivery": 161276,
+      "quality": 92,
+      "psnrDb": 42.03013399515675,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/maps/textures/ecc69ab303f552fec7a290e4.webp",
+      "original": 294446,
+      "delivery": 85726,
+      "quality": 92,
+      "psnrDb": 43.72504812114282,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/maps/textures/eda77c5c10970d1f46e37242.webp",
+      "original": 157044,
+      "delivery": 36128,
+      "quality": 92,
+      "psnrDb": 46.19113774593704,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/maps/textures/edbf3995c6cba9244f5dca88.webp",
+      "original": 242268,
+      "delivery": 242268,
+      "quality": "original",
+      "psnrDb": null,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "file": "assets/maps/textures/f01cf789dc30e61d160f5c8e.webp",
+      "original": 450706,
+      "delivery": 318240,
+      "quality": 92,
+      "psnrDb": 46.097531083552575,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "file": "assets/maps/textures/f1bacfb515c4db729896131b.webp",
+      "original": 1275906,
+      "delivery": 173956,
+      "quality": 92,
+      "psnrDb": 45.71036138340547,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "file": "assets/maps/textures/f2c9bcac4f97c5006ef7adfa.webp",
+      "original": 99670,
+      "delivery": 34098,
+      "quality": 92,
+      "psnrDb": 41.6545780781979,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "assets/maps/textures/f66e0928eae5a9c342e73127.webp",
+      "original": 439110,
+      "delivery": 294898,
+      "quality": 92,
+      "psnrDb": 48.02648041536319,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "file": "assets/maps/textures/f9023946c6181476633f40cc.webp",
+      "original": 86664,
+      "delivery": 21616,
+      "quality": 92,
+      "psnrDb": 43.663907186582314,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "assets/maps/textures/fdcddfed101c4100bd2eae2d.webp",
+      "original": 477204,
+      "delivery": 124296,
+      "quality": 92,
+      "psnrDb": 42.840682305827116,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/maps/textures/fded0b519ffa9571cf1bfb7c.webp",
+      "original": 197288,
+      "delivery": 48088,
+      "quality": 92,
+      "psnrDb": 45.601205401162595,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/maps/textures/fef763d5dcc222e999d3b4cf.webp",
+      "original": 102924,
+      "delivery": 72712,
+      "quality": 92,
+      "psnrDb": 41.48517921460971,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/022445e82205ab11.webp",
+      "original": 677040,
+      "delivery": 78356,
+      "quality": 92,
+      "psnrDb": 43.50911419565085,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/02a38e2eb7383a6b.webp",
+      "original": 419678,
+      "delivery": 115972,
+      "quality": 92,
+      "psnrDb": 41.236754761596785,
+      "size": [
+        512,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/0418ce0c46d6ecfc.webp",
+      "original": 842746,
+      "delivery": 224126,
+      "quality": 92,
+      "psnrDb": 41.2366446793306,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/0798bed5b5ab4d90.webp",
+      "original": 827870,
+      "delivery": 105934,
+      "quality": 92,
+      "psnrDb": 42.333615712018656,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/085edda0326a0bbb.webp",
+      "original": 513174,
+      "delivery": 129284,
+      "quality": 92,
+      "psnrDb": 43.90918227033245,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/09aeb6fb0fb7a48f.webp",
+      "original": 500656,
+      "delivery": 108622,
+      "quality": 92,
+      "psnrDb": 43.9444451776711,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/0bb5eca82c52449e.webp",
+      "original": 798704,
+      "delivery": 185084,
+      "quality": 92,
+      "psnrDb": 41.66862836623174,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/0bfd5266a35bdb21.webp",
+      "original": 874518,
+      "delivery": 256294,
+      "quality": 92,
+      "psnrDb": 41.26521424884568,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/0d3324748ab05f6a.webp",
+      "original": 556614,
+      "delivery": 87910,
+      "quality": 92,
+      "psnrDb": 40.71656195313232,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/10b6d121ffa15cb8.webp",
+      "original": 424252,
+      "delivery": 114186,
+      "quality": 92,
+      "psnrDb": 42.694470633050656,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/12696b0bf6bf52cd.webp",
+      "original": 803764,
+      "delivery": 95488,
+      "quality": 92,
+      "psnrDb": 42.89862300296218,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/161740b8cd7b279c.webp",
+      "original": 688960,
+      "delivery": 89390,
+      "quality": 92,
+      "psnrDb": 43.28420785995898,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/17617aa968fceccc.webp",
+      "original": 852964,
+      "delivery": 248336,
+      "quality": 92,
+      "psnrDb": 40.92452109071027,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/1986a787c953db45.webp",
+      "original": 791186,
+      "delivery": 100022,
+      "quality": 92,
+      "psnrDb": 42.86623270229603,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/1df57c48b7489509.webp",
+      "original": 523514,
+      "delivery": 113364,
+      "quality": 92,
+      "psnrDb": 43.78488041322558,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/21321b51d857877b.webp",
+      "original": 843662,
+      "delivery": 128466,
+      "quality": 92,
+      "psnrDb": 41.783730065485976,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/26c3f00274355e4e.webp",
+      "original": 608528,
+      "delivery": 141588,
+      "quality": 92,
+      "psnrDb": 43.37854984853517,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/2b128597fc7f095f.webp",
+      "original": 575968,
+      "delivery": 124686,
+      "quality": 92,
+      "psnrDb": 42.502416839036776,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/2c040201c96bda4e.webp",
+      "original": 782162,
+      "delivery": 201268,
+      "quality": 92,
+      "psnrDb": 41.258352595939826,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/2c305a8fa5359e25.webp",
+      "original": 712772,
+      "delivery": 171940,
+      "quality": 92,
+      "psnrDb": 43.13017754641972,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/2cd7ba464c489f53.webp",
+      "original": 902048,
+      "delivery": 137494,
+      "quality": 92,
+      "psnrDb": 41.527036751064514,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/2e3ddc894a5a716d.webp",
+      "original": 620698,
+      "delivery": 153074,
+      "quality": 92,
+      "psnrDb": 41.896968983381186,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/313942e76d7a794b.webp",
+      "original": 851336,
+      "delivery": 208208,
+      "quality": 92,
+      "psnrDb": 41.603262130081845,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/315a49712408b0f0.webp",
+      "original": 695138,
+      "delivery": 78556,
+      "quality": 92,
+      "psnrDb": 42.76045178718378,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/31e3c666369d7ca0.webp",
+      "original": 875314,
+      "delivery": 230766,
+      "quality": 92,
+      "psnrDb": 40.93104793015207,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/36e87c6e918dda6e.webp",
+      "original": 949196,
+      "delivery": 294420,
+      "quality": 92,
+      "psnrDb": 40.26916803744242,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/3a1c834b566d414e.webp",
+      "original": 851328,
+      "delivery": 117796,
+      "quality": 92,
+      "psnrDb": 41.448804327956964,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/3a3a696c616f380e.webp",
+      "original": 204010,
+      "delivery": 47720,
+      "quality": 92,
+      "psnrDb": 45.97688837191867,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/3b6b26b7edd3536a.webp",
+      "original": 785100,
+      "delivery": 190414,
+      "quality": 92,
+      "psnrDb": 42.5755370513719,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/3e6faee411678d9b.webp",
+      "original": 745352,
+      "delivery": 96442,
+      "quality": 92,
+      "psnrDb": 42.97589202033408,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/3eaf8dcd58454d4b.webp",
+      "original": 925692,
+      "delivery": 252000,
+      "quality": 92,
+      "psnrDb": 41.32002132136986,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/401c48a5bc6dab28.webp",
+      "original": 870304,
+      "delivery": 246854,
+      "quality": 92,
+      "psnrDb": 41.11406809299258,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/419ff377c95b9a6e.webp",
+      "original": 973976,
+      "delivery": 284280,
+      "quality": 92,
+      "psnrDb": 40.215019645667255,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/43a33a342a5fa420.webp",
+      "original": 950386,
+      "delivery": 243534,
+      "quality": 92,
+      "psnrDb": 41.649155867634285,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/44e1027ac4cec765.webp",
+      "original": 463854,
+      "delivery": 141172,
+      "quality": 92,
+      "psnrDb": 41.19072210768537,
+      "size": [
+        512,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/470b5b47e89960f4.webp",
+      "original": 821538,
+      "delivery": 229752,
+      "quality": 92,
+      "psnrDb": 41.25604652108923,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/473482b98a130ed5.webp",
+      "original": 613970,
+      "delivery": 160746,
+      "quality": 92,
+      "psnrDb": 42.29049554285872,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/4aaf45fd880b7063.webp",
+      "original": 623856,
+      "delivery": 156726,
+      "quality": 92,
+      "psnrDb": 42.69992147280629,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/4c63201a21deccde.webp",
+      "original": 753948,
+      "delivery": 91416,
+      "quality": 92,
+      "psnrDb": 43.417483829037444,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/4cd3873fbb2c7096.webp",
+      "original": 565846,
+      "delivery": 65160,
+      "quality": 92,
+      "psnrDb": 44.01270999130055,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/4d5087172789096a.webp",
+      "original": 691024,
+      "delivery": 85246,
+      "quality": 92,
+      "psnrDb": 42.670088739584024,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/4da7977d0cfddec3.webp",
+      "original": 69332,
+      "delivery": 30758,
+      "quality": 92,
+      "psnrDb": 41.40187898790919,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "assets/rift/textures/4dc13fd8dc489181.webp",
+      "original": 752088,
+      "delivery": 86068,
+      "quality": 92,
+      "psnrDb": 43.12305224500851,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/4dfac592beb1991b.webp",
+      "original": 527024,
+      "delivery": 94876,
+      "quality": 92,
+      "psnrDb": 44.094570271557586,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/502c46a4d63a7545.webp",
+      "original": 865132,
+      "delivery": 179670,
+      "quality": 92,
+      "psnrDb": 41.38960331346664,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/5242fb8e2c2c755b.webp",
+      "original": 561448,
+      "delivery": 66562,
+      "quality": 92,
+      "psnrDb": 44.06697888111673,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/52486bee77616be6.webp",
+      "original": 744416,
+      "delivery": 99200,
+      "quality": 92,
+      "psnrDb": 42.81277125451622,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/549d94fbf8960f36.webp",
+      "original": 881864,
+      "delivery": 255616,
+      "quality": 92,
+      "psnrDb": 40.93747670116079,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/55d680986d3c4704.webp",
+      "original": 872062,
+      "delivery": 104004,
+      "quality": 92,
+      "psnrDb": 42.5642050468451,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/5781b1b7615385b0.webp",
+      "original": 703012,
+      "delivery": 181952,
+      "quality": 92,
+      "psnrDb": 42.066811107155466,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/580423b7151e6a6f.webp",
+      "original": 617810,
+      "delivery": 69504,
+      "quality": 92,
+      "psnrDb": 44.36831061887462,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/5e976bee6d244e70.webp",
+      "original": 441064,
+      "delivery": 132706,
+      "quality": 92,
+      "psnrDb": 41.11112035395675,
+      "size": [
+        512,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/60161dd07eeb15e4.webp",
+      "original": 731648,
+      "delivery": 164032,
+      "quality": 92,
+      "psnrDb": 42.17883041113759,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/65a246008cbd4cdc.webp",
+      "original": 645134,
+      "delivery": 155406,
+      "quality": 92,
+      "psnrDb": 43.31189790031189,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/65ead7f0a07238ab.webp",
+      "original": 1005916,
+      "delivery": 200778,
+      "quality": 92,
+      "psnrDb": 40.97531430169792,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/671ca15cd9f636b5.webp",
+      "original": 473684,
+      "delivery": 139676,
+      "quality": 92,
+      "psnrDb": 40.242208291459356,
+      "size": [
+        512,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/689b84330cfc7e60.webp",
+      "original": 625264,
+      "delivery": 87870,
+      "quality": 92,
+      "psnrDb": 43.8253251372825,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/69cd6c630badf384.webp",
+      "original": 763348,
+      "delivery": 94214,
+      "quality": 92,
+      "psnrDb": 42.470735054183336,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/6c33183f35a96361.webp",
+      "original": 475546,
+      "delivery": 134206,
+      "quality": 92,
+      "psnrDb": 40.78729428904496,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/6c9ce8a81d957871.webp",
+      "original": 599476,
+      "delivery": 94800,
+      "quality": 92,
+      "psnrDb": 43.63246922300067,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/710a648fc413979c.webp",
+      "original": 530362,
+      "delivery": 102242,
+      "quality": 92,
+      "psnrDb": 42.742417848388186,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/74c44bf556adf370.webp",
+      "original": 918858,
+      "delivery": 133462,
+      "quality": 92,
+      "psnrDb": 41.42404940666112,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/766de4a9c8004add.webp",
+      "original": 924364,
+      "delivery": 236552,
+      "quality": 92,
+      "psnrDb": 41.55772156886273,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/7956abaa4dedc23b.webp",
+      "original": 798480,
+      "delivery": 195532,
+      "quality": 92,
+      "psnrDb": 41.96200401430396,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/79caa05c0b335830.webp",
+      "original": 428742,
+      "delivery": 44828,
+      "quality": 92,
+      "psnrDb": 45.9033469876939,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/7debb7efe2fb907d.webp",
+      "original": 613292,
+      "delivery": 199260,
+      "quality": 92,
+      "psnrDb": 42.179933237373994,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/7e5219f685229eea.webp",
+      "original": 525590,
+      "delivery": 130820,
+      "quality": 92,
+      "psnrDb": 43.10842777944462,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/82187a67bf1c364d.webp",
+      "original": 299550,
+      "delivery": 34582,
+      "quality": 92,
+      "psnrDb": 44.18972595197729,
+      "size": [
+        1024,
+        512
+      ]
+    },
+    {
+      "file": "assets/rift/textures/89e5b400189bde6f.webp",
+      "original": 976292,
+      "delivery": 249820,
+      "quality": 92,
+      "psnrDb": 41.69868198668322,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/8c0afc277e009683.webp",
+      "original": 686266,
+      "delivery": 159840,
+      "quality": 92,
+      "psnrDb": 43.029784491107705,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/8d8192e01b13c39f.webp",
+      "original": 831984,
+      "delivery": 197542,
+      "quality": 92,
+      "psnrDb": 41.90567022830561,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/8f4c5119c89e39d0.webp",
+      "original": 963672,
+      "delivery": 286914,
+      "quality": 92,
+      "psnrDb": 40.788754428575835,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/908c152f410cb349.webp",
+      "original": 688630,
+      "delivery": 160380,
+      "quality": 92,
+      "psnrDb": 41.85089757896214,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/919e3911aa4b6ff5.webp",
+      "original": 437228,
+      "delivery": 72194,
+      "quality": 92,
+      "psnrDb": 42.42480054788895,
+      "size": [
+        512,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/954259079fd3c1af.webp",
+      "original": 714322,
+      "delivery": 164352,
+      "quality": 92,
+      "psnrDb": 42.61450688622634,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/95a6bcfa9700c44b.webp",
+      "original": 941406,
+      "delivery": 123812,
+      "quality": 92,
+      "psnrDb": 41.71890250100938,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/97ff74c062304446.webp",
+      "original": 934498,
+      "delivery": 239038,
+      "quality": 92,
+      "psnrDb": 41.68945151474781,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/9b06e3f9755a823a.webp",
+      "original": 878716,
+      "delivery": 218754,
+      "quality": 92,
+      "psnrDb": 41.826372110865286,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/9b394dca4d492b42.webp",
+      "original": 901432,
+      "delivery": 223288,
+      "quality": 92,
+      "psnrDb": 41.024250527003964,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/9d251f43ed9537df.webp",
+      "original": 917764,
+      "delivery": 160138,
+      "quality": 92,
+      "psnrDb": 41.31774568685374,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/9d522fa93053fc75.webp",
+      "original": 437886,
+      "delivery": 125428,
+      "quality": 92,
+      "psnrDb": 40.40523080176862,
+      "size": [
+        512,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/9d6e94ce128b93eb.webp",
+      "original": 1053954,
+      "delivery": 155296,
+      "quality": 92,
+      "psnrDb": 40.95851529977593,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/9f66b15630e914b3.webp",
+      "original": 822282,
+      "delivery": 218196,
+      "quality": 92,
+      "psnrDb": 42.23059896596293,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/a26380ae4f7a2b8e.webp",
+      "original": 647898,
+      "delivery": 115574,
+      "quality": 92,
+      "psnrDb": 42.99725127701529,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/a2e8a16778975560.webp",
+      "original": 890638,
+      "delivery": 111926,
+      "quality": 92,
+      "psnrDb": 42.22572183224212,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/a4b30079445bacdc.webp",
+      "original": 774408,
+      "delivery": 197774,
+      "quality": 92,
+      "psnrDb": 41.75491998169449,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/a5de43e4cb4e6f2d.webp",
+      "original": 809770,
+      "delivery": 220912,
+      "quality": 92,
+      "psnrDb": 41.25066576465501,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/a8d7e5c32c8df891.webp",
+      "original": 907550,
+      "delivery": 123932,
+      "quality": 92,
+      "psnrDb": 42.14756910151448,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/aa8554c0e814398d.webp",
+      "original": 698606,
+      "delivery": 81516,
+      "quality": 92,
+      "psnrDb": 42.313524057558155,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/abd9f0834d130695.webp",
+      "original": 631584,
+      "delivery": 123788,
+      "quality": 92,
+      "psnrDb": 43.0379779720259,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/ac5e815ab7bb1f88.webp",
+      "original": 793428,
+      "delivery": 170768,
+      "quality": 92,
+      "psnrDb": 42.42667312259865,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/ac90130afb318a39.webp",
+      "original": 797626,
+      "delivery": 191904,
+      "quality": 92,
+      "psnrDb": 41.91994422343888,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/acacf82108ef4eef.webp",
+      "original": 765256,
+      "delivery": 216006,
+      "quality": 92,
+      "psnrDb": 41.64247256261642,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/ad23ac0d006240ae.webp",
+      "original": 860498,
+      "delivery": 218104,
+      "quality": 92,
+      "psnrDb": 41.16023332659797,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/b0ca25bdd46995f9.webp",
+      "original": 453104,
+      "delivery": 120354,
+      "quality": 92,
+      "psnrDb": 43.29408355929911,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/b1194904b3e709ba.webp",
+      "original": 686678,
+      "delivery": 174594,
+      "quality": 92,
+      "psnrDb": 42.33002450619686,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/b6fb4efc4f194549.webp",
+      "original": 398838,
+      "delivery": 61866,
+      "quality": 92,
+      "psnrDb": 43.04773949520274,
+      "size": [
+        1024,
+        512
+      ]
+    },
+    {
+      "file": "assets/rift/textures/b7edaa09695a431e.webp",
+      "original": 548858,
+      "delivery": 143594,
+      "quality": 92,
+      "psnrDb": 42.754483093035674,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/b81bb3a9cd08d54d.webp",
+      "original": 853736,
+      "delivery": 190488,
+      "quality": 92,
+      "psnrDb": 41.91017448290387,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/b92ea24d11da48d5.webp",
+      "original": 667594,
+      "delivery": 165832,
+      "quality": 92,
+      "psnrDb": 42.78195982372435,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/c02bc4214ce53203.webp",
+      "original": 687506,
+      "delivery": 76576,
+      "quality": 92,
+      "psnrDb": 43.19949850051968,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/c3616007c0b57213.webp",
+      "original": 331618,
+      "delivery": 96052,
+      "quality": 92,
+      "psnrDb": 42.69499038271455,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/c407e4b0df58b7f7.webp",
+      "original": 721576,
+      "delivery": 90986,
+      "quality": 92,
+      "psnrDb": 43.55550709508628,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/c66621e188919bf2.webp",
+      "original": 897806,
+      "delivery": 262378,
+      "quality": 92,
+      "psnrDb": 40.411918248118006,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/c712a4059eb5864c.webp",
+      "original": 615362,
+      "delivery": 136998,
+      "quality": 92,
+      "psnrDb": 42.30713310772644,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/ca63bc36632598cf.webp",
+      "original": 802150,
+      "delivery": 73142,
+      "quality": 92,
+      "psnrDb": 43.94204997210214,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/cab7c821ca0b3d2b.webp",
+      "original": 972474,
+      "delivery": 121582,
+      "quality": 92,
+      "psnrDb": 41.74916386786505,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/cba0dd492dad7861.webp",
+      "original": 862404,
+      "delivery": 107032,
+      "quality": 92,
+      "psnrDb": 42.86948234179693,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/cbbfb5b7851dc962.webp",
+      "original": 917588,
+      "delivery": 215116,
+      "quality": 92,
+      "psnrDb": 41.88223567200977,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/cec7c43633c3f43d.webp",
+      "original": 893884,
+      "delivery": 243462,
+      "quality": 92,
+      "psnrDb": 41.06738863293295,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/cf071aabba08d6c9.webp",
+      "original": 448972,
+      "delivery": 137740,
+      "quality": 92,
+      "psnrDb": 40.60783105179845,
+      "size": [
+        512,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/d20aafa7b16a1aba.webp",
+      "original": 960760,
+      "delivery": 163618,
+      "quality": 92,
+      "psnrDb": 42.077048468909595,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/d45fa95b928305a6.webp",
+      "original": 997676,
+      "delivery": 275244,
+      "quality": 92,
+      "psnrDb": 41.09599102246978,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/d46212c647cbac6e.webp",
+      "original": 844476,
+      "delivery": 203248,
+      "quality": 92,
+      "psnrDb": 41.78097539376222,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/d5661fd1d10f9378.webp",
+      "original": 794746,
+      "delivery": 219484,
+      "quality": 92,
+      "psnrDb": 41.90678313280973,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/d67ae6ca3d0bcbba.webp",
+      "original": 511876,
+      "delivery": 110066,
+      "quality": 92,
+      "psnrDb": 44.0779516518503,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/d705aaa46aa5b5d0.webp",
+      "original": 1050328,
+      "delivery": 202228,
+      "quality": 92,
+      "psnrDb": 40.39242421725483,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/d7d4bee9e77ec1cd.webp",
+      "original": 847756,
+      "delivery": 228776,
+      "quality": 92,
+      "psnrDb": 42.654798705725256,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/dc14e085ce932cf4.webp",
+      "original": 851146,
+      "delivery": 229742,
+      "quality": 92,
+      "psnrDb": 41.44409028863982,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/dcf01b1045d46046.webp",
+      "original": 50918,
+      "delivery": 17668,
+      "quality": 92,
+      "psnrDb": 45.681225683473286,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "assets/rift/textures/dfd61d93b453a1e1.webp",
+      "original": 758048,
+      "delivery": 83676,
+      "quality": 92,
+      "psnrDb": 43.44609139218207,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/dfde7e3ed6b88760.webp",
+      "original": 712262,
+      "delivery": 162892,
+      "quality": 92,
+      "psnrDb": 41.07861020888495,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/e0de377ab79ec79d.webp",
+      "original": 740994,
+      "delivery": 118892,
+      "quality": 92,
+      "psnrDb": 43.16503220234732,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/e4b9e0c27864ce92.webp",
+      "original": 538434,
+      "delivery": 125540,
+      "quality": 92,
+      "psnrDb": 42.888393463932026,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/e6bdee2d5a8877ed.webp",
+      "original": 434990,
+      "delivery": 123662,
+      "quality": 92,
+      "psnrDb": 40.401692683546756,
+      "size": [
+        512,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/e78bf6dd5a015cc4.webp",
+      "original": 679842,
+      "delivery": 77544,
+      "quality": 92,
+      "psnrDb": 43.85446873952019,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/earth_chaos_gromp_a.webp",
+      "original": 80896,
+      "delivery": 18094,
+      "quality": 92,
+      "psnrDb": 44.863726572921216,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "assets/rift/textures/earth_chaos_grompdecal_a.webp",
+      "original": 175362,
+      "delivery": 77872,
+      "quality": 92,
+      "psnrDb": 45.47122288141758,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/earth_order_gromp_a.webp",
+      "original": 104972,
+      "delivery": 20580,
+      "quality": 92,
+      "psnrDb": 44.53594769840695,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "assets/rift/textures/earth_order_grompdecal_a.webp",
+      "original": 231156,
+      "delivery": 131290,
+      "quality": 92,
+      "psnrDb": 46.10449423265771,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/eb8424b12a47c34f.webp",
+      "original": 608068,
+      "delivery": 145674,
+      "quality": 92,
+      "psnrDb": 43.46651193362242,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/eead4414c9f93ff9.webp",
+      "original": 864330,
+      "delivery": 95936,
+      "quality": 92,
+      "psnrDb": 42.99176294463874,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/f1afbff5a1dc0a90.webp",
+      "original": 829224,
+      "delivery": 219020,
+      "quality": 92,
+      "psnrDb": 42.24109367612215,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/fb832df6146efa84.webp",
+      "original": 827398,
+      "delivery": 147120,
+      "quality": 92,
+      "psnrDb": 42.78569585194823,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/ff4556ba1d28c691.webp",
+      "original": 603794,
+      "delivery": 88530,
+      "quality": 92,
+      "psnrDb": 44.151483458564556,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/ocean_puddle_a.webp",
+      "original": 631476,
+      "delivery": 631476,
+      "quality": "original",
+      "psnrDb": null,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "assets/rift/textures/sru_brush.webp",
+      "original": 47226,
+      "delivery": 10174,
+      "quality": 92,
+      "psnrDb": 40.316370511806035,
+      "size": [
+        256,
+        256
+      ]
+    }
+  ]
+}

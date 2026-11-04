@@ -21,7 +21,7 @@ const before=structuredClone(profile.playtime);
 track(profile.playtime,{mode:'play',time:100,drill:{visualReview:true}},'Caitlyn');
 track(profile.playtime,{mode:'paused',time:100,drill:{visualReview:true}},'Caitlyn');
 assert.deepEqual(profile.playtime,before,'visual inspection must not add playtime or played champions');
-for(let i=0;i<85;i++)profile=applyResult(profile,{...oldRecord,id:'new-'+i});
+for(let i=0;i<85;i++)profile=applyResult(profile,{...oldRecord,tier:0,id:'new-'+i});
 assert.equal(profile.records.length,80);
 assert.deepEqual(profile.playtime,before,'record trimming and result recording must not lose or double-count lifetime time');
 assert.deepEqual(importProfile(exportProfile(profile),'testing').playtime,before,'save export/import retains totals');
