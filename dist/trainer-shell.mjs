@@ -12,7 +12,7 @@ import {createPlaytimeTracker,formatPlaytime,playtimeTotal} from './playtime.mjs
 import {frameMarkup} from './frame.mjs';
 import {mountAchievements} from './achievements.mjs';
 import {awardStageAchievements,stageAchievementCards,mountStageAchievementNotice} from './stage-achievements.mjs';
-import {BUILD_MODE,TIERS,TIMES,LIMITS,RATES,PATCH,cleanProfile,readProfile,applyResult} from './progression.mjs';
+import {BUILD_MODE,TIERS,TIMES,LIMITS,RATES,PATCH,cleanProfile,readProfile,applyResult,restoreServerRank} from './progression.mjs';
 const $=s=>document.querySelector(s);
 const el=(tag,attrs={},html='')=>{const n=document.createElement(tag);for(const[k,v]of Object.entries(attrs))n.setAttribute(k,v);n.innerHTML=html;return n;};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -171,6 +171,15 @@ export function mountTrainer(api){
  fetch('assets/ui-original/roster.json').then(r=>r.ok?r.json():[]).then(data=>{roster=(Array.isArray(data)?data:data.champions||[]).map(c=>({...c,portrait:"assets/ui-original/"+c.portrait}));renderCatalogue();}).catch(()=>{});
  window.addEventListener('pagehide',()=>{if(unsavedPlaytime>0)write();});
  render();
+ // Recover the same browser identity's server rank after an owner adjustment or
+ // interrupted save. Never overwrite higher local progress or an active tier.
+ globalRecords.rename(profile.name).then(server=>{
+  if(!server?.id||profileMode==='testing')return;
+  const oldRank=profile.rank;
+  profile=restoreServerRank(profile,server);trainingXp.ledger.restore(Number(server.xp));
+  if((!api.getState()||api.getState().mode==='menu')&&tier===oldRank){tier=profile.rank;rankStart=rankWindow(tier)[0];}
+  write();render();
+ });
  return {
   selection(){return {tier,run_mode:arenaMode.active?'arena':profileMode};},
   canLaunch(){return arenaMode.active||tierAvailable(profile,tier);},

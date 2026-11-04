@@ -40,6 +40,14 @@ export function readProfile(storage,mode){try{
  if(mode==='release'){const old=cleanProfile(JSON.parse(storage.getItem('rift-reflex-v4-testing')||'{}'),'testing');return cleanProfile({name:old.name,avatar:old.avatar,settings:old.settings,playtime:old.playtime,achievements:old.achievements},mode);}
  return cleanProfile({},mode);
 }catch{return cleanProfile({},mode);}}
+// Only call with the authenticated response for this browser's player token.
+// Restore tier access without inventing run records, achievements or playtime.
+export function restoreServerRank(profile,server){
+ const p=cleanProfile(profile,profile.profile);
+ if(p.profile==='testing'||!server||typeof server.id!=='string'||!server.id||!Number.isInteger(server.rank)||server.rank<0||server.rank>=TIERS.length)return p;
+ for(let i=0;i<server.rank;i++)p.completed[i]=7;
+ return cleanProfile(p,p.profile);
+}
 export function exportProfile(p){return JSON.stringify({format:'RiftReflexSave',version:4,profile:p.profile,data:cleanProfile(p,p.profile)},null,2);}
 export function importProfile(text,mode){
  if(typeof text!=='string'||text.length>2000000)throw Error('Save file is too large');

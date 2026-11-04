@@ -4,7 +4,7 @@ export function xpLevel(value){const xp=Number.isSafeInteger(value)&&value>0?Mat
 export function createXpLedger(storage){
  let xp=0;try{xp=xpLevel(JSON.parse(storage.getItem(XP_KEY)||'{}').xp).xp;}catch{}
  let previous=0;
- return {get total(){return xp;},reset(){previous=0;},update(value){if(!Number.isSafeInteger(value)||value<0||value>3000000)return 0;const delta=Math.max(0,value-previous);previous=value;if(delta){xp=Math.min(1e12,xp+delta);try{storage.setItem(XP_KEY,JSON.stringify({version:1,xp}));}catch{}}return delta;}};
+ return {get total(){return xp;},restore(value){const total=xpLevel(value).xp;if(total>xp){xp=total;try{storage.setItem(XP_KEY,JSON.stringify({version:1,xp}));}catch{}}return xp;},reset(){previous=0;},update(value){if(!Number.isSafeInteger(value)||value<0||value>3000000)return 0;const delta=Math.max(0,value-previous);previous=value;if(delta){xp=Math.min(1e12,xp+delta);try{storage.setItem(XP_KEY,JSON.stringify({version:1,xp}));}catch{}}return delta;}};
 }
 export function mountTrainingXp(storage=browserStorage){
  const ledger=createXpLedger(storage),meter=document.createElement('aside'),floats=document.createElement('div');let rendered='';
