@@ -1,3 +1,4 @@
+import {cleanControls} from './controls.mjs';
 import {cleanPlaytime} from './playtime.mjs';
 import {cleanStageAchievements} from './stage-achievements.mjs';
 export const PATCH='16.21';
@@ -19,7 +20,7 @@ export function cleanProfile(v={},mode=BUILD_MODE){
  const playtime=cleanPlaytime(v.playtime,records),stageAchievements=cleanStageAchievements(v.stageAchievements);
  const settings=v.settings&&typeof v.settings==='object'?v.settings:{};
  const bounded=(k,lo,hi,d)=>Number.isFinite(settings[k])?Math.max(lo,Math.min(hi,settings[k])):d;
- return {playtime,stageAchievements,achievements:{aramDodges:integer(v.achievements?.aramDodges,0,100000000),jukes:integer(v.achievements?.jukes,0,100000000)},schema:4,profile:mode,patch:PATCH,name:typeof v.name==='string'?v.name.trim().slice(0,24)||'Summoner':'Summoner',avatar:typeof v.avatar==='string'&&v.avatar.length<180000&&/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(v.avatar)?v.avatar:'',rank,completed,mastered:mode!=='testing'&&rank===10&&completed[10]===7,records,settings:{locked:settings.locked!==false,edgeSpeed:bounded('edgeSpeed',5,45,20),cameraSensitivity:bounded('cameraSensitivity',0.5,2,1),steerMs:bounded('steerMs',35,150,75),cursorSize:bounded('cursorSize',0.75,1.75,1),hudScale:bounded('hudScale',0.75,1.3,1),master:bounded('master',0,1,0.75),effects:bounded('effects',0,1,0.7),voices:bounded('voices',0,1,0.8),music:bounded('music',0,1,0.3),swap:settings.swap===true,lockKey:/^Key[A-Z]$/.test(settings.lockKey)?settings.lockKey:'KeyY',followKey:/^(Space|Key[A-Z])$/.test(settings.followKey)?settings.followKey:'Space'}};
+ return {playtime,stageAchievements,achievements:{aramDodges:integer(v.achievements?.aramDodges,0,100000000),jukes:integer(v.achievements?.jukes,0,100000000)},schema:4,profile:mode,patch:PATCH,name:typeof v.name==='string'?v.name.trim().slice(0,24)||'Summoner':'Summoner',avatar:typeof v.avatar==='string'&&v.avatar.length<180000&&/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(v.avatar)?v.avatar:'',rank,completed,mastered:mode!=='testing'&&rank===10&&completed[10]===7,records,settings:{locked:settings.locked!==false,edgeSpeed:bounded('edgeSpeed',5,45,20),cameraSensitivity:bounded('cameraSensitivity',0.5,2,1),steerMs:bounded('steerMs',35,150,75),cursorSize:bounded('cursorSize',0.75,1.75,1),hudScale:bounded('hudScale',0.75,1.3,1),master:bounded('master',0,1,0.75),effects:bounded('effects',0,1,0.7),voices:bounded('voices',0,1,0.8),music:bounded('music',0,1,0.3),...cleanControls(settings)}};
 }
 export function applyResult(profile,result){
  const p=cleanProfile(profile,profile.profile);

@@ -1,0 +1,42 @@
+import assert from 'node:assert/strict';
+import {cleanControls,bindControl,spellSlot,moveButton,viewButton,buttonHeld} from '../dist/controls.mjs';
+import {cleanProfile} from '../dist/progression.mjs';
+
+const standard=cleanControls();
+assert.equal(spellSlot('KeyF',standard),5);
+assert.equal(spellSlot('KeyD',standard),4);
+const migrated=cleanControls({swap:true});
+assert.equal(spellSlot('KeyD',migrated),5);
+assert.equal(spellSlot('KeyF',migrated),4);
+let rebound=bindControl(standard,'flashKey','Digit1').settings;
+rebound=bindControl(rebound,'ghostKey','KeyG').settings;
+assert.equal(spellSlot('Digit1',rebound),5);
+assert.equal(spellSlot('KeyG',rebound),4);
+assert.equal(spellSlot('KeyF',rebound),-1);
+assert.equal(spellSlot('KeyQ',rebound),0);
+const swapped=bindControl(rebound,'flashKey','KeyG').settings;
+assert.equal(swapped.flashKey,'KeyG');assert.equal(swapped.ghostKey,'Digit1');
+assert.ok(bindControl(rebound,'flashKey','KeyQ').error);
+assert.ok(bindControl(rebound,'flashKey','KeyY').error);
+assert.ok(bindControl(rebound,'lockKey','KeyG').error);
+assert.ok(bindControl(rebound,'ghostKey','Space').error);
+for(const setting of [{},{swapMouseButtons:true}]){
+ const move=moveButton(setting),view=viewButton(setting);
+ assert.notEqual(move,view);
+ assert.ok(buttonHeld({buttons:move===0?1:2},move));
+ assert.equal(buttonHeld({buttons:move===0?2:1},move),false,'release while other button is held');
+ assert.equal(buttonHeld({buttons:0},move),false);
+ assert.ok(buttonHeld({buttons:3},move));
+}
+assert.equal(moveButton(standard),2);
+assert.equal(moveButton({swapMouseButtons:true}),0);
+const profile=cleanProfile({name:'Existing player',completed:[7,7,0,0,0,0,0,0,0,0,0],settings:{...rebound,swapMouseButtons:true}},'release');
+const restored=cleanProfile(JSON.parse(JSON.stringify(profile)),'release');
+assert.deepEqual(restored,profile);
+assert.equal(restored.settings.flashKey,'Digit1');
+assert.equal(restored.settings.ghostKey,'KeyG');
+assert.equal(restored.settings.swapMouseButtons,true);
+assert.equal(restored.name,'Existing player');
+assert.deepEqual(restored.completed.slice(0,3),[7,7,0]);
+assert.equal(cleanControls({swapMouseButtons:'false',flashKey:'KeyQ',ghostKey:'KeyF'}).swapMouseButtons,false);
+console.log('Mouse mapping, release, shortcut conflicts, legacy migration and save persistence passed');

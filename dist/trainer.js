@@ -1,3 +1,4 @@
+import {moveButton,viewButton,buttonHeld,moveLabel,keyLabel,spellSlot} from './controls.mjs';
 import {browserStorage} from './browser-storage.mjs';
 import {arenaSlots,arenaResult} from './arena-mode.mjs';
 import {TIERS} from './progression.mjs';
@@ -107,7 +108,7 @@ let champions = {},
   keys = new Set(),
   aim = null,
   target = null,
-  rightHeld = false,
+  moveHeld = false,
   lastSteer = 0,
   menuDrag = null,
   yaw = 0,
@@ -144,7 +145,7 @@ function send(cmd, arg = 0) {
 }
 function resetInput() {
   keys.clear();
-  rightHeld = false;
+  moveHeld = false;
   touchSteer = null;
   menuDrag = null;
   target = null;
@@ -171,7 +172,7 @@ const responsive=mountResponsive();
 let touchSteer=null;
 window.arcaneInput = () => {
   if (
-    rightHeld &&
+    moveHeld &&
     state?.mode === "play" &&
     !modalType &&
     performance.now() - lastSteer > (features?.profile.settings.steerMs||75)
@@ -251,7 +252,7 @@ function renderMenu() {
     '<p class="kit-description">' +
     esc(
       KITS[saved.champ]?.text ||
-        "Practice right-click movement with Flash and Ghost",
+        "Practice " + moveLabel(features?.profile.settings).toLowerCase() + " movement with Flash and Ghost",
     ) +
     "</p>";
   $("#buildDetail").textContent = [
@@ -315,7 +316,7 @@ function prepareHUD() {
           '">' +
           img(i === 4 ? "SummonerHaste.png" : "SummonerFlash.png") +
           '<div class="cooldown" hidden></div><kbd>' +
-          (features?.profile.settings.swap ? "FD" : "DF")[i - 4] +
+          keyLabel(features?.profile.settings[i === 4 ? "ghostKey" : "flashKey"] || (i === 4 ? "KeyD" : "KeyF")) +
           "</kbd></button>",
       )
       .join("");
@@ -360,7 +361,7 @@ function updateHUD() {
   setHudMarkup($("#champStats"),
     `<span>MOVE SPEED <b>${Math.round(state.stats.speed * 100)}</b></span><span>DODGED <b>${d.dodged}</b></span><span>STREAK <b>${d.streak}</b></span><span>BEST <b>${d.best}</b></span>`);
   setHudMarkup($("#questTracker"),
-    `<p>${combat?'ARENA · ':''}${NAMES[state.champ].toUpperCase()} · LEVEL ${state.level}</p><div class="drill-metrics"><span><b>${d.dodged}</b><small>DODGED</small></span><span><b>${d.hits}</b><small>HITS</small></span><span><b>${d.streak}</b><small>STREAK</small></span></div><div class="last-cast">${esc(d.last)}</div><small class="muted">${esc(combat?"Right-click a caster to attack · S to stop":KITS[state.champ]?.text || "Footwork drill")}</small><p class="mobility-status">${state.champ === 10 ? `Q ${state.mobility.qStacks}/2 · ${state.mobility.qWindow.toFixed(1)}s<br>Wind Wall blocked: ${state.mobility.blocked}` : state.mobility.remaining ? `${state.mobility.remaining} recasts · ${state.mobility.window.toFixed(1)}s` : state.champ === 8 ? (state.mobility.cougar ? "COUGAR FORM" : "HUMAN FORM") : ""}</p><div class="target-locks">${state.champ === 10 ? state.mobility.targetLocks.map((t, i) => `<span class="${t > 0 ? "locked" : ""}" title="E target ${i + 1}">${i + 1}: ${t > 0 ? t.toFixed(1) : "✓"}</span>`).join("") : ""}</div>`);
+    `<p>${combat?'ARENA · ':''}${NAMES[state.champ].toUpperCase()} · LEVEL ${state.level}</p><div class="drill-metrics"><span><b>${d.dodged}</b><small>DODGED</small></span><span><b>${d.hits}</b><small>HITS</small></span><span><b>${d.streak}</b><small>STREAK</small></span></div><div class="last-cast">${esc(d.last)}</div><small class="muted">${esc(combat?moveLabel(features?.profile.settings)+" a caster to attack · S to stop":KITS[state.champ]?.text || "Footwork drill")}</small><p class="mobility-status">${state.champ === 10 ? `Q ${state.mobility.qStacks}/2 · ${state.mobility.qWindow.toFixed(1)}s<br>Wind Wall blocked: ${state.mobility.blocked}` : state.mobility.remaining ? `${state.mobility.remaining} recasts · ${state.mobility.window.toFixed(1)}s` : state.champ === 8 ? (state.mobility.cougar ? "COUGAR FORM" : "HUMAN FORM") : ""}</p><div class="target-locks">${state.champ === 10 ? state.mobility.targetLocks.map((t, i) => `<span class="${t > 0 ? "locked" : ""}" title="E target ${i + 1}">${i + 1}: ${t > 0 ? t.toFixed(1) : "✓"}</span>`).join("") : ""}</div>`);
   $("#level").textContent = state.level;
   $$("#abilities [data-slot]").forEach((b) => {
     const i = +b.dataset.slot,
@@ -548,7 +549,7 @@ function showSettings() {
   modal(
     "settings",
     "TRAINING OPTIONS",
-    `<label class="setting"><span>Graphics<small>Lower anti-aliasing for faster response.</small></span><select id="quality"><option value="1" ${saved.quality ? "selected" : ""}>High</option><option value="0" ${!saved.quality ? "selected" : ""}>Performance</option></select></label><label class="setting"><span>Sound cues</span><input id="sound" type="checkbox" ${saved.sound ? "checked" : ""}></label><p class="dialog-intro">Right-click issues a move immediately. Hold it to steer. S stops movement. F flashes toward your cursor (300-second cooldown). Use Y or the minimap camera button to toggle lock. Space temporarily follows. Scroll to zoom.</p>${features?.settingsHtml()||""}<div class="dialog-actions"><button class="primary" data-action="close">DONE</button></div>`,
+    `${features?.controlsHtml()||""}<label class="setting"><span>Graphics<small>Lower anti-aliasing for faster response.</small></span><select id="quality"><option value="1" ${saved.quality ? "selected" : ""}>High</option><option value="0" ${!saved.quality ? "selected" : ""}>Performance</option></select></label><label class="setting"><span>Sound cues</span><input id="sound" type="checkbox" ${saved.sound ? "checked" : ""}></label><p class="dialog-intro"><span data-control-help>${features?.controlHelp()||""}</span></p>${features?.settingsHtml()||""}<div class="dialog-actions"><button class="primary" data-action="close">DONE</button></div>`,
   );
 }
 function showRecords() {
@@ -563,7 +564,7 @@ function showHelp() {
   modal(
     "help",
     "READ. SIDESTEP. REPEAT.",
-    '<p class="dialog-intro">Choose your champion, drill and difficulty. Enemy champions cast toward your position. Only Newbie displays red direction guides. Standard, Expert and Master use original cast animation and sound. Incoming spells commit their aim before launch. Explore the navigable map. Follow the minimap marker during challenges.</p><div class="setting"><span>Move / steer</span><b>Right-click / hold right mouse</b></div><div class="setting"><span>Stop / Flash</span><b>S / F</b></div><div class="setting"><span>Pause / zoom</span><b>Esc / mouse wheel</b></div><p class="dialog-intro">The stage ends if hits exceed its allowance. Only qualified threatening shots count as dodges. Flash has a 300-second cooldown and does not grant invulnerability. In ARAM Arena, right-click a caster to autoattack. Defeating a caster restores one health. There are no item purchases.</p><div class="dialog-actions"><button class="primary" data-action="close">START PRACTICING</button></div>',
+    '<p class="dialog-intro">Choose your champion, drill and difficulty. Enemy champions cast toward your position. Only Newbie displays red direction guides. Standard, Expert and Master use original cast animation and sound. Incoming spells commit their aim before launch. Explore the navigable map. Follow the minimap marker during challenges.</p><div class="setting"><span>Move / steer</span><b>'+moveLabel(features?.profile.settings)+' / hold to steer</b></div><div class="setting"><span>Stop / Flash</span><b>S / '+keyLabel(features?.profile.settings.flashKey||'KeyF')+'</b></div><div class="setting"><span>Pause / zoom</span><b>Esc / mouse wheel</b></div><p class="dialog-intro">The stage ends if hits exceed its allowance. Only qualified threatening shots count as dodges. Flash has a 300-second cooldown and does not grant invulnerability. In ARAM Arena, '+moveLabel(features?.profile.settings).toLowerCase()+' a caster to autoattack. Defeating a caster restores one health. There are no item purchases.</p><div class="dialog-actions"><button class="primary" data-action="close">START PRACTICING</button></div>',
   );
 }
 function action(a) {
@@ -663,15 +664,13 @@ document.addEventListener("keydown", (e) => {
   }
   if (modalType || state?.mode !== "play") return;
   keys.add(e.code);
-  const spellKey = ["KeyQ", "KeyW", "KeyE", "KeyR", "KeyD", "KeyF"].indexOf(
-    e.code,
-  );
+  const spellKey = spellSlot(e.code, features.profile.settings);
   if (spellKey >= 0) {
     e.preventDefault();
-    send("cast", features?.keySlot(spellKey)??spellKey);
+    send("cast", spellKey);
   }
   if (e.code === "KeyS") {
-    rightHeld = false;
+    moveHeld = false;
     target = null;
     send("stop");
   }
@@ -701,28 +700,32 @@ const cursor = (e) => [
   1 - (e.clientY / innerHeight) * 2,
 ];
 document.addEventListener("contextmenu", (e) => {
-  if (!ui(e)) e.preventDefault();
+  if (!ui(e) || e.target.closest("#map") && viewButton(features?.profile.settings) === 2) e.preventDefault();
 });
 document.addEventListener("pointerdown", (e) => {
   if (ui(e) || modalType) return;
   if(e.pointerType==='touch'&&state?.mode==='menu')return;
   aim = cursor(e);
   $("#game").focus();
-  if (state?.mode === "play" && (e.button === 2 || e.pointerType==='touch')) {
+  if (state?.mode === "play" && (e.button === moveButton(features?.profile.settings) || e.pointerType==='touch')) {
     e.preventDefault();
-    rightHeld = true;
+    moveHeld = true;
     if(e.pointerType==='touch')touchSteer=e.pointerId;
     target = aim;
     lastSteer = performance.now();
     $("#game").setPointerCapture(e.pointerId);
-  } else if (state?.mode === "menu" && e.button === 0) {
+  } else if (state?.mode === "menu" && e.button === viewButton(features?.profile.settings)) {
     menuDrag = { x: e.clientX, y: e.clientY };
     $("#game").setPointerCapture(e.pointerId);
   }
 });
 document.addEventListener("pointermove", (e) => {
   if(touchSteer!==null&&e.pointerType==='touch'&&e.pointerId!==touchSteer)return;
-  if (!ui(e) || rightHeld) aim = cursor(e);
+  if(e.pointerType!=='touch'){
+    if(moveHeld && !buttonHeld(e,moveButton(features?.profile.settings)))moveHeld=false;
+    if(menuDrag && !buttonHeld(e,viewButton(features?.profile.settings)))menuDrag=null;
+  }
+  if (!ui(e) || moveHeld) aim = cursor(e);
   if (menuDrag) {
     yaw -= (e.clientX - menuDrag.x) * 0.004;
     pitch = Math.max(
@@ -733,12 +736,13 @@ document.addEventListener("pointermove", (e) => {
   }
 });
 document.addEventListener("pointerup", (e) => {
-  if (e.button === 2 || e.pointerId===touchSteer) {rightHeld = false;touchSteer=null;}
+  if (e.button === moveButton(features?.profile.settings) || e.pointerId===touchSteer) {moveHeld = false;touchSteer=null;}
   menuDrag = null;
   if ($("#game").hasPointerCapture(e.pointerId))
     $("#game").releasePointerCapture(e.pointerId);
 });
 document.addEventListener("pointercancel", resetInput);
+$("#game").addEventListener("lostpointercapture",()=>{moveHeld=false;touchSteer=null;menuDrag=null;});
 document.addEventListener(
   "wheel",
   (e) => {
@@ -751,9 +755,9 @@ document.addEventListener(
 );
 $("#touchFlash").onclick = () => send("cast", 5);
 async function showAudioLibrary(){try{await originalAudio.unlock();const families=['jinx-w','caitlyn-q','jayce-q','jinx-r','lux-q','morgana-q','ashe-r','ezreal-q'];modal('audio-test','ORIGINAL SPELL AUDIO','<p>Cast, travel and impact cues from the pinned client. Briar R and Sion R use the original warning cues during their dodge threats.</p>'+families.map(n=>'<div class="record"><b>'+n.toUpperCase().replace('-',' ')+'</b>'+['cast','travel','impact'].map(p=>'<button data-sound="'+n+'-'+p+'">'+p+'</button>').join('')+'</div>').join('')+'<button data-sound="sion-r-warning">SION R WARNING</button><button data-sound="briar-r-warning">BRIAR R WARNING</button>');document.querySelectorAll('[data-sound]').forEach(b=>b.onclick=()=>{originalAudio.stopAll();originalAudio.play(b.dataset.sound);});}catch(e){modal('audio','AUDIO UNAVAILABLE','<p>'+esc(e.message)+'</p>');}}
-features=mountTrainer({saved,names:NAMES,portrait:i=>champions[NAMES[i]]?"assets/"+champions[NAMES[i]].portrait:"assets/champion-Yasuo.png",kits:KITS,send,renderMenu,modal,closeModal,mapSource,getState:()=>state,records:showRecords,settings:showSettings,audioTest:showAudioLibrary,diagnostics:()=>{const d=diagnostics.snapshot();modal("diagnostics","LOCAL PERFORMANCE",'<pre id="performanceReport">'+esc(JSON.stringify({...d,inputEvents:d.inputEvents.length},null,2))+'</pre><p>Visible-page render timings, including effects. Not a live League parity benchmark.</p>');}});
+features=mountTrainer({controlsChanged(){resetInput();if(state && state.mode!=="menu")prepareHUD();},saved,names:NAMES,portrait:i=>champions[NAMES[i]]?"assets/"+champions[NAMES[i]].portrait:"assets/champion-Yasuo.png",kits:KITS,send,renderMenu,modal,closeModal,mapSource,getState:()=>state,records:showRecords,settings:showSettings,audioTest:showAudioLibrary,diagnostics:()=>{const d=diagnostics.snapshot();modal("diagnostics","LOCAL PERFORMANCE",'<pre id="performanceReport">'+esc(JSON.stringify({...d,inputEvents:d.inputEvents.length},null,2))+'</pre><p>Visible-page render timings, including effects. Not a live League parity benchmark.</p>');}});
 const touchBar=document.createElement('div');touchBar.id='touchControls';touchBar.innerHTML='<span>Tap / drag to move · spells aim toward your last touch</span><button type="button">STOP</button>';document.querySelector('#hud').append(touchBar);
-touchBar.querySelector('button').onclick=()=>{rightHeld=false;touchSteer=null;target=null;send('stop');};
+touchBar.querySelector('button').onclick=()=>{moveHeld=false;touchSteer=null;target=null;send('stop');};
 async function boot() {
   window.addEventListener('asset-progress',e=>{lastAssetProgress=performance.now();bootScreen.assets(e.detail);});
   window.addEventListener('asset-error',e=>bootScreen.fail('An original asset could not load. Please retry.',e.detail.file));
