@@ -30,63 +30,13 @@
     <div id="boot" role="status" aria-live="polite" class="preparing">
       <div class="boot-brand"><img src="assets/reflex-diff-logo.svg" alt="" width="128" height="76"><h1>REFLEX <span>DIFF</span></h1></div>
       <div class="boot-duel" aria-hidden="true">
-        <svg viewBox="0 0 480 220" class="boot-arena">
-          <defs>
-            <linearGradient id="boot-floor" x2="0" y2="1"><stop stop-color="#12313e"/><stop offset="1" stop-color="#06121c"/></linearGradient>
-            <linearGradient id="boot-blade"><stop stop-color="#81b9ce"/><stop offset=".5" stop-color="#eef8f2"/><stop offset="1" stop-color="#5e8c9c"/></linearGradient>
-            <linearGradient id="boot-shot"><stop stop-color="#f4aa63" stop-opacity="0"/><stop offset=".8" stop-color="#ff976c"/><stop offset="1" stop-color="#fff4d4"/></linearGradient>
-            <linearGradient id="boot-cloth" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#6fc7ef"/><stop offset=".5" stop-color="#3b91bb"/><stop offset="1" stop-color="#16446a"/></linearGradient>
-            <linearGradient id="boot-steel" x2=".8" y2="1"><stop stop-color="#d9e9e8"/><stop offset=".3" stop-color="#89a8b9"/><stop offset=".55" stop-color="#3e586c"/><stop offset="1" stop-color="#162a3e"/></linearGradient>
-            <linearGradient id="boot-skin" x2=".8" y2="1"><stop stop-color="#e2b993"/><stop offset=".55" stop-color="#c39773"/><stop offset="1" stop-color="#8b5d49"/></linearGradient>
-            <linearGradient id="boot-hair" x2=".7" y2="1"><stop stop-color="#76515b"/><stop offset=".4" stop-color="#432b37"/><stop offset="1" stop-color="#1b202d"/></linearGradient>
-            <g id="boot-swordsman" stroke="#102031" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round">
-              <ellipse cy="52" rx="32" ry="7" fill="#000" opacity=".35" stroke="none"/>
-              <g class="boot-leg-back">
-                <path d="M3 5Q20 4 21 18L23 29 34 45 22 50 10 36 2 25-6 16Z" fill="#182e46"/>
-                <path d="m12 19 7 11 9 13-7 1-9-13" fill="#2c4c67" stroke="none"/>
-                <path d="m21 42 12-2 4 9q10 2 10 6H24q-4-4-3-13" fill="#7c6153"/><path d="m24 46 10-2m-9 5 10-1" stroke="#c5ac84"/>
-              </g>
-              <g class="boot-leg-front">
-                <path d="M-16 4Q-4 1 7 12L-1 28-11 35-14 49-28 48-10-5Z" fill="#203b55"/>
-                <path d="M-12 13-7 19-19 34-20 44-26 44-22 30Z" fill="#375572" stroke="none"/>
-                <path d="m-27 42 14 1-1 10q-7 5-22 2l3-5Z" fill="#8d6e57"/><path d="m-27 46 12 1m-17 5 17 1" stroke="#c7b18d"/>
-                <path d="m-24 31 9 1-2 8-9-1Z" fill="url(#boot-steel)"/><path d="m-24 34 7 1" stroke="#c8e0e5"/>
-              </g>
-              <g class="boot-upper">
-                <g class="boot-scarf-tail"><path d="M-10-26C-30-41-39-28-57-39-55-27-37-22-44-13-32-18-29-26-16-18Z" fill="url(#boot-cloth)"/><path d="M-12-22C-32-27-38-14-60-13-45-3-32-11-20-7Z" fill="#287199"/><path d="M-23-24Q-37-26-48-31M-26-17l-19 7" fill="none" stroke="#81c8e1" stroke-width=".8"/></g>
-                <path d="M-15-26Q2-31 15-21L21-7 15 9Q1 18-17 9L-21-9Z" fill="url(#boot-skin)"/>
-                <path d="M5-16q-8 8-5 24l13-3 5-13-5-9Z" fill="#b27f63" stroke="none"/><path d="m7-11 8 2M3-2l10 3M1 6l8 2" fill="none" stroke="#875e4b" stroke-width=".8"/>
-                <path d="M-21-25Q-36-21-33-8l6 9 18-7 4-13Z" fill="url(#boot-steel)"/><path d="M-31-18q11-8 22 0l-2 5-18 6-5-7Z" fill="#839eb0"/><path d="m-31-16 19-2m-19 7 17-2m-14 8 14-5" fill="none" stroke="#c4d8df" stroke-width="1.2"/>
-                <path d="m-28-3 4 13 21 10 5-7-17-12-1-7Z" fill="url(#boot-steel)"/><path d="m-23 4 7 0m-7 4 8 1" stroke="#b4d6e0"/>
-                <path d="M-17 8Q-1 13 16 7l1 8Q0 22-19 14Z" fill="#5c452e"/><path d="M-17 10q19 6 32-1M-16 14q16 5 31-1" fill="none" stroke="#c7ad6e" stroke-width="1.7"/><path d="m8 13 7 6-4 15-6-2 3-12-5-2Z" fill="#af8b48"/>
-                <g class="boot-weapon-arm">
-                  <path d="M12-22q10-1 12 10l4 11 17-2 2 9-23 5q-6-2-10-15l-7-8Z" fill="url(#boot-skin)"/>
-                  <path d="m21-9 5 13 14-2" fill="none" stroke="#f0c6a0" stroke-width="2"/>
-                  <path d="m34-5 6 0 3 13-7 1Z" fill="#314f67"/><path d="m35-3 5 1m-5 3 5 1m-4 2 5 1" stroke="#94bccb" stroke-width=".8"/>
-                  <g class="boot-katana"><path d="M42 2Q73-14 111-54q-17 32-65 61Z" fill="url(#boot-blade)" stroke="#d7f1ed" stroke-width=".8"/><path d="M45 2q30-19 59-48" fill="none" stroke="#729aaa" stroke-width="1.3"/><path d="m38-3 10 12" stroke="#d1b774" stroke-width="3"/><path d="m30 9 13-7" stroke="#152b37" stroke-width="6"/><path d="m32 6 3 4m1-6 3 4" stroke="#b8a47e" stroke-width="1"/><path d="m37 2q4-5 8 0l-1 6-7 1Z" fill="url(#boot-skin)"/></g>
-                </g>
-                <path d="M-8-33 16-29 22-21Q12-9-5-12L-19-20Z" fill="url(#boot-cloth)"/><path d="M-13-25Q1-18 18-23M-6-18l16 0" fill="none" stroke="#87cee4" stroke-width="1"/>
-                <g class="boot-head">
-                  <path class="boot-ponytail" d="M-9-56C-25-69-22-87-50-91q11-6 22 0-4-14-15-18 25 2 33 20 0-11-5-18 17 12 21 32 2 13-8 22Z" fill="url(#boot-hair)"/><path class="boot-ponytail" d="M-37-94q20 10 29 35M-23-88q16 10 18 25" fill="none" stroke="#9b6b70" stroke-width="1"/>
-                  <path d="M-11-49q9-11 20-3 10 6 7 19L8-21-3-24-12-35Z" fill="url(#boot-skin)"/><path d="m7-45 3 11 5-1-6 6-9-2" fill="#a06b54" stroke="none"/>
-                  <path d="M-14-34q-11-21 6-29 16-8 24 8l2 14-8-11-10 3-5 10-3-9-4 14Z" fill="url(#boot-hair)"/><path d="M-12-50q9-12 22-6" fill="none" stroke="#996a71" stroke-width="1"/>
-                  <path d="m-7-39 7-2 3 2m4-2 6 1" fill="none" stroke="#2c272d" stroke-width="1.5"/><path d="m-5-37 4 0m9-1 3 0" stroke="#e8e7d7" stroke-width="1.5"/><path d="m-3-37 1 0m11-1 1 0" stroke="#233f45" stroke-width="1.5"/>
-                  <path d="m0-28 8 1-3 6-5-1-5-6 5 2Z" fill="#41323a" stroke="none"/><path d="m1-28 6 0" stroke="#dfa783" stroke-width=".6"/>
-                  <path d="m-12-56 8-3 2 4-7 3Z" fill="#8fd1dc" stroke="#376784"/>
-                </g>
-              </g>
-            </g>
-          </defs>
-          <path d="m45 135 195-95 195 95-195 70Z" fill="url(#boot-floor)" stroke="#537b8138"/>
-          <path d="m82 136 158-77 158 77-158 56Z" fill="none" stroke="#bf9d5738"/>
-          <path d="m145 88 192 78M92 113l181 65M202 58l184 91M139 166l183-91M195 185l184-90M82 138l181-83" fill="none" stroke="#73959c16"/>
-          <ellipse cx="240" cy="141" rx="77" ry="29" fill="none" stroke="#61d6e333" stroke-dasharray="3 7"/>
-          <g transform="translate(240 111)"><g class="boot-echo"><use href="#boot-swordsman"/></g><g class="boot-dodger"><ellipse cy="48" rx="29" ry="8" fill="none" stroke="#8ce1d5" opacity=".6"/><use href="#boot-swordsman"/></g></g>
-          <g class="boot-slash" fill="none" stroke-linecap="round"><path d="M337 35Q425 105 326 168Q401 99 337 35" fill="#74e8ed44"/><path d="M344 38Q409 107 334 158" stroke="#cbffff" stroke-width="3"/><path d="M327 34Q394 95 348 153" stroke="#54becd" stroke-width="1"/></g>
-          <g class="boot-missile boot-missile-a"><path d="M-100 0H0" stroke="url(#boot-shot)" stroke-width="4"/><path d="m-15-7 24 7-24 7 5-7Z" fill="#fff2c0"/><path d="M-48-7h17M-69 7h22" stroke="#d38168"/></g>
-          <g class="boot-missile boot-missile-b"><path d="M-100 0H0" stroke="url(#boot-shot)" stroke-width="4"/><path d="m-15-7 24 7-24 7 5-7Z" fill="#fff2c0"/></g>
-          <g class="boot-dodge-flare" fill="none" stroke="#89e8ef"><path d="m151 105 26 13-26 13m10-22 18 9-18 9"/><circle cx="172" cy="119" r="25" opacity=".25"/></g>
-        </svg>
+        <div class="boot-animation">
+          <img class="boot-poster" src="assets/loader-riven-poster.jpg" alt="" width="768" height="432">
+          <video id="bootVideo" muted loop playsinline preload="none" poster="assets/loader-riven-poster.jpg" width="768" height="432" disablepictureinpicture>
+            <source data-src="assets/loader-riven.mp4" type="video/mp4">
+            <source data-src="assets/loader-riven.webm" type="video/webm">
+          </video>
+        </div>
         <div class="boot-duel-caption"><i></i><span>READ. REACT. DODGE.</span><i></i></div>
       </div>
       <p class="boot-welcome">Hang tight—it’ll be worth it ^^</p>
