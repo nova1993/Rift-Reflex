@@ -17,5 +17,7 @@ let calls=0;const client=createRecordsClient({storage,configLoader:async()=>({ur
 assert.equal(await client.rename('Wannabe'),true);assert.equal(calls,0,'No new identity is created just by opening the menu');
 storage.setItem('reflex-diff-global-player-v1','a'.repeat(64));assert.deepEqual(await client.rename('Wannabe'),server);assert.equal(client.id,server.id);
 assert.match(leaderboardRun({champion:'Rank granted',score:0,seconds:0},'challenges'),/No scored run yet/);
+const benchmark=leaderboardRun({champion:'Ekko',score:6080000,seconds:0,rate:80,best:0},'challenges');
+assert.match(benchmark,/Ekko/);assert.match(benchmark,/Owner-added benchmark/);assert.match(benchmark,/80%/);assert.doesNotMatch(benchmark,/streak/);
 assert.match(leaderboardRun({champion:'Riven',score:1,seconds:65,rate:90,best:12},'challenges'),/90%/);
 console.log('PASS: token-bound rank restoration, local progress preservation, XP restoration, honest rank-only leaderboard entry');

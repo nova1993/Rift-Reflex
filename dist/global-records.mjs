@@ -7,6 +7,9 @@ const KEY='reflex-diff-global-player-v1';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function leaderboardRun(r,board){
  if(r.champion==='Rank granted'&&r.score===0&&r.seconds===0)return '<td>Rank assigned<small>No scored run yet</small></td><td>—</td>';
+ // Ranked runs require positive combat time. Zero-time scored rows are explicit
+ // owner benchmarks, not played sessions; keep their origin visible publicly.
+ if(r.seconds===0&&r.score>0)return `<td>${esc(r.champion)}<small>Owner-added benchmark</small></td><td><strong>${board==='challenges'?r.rate+'%':Number(r.score).toLocaleString()}</strong></td>`;
  return `<td>${esc(r.champion)}<small>${Math.floor(r.seconds/60)}:${String(r.seconds%60).padStart(2,'0')} · ${r.best} streak</small></td><td><strong>${board==='challenges'?r.rate+'%':Number(r.score).toLocaleString()}</strong></td>`;
 }
 export function runSettings(s,names){const d=s?.drill;if(!d||d.visualReview||!['release','release-preview','arena'].includes(d.runMode))return null;return {mode:d.runMode==='arena'?'aram':'challenges',champion:names[s.champ],tier:Math.max(0,Math.min(10,d.tier|0)),hard:d.combat?.hard===true,hp:d.combat?.maxHp||3};}
