@@ -93,13 +93,13 @@ fn update_models(w: &mut World) {
     let spells=dodge::required(w,g,true);
     let mut needed=vec![training::visual(g)];
     needed.extend(spells.iter().map(|&s|dodge::model_for(s)));
-    let mut effects=vec![training::effects_player(g),11];
-    effects.extend(spells.iter().map(|&s|dodge::effects_for(s)));
+    let effects=[training::effects_player(g),11];
     if g.player==8{needed.extend([13,15]);}
     if g.expedition{needed.extend(0..names.len());}
     let server=w.resource::<AssetServer>();
     for i in needed {if bank.handles[i]==Handle::default(){bank.handles[i]=server.load(format!("models/{}.glb",names[i]));}}
     for champ in effects{league_vfx::request(w,champ);}
+    for spell in spells{let (champ,slot)=dodge::effects_for(spell);league_vfx::request_slot(w,champ,slot);}
     for i in 0..bank.handles.len() {
         if bank.loaded[i].is_some() {
             continue;

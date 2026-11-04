@@ -148,9 +148,9 @@ pub fn required(w:&World,g:&Game,preload:bool)->Vec<usize>{
     spells.sort_unstable();spells.dedup();spells.retain(|s|*s<SPELLS.len());spells
 }
 pub fn model_for(spell:usize)->usize{SPELLS[spell].model}
-pub fn effects_for(spell:usize)->usize{SPELLS[spell].champ}
+pub fn effects_for(spell:usize)->(usize,usize){(SPELLS[spell].champ,SPELLS[spell].slot)}
 pub fn ready(w: &World,g:&Game) -> bool {
-    (g.arena!=0||oracle::ready(w))&&required(w,g,false).iter().all(|&i|{let s=SPELLS[i];league_vfx::ready(w,s.champ)&&w.get_resource::<ModelBank>().is_some_and(|b|b.loaded[s.model].is_some())})
+    (g.arena!=0||oracle::ready(w))&&required(w,g,false).iter().all(|&i|{let s=SPELLS[i];league_vfx::ready_slot(w,s.champ,s.slot)&&w.get_resource::<ModelBank>().is_some_and(|b|b.loaded[s.model].is_some())})
 }
 fn ring(w: &mut World, pos: Vec3, radius: f32, color: Color) -> Entity {
     let mesh = w

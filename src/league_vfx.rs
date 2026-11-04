@@ -95,7 +95,7 @@ struct Asset {
 struct Bank {
     manifest: Manifest,
     quad: Handle<Mesh>,
-    requested: [bool;21],
+    requested: [[bool;5];21],
     warmed: std::collections::HashSet<u8>,
     review_layer: u8,
     assets: Vec<Asset>,
@@ -188,7 +188,7 @@ pub fn setup(w: &mut World) {
     .expect("validated League recipes");
     let quad = w.resource_mut::<Assets<Mesh>>().add(Rectangle::new(1., 1.));
     let bank = Bank {
-        manifest, quad, requested:[false;21], warmed:Default::default(),
+        manifest, quad, requested:[[false;5];21], warmed:Default::default(),
         review_layer: 0,
         assets: vec![],
         groups: HashMap::new(),
@@ -202,13 +202,18 @@ pub fn setup(w: &mut World) {
 }
 /// Idempotent, demand-driven loading. Asset handles stay alive across retries.
 pub fn request(w:&mut World,champ:usize) {
+    for slot in 0..5 {request_slot(w,champ,slot);}
+}
+/// Enemy casters only need the spells in this encounter, not their full kit.
+pub fn request_slot(w:&mut World,champ:usize,slot:usize) {
     const NAMES:[&str;21]=["Jinx", "Vi", "Ekko", "Caitlyn", "Jayce", "Viktor", "Yasuo", "Riven", "Ahri", "Nidalee", "Sylas", "Summoner", "Lux", "Morgana", "Ashe", "Ezreal", "Briar", "Sion", "Blitzcrank", "Xerath", "Veigar"];
-    if champ>=NAMES.len() || w.resource::<Bank>().requested[champ]{return;}
+    if champ>=NAMES.len() || slot>=5 || w.resource::<Bank>().requested[champ][slot]{return;}
     let mut bank=w.remove_resource::<Bank>().unwrap();
-    bank.requested[champ]=true;
+    bank.requested[champ][slot]=true;
     let quad=bank.quad.clone();
-    if let Some(spells) = bank.manifest.champions.remove(NAMES[champ]) {
+    if let Some(spells) = bank.manifest.champions.get(NAMES[champ]).cloned() {
             for (k, key) in ["Q", "W", "E", "R", "BA"].iter().enumerate() {
+                if k!=slot {continue;}
                 if let Some(phases) = spells.get(*key) {
                     for (phase, recipes) in phases {
                         let mut ids = vec![];
@@ -270,11 +275,14 @@ pub fn request(w:&mut World,champ:usize) {
     }
 }
 pub fn ready(w: &World, champ: usize) -> bool {
+    (0..5).all(|slot|ready_slot(w,champ,slot))
+}
+pub fn ready_slot(w: &World, champ: usize, slot:usize) -> bool {
     let b = w.resource::<Bank>();
-    if !b.requested.get(champ).copied().unwrap_or(false){return false;}
+    if !b.requested.get(champ).and_then(|slots|slots.get(slot)).copied().unwrap_or(false){return false;}
     b.groups
         .iter()
-        .filter(|((c, _, _), _)| *c == champ)
+        .filter(|((c, s, _), _)| *c == champ && *s==slot)
         .flat_map(|(_, v)| v)
         .all(|i| {
             w.resource::<Assets<Image>>()
@@ -489,7 +497,7 @@ pub fn clear(w: &mut World) {
 }
 pub fn diagnostics(w:&World)->serde_json::Value{
  let b=w.resource::<Bank>();
- serde_json::json!({"requestedChampions":b.requested.iter().filter(|v|**v).count(),"effectAssets":b.assets.len(),"cachedMaterials":b.materials.len()+b.solids.len()})
+ serde_json::json!({"requestedChampions":b.requested.iter().filter(|v|v.iter().any(|r|*r)).count(),"effectAssets":b.assets.len(),"cachedMaterials":b.materials.len()+b.solids.len()})
 }
 pub fn stop_bound(w: &mut World, parent: Entity) {
     let emitters:Vec<_>=w.query::<(Entity,&Emitter)>().iter(w).filter(|(_,e)|e.follow==Some(parent)).map(|(id,_)|id).collect();

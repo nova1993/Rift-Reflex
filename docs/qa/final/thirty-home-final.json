@@ -1,0 +1,2629 @@
+{
+  "label": "thirty-home-final",
+  "atMs": 44826.900000002235,
+  "marks": {
+    "loadingProgress": [
+      {
+        "ms": 1737.9000000022352,
+        "percent": 0,
+        "phase": "Preparing your session"
+      },
+      {
+        "ms": 4042.199999999255,
+        "percent": 5,
+        "phase": "Downloading the engine"
+      },
+      {
+        "ms": 4148.60000000149,
+        "percent": 6,
+        "phase": "Downloading the engine"
+      },
+      {
+        "ms": 4442.10000000149,
+        "percent": 7,
+        "phase": "Downloading the engine"
+      },
+      {
+        "ms": 4642,
+        "percent": 8,
+        "phase": "Downloading the engine"
+      },
+      {
+        "ms": 4937.900000002235,
+        "percent": 9,
+        "phase": "Downloading the engine"
+      },
+      {
+        "ms": 5138,
+        "percent": 10,
+        "phase": "Downloading the engine"
+      },
+      {
+        "ms": 5342.10000000149,
+        "percent": 11,
+        "phase": "Downloading the engine"
+      },
+      {
+        "ms": 5642.5,
+        "percent": 12,
+        "phase": "Downloading the engine"
+      },
+      {
+        "ms": 5842.60000000149,
+        "percent": 13,
+        "phase": "Downloading the engine"
+      },
+      {
+        "ms": 6042.199999999255,
+        "percent": 14,
+        "phase": "Downloading the engine"
+      },
+      {
+        "ms": 6339.900000002235,
+        "percent": 15,
+        "phase": "Downloading the engine"
+      },
+      {
+        "ms": 6537.800000000745,
+        "percent": 16,
+        "phase": "Downloading the engine"
+      },
+      {
+        "ms": 6749.400000002235,
+        "percent": 17,
+        "phase": "Downloading the engine"
+      },
+      {
+        "ms": 7042.60000000149,
+        "percent": 18,
+        "phase": "Downloading the engine"
+      },
+      {
+        "ms": 7242.900000002235,
+        "percent": 19,
+        "phase": "Downloading the engine"
+      },
+      {
+        "ms": 7537.900000002235,
+        "percent": 20,
+        "phase": "Downloading the engine"
+      },
+      {
+        "ms": 7738.300000000745,
+        "percent": 21,
+        "phase": "Downloading the engine"
+      },
+      {
+        "ms": 7938.5,
+        "percent": 22,
+        "phase": "Downloading the engine"
+      },
+      {
+        "ms": 8243.199999999255,
+        "percent": 23,
+        "phase": "Downloading the engine"
+      },
+      {
+        "ms": 8443,
+        "percent": 24,
+        "phase": "Downloading the engine"
+      },
+      {
+        "ms": 8638.400000002235,
+        "percent": 25,
+        "phase": "Downloading the engine"
+      },
+      {
+        "ms": 8949.900000002235,
+        "percent": 26,
+        "phase": "Downloading the engine"
+      },
+      {
+        "ms": 9137.5,
+        "percent": 27,
+        "phase": "Downloading the engine"
+      },
+      {
+        "ms": 9443.699999999255,
+        "percent": 28,
+        "phase": "Downloading the engine"
+      },
+      {
+        "ms": 9643.900000002235,
+        "percent": 29,
+        "phase": "Downloading the engine"
+      },
+      {
+        "ms": 10100.400000002235,
+        "percent": 30,
+        "phase": "Preparing map, champions & spells"
+      },
+      {
+        "ms": 10740.400000002235,
+        "percent": 31,
+        "phase": "Preparing map, champions & spells"
+      },
+      {
+        "ms": 10940.699999999255,
+        "percent": 32,
+        "phase": "Preparing map, champions & spells"
+      },
+      {
+        "ms": 11141.199999999255,
+        "percent": 33,
+        "phase": "Preparing map, champions & spells"
+      },
+      {
+        "ms": 11241.5,
+        "percent": 34,
+        "phase": "Preparing map, champions & spells"
+      },
+      {
+        "ms": 11342.400000002235,
+        "percent": 35,
+        "phase": "Preparing map, champions & spells"
+      },
+      {
+        "ms": 11941.5,
+        "percent": 36,
+        "phase": "Preparing map, champions & spells"
+      },
+      {
+        "ms": 12143,
+        "percent": 37,
+        "phase": "Preparing map, champions & spells"
+      },
+      {
+        "ms": 12343.300000000745,
+        "percent": 38,
+        "phase": "Preparing map, champions & spells"
+      },
+      {
+        "ms": 12542.699999999255,
+        "percent": 39,
+        "phase": "Preparing map, champions & spells"
+      },
+      {
+        "ms": 12743.300000000745,
+        "percent": 40,
+        "phase": "Preparing map, champions & spells"
+      },
+      {
+        "ms": 13040.300000000745,
+        "percent": 41,
+        "phase": "Preparing map, champions & spells"
+      },
+      {
+        "ms": 13142.800000000745,
+        "percent": 42,
+        "phase": "Preparing map, champions & spells"
+      },
+      {
+        "ms": 13439.400000002235,
+        "percent": 43,
+        "phase": "Preparing map, champions & spells"
+      },
+      {
+        "ms": 13640.400000002235,
+        "percent": 44,
+        "phase": "Preparing map, champions & spells"
+      },
+      {
+        "ms": 13743.699999999255,
+        "percent": 45,
+        "phase": "Preparing map, champions & spells"
+      },
+      {
+        "ms": 14037.60000000149,
+        "percent": 46,
+        "phase": "Preparing map, champions & spells"
+      },
+      {
+        "ms": 14237.900000002235,
+        "percent": 47,
+        "phase": "Preparing map, champions & spells"
+      },
+      {
+        "ms": 14438.10000000149,
+        "percent": 48,
+        "phase": "Preparing map, champions & spells"
+      },
+      {
+        "ms": 14638,
+        "percent": 49,
+        "phase": "Preparing map, champions & spells"
+      },
+      {
+        "ms": 14838.699999999255,
+        "percent": 50,
+        "phase": "Preparing map, champions & spells"
+      },
+      {
+        "ms": 15037.800000000745,
+        "percent": 51,
+        "phase": "Preparing map, champions & spells"
+      },
+      {
+        "ms": 15238.400000002235,
+        "percent": 52,
+        "phase": "Preparing map, champions & spells"
+      },
+      {
+        "ms": 15439.199999999255,
+        "percent": 53,
+        "phase": "Preparing map, champions & spells"
+      },
+      {
+        "ms": 15744.400000002235,
+        "percent": 54,
+        "phase": "Preparing map, champions & spells"
+      },
+      {
+        "ms": 16013,
+        "percent": 55,
+        "phase": "Preparing map, champions & spells"
+      },
+      {
+        "ms": 16143.400000002235,
+        "percent": 56,
+        "phase": "Preparing map, champions & spells"
+      },
+      {
+        "ms": 16349.60000000149,
+        "percent": 57,
+        "phase": "Preparing map, champions & spells"
+      },
+      {
+        "ms": 16438.10000000149,
+        "percent": 58,
+        "phase": "Preparing map, champions & spells"
+      },
+      {
+        "ms": 16639.300000000745,
+        "percent": 59,
+        "phase": "Preparing map, champions & spells"
+      },
+      {
+        "ms": 16837.800000000745,
+        "percent": 60,
+        "phase": "Preparing map, champions & spells"
+      },
+      {
+        "ms": 17050,
+        "percent": 61,
+        "phase": "Preparing map, champions & spells"
+      },
+      {
+        "ms": 17344.5,
+        "percent": 62,
+        "phase": "Preparing map, champions & spells"
+      },
+      {
+        "ms": 17545.199999999255,
+        "percent": 63,
+        "phase": "Preparing map, champions & spells"
+      },
+      {
+        "ms": 17750.199999999255,
+        "percent": 64,
+        "phase": "Preparing map, champions & spells"
+      },
+      {
+        "ms": 17948.5,
+        "percent": 65,
+        "phase": "Preparing map, champions & spells"
+      },
+      {
+        "ms": 18152.10000000149,
+        "percent": 66,
+        "phase": "Preparing map, champions & spells"
+      },
+      {
+        "ms": 18339.10000000149,
+        "percent": 67,
+        "phase": "Preparing map, champions & spells"
+      },
+      {
+        "ms": 18669.400000002235,
+        "percent": 68,
+        "phase": "Preparing map, champions & spells"
+      },
+      {
+        "ms": 18841.60000000149,
+        "percent": 69,
+        "phase": "Preparing map, champions & spells"
+      },
+      {
+        "ms": 19640.800000000745,
+        "percent": 70,
+        "phase": "Preparing map, champions & spells"
+      },
+      {
+        "ms": 19843.10000000149,
+        "percent": 71,
+        "phase": "Preparing map, champions & spells"
+      },
+      {
+        "ms": 20640.5,
+        "percent": 72,
+        "phase": "Preparing map, champions & spells"
+      },
+      {
+        "ms": 20843.400000002235,
+        "percent": 73,
+        "phase": "Preparing map, champions & spells"
+      },
+      {
+        "ms": 21137.900000002235,
+        "percent": 74,
+        "phase": "Preparing map, champions & spells"
+      },
+      {
+        "ms": 21337.900000002235,
+        "percent": 75,
+        "phase": "Preparing map, champions & spells"
+      },
+      {
+        "ms": 21739,
+        "percent": 76,
+        "phase": "Preparing map, champions & spells"
+      },
+      {
+        "ms": 22138.699999999255,
+        "percent": 77,
+        "phase": "Preparing map, champions & spells"
+      },
+      {
+        "ms": 22442.5,
+        "percent": 78,
+        "phase": "Preparing map, champions & spells"
+      },
+      {
+        "ms": 23041,
+        "percent": 79,
+        "phase": "Preparing map, champions & spells"
+      },
+      {
+        "ms": 23339.699999999255,
+        "percent": 80,
+        "phase": "Preparing map, champions & spells"
+      },
+      {
+        "ms": 24758.400000002235,
+        "percent": 81,
+        "phase": "Preparing map, champions & spells"
+      },
+      {
+        "ms": 25048.400000002235,
+        "percent": 82,
+        "phase": "Preparing map, champions & spells"
+      },
+      {
+        "ms": 25249.199999999255,
+        "percent": 83,
+        "phase": "Preparing map, champions & spells"
+      },
+      {
+        "ms": 26571.60000000149,
+        "percent": 91,
+        "phase": "Preparing map, champions & spells"
+      },
+      {
+        "ms": 26738.699999999255,
+        "percent": 92,
+        "phase": "Preparing map, champions & spells"
+      },
+      {
+        "ms": 26938.5,
+        "percent": 93,
+        "phase": "Preparing map, champions & spells"
+      },
+      {
+        "ms": 27139.60000000149,
+        "percent": 94,
+        "phase": "Preparing map, champions & spells"
+      },
+      {
+        "ms": 27441.300000000745,
+        "percent": 95,
+        "phase": "Preparing map, champions & spells"
+      },
+      {
+        "ms": 27544.10000000149,
+        "percent": 100,
+        "phase": "Ready to play"
+      }
+    ],
+    "longTasks": [
+      {
+        "start": 1853.4000000022352,
+        "duration": 52
+      },
+      {
+        "start": 9835.60000000149,
+        "duration": 262
+      },
+      {
+        "start": 10148.5,
+        "duration": 342
+      },
+      {
+        "start": 10491,
+        "duration": 105
+      },
+      {
+        "start": 15924.400000002235,
+        "duration": 69
+      },
+      {
+        "start": 17582.60000000149,
+        "duration": 55
+      },
+      {
+        "start": 17664.5,
+        "duration": 78
+      },
+      {
+        "start": 18581.300000000745,
+        "duration": 56
+      }
+    ],
+    "usableMenuMs": 2548.10000000149,
+    "firstEngineStateMs": 10495.300000000745,
+    "firstModelReadyMs": 27491.60000000149,
+    "assetsReadyMs": 27491.60000000149
+  },
+  "runs": [],
+  "matrix": [],
+  "frames": {
+    "samples": 0,
+    "seconds": 0,
+    "p50": null,
+    "p95": null,
+    "p99": null,
+    "over50": 0
+  },
+  "errors": [],
+  "environment": {
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+    "cores": 12,
+    "deviceMemory": 16,
+    "gpu": {
+      "vendor": "nvidia",
+      "architecture": "ampere",
+      "device": "",
+      "description": ""
+    },
+    "viewport": [
+      1280,
+      720
+    ],
+    "dpr": 1,
+    "heap": {
+      "used": 54941129,
+      "total": 71086877
+    }
+  },
+  "current": {
+    "mode": "menu",
+    "time": 0,
+    "champ": 10,
+    "trainingReady": true,
+    "modelReady": true,
+    "drill": null,
+    "resources": {
+      "effects": {
+        "cachedMaterials": 5,
+        "effectAssets": 258,
+        "requestedChampions": 5
+      },
+      "entities": 1173,
+      "images": 234,
+      "materials": 124,
+      "meshes": 130
+    }
+  },
+  "resources": [
+    {
+      "name": "/__qa/harness.mjs",
+      "start": 116,
+      "duration": 8.5,
+      "transfer": 13617,
+      "encoded": 13317,
+      "decoded": 13317
+    },
+    {
+      "name": "/case/thirty-home-final/style.css",
+      "start": 116.19999999925494,
+      "duration": 207.40000000223517,
+      "transfer": 39995,
+      "encoded": 39695,
+      "decoded": 39695
+    },
+    {
+      "name": "/case/thirty-home-final/responsive.css",
+      "start": 116.30000000074506,
+      "duration": 126.89999999850988,
+      "transfer": 10909,
+      "encoded": 10609,
+      "decoded": 10609
+    },
+    {
+      "name": "/case/thirty-home-final/reflex.css",
+      "start": 116.30000000074506,
+      "duration": 138,
+      "transfer": 15154,
+      "encoded": 14854,
+      "decoded": 14854
+    },
+    {
+      "name": "/case/thirty-home-final/home.css",
+      "start": 116.30000000074506,
+      "duration": 184.60000000149012,
+      "transfer": 34383,
+      "encoded": 34083,
+      "decoded": 34083
+    },
+    {
+      "name": "/case/thirty-home-final/champion-difficulty.css",
+      "start": 116.40000000223517,
+      "duration": 95.59999999776483,
+      "transfer": 2900,
+      "encoded": 2600,
+      "decoded": 2600
+    },
+    {
+      "name": "/case/thirty-home-final/lobby-polish.css",
+      "start": 116.40000000223517,
+      "duration": 207,
+      "transfer": 9824,
+      "encoded": 9524,
+      "decoded": 9524
+    },
+    {
+      "name": "/case/thirty-home-final/ranked-lobby.css",
+      "start": 116.40000000223517,
+      "duration": 291,
+      "transfer": 29689,
+      "encoded": 29389,
+      "decoded": 29389
+    },
+    {
+      "name": "/case/thirty-home-final/arena-mode.css",
+      "start": 116.69999999925494,
+      "duration": 257.9000000022352,
+      "transfer": 9307,
+      "encoded": 9007,
+      "decoded": 9007
+    },
+    {
+      "name": "/case/thirty-home-final/gold-client.css",
+      "start": 116.69999999925494,
+      "duration": 323.4000000022352,
+      "transfer": 22872,
+      "encoded": 22572,
+      "decoded": 22572
+    },
+    {
+      "name": "/case/thirty-home-final/global-records.css",
+      "start": 116.80000000074506,
+      "duration": 323.1000000014901,
+      "transfer": 2695,
+      "encoded": 2395,
+      "decoded": 2395
+    },
+    {
+      "name": "/case/thirty-home-final/classic-menu.css",
+      "start": 116.80000000074506,
+      "duration": 323.30000000074506,
+      "transfer": 10504,
+      "encoded": 10204,
+      "decoded": 10204
+    },
+    {
+      "name": "/case/thirty-home-final/community-links.css",
+      "start": 116.80000000074506,
+      "duration": 351.69999999925494,
+      "transfer": 4487,
+      "encoded": 4187,
+      "decoded": 4187
+    },
+    {
+      "name": "/case/thirty-home-final/menu-i18n.css",
+      "start": 116.90000000223517,
+      "duration": 377.69999999925494,
+      "transfer": 2833,
+      "encoded": 2533,
+      "decoded": 2533
+    },
+    {
+      "name": "/case/thirty-home-final/objective-polish.css",
+      "start": 116.90000000223517,
+      "duration": 418,
+      "transfer": 1497,
+      "encoded": 1197,
+      "decoded": 1197
+    },
+    {
+      "name": "/case/thirty-home-final/boot-reflex.css",
+      "start": 116.90000000223517,
+      "duration": 418.19999999925494,
+      "transfer": 4466,
+      "encoded": 4166,
+      "decoded": 4166
+    },
+    {
+      "name": "/case/thirty-home-final/rank-dialog.css",
+      "start": 116.90000000223517,
+      "duration": 418.29999999701977,
+      "transfer": 4782,
+      "encoded": 4482,
+      "decoded": 4482
+    },
+    {
+      "name": "/case/thirty-home-final/community-links.mjs",
+      "start": 117.10000000149012,
+      "duration": 523.8999999985099,
+      "transfer": 4666,
+      "encoded": 4366,
+      "decoded": 4366
+    },
+    {
+      "name": "/case/thirty-home-final/assets/reflex-diff-logo.svg",
+      "start": 117,
+      "duration": 619.9000000022352,
+      "transfer": 1341,
+      "encoded": 1041,
+      "decoded": 1041
+    },
+    {
+      "name": "/case/thirty-home-final/assets/loader-riven-poster.jpg",
+      "start": 117.10000000149012,
+      "duration": 664.0999999977648,
+      "transfer": 31406,
+      "encoded": 31106,
+      "decoded": 31106
+    },
+    {
+      "name": "/case/thirty-home-final/trainer.js",
+      "start": 117.10000000149012,
+      "duration": 664.3000000007451,
+      "transfer": 41612,
+      "encoded": 41312,
+      "decoded": 41312
+    },
+    {
+      "name": "/case/thirty-home-final/assets/fonts/beaufortforlol-medium.otf",
+      "start": 116.69999999925494,
+      "duration": 743.2000000029802,
+      "transfer": 84484,
+      "encoded": 84184,
+      "decoded": 84184
+    },
+    {
+      "name": "/case/thirty-home-final/menu-i18n.mjs",
+      "start": 679.1999999992549,
+      "duration": 215.30000000074506,
+      "transfer": 5955,
+      "encoded": 5655,
+      "decoded": 5655
+    },
+    {
+      "name": "/case/thirty-home-final/browser-storage.mjs",
+      "start": 782.9000000022352,
+      "duration": 171.69999999925494,
+      "transfer": 1169,
+      "encoded": 869,
+      "decoded": 869
+    },
+    {
+      "name": "/case/thirty-home-final/assets/fonts/spiegel-regular.otf",
+      "start": 116.60000000149012,
+      "duration": 857.6999999992549,
+      "transfer": 129264,
+      "encoded": 128964,
+      "decoded": 128964
+    },
+    {
+      "name": "/case/thirty-home-final/arena-mode.mjs",
+      "start": 783,
+      "duration": 232.5,
+      "transfer": 10643,
+      "encoded": 10343,
+      "decoded": 10343
+    },
+    {
+      "name": "/case/thirty-home-final/progression.mjs",
+      "start": 783,
+      "duration": 275.30000000074506,
+      "transfer": 5721,
+      "encoded": 5421,
+      "decoded": 5421
+    },
+    {
+      "name": "/case/thirty-home-final/assets/fonts/beaufortforlol-bold.otf",
+      "start": 647.1999999992549,
+      "duration": 411.4000000022352,
+      "transfer": 85632,
+      "encoded": 85332,
+      "decoded": 85332
+    },
+    {
+      "name": "/case/thirty-home-final/boot-screen.mjs",
+      "start": 783,
+      "duration": 290.9000000022352,
+      "transfer": 5933,
+      "encoded": 5633,
+      "decoded": 5633
+    },
+    {
+      "name": "/case/thirty-home-final/champion-difficulty.mjs",
+      "start": 783,
+      "duration": 325.4000000022352,
+      "transfer": 2231,
+      "encoded": 1931,
+      "decoded": 1931
+    },
+    {
+      "name": "/case/thirty-home-final/result-rank.mjs",
+      "start": 783,
+      "duration": 378.4000000022352,
+      "transfer": 2683,
+      "encoded": 2383,
+      "decoded": 2383
+    },
+    {
+      "name": "/case/thirty-home-final/vfx-review.mjs",
+      "start": 783.1000000014901,
+      "duration": 378.5,
+      "transfer": 7543,
+      "encoded": 7243,
+      "decoded": 7243
+    },
+    {
+      "name": "/case/thirty-home-final/responsive.mjs",
+      "start": 783.1999999992549,
+      "duration": 392,
+      "transfer": 1560,
+      "encoded": 1260,
+      "decoded": 1260
+    },
+    {
+      "name": "/case/thirty-home-final/assets/fonts/spiegel-bold.otf",
+      "start": 647.1999999992549,
+      "duration": 540.7000000029802,
+      "transfer": 132136,
+      "encoded": 131836,
+      "decoded": 131836
+    },
+    {
+      "name": "/case/thirty-home-final/frame.mjs",
+      "start": 783.1999999992549,
+      "duration": 419.6000000014901,
+      "transfer": 581,
+      "encoded": 281,
+      "decoded": 281
+    },
+    {
+      "name": "/case/thirty-home-final/diagnostics.mjs",
+      "start": 783.1999999992549,
+      "duration": 474.20000000298023,
+      "transfer": 1558,
+      "encoded": 1258,
+      "decoded": 1258
+    },
+    {
+      "name": "/case/thirty-home-final/threat-audio.mjs",
+      "start": 783.3000000007451,
+      "duration": 474.3999999985099,
+      "transfer": 5181,
+      "encoded": 4881,
+      "decoded": 4881
+    },
+    {
+      "name": "/case/thirty-home-final/asset-packs.mjs",
+      "start": 783.3000000007451,
+      "duration": 498.5,
+      "transfer": 5215,
+      "encoded": 4915,
+      "decoded": 4915
+    },
+    {
+      "name": "/case/thirty-home-final/trainer-save.mjs",
+      "start": 783.3000000007451,
+      "duration": 511.8999999985099,
+      "transfer": 2053,
+      "encoded": 1753,
+      "decoded": 1753
+    },
+    {
+      "name": "/case/thirty-home-final/trainer-shell.mjs",
+      "start": 783.1999999992549,
+      "duration": 524.7000000029802,
+      "transfer": 33674,
+      "encoded": 33374,
+      "decoded": 33374
+    },
+    {
+      "name": "/case/thirty-home-final/arena-rewards.mjs",
+      "start": 1017,
+      "duration": 344.80000000074506,
+      "transfer": 2474,
+      "encoded": 2174,
+      "decoded": 2174
+    },
+    {
+      "name": "/case/thirty-home-final/playtime.mjs",
+      "start": 1060.1000000014901,
+      "duration": 317.5,
+      "transfer": 2051,
+      "encoded": 1751,
+      "decoded": 1751
+    },
+    {
+      "name": "/case/thirty-home-final/stage-achievements.mjs",
+      "start": 1060.1000000014901,
+      "duration": 341.30000000074506,
+      "transfer": 5815,
+      "encoded": 5515,
+      "decoded": 5515
+    },
+    {
+      "name": "/case/thirty-home-final/loading-progress.mjs",
+      "start": 1075.199999999255,
+      "duration": 327.6000000014901,
+      "transfer": 1357,
+      "encoded": 1057,
+      "decoded": 1057
+    },
+    {
+      "name": "/case/thirty-home-final/lobby-ranks.mjs",
+      "start": 1163.1000000014901,
+      "duration": 305.19999999925494,
+      "transfer": 1538,
+      "encoded": 1238,
+      "decoded": 1238
+    },
+    {
+      "name": "/case/thirty-home-final/frame-timings.mjs",
+      "start": 1259.300000000745,
+      "duration": 221.89999999850988,
+      "transfer": 1060,
+      "encoded": 760,
+      "decoded": 760
+    },
+    {
+      "name": "/case/thirty-home-final/training-xp.mjs",
+      "start": 1309,
+      "duration": 188.10000000149012,
+      "transfer": 2971,
+      "encoded": 2671,
+      "decoded": 2671
+    },
+    {
+      "name": "/case/thirty-home-final/global-records.mjs",
+      "start": 1309,
+      "duration": 198.90000000223517,
+      "transfer": 7278,
+      "encoded": 6978,
+      "decoded": 6978
+    },
+    {
+      "name": "/case/thirty-home-final/menu-locales.mjs",
+      "start": 895.8000000007451,
+      "duration": 639.1000000014901,
+      "transfer": 109707,
+      "encoded": 109407,
+      "decoded": 109407
+    },
+    {
+      "name": "/case/thirty-home-final/profile-crest.mjs",
+      "start": 1309.1000000014901,
+      "duration": 252.59999999776483,
+      "transfer": 2236,
+      "encoded": 1936,
+      "decoded": 1936
+    },
+    {
+      "name": "/case/thirty-home-final/objective-hud.mjs",
+      "start": 1309.1000000014901,
+      "duration": 266.0999999977648,
+      "transfer": 1474,
+      "encoded": 1174,
+      "decoded": 1174
+    },
+    {
+      "name": "/case/thirty-home-final/achievements.mjs",
+      "start": 1309.1000000014901,
+      "duration": 279.0999999977648,
+      "transfer": 4853,
+      "encoded": 4553,
+      "decoded": 4553
+    },
+    {
+      "name": "/case/thirty-home-final/profile-crest-assets.mjs",
+      "start": 1563.5,
+      "duration": 105.10000000149012,
+      "transfer": 3076,
+      "encoded": 2776,
+      "decoded": 2776
+    },
+    {
+      "name": "/case/thirty-home-final/assets/champions.json",
+      "start": 1678.800000000745,
+      "duration": 167.60000000149012,
+      "transfer": 17728,
+      "encoded": 17428,
+      "decoded": 17428
+    },
+    {
+      "name": "/case/thirty-home-final/assets/loader-riven.mp4?v=bt709",
+      "start": 1709.5,
+      "duration": 142,
+      "transfer": 0,
+      "encoded": 0,
+      "decoded": 0
+    },
+    {
+      "name": "/case/thirty-home-final/assets/ui-original/roster.json",
+      "start": 1676.800000000745,
+      "duration": 298.30000000074506,
+      "transfer": 53180,
+      "encoded": 52880,
+      "decoded": 52880
+    },
+    {
+      "name": "/case/thirty-home-final/assets/copper-rank.webp",
+      "start": 1679.800000000745,
+      "duration": 336.8999999985099,
+      "transfer": 42396,
+      "encoded": 42096,
+      "decoded": 42096
+    },
+    {
+      "name": "/case/thirty-home-final/community-links.json",
+      "start": 1686.699999999255,
+      "duration": 382.5,
+      "transfer": 389,
+      "encoded": 89,
+      "decoded": 89
+    },
+    {
+      "name": "/case/thirty-home-final/assets/mobility/icons/Nidalee.png",
+      "start": 1849.800000000745,
+      "duration": 420.5,
+      "transfer": 26377,
+      "encoded": 26077,
+      "decoded": 26077
+    },
+    {
+      "name": "/case/thirty-home-final/assets/ui-original/ranks/iron.png",
+      "start": 1679.800000000745,
+      "duration": 699.8000000007451,
+      "transfer": 61991,
+      "encoded": 61691,
+      "decoded": 61691
+    },
+    {
+      "name": "/case/thirty-home-final/assets/fonts/spiegel-semibold.otf",
+      "start": 1699,
+      "duration": 717.8000000007451,
+      "transfer": 130464,
+      "encoded": 130164,
+      "decoded": 130164
+    },
+    {
+      "name": "/case/thirty-home-final/assets/champion-Vi.png",
+      "start": 1849.9000000022352,
+      "duration": 637,
+      "transfer": 33658,
+      "encoded": 33358,
+      "decoded": 33358
+    },
+    {
+      "name": "/case/thirty-home-final/assets/mobility/icons/YasuoW.png",
+      "start": 1851,
+      "duration": 671.1000000014901,
+      "transfer": 6132,
+      "encoded": 5832,
+      "decoded": 5832
+    },
+    {
+      "name": "/case/thirty-home-final/assets/champion-Ekko.png",
+      "start": 1849.800000000745,
+      "duration": 714.3000000007451,
+      "transfer": 26811,
+      "encoded": 26511,
+      "decoded": 26511
+    },
+    {
+      "name": "/case/thirty-home-final/assets/mobility/icons/YasuoE.png",
+      "start": 1851,
+      "duration": 737.9000000022352,
+      "transfer": 6536,
+      "encoded": 6236,
+      "decoded": 6236
+    },
+    {
+      "name": "/case/thirty-home-final/assets/champion-Jinx.png",
+      "start": 1849.9000000022352,
+      "duration": 863.2999999970198,
+      "transfer": 28238,
+      "encoded": 27938,
+      "decoded": 27938
+    },
+    {
+      "name": "/case/thirty-home-final/assets/ui-original/portraits/81.png",
+      "start": 1849.9000000022352,
+      "duration": 919.7999999970198,
+      "transfer": 31076,
+      "encoded": 30776,
+      "decoded": 30776
+    },
+    {
+      "name": "/case/thirty-home-final/assets/mobility/icons/Yasuo.png",
+      "start": 1849.800000000745,
+      "duration": 936,
+      "transfer": 28513,
+      "encoded": 28213,
+      "decoded": 28213
+    },
+    {
+      "name": "/case/thirty-home-final/assets/SummonerFlash.png",
+      "start": 1679.9000000022352,
+      "duration": 1122.0999999977648,
+      "transfer": 6703,
+      "encoded": 6403,
+      "decoded": 6403
+    },
+    {
+      "name": "/case/thirty-home-final/assets/mobility/icons/YasuoR.png",
+      "start": 1851,
+      "duration": 1045,
+      "transfer": 6608,
+      "encoded": 6308,
+      "decoded": 6308
+    },
+    {
+      "name": "/case/thirty-home-final/assets/champion-Caitlyn.png",
+      "start": 1849.9000000022352,
+      "duration": 1107.8999999985099,
+      "transfer": 26276,
+      "encoded": 25976,
+      "decoded": 25976
+    },
+    {
+      "name": "/case/thirty-home-final/assets/SummonerHaste.png",
+      "start": 1679.9000000022352,
+      "duration": 1323.7999999970198,
+      "transfer": 5366,
+      "encoded": 5066,
+      "decoded": 5066
+    },
+    {
+      "name": "/case/thirty-home-final/assets/mobility/icons/Riven.png",
+      "start": 1849.800000000745,
+      "duration": 1291.300000000745,
+      "transfer": 28293,
+      "encoded": 27993,
+      "decoded": 27993
+    },
+    {
+      "name": "/case/thirty-home-final/assets/champion-Viktor.png",
+      "start": 1850,
+      "duration": 1360.9000000022352,
+      "transfer": 30830,
+      "encoded": 30530,
+      "decoded": 30530
+    },
+    {
+      "name": "/case/thirty-home-final/assets/mobility/icons/YasuoQ1Wrapper.png",
+      "start": 1851,
+      "duration": 1420.9000000022352,
+      "transfer": 6154,
+      "encoded": 5854,
+      "decoded": 5854
+    },
+    {
+      "name": "/case/thirty-home-final/assets/mobility/icons/Ahri.png",
+      "start": 1849.800000000745,
+      "duration": 1542.199999999255,
+      "transfer": 28811,
+      "encoded": 28511,
+      "decoded": 28511
+    },
+    {
+      "name": "/case/thirty-home-final/asset-packs.json",
+      "start": 1678.800000000745,
+      "duration": 1755.5,
+      "transfer": 439329,
+      "encoded": 439029,
+      "decoded": 439029
+    },
+    {
+      "name": "/case/thirty-home-final/assets/champion-Jayce.png",
+      "start": 1850,
+      "duration": 1608.5,
+      "transfer": 23852,
+      "encoded": 23552,
+      "decoded": 23552
+    },
+    {
+      "name": "/case/thirty-home-final/assets/ui-original/ranks/silver.png",
+      "start": 1679.800000000745,
+      "duration": 1778.8999999985099,
+      "transfer": 148658,
+      "encoded": 148358,
+      "decoded": 148358
+    },
+    {
+      "name": "/case/thirty-home-final/assets/mobility/icons/Sylas.png",
+      "start": 1850,
+      "duration": 1820.9000000022352,
+      "transfer": 27592,
+      "encoded": 27292,
+      "decoded": 27292
+    },
+    {
+      "name": "/case/thirty-home-final/assets/champion-Yasuo.png",
+      "start": 1679.800000000745,
+      "duration": 1993.199999999255,
+      "transfer": 309,
+      "encoded": 9,
+      "decoded": 9
+    },
+    {
+      "name": "/case/thirty-home-final/assets/ui-original/cursors/hover_precise.png",
+      "start": 1679.9000000022352,
+      "duration": 2152,
+      "transfer": 12779,
+      "encoded": 12479,
+      "decoded": 12479
+    },
+    {
+      "name": "/case/thirty-home-final/assets/rift/minimap.png",
+      "start": 1679.699999999255,
+      "duration": 2183.2000000029802,
+      "transfer": 536267,
+      "encoded": 535967,
+      "decoded": 535967
+    },
+    {
+      "name": "/case/thirty-home-final/assets/ui-original/ranks/bronze.png",
+      "start": 1679.800000000745,
+      "duration": 2253.5,
+      "transfer": 106308,
+      "encoded": 106008,
+      "decoded": 106008
+    },
+    {
+      "name": "/case/thirty-home-final/assets/ui-original/camera/locked-default.png",
+      "start": 1679.9000000022352,
+      "duration": 2254.599999997765,
+      "transfer": 996,
+      "encoded": 696,
+      "decoded": 696
+    },
+    {
+      "name": "/case/thirty-home-final/pkg/arcane_survivors.js",
+      "start": 3439.900000002235,
+      "duration": 513.7999999970198,
+      "transfer": 104126,
+      "encoded": 103826,
+      "decoded": 103826
+    },
+    {
+      "name": "/case/thirty-home-final/assets/ui-original/ranks/gold.png",
+      "start": 1679.800000000745,
+      "duration": 2334.89999999851,
+      "transfer": 172304,
+      "encoded": 172004,
+      "decoded": 172004
+    },
+    {
+      "name": "/case/thirty-home-final/assets/reflex-diff-logo.svg",
+      "start": 4018.900000002235,
+      "duration": 1.5999999977648258,
+      "transfer": 0,
+      "encoded": 1041,
+      "decoded": 1041
+    },
+    {
+      "name": "/case/thirty-home-final/pkg/engine-83953c23066f999a58b9.wasm.gz",
+      "start": 116.10000000149012,
+      "duration": 9718.099999997765,
+      "transfer": 8891484,
+      "encoded": 8891184,
+      "decoded": 8891184
+    },
+    {
+      "name": "/case/thirty-home-final/assets/environment/zaun-metal-grate.png?v=d86fe1f70ca10e9c9c37",
+      "start": 10489.60000000149,
+      "duration": 125.39999999850988,
+      "transfer": 7800,
+      "encoded": 7500,
+      "decoded": 7500
+    },
+    {
+      "name": "/case/thirty-home-final/assets/environment/piltover-stonewall.png?v=d86fe1f70ca10e9c9c37",
+      "start": 10489.400000002235,
+      "duration": 151.09999999776483,
+      "transfer": 13223,
+      "encoded": 12923,
+      "decoded": 12923
+    },
+    {
+      "name": "/case/thirty-home-final/assets/vfx/glow-soft.png?v=d86fe1f70ca10e9c9c37",
+      "start": 10489.699999999255,
+      "duration": 126.10000000149012,
+      "transfer": 6048,
+      "encoded": 5748,
+      "decoded": 5748
+    },
+    {
+      "name": "/case/thirty-home-final/assets/vfx/sparks-jinx.png?v=d86fe1f70ca10e9c9c37",
+      "start": 10489.699999999255,
+      "duration": 224.70000000298023,
+      "transfer": 3192,
+      "encoded": 2892,
+      "decoded": 2892
+    },
+    {
+      "name": "/case/thirty-home-final/assets/vfx/hit-flash-ekko.png?v=d86fe1f70ca10e9c9c37",
+      "start": 10639.300000000745,
+      "duration": 153.60000000149012,
+      "transfer": 20725,
+      "encoded": 20425,
+      "decoded": 20425
+    },
+    {
+      "name": "/case/thirty-home-final/assets/environment/zaun-stone.png?v=d86fe1f70ca10e9c9c37",
+      "start": 10489.5,
+      "duration": 303.6000000014901,
+      "transfer": 65212,
+      "encoded": 64912,
+      "decoded": 64912
+    },
+    {
+      "name": "/case/thirty-home-final/assets/environment/wood-planks.png?v=d86fe1f70ca10e9c9c37",
+      "start": 10489.60000000149,
+      "duration": 319,
+      "transfer": 64674,
+      "encoded": 64374,
+      "decoded": 64374
+    },
+    {
+      "name": "/case/thirty-home-final/assets/environment/piltover-mosaic.png?v=d86fe1f70ca10e9c9c37",
+      "start": 10489.60000000149,
+      "duration": 351,
+      "transfer": 80474,
+      "encoded": 80174,
+      "decoded": 80174
+    },
+    {
+      "name": "/case/thirty-home-final/assets/vfx/ring-ekko.png?v=d86fe1f70ca10e9c9c37",
+      "start": 10489.699999999255,
+      "duration": 351.20000000298023,
+      "transfer": 55141,
+      "encoded": 54841,
+      "decoded": 54841
+    },
+    {
+      "name": "/case/thirty-home-final/assets/vfx/lightning-jinx.png?v=d86fe1f70ca10e9c9c37",
+      "start": 10644.400000002235,
+      "duration": 196.39999999850988,
+      "transfer": 16205,
+      "encoded": 15905,
+      "decoded": 15905
+    },
+    {
+      "name": "/case/thirty-home-final/assets/vfx/laser-viktor.png?v=d86fe1f70ca10e9c9c37",
+      "start": 10645,
+      "duration": 272.80000000074506,
+      "transfer": 15120,
+      "encoded": 14820,
+      "decoded": 14820
+    },
+    {
+      "name": "/case/thirty-home-final/assets/vfx/impact-cross-viktor.png?v=d86fe1f70ca10e9c9c37",
+      "start": 10809.60000000149,
+      "duration": 132.09999999776483,
+      "transfer": 5208,
+      "encoded": 4908,
+      "decoded": 4908
+    },
+    {
+      "name": "/case/thirty-home-final/assets/vfx/rune-ring-ekko.png?v=d86fe1f70ca10e9c9c37",
+      "start": 10794.400000002235,
+      "duration": 246.79999999701977,
+      "transfer": 53230,
+      "encoded": 52930,
+      "decoded": 52930
+    },
+    {
+      "name": "/case/thirty-home-final/assets/oracle/radar.png?v=d86fe1f70ca10e9c9c37",
+      "start": 10843.300000000745,
+      "duration": 229,
+      "transfer": 10129,
+      "encoded": 9829,
+      "decoded": 9829
+    },
+    {
+      "name": "/case/thirty-home-final/assets/oracle/device.glb.gz?v=d3450c5730ca4683",
+      "start": 10842.800000000745,
+      "duration": 229.69999999925494,
+      "transfer": 16872,
+      "encoded": 16572,
+      "decoded": 16572
+    },
+    {
+      "name": "/case/thirty-home-final/assets/vfx/slash-ekko.png?v=d86fe1f70ca10e9c9c37",
+      "start": 10794.900000002235,
+      "duration": 293.29999999701977,
+      "transfer": 44421,
+      "encoded": 44121,
+      "decoded": 44121
+    },
+    {
+      "name": "/case/thirty-home-final/assets/vfx/beam-jayce.png?v=d86fe1f70ca10e9c9c37",
+      "start": 10842.199999999255,
+      "duration": 246.10000000149012,
+      "transfer": 49470,
+      "encoded": 49170,
+      "decoded": 49170
+    },
+    {
+      "name": "/case/thirty-home-final/assets/oracle/beam.glb.gz?v=a56d49b8a443e2d9",
+      "start": 10918.800000000745,
+      "duration": 223.19999999925494,
+      "transfer": 10442,
+      "encoded": 10142,
+      "decoded": 10142
+    },
+    {
+      "name": "/case/thirty-home-final/assets/oracle/beam.png?v=d86fe1f70ca10e9c9c37",
+      "start": 10942.60000000149,
+      "duration": 360.8999999985099,
+      "transfer": 35759,
+      "encoded": 35459,
+      "decoded": 35459
+    },
+    {
+      "name": "/case/thirty-home-final/assets/vfx/smoke-atlas-2x2.png?v=d86fe1f70ca10e9c9c37",
+      "start": 10715.699999999255,
+      "duration": 769.7000000029802,
+      "transfer": 226173,
+      "encoded": 225873,
+      "decoded": 225873
+    },
+    {
+      "name": "/case/thirty-home-final/assets/bundles/yasuo-q-49a548f9999398f4.bin.gz",
+      "start": 11094.10000000149,
+      "duration": 804.3000000007451,
+      "transfer": 107534,
+      "encoded": 107234,
+      "decoded": 107234
+    },
+    {
+      "name": "/case/thirty-home-final/assets/bundles/yasuo-e-yasuo-q-yasuo-w-7925b0e9f9a2d817.bin.gz",
+      "start": 11313.60000000149,
+      "duration": 1025.5999999977648,
+      "transfer": 65526,
+      "encoded": 65226,
+      "decoded": 65226
+    },
+    {
+      "name": "/case/thirty-home-final/assets/vfx-yasuo/meshes/yasuo_base_e_big_tonado-e343ef.glb.gz?v=d7d3dd46059563ef",
+      "start": 11489.800000000745,
+      "duration": 996.5,
+      "transfer": 11515,
+      "encoded": 11215,
+      "decoded": 11215
+    },
+    {
+      "name": "/case/thirty-home-final/assets/bundles/yasuo-q-yasuo-w-3e171e35e8b2f84e.bin.gz",
+      "start": 11903.10000000149,
+      "duration": 690.3000000007451,
+      "transfer": 3297,
+      "encoded": 2997,
+      "decoded": 2997
+    },
+    {
+      "name": "/case/thirty-home-final/assets/vfx-yasuo/meshes/yasuo_base_q_second_swirl-3d3623.glb.gz?v=b0042c02f72a7102",
+      "start": 12342.5,
+      "duration": 397,
+      "transfer": 9341,
+      "encoded": 9041,
+      "decoded": 9041
+    },
+    {
+      "name": "/case/thirty-home-final/assets/vfx-yasuo/meshes/yasuo_base_e_big_tonado_shape-7d15ad.glb.gz?v=36d54677e9f39201",
+      "start": 12490,
+      "duration": 383.80000000074506,
+      "transfer": 10360,
+      "encoded": 10060,
+      "decoded": 10060
+    },
+    {
+      "name": "/case/thirty-home-final/assets/vfx-yasuo/meshes/yasuo_base_q_ground_rock-471188.glb.gz?v=07c9ab59a884b046",
+      "start": 12596.400000002235,
+      "duration": 396.79999999701977,
+      "transfer": 2513,
+      "encoded": 2213,
+      "decoded": 2213
+    },
+    {
+      "name": "/case/thirty-home-final/assets/vfx-yasuo/meshes/yasuo_base_q_tornado_blade_cas-5a7858.glb.gz?v=682b44c0ea7b70da",
+      "start": 12742.699999999255,
+      "duration": 370.20000000298023,
+      "transfer": 3905,
+      "encoded": 3605,
+      "decoded": 3605
+    },
+    {
+      "name": "/case/thirty-home-final/assets/bundles/yasuo-e-yasuo-q-4f8caaf1f4b25dc4.bin.gz",
+      "start": 12877.800000000745,
+      "duration": 488.69999999925494,
+      "transfer": 39064,
+      "encoded": 38764,
+      "decoded": 38764
+    },
+    {
+      "name": "/case/thirty-home-final/assets/bundles/yasuo-q-96d32bee1a9bcef6.bin.gz",
+      "start": 11143.400000002235,
+      "duration": 2716.2999999970198,
+      "transfer": 513880,
+      "encoded": 513580,
+      "decoded": 513580
+    },
+    {
+      "name": "/case/thirty-home-final/assets/vfx-yasuo/meshes/yasuo_w_windwall_mesh-735071.glb.gz?v=e1fbd22cbb1b5684",
+      "start": 13116.60000000149,
+      "duration": 848.8999999985099,
+      "transfer": 5766,
+      "encoded": 5466,
+      "decoded": 5466
+    },
+    {
+      "name": "/case/thirty-home-final/assets/vfx-yasuo/meshes/yasuo_w_windwall_side_mesh-11b2ae.glb.gz?v=0977d8cf16434824",
+      "start": 13369.699999999255,
+      "duration": 769.9000000022352,
+      "transfer": 10388,
+      "encoded": 10088,
+      "decoded": 10088
+    },
+    {
+      "name": "/case/thirty-home-final/assets/vfx-yasuo/meshes/yasuo_w_windwall_behind_mesh-5ecc5c.glb.gz?v=b9b0ee7d98cad5eb",
+      "start": 13864,
+      "duration": 410.4000000022352,
+      "transfer": 5413,
+      "encoded": 5113,
+      "decoded": 5113
+    },
+    {
+      "name": "/case/thirty-home-final/assets/vfx-yasuo/meshes/yasuo_w_windwall_top_mesh-bb5917.glb.gz?v=84eace43fb46eeb1",
+      "start": 13970.900000002235,
+      "duration": 395.5999999977648,
+      "transfer": 3856,
+      "encoded": 3556,
+      "decoded": 3556
+    },
+    {
+      "name": "/case/thirty-home-final/assets/vfx-yasuo/meshes/yasuo_base_e_q_blade_trail-87e5d0.glb.gz?v=b0d24e4df58f1ff3",
+      "start": 14144.800000000745,
+      "duration": 435,
+      "transfer": 28994,
+      "encoded": 28694,
+      "decoded": 28694
+    },
+    {
+      "name": "/case/thirty-home-final/assets/bundles/yasuo-w-80ec7aa3010ec28f.bin.gz",
+      "start": 12996.400000002235,
+      "duration": 2129.89999999851,
+      "transfer": 383352,
+      "encoded": 383052,
+      "decoded": 383052
+    },
+    {
+      "name": "/case/thirty-home-final/assets/vfx-yasuo/meshes/yasuo_base_e_dash_afterimage-d73ea0.glb.gz?v=7128213c4c307c6f",
+      "start": 14371.300000000745,
+      "duration": 1288.3999999985099,
+      "transfer": 99203,
+      "encoded": 98903,
+      "decoded": 98903
+    },
+    {
+      "name": "/case/thirty-home-final/assets/models/Jayce.glb.gz?v=9e8b56b6c368e5d3",
+      "start": 11093.699999999255,
+      "duration": 4792.70000000298,
+      "transfer": 1047619,
+      "encoded": 1047319,
+      "decoded": 1047319
+    },
+    {
+      "name": "/case/thirty-home-final/assets/bundles/ekko-r-summoner-w-7ffd7567d98ad96f.bin.gz",
+      "start": 15128.10000000149,
+      "duration": 1025.199999999255,
+      "transfer": 36959,
+      "encoded": 36659,
+      "decoded": 36659
+    },
+    {
+      "name": "/case/thirty-home-final/assets/bundles/yasuo-e-edd6baad4c573a24.bin.gz",
+      "start": 14279.5,
+      "duration": 2047.699999999255,
+      "transfer": 346411,
+      "encoded": 346111,
+      "decoded": 346111
+    },
+    {
+      "name": "/case/thirty-home-final/assets/vfx-mobility/meshes/sand_cylinder-4c0f0f.glb.gz?v=b1c31eb760040fcc",
+      "start": 15892.60000000149,
+      "duration": 541.3999999985099,
+      "transfer": 6962,
+      "encoded": 6662,
+      "decoded": 6662
+    },
+    {
+      "name": "/case/thirty-home-final/assets/bundles/summoner-w-48270fe4a1ca78d2.bin.gz",
+      "start": 15665.900000002235,
+      "duration": 874.8999999985099,
+      "transfer": 76024,
+      "encoded": 75724,
+      "decoded": 75724
+    },
+    {
+      "name": "/case/thirty-home-final/assets/ui-original/click/movement_indicator.png?v=d86fe1f70ca10e9c9c37",
+      "start": 16159,
+      "duration": 489.80000000074506,
+      "transfer": 33811,
+      "encoded": 33511,
+      "decoded": 33511
+    },
+    {
+      "name": "/case/thirty-home-final/assets/ui-original/click/movement_indicator4.glb.gz?v=ae28afa177dca527",
+      "start": 16331.5,
+      "duration": 355.69999999925494,
+      "transfer": 9790,
+      "encoded": 9490,
+      "decoded": 9490
+    },
+    {
+      "name": "/case/thirty-home-final/assets/ui-original/click/line03.png?v=d86fe1f70ca10e9c9c37",
+      "start": 16437.60000000149,
+      "duration": 303.5,
+      "transfer": 404,
+      "encoded": 104,
+      "decoded": 104
+    },
+    {
+      "name": "/case/thirty-home-final/assets/ui-original/click/color-movetogreen.png?v=d86fe1f70ca10e9c9c37",
+      "start": 16544.699999999255,
+      "duration": 239.40000000223517,
+      "transfer": 472,
+      "encoded": 172,
+      "decoded": 172
+    },
+    {
+      "name": "/case/thirty-home-final/assets/ui-original/click/shockwavetrail.glb.gz?v=b8744658621bb3c7",
+      "start": 16652.60000000149,
+      "duration": 178.59999999776483,
+      "transfer": 1843,
+      "encoded": 1543,
+      "decoded": 1543
+    },
+    {
+      "name": "/case/thirty-home-final/assets/models/Jinx.glb.gz?v=de4962a05da06bd3",
+      "start": 11073.800000000745,
+      "duration": 5893.89999999851,
+      "transfer": 1309899,
+      "encoded": 1309599,
+      "decoded": 1309599
+    },
+    {
+      "name": "/case/thirty-home-final/assets/bundles/jinx-r-jinx-w-b5099d55e8e4a0ac.bin.gz",
+      "start": 16744.800000000745,
+      "duration": 266.30000000074506,
+      "transfer": 21338,
+      "encoded": 21038,
+      "decoded": 21038
+    },
+    {
+      "name": "/case/thirty-home-final/assets/vfx-expanded/meshes/arrow01-f7ba3e.glb.gz?v=8397229f0c51ef42",
+      "start": 16785.300000000745,
+      "duration": 275.5,
+      "transfer": 3291,
+      "encoded": 2991,
+      "decoded": 2991
+    },
+    {
+      "name": "/case/thirty-home-final/assets/bundles/summoner-q-8473b71e3bf8b52f.bin.gz",
+      "start": 14585.699999999255,
+      "duration": 2621.60000000149,
+      "transfer": 366584,
+      "encoded": 366284,
+      "decoded": 366284
+    },
+    {
+      "name": "/case/thirty-home-final/assets/vfx-expanded/meshes/caitlyn_base_qvfx_rg-74342d.glb.gz?v=fd23b76e24e79dcd",
+      "start": 16973,
+      "duration": 279.6000000014901,
+      "transfer": 21636,
+      "encoded": 21336,
+      "decoded": 21336
+    },
+    {
+      "name": "/case/thirty-home-final/assets/vfx-expanded/meshes/caitlyn_base_q_swirl_side-637210.glb.gz?v=22881b06eaaa8c23",
+      "start": 17065.10000000149,
+      "duration": 278.0999999977648,
+      "transfer": 2230,
+      "encoded": 1930,
+      "decoded": 1930
+    },
+    {
+      "name": "/case/thirty-home-final/assets/bundles/jinx-w-bac379d6502b9b55.bin.gz",
+      "start": 16691.699999999255,
+      "duration": 715.6000000014901,
+      "transfer": 140087,
+      "encoded": 139787,
+      "decoded": 139787
+    },
+    {
+      "name": "/case/thirty-home-final/assets/vfx-expanded/meshes/caitlyn_base_mis_mesh-622049.glb.gz?v=0ab17527b9c0aecd",
+      "start": 17212.5,
+      "duration": 236.60000000149012,
+      "transfer": 5368,
+      "encoded": 5068,
+      "decoded": 5068
+    },
+    {
+      "name": "/case/thirty-home-final/assets/models/Yasuo.glb.gz?v=43480ea09ab575f1",
+      "start": 11042.60000000149,
+      "duration": 6498.300000000745,
+      "transfer": 1450218,
+      "encoded": 1449918,
+      "decoded": 1449918
+    },
+    {
+      "name": "/case/thirty-home-final/assets/vfx-expanded/meshes/jayce_base_flatsphere_mesh-b338ca.glb.gz?v=0ca6b3fef351f2da",
+      "start": 17345.400000002235,
+      "duration": 196.59999999776483,
+      "transfer": 2321,
+      "encoded": 2021,
+      "decoded": 2021
+    },
+    {
+      "name": "/case/thirty-home-final/assets/vfx-expanded/meshes/shield_tiled_mesh-3950d6.glb.gz?v=49234ac55243c5d6",
+      "start": 17412.400000002235,
+      "duration": 242.39999999850988,
+      "transfer": 6665,
+      "encoded": 6365,
+      "decoded": 6365
+    },
+    {
+      "name": "/case/thirty-home-final/assets/bundles/caitlyn-q-c5428dd6ad9c80c4.bin.gz",
+      "start": 17043.199999999255,
+      "duration": 661.9000000022352,
+      "transfer": 122358,
+      "encoded": 122058,
+      "decoded": 122058
+    },
+    {
+      "name": "/case/thirty-home-final/assets/vfx-original/meshes/jayce_shockwavesphere_mesh-d9d559.glb.gz?v=730c459fbaf40764",
+      "start": 17546.5,
+      "duration": 235.5,
+      "transfer": 11150,
+      "encoded": 10850,
+      "decoded": 10850
+    },
+    {
+      "name": "/case/thirty-home-final/assets/vfx-original/meshes/jayce_base_flatdisc-047a38.glb.gz?v=946c55251e23ba9b",
+      "start": 17664,
+      "duration": 212.40000000223517,
+      "transfer": 4315,
+      "encoded": 4015,
+      "decoded": 4015
+    },
+    {
+      "name": "/case/thirty-home-final/assets/bundles/jayce-q-jayce-w-f873d3c3f085590e.bin.gz",
+      "start": 17548.199999999255,
+      "duration": 354.30000000074506,
+      "transfer": 32379,
+      "encoded": 32079,
+      "decoded": 32079
+    },
+    {
+      "name": "/case/thirty-home-final/assets/bundles/jayce-q-7ae3add9563afafc.bin.gz",
+      "start": 17449.900000002235,
+      "duration": 546.6999999992549,
+      "transfer": 86774,
+      "encoded": 86474,
+      "decoded": 86474
+    },
+    {
+      "name": "/case/thirty-home-final/assets/bundles/jayce-ba-jayce-e-jayce-q-jayce-r-1b0bb358dd09e04a.bin.gz",
+      "start": 17744.400000002235,
+      "duration": 346.0999999977648,
+      "transfer": 35092,
+      "encoded": 34792,
+      "decoded": 34792
+    },
+    {
+      "name": "/case/thirty-home-final/assets/vfx-expanded/meshes/jayce_lightningdisc-c15635.glb.gz?v=219a4c747dbeaf11",
+      "start": 17877.5,
+      "duration": 214.30000000074506,
+      "transfer": 2306,
+      "encoded": 2006,
+      "decoded": 2006
+    },
+    {
+      "name": "/case/thirty-home-final/assets/vfx-expanded/meshes/jayce_base_flatdisc-047a38.glb.gz?v=946c55251e23ba9b",
+      "start": 17903.800000000745,
+      "duration": 280.3999999985099,
+      "transfer": 4315,
+      "encoded": 4015,
+      "decoded": 4015
+    },
+    {
+      "name": "/case/thirty-home-final/assets/bundles/jayce-ba-jayce-q-3e1ee0941989885e.bin.gz",
+      "start": 17783.199999999255,
+      "duration": 416.1000000014901,
+      "transfer": 51081,
+      "encoded": 50781,
+      "decoded": 50781
+    },
+    {
+      "name": "/case/thirty-home-final/assets/vfx-expanded/meshes/jayce_shockwavesphere_mesh-d9d559.glb.gz?v=730c459fbaf40764",
+      "start": 17997.800000000745,
+      "duration": 216.5,
+      "transfer": 11150,
+      "encoded": 10850,
+      "decoded": 10850
+    },
+    {
+      "name": "/case/thirty-home-final/assets/vfx-expanded/meshes/jayce_lightningcyl-a3a5ff.glb.gz?v=43f08ec091e7ecee",
+      "start": 18091.699999999255,
+      "duration": 185.70000000298023,
+      "transfer": 2039,
+      "encoded": 1739,
+      "decoded": 1739
+    },
+    {
+      "name": "/case/thirty-home-final/assets/vfx-expanded/meshes/jayce_lightningtorus-31face.glb.gz?v=edd414aae3245152",
+      "start": 18092.699999999255,
+      "duration": 200.40000000223517,
+      "transfer": 3638,
+      "encoded": 3338,
+      "decoded": 3338
+    },
+    {
+      "name": "/case/thirty-home-final/assets/vfx-expanded/meshes/jayce_base_q_dome_01-0ce5f6.glb.gz?v=76ec4d852a404e61",
+      "start": 18185.300000000745,
+      "duration": 123.10000000149012,
+      "transfer": 4356,
+      "encoded": 4056,
+      "decoded": 4056
+    },
+    {
+      "name": "/case/thirty-home-final/assets/shaders/league_vfx.wgsl?v=d86fe1f70ca10e9c9c37",
+      "start": 18200.199999999255,
+      "duration": 170.80000000074506,
+      "transfer": 3313,
+      "encoded": 3013,
+      "decoded": 3013
+    },
+    {
+      "name": "/case/thirty-home-final/assets/models/Caitlyn.glb.gz?v=b776d3e35e658755",
+      "start": 11074.400000002235,
+      "duration": 7483.89999999851,
+      "transfer": 1778988,
+      "encoded": 1778688,
+      "decoded": 1778688
+    },
+    {
+      "name": "/case/thirty-home-final/assets/rift/stream-b2c1e06c46ec369daca8.glb.gz",
+      "start": 18278.5,
+      "duration": 489.4000000022352,
+      "transfer": 89824,
+      "encoded": 89524,
+      "decoded": 89524
+    },
+    {
+      "name": "/case/thirty-home-final/assets/rift/stream-1cde6d6da7a6073c07b5.glb.gz",
+      "start": 18293.900000002235,
+      "duration": 553.3999999985099,
+      "transfer": 85933,
+      "encoded": 85633,
+      "decoded": 85633
+    },
+    {
+      "name": "/case/thirty-home-final/assets/bundles/caitlyn-q-2b719e28c0f3af0f.bin.gz",
+      "start": 16832.800000000745,
+      "duration": 2108.60000000149,
+      "transfer": 486668,
+      "encoded": 486368,
+      "decoded": 486368
+    },
+    {
+      "name": "/case/thirty-home-final/assets/oracle/device.png?v=d86fe1f70ca10e9c9c37",
+      "start": 18215.10000000149,
+      "duration": 819.5999999977648,
+      "transfer": 162923,
+      "encoded": 162623,
+      "decoded": 162623
+    },
+    {
+      "name": "/case/thirty-home-final/assets/rift/stream-b6d9eca6f6f47ace52b9.glb.gz",
+      "start": 18560.400000002235,
+      "duration": 554,
+      "transfer": 48555,
+      "encoded": 48255,
+      "decoded": 48255
+    },
+    {
+      "name": "/case/thirty-home-final/assets/rift/stream-bcd4ea2371e028845cf3.glb.gz",
+      "start": 18773.5,
+      "duration": 341.19999999925494,
+      "transfer": 28178,
+      "encoded": 27878,
+      "decoded": 27878
+    },
+    {
+      "name": "/case/thirty-home-final/assets/rift/stream-18f285792201d9197b57.glb.gz",
+      "start": 18853.10000000149,
+      "duration": 288.30000000074506,
+      "transfer": 5361,
+      "encoded": 5061,
+      "decoded": 5061
+    },
+    {
+      "name": "/case/thirty-home-final/assets/rift/stream-26a9369e0eef62b5c2b1.glb.gz",
+      "start": 18309.400000002235,
+      "duration": 911.7999999970198,
+      "transfer": 150716,
+      "encoded": 150416,
+      "decoded": 150416
+    },
+    {
+      "name": "/case/thirty-home-final/assets/rift/stream-b7c0a811b05cf3d44268.glb.gz",
+      "start": 19039.5,
+      "duration": 181.90000000223517,
+      "transfer": 6612,
+      "encoded": 6312,
+      "decoded": 6312
+    },
+    {
+      "name": "/case/thirty-home-final/assets/rift/stream-5318460ea25f7eb56c92.glb.gz",
+      "start": 19119.400000002235,
+      "duration": 115.89999999850988,
+      "transfer": 4943,
+      "encoded": 4643,
+      "decoded": 4643
+    },
+    {
+      "name": "/case/thirty-home-final/assets/bundles/jayce-q-0d6be93d3b4faa77.bin.gz",
+      "start": 17253.699999999255,
+      "duration": 2047.7000000029802,
+      "transfer": 499076,
+      "encoded": 498776,
+      "decoded": 498776
+    },
+    {
+      "name": "/case/thirty-home-final/assets/rift/stream-4aafaeb1872a817bfb6c.glb.gz",
+      "start": 19227.699999999255,
+      "duration": 167.5,
+      "transfer": 3225,
+      "encoded": 2925,
+      "decoded": 2925
+    },
+    {
+      "name": "/case/thirty-home-final/assets/rift/stream-3e242f83088b48560584.glb.gz",
+      "start": 19240.800000000745,
+      "duration": 435.5,
+      "transfer": 36603,
+      "encoded": 36303,
+      "decoded": 36303
+    },
+    {
+      "name": "/case/thirty-home-final/assets/rift/stream-4d316cfdf34edaca2a00.glb.gz",
+      "start": 19226.800000000745,
+      "duration": 557.3000000007451,
+      "transfer": 102968,
+      "encoded": 102668,
+      "decoded": 102668
+    },
+    {
+      "name": "/case/thirty-home-final/assets/rift/stream-d004701124d372e4c946.glb.gz",
+      "start": 18947.300000000745,
+      "duration": 866.6999999992549,
+      "transfer": 168901,
+      "encoded": 168601,
+      "decoded": 168601
+    },
+    {
+      "name": "/case/thirty-home-final/assets/rift/stream-5afff56a264216e66f29.glb.gz",
+      "start": 19146.10000000149,
+      "duration": 892.8000000007451,
+      "transfer": 157813,
+      "encoded": 157513,
+      "decoded": 157513
+    },
+    {
+      "name": "/case/thirty-home-final/assets/rift/stream-b587781b6cc61f1cdf75.glb.gz",
+      "start": 19785.199999999255,
+      "duration": 356.30000000074506,
+      "transfer": 4971,
+      "encoded": 4671,
+      "decoded": 4671
+    },
+    {
+      "name": "/case/thirty-home-final/assets/rift/stream-92afffbdd11d3683b069.glb.gz",
+      "start": 18371.900000002235,
+      "duration": 1929.8999999985099,
+      "transfer": 360284,
+      "encoded": 359984,
+      "decoded": 359984
+    },
+    {
+      "name": "/case/thirty-home-final/assets/rift/stream-3df6efb4d054ef765150.glb.gz",
+      "start": 19682.300000000745,
+      "duration": 1699.800000000745,
+      "transfer": 308726,
+      "encoded": 308426,
+      "decoded": 308426
+    },
+    {
+      "name": "/case/thirty-home-final/assets/rift/stream-5ab13674dacf45ecc86a.glb.gz",
+      "start": 19400.60000000149,
+      "duration": 2354.5,
+      "transfer": 426171,
+      "encoded": 425871,
+      "decoded": 425871
+    },
+    {
+      "name": "/case/thirty-home-final/assets/rift/stream-08974474d3d87d0d3d4a.glb.gz",
+      "start": 19306.60000000149,
+      "duration": 3082.199999999255,
+      "transfer": 585235,
+      "encoded": 584935,
+      "decoded": 584935
+    },
+    {
+      "name": "/case/thirty-home-final/assets/rift/stream-d70b61c66c8533d56afe.glb.gz",
+      "start": 19120,
+      "duration": 4090,
+      "transfer": 851768,
+      "encoded": 851468,
+      "decoded": 851468
+    },
+    {
+      "name": "/case/thirty-home-final/assets/optimized-terrain/08b7feeb38a82da24ea3.webp",
+      "start": 21388.699999999255,
+      "duration": 1821.1000000014901,
+      "transfer": 155596,
+      "encoded": 155296,
+      "decoded": 155296
+    },
+    {
+      "name": "/case/thirty-home-final/assets/rift/structures/fountain-blue.glb.gz?v=f8daf457f1783d7c",
+      "start": 19815.199999999255,
+      "duration": 3729.7000000029802,
+      "transfer": 706977,
+      "encoded": 706677,
+      "decoded": 706677
+    },
+    {
+      "name": "/case/thirty-home-final/assets/rift/structures/inhibitor-blue.glb.gz?v=7e724c16363c9d69",
+      "start": 20307.199999999255,
+      "duration": 3435.7000000029802,
+      "transfer": 409927,
+      "encoded": 409627,
+      "decoded": 409627
+    },
+    {
+      "name": "/case/thirty-home-final/assets/optimized-terrain/dbce98e14a0963b05732.webp",
+      "start": 21761.199999999255,
+      "duration": 2050.800000000745,
+      "transfer": 119192,
+      "encoded": 118892,
+      "decoded": 118892
+    },
+    {
+      "name": "/case/thirty-home-final/assets/optimized-terrain/669390f7d023f733e103.webp",
+      "start": 22390.10000000149,
+      "duration": 1421.699999999255,
+      "transfer": 110366,
+      "encoded": 110066,
+      "decoded": 110066
+    },
+    {
+      "name": "/case/thirty-home-final/assets/optimized-terrain/e865a3d13843a92ec747.webp",
+      "start": 23219.199999999255,
+      "duration": 714.3000000007451,
+      "transfer": 31058,
+      "encoded": 30758,
+      "decoded": 30758
+    },
+    {
+      "name": "/case/thirty-home-final/assets/optimized-terrain/962e8a7992de8716c31e.webp",
+      "start": 23217.800000000745,
+      "duration": 797.8000000007451,
+      "transfer": 95100,
+      "encoded": 94800,
+      "decoded": 94800
+    },
+    {
+      "name": "/case/thirty-home-final/assets/optimized-terrain/fa471ed9b6ee5cac5548.webp",
+      "start": 23549.199999999255,
+      "duration": 865.5,
+      "transfer": 121882,
+      "encoded": 121582,
+      "decoded": 121582
+    },
+    {
+      "name": "/case/thirty-home-final/assets/optimized-terrain/5a4ecd492bd00577f25d.webp",
+      "start": 23816.400000002235,
+      "duration": 685.5999999977648,
+      "transfer": 107332,
+      "encoded": 107032,
+      "decoded": 107032
+    },
+    {
+      "name": "/case/thirty-home-final/assets/optimized-terrain/afabfc481608fe2f936b.webp",
+      "start": 23749.60000000149,
+      "duration": 927.1999999992549,
+      "transfer": 171068,
+      "encoded": 170768,
+      "decoded": 170768
+    },
+    {
+      "name": "/case/thirty-home-final/assets/optimized-terrain/dfb1e27c545ff3e37bb3.webp",
+      "start": 24017.300000000745,
+      "duration": 659.8000000007451,
+      "transfer": 17968,
+      "encoded": 17668,
+      "decoded": 17668
+    },
+    {
+      "name": "/case/thirty-home-final/assets/optimized-terrain/77b175f2ca375e7dc974.webp",
+      "start": 23816.900000002235,
+      "duration": 876,
+      "transfer": 124112,
+      "encoded": 123812,
+      "decoded": 123812
+    },
+    {
+      "name": "/case/thirty-home-final/assets/optimized-terrain/093bce724d4d2d7bf24c.webp",
+      "start": 23962.60000000149,
+      "duration": 1007.6999999992549,
+      "transfer": 124232,
+      "encoded": 123932,
+      "decoded": 123932
+    },
+    {
+      "name": "/case/thirty-home-final/assets/optimized-terrain/bea587938f9e04fb55f7.webp",
+      "start": 24683.900000002235,
+      "duration": 539.5999999977648,
+      "transfer": 34882,
+      "encoded": 34582,
+      "decoded": 34582
+    },
+    {
+      "name": "/case/thirty-home-final/assets/rift/structures/nexus-blue.glb.gz?v=52b6273276c6cd7e",
+      "start": 20043,
+      "duration": 5287.199999999255,
+      "transfer": 1123834,
+      "encoded": 1123534,
+      "decoded": 1123534
+    },
+    {
+      "name": "/case/thirty-home-final/assets/optimized-terrain/96ee7acad8c0490e4de3.webp",
+      "start": 24422.10000000149,
+      "duration": 1054.800000000745,
+      "transfer": 155706,
+      "encoded": 155406,
+      "decoded": 155406
+    },
+    {
+      "name": "/case/thirty-home-final/assets/optimized-terrain/0cc989b9669e3b9810a7.webp",
+      "start": 25228.60000000149,
+      "duration": 381.5999999977648,
+      "transfer": 10474,
+      "encoded": 10174,
+      "decoded": 10174
+    },
+    {
+      "name": "/case/thirty-home-final/assets/optimized-terrain/e0b95c97c8f6fe61deb3.webp",
+      "start": 24508.400000002235,
+      "duration": 1279.8999999985099,
+      "transfer": 230042,
+      "encoded": 229742,
+      "decoded": 229742
+    },
+    {
+      "name": "/case/thirty-home-final/assets/optimized-terrain/49f40f6d339457dbfe0c.webp",
+      "start": 24683.199999999255,
+      "duration": 1105.300000000745,
+      "transfer": 219320,
+      "encoded": 219020,
+      "decoded": 219020
+    },
+    {
+      "name": "/case/thirty-home-final/assets/rift/structures/turret-blue.glb.gz?v=3760670bf5c1f243",
+      "start": 20147,
+      "duration": 5823.5,
+      "transfer": 1046399,
+      "encoded": 1046099,
+      "decoded": 1046099
+    },
+    {
+      "name": "/case/thirty-home-final/assets/optimized-terrain/0889425383adb6b83dfd.webp",
+      "start": 24975.800000000745,
+      "duration": 1207.6000000014901,
+      "transfer": 179970,
+      "encoded": 179670,
+      "decoded": 179670
+    },
+    {
+      "name": "/case/thirty-home-final/assets/optimized-terrain/0e8548cdcea2fe531ea2.webp",
+      "start": 25335.900000002235,
+      "duration": 888.7999999970198,
+      "transfer": 129584,
+      "encoded": 129284,
+      "decoded": 129284
+    },
+    {
+      "name": "/case/thirty-home-final/assets/optimized-terrain/4c8ba7858ef80258efe2.webp",
+      "start": 24750.300000000745,
+      "duration": 1620.300000000745,
+      "transfer": 239338,
+      "encoded": 239038,
+      "decoded": 239038
+    },
+    {
+      "name": "/case/thirty-home-final/assets/rift/structures/fountain-blue.glb.gz?v=f8daf457f1783d7c",
+      "start": 26376,
+      "duration": 2.100000001490116,
+      "transfer": 0,
+      "encoded": 706677,
+      "decoded": 706677
+    },
+    {
+      "name": "/case/thirty-home-final/assets/rift/structures/inhibitor-blue.glb.gz?v=7e724c16363c9d69",
+      "start": 26431.900000002235,
+      "duration": 2.699999999254942,
+      "transfer": 0,
+      "encoded": 409627,
+      "decoded": 409627
+    },
+    {
+      "name": "/case/thirty-home-final/assets/rift/structures/nexus-blue.glb.gz?v=52b6273276c6cd7e",
+      "start": 26447.5,
+      "duration": 3.600000001490116,
+      "transfer": 0,
+      "encoded": 1123534,
+      "decoded": 1123534
+    },
+    {
+      "name": "/case/thirty-home-final/assets/rift/structures/turret-blue.glb.gz?v=3760670bf5c1f243",
+      "start": 26485.900000002235,
+      "duration": 5,
+      "transfer": 0,
+      "encoded": 1046099,
+      "decoded": 1046099
+    },
+    {
+      "name": "/case/thirty-home-final/assets/optimized-terrain/96990759dd713bbcee90.webp",
+      "start": 25796.199999999255,
+      "duration": 953.9000000022352,
+      "transfer": 160140,
+      "encoded": 159840,
+      "decoded": 159840
+    },
+    {
+      "name": "/case/thirty-home-final/assets/optimized-terrain/a87953ceefbe385bd06a.webp",
+      "start": 25616.800000000745,
+      "duration": 1193,
+      "transfer": 216306,
+      "encoded": 216006,
+      "decoded": 216006
+    },
+    {
+      "name": "/case/thirty-home-final/assets/optimized-terrain/ced3d66ec7914e117cf3.webp",
+      "start": 25483,
+      "duration": 1482.300000000745,
+      "transfer": 243762,
+      "encoded": 243462,
+      "decoded": 243462
+    },
+    {
+      "name": "/case/thirty-home-final/assets/optimized-terrain/5fd9161885aa4be59376.webp",
+      "start": 25797.300000000745,
+      "duration": 1413.800000000745,
+      "transfer": 230052,
+      "encoded": 229752,
+      "decoded": 229752
+    },
+    {
+      "name": "/case/thirty-home-final/assets/optimized-terrain/31ab7dbc4dc3dd64e13f.webp",
+      "start": 25976.699999999255,
+      "duration": 1354.300000000745,
+      "transfer": 287214,
+      "encoded": 286914,
+      "decoded": 286914
+    },
+    {
+      "name": "/case/thirty-home-final/assets/optimized-terrain/f515e0c1ba85157f905d.webp",
+      "start": 26188.400000002235,
+      "duration": 1142.8999999985099,
+      "transfer": 252300,
+      "encoded": 252000,
+      "decoded": 252000
+    },
+    {
+      "name": "/case/thirty-home-final/assets/optimized-terrain/52c9fcb6459563b23b25.webp",
+      "start": 26243.400000002235,
+      "duration": 1131.7999999970198,
+      "transfer": 219784,
+      "encoded": 219484,
+      "decoded": 219484
+    },
+    {
+      "name": "/case/thirty-home-final/assets/rift/stream-e2981cac63663b450027.glb.gz",
+      "start": 27501.300000000745,
+      "duration": 96.5,
+      "transfer": 10801,
+      "encoded": 10501,
+      "decoded": 10501
+    },
+    {
+      "name": "/case/thirty-home-final/assets/optimized-terrain/10728153cfe9c886ecf5.webp",
+      "start": 27604.800000000745,
+      "duration": 161.10000000149012,
+      "transfer": 100322,
+      "encoded": 100022,
+      "decoded": 100022
+    },
+    {
+      "name": "/case/thirty-home-final/assets/rift/stream-cadb176c04ce16d3244d.glb.gz",
+      "start": 27815.400000002235,
+      "duration": 529.1999999992549,
+      "transfer": 553276,
+      "encoded": 552976,
+      "decoded": 552976
+    },
+    {
+      "name": "/case/thirty-home-final/assets/optimized-terrain/08a7f73b666c81f9ef67.webp",
+      "start": 28362.10000000149,
+      "duration": 342.5999999977648,
+      "transfer": 114486,
+      "encoded": 114186,
+      "decoded": 114186
+    },
+    {
+      "name": "/case/thirty-home-final/assets/optimized-terrain/dab2d332718b35dbdad5.webp",
+      "start": 28362.10000000149,
+      "duration": 368.5999999977648,
+      "transfer": 125840,
+      "encoded": 125540,
+      "decoded": 125540
+    },
+    {
+      "name": "/case/thirty-home-final/assets/optimized-terrain/0a9d8e63e5e6738cb5bd.webp",
+      "start": 28362.199999999255,
+      "duration": 430,
+      "transfer": 190788,
+      "encoded": 190488,
+      "decoded": 190488
+    },
+    {
+      "name": "/case/thirty-home-final/assets/rift/stream-7c966761d3c0543ca5f5.glb.gz",
+      "start": 28862.800000000745,
+      "duration": 388.80000000074506,
+      "transfer": 372746,
+      "encoded": 372446,
+      "decoded": 372446
+    },
+    {
+      "name": "/case/thirty-home-final/assets/optimized-terrain/ffb946be700efa73dfca.webp",
+      "start": 29263.699999999255,
+      "duration": 161.20000000298023,
+      "transfer": 96352,
+      "encoded": 96052,
+      "decoded": 96052
+    },
+    {
+      "name": "/case/thirty-home-final/assets/rift/stream-6cd5bcfe8bf3dfceb04f.glb.gz",
+      "start": 29479.10000000149,
+      "duration": 226.09999999776483,
+      "transfer": 166498,
+      "encoded": 166198,
+      "decoded": 166198
+    },
+    {
+      "name": "/case/thirty-home-final/assets/optimized-terrain/2ec0515572c2d99dce40.webp",
+      "start": 29712.60000000149,
+      "duration": 312.5999999977648,
+      "transfer": 284580,
+      "encoded": 284280,
+      "decoded": 284280
+    },
+    {
+      "name": "/case/thirty-home-final/assets/rift/stream-1278361e63173906ccf0.glb.gz",
+      "start": 30081.900000002235,
+      "duration": 369.5,
+      "transfer": 354823,
+      "encoded": 354523,
+      "decoded": 354523
+    },
+    {
+      "name": "/case/thirty-home-final/assets/optimized-terrain/5b8cefd57e9977c1461f.webp",
+      "start": 30462.400000002235,
+      "duration": 283.19999999925494,
+      "transfer": 248636,
+      "encoded": 248336,
+      "decoded": 248336
+    },
+    {
+      "name": "/case/thirty-home-final/assets/rift/stream-0145003a64b90add65ea.glb.gz",
+      "start": 30799.300000000745,
+      "duration": 346.30000000074506,
+      "transfer": 326187,
+      "encoded": 325887,
+      "decoded": 325887
+    },
+    {
+      "name": "/case/thirty-home-final/assets/optimized-terrain/f46e5772cf6b8c259d37.webp",
+      "start": 31157.5,
+      "duration": 588.1999999992549,
+      "transfer": 631776,
+      "encoded": 631476,
+      "decoded": 631476
+    },
+    {
+      "name": "/case/thirty-home-final/assets/rift/stream-ecd3185b3a8b7d001196.glb.gz",
+      "start": 31789.10000000149,
+      "duration": 269.0999999977648,
+      "transfer": 209750,
+      "encoded": 209450,
+      "decoded": 209450
+    },
+    {
+      "name": "/case/thirty-home-final/assets/optimized-terrain/795d07e4267156bb370c.webp",
+      "start": 32064.300000000745,
+      "duration": 150.80000000074506,
+      "transfer": 88830,
+      "encoded": 88530,
+      "decoded": 88530
+    },
+    {
+      "name": "/case/thirty-home-final/assets/rift/stream-51897a5007b1270f1d92.glb.gz",
+      "start": 32265.400000002235,
+      "duration": 95.29999999701977,
+      "transfer": 5669,
+      "encoded": 5369,
+      "decoded": 5369
+    },
+    {
+      "name": "/case/thirty-home-final/assets/optimized-terrain/122321d2c3d95efcdfa1.webp",
+      "start": 32364.400000002235,
+      "duration": 143.89999999850988,
+      "transfer": 83976,
+      "encoded": 83676,
+      "decoded": 83676
+    },
+    {
+      "name": "/case/thirty-home-final/assets/rift/stream-fc31337ec21d8f160266.glb.gz",
+      "start": 32552.199999999255,
+      "duration": 155.70000000298023,
+      "transfer": 101198,
+      "encoded": 100898,
+      "decoded": 100898
+    },
+    {
+      "name": "/case/thirty-home-final/assets/optimized-terrain/8372739c018169149e64.webp",
+      "start": 32713.5,
+      "duration": 205.5,
+      "transfer": 77844,
+      "encoded": 77544,
+      "decoded": 77544
+    },
+    {
+      "name": "/case/thirty-home-final/assets/optimized-terrain/8ea3843b88fdea500aa7.webp",
+      "start": 32713.5,
+      "duration": 273.19999999925494,
+      "transfer": 166132,
+      "encoded": 165832,
+      "decoded": 165832
+    },
+    {
+      "name": "/case/thirty-home-final/assets/rift/stream-4a7b5a71ac7f227499bd.glb.gz",
+      "start": 33037.5,
+      "duration": 109.30000000074506,
+      "transfer": 2589,
+      "encoded": 2289,
+      "decoded": 2289
+    },
+    {
+      "name": "/case/thirty-home-final/assets/optimized-terrain/98c391c46540f6c2bba6.webp",
+      "start": 33152.199999999255,
+      "duration": 154.20000000298023,
+      "transfer": 95788,
+      "encoded": 95488,
+      "decoded": 95488
+    },
+    {
+      "name": "/case/thirty-home-final/assets/rift/stream-55998efb73e09a2c88e0.glb.gz",
+      "start": 33348.199999999255,
+      "duration": 93.70000000298023,
+      "transfer": 2928,
+      "encoded": 2628,
+      "decoded": 2628
+    },
+    {
+      "name": "/case/thirty-home-final/assets/optimized-terrain/eb5caf81ea664ec8f5c6.webp",
+      "start": 33444.400000002235,
+      "duration": 164.29999999701977,
+      "transfer": 96236,
+      "encoded": 95936,
+      "decoded": 95936
+    },
+    {
+      "name": "/case/thirty-home-final/assets/rift/stream-3054b51c6bacc2d73632.glb.gz",
+      "start": 33647,
+      "duration": 358,
+      "transfer": 350225,
+      "encoded": 349925,
+      "decoded": 349925
+    },
+    {
+      "name": "/case/thirty-home-final/assets/optimized-terrain/ede6241e6c93d7c992f3.webp",
+      "start": 34014.5,
+      "duration": 345.80000000074506,
+      "transfer": 163192,
+      "encoded": 162892,
+      "decoded": 162892
+    },
+    {
+      "name": "/case/thirty-home-final/assets/optimized-terrain/a86fcdf6241633f91dca.webp",
+      "start": 34014.60000000149,
+      "duration": 390.8999999985099,
+      "transfer": 208508,
+      "encoded": 208208,
+      "decoded": 208208
+    },
+    {
+      "name": "/case/thirty-home-final/assets/rift/stream-a96c961ca6d7ec430284.glb.gz",
+      "start": 34489.699999999255,
+      "duration": 370.80000000074506,
+      "transfer": 338755,
+      "encoded": 338455,
+      "decoded": 338455
+    },
+    {
+      "name": "/case/thirty-home-final/assets/optimized-terrain/b8bc962e0b6c667499a7.webp",
+      "start": 34874.699999999255,
+      "duration": 234.30000000074506,
+      "transfer": 195832,
+      "encoded": 195532,
+      "decoded": 195532
+    },
+    {
+      "name": "/case/thirty-home-final/assets/rift/stream-2bcf4174c3da8abcb43a.glb.gz",
+      "start": 35165.800000000745,
+      "duration": 154.30000000074506,
+      "transfer": 95408,
+      "encoded": 95108,
+      "decoded": 95108
+    },
+    {
+      "name": "/case/thirty-home-final/assets/optimized-terrain/8947ad6f0127d79bb225.webp",
+      "start": 35328.400000002235,
+      "duration": 258.3999999985099,
+      "transfer": 106234,
+      "encoded": 105934,
+      "decoded": 105934
+    },
+    {
+      "name": "/case/thirty-home-final/assets/optimized-terrain/9d335831fe9935ceeb00.webp",
+      "start": 35328.400000002235,
+      "duration": 349.8999999985099,
+      "transfer": 224426,
+      "encoded": 224126,
+      "decoded": 224126
+    },
+    {
+      "name": "/case/thirty-home-final/assets/rift/stream-34ace3ec5b1e9b624aef.glb.gz",
+      "start": 35745.400000002235,
+      "duration": 135.19999999925494,
+      "transfer": 51399,
+      "encoded": 51099,
+      "decoded": 51099
+    },
+    {
+      "name": "/case/thirty-home-final/assets/optimized-terrain/30a07b4f74b6a0f11c37.webp",
+      "start": 35889.400000002235,
+      "duration": 217.19999999925494,
+      "transfer": 76876,
+      "encoded": 76576,
+      "decoded": 76576
+    },
+    {
+      "name": "/case/thirty-home-final/assets/optimized-terrain/d708dbf196f849e77fb2.webp",
+      "start": 35889.5,
+      "duration": 247.90000000223517,
+      "transfer": 113664,
+      "encoded": 113364,
+      "decoded": 113364
+    },
+    {
+      "name": "/case/thirty-home-final/assets/rift/stream-22e5a1813517a73272e6.glb.gz",
+      "start": 36210.10000000149,
+      "duration": 283.30000000074506,
+      "transfer": 246939,
+      "encoded": 246639,
+      "decoded": 246639
+    },
+    {
+      "name": "/case/thirty-home-final/assets/optimized-terrain/dd2bc0b5296e24d7d5b7.webp",
+      "start": 36503.800000000745,
+      "duration": 256.6000000014901,
+      "transfer": 69804,
+      "encoded": 69504,
+      "decoded": 69504
+    },
+    {
+      "name": "/case/thirty-home-final/assets/optimized-terrain/aa00080fcdd150775b68.webp",
+      "start": 36503.900000002235,
+      "duration": 451.19999999925494,
+      "transfer": 192204,
+      "encoded": 191904,
+      "decoded": 191904
+    },
+    {
+      "name": "/case/thirty-home-final/assets/optimized-terrain/adfcbcd40c1a71b80fac.webp",
+      "start": 36503.800000000745,
+      "duration": 471.6000000014901,
+      "transfer": 218496,
+      "encoded": 218196,
+      "decoded": 218196
+    },
+    {
+      "name": "/case/thirty-home-final/assets/rift/stream-021747e67637ba29833c.glb.gz",
+      "start": 37072.800000000745,
+      "duration": 114.5,
+      "transfer": 28848,
+      "encoded": 28548,
+      "decoded": 28548
+    },
+    {
+      "name": "/case/thirty-home-final/assets/optimized-terrain/7e313f4af72a0de96192.webp",
+      "start": 37194.300000000745,
+      "duration": 181.19999999925494,
+      "transfer": 124088,
+      "encoded": 123788,
+      "decoded": 123788
+    },
+    {
+      "name": "/case/thirty-home-final/assets/rift/structures/turret-red.glb.gz?v=a365cb9eb1f57fba",
+      "start": 37426.199999999255,
+      "duration": 1176.2000000029802,
+      "transfer": 1350844,
+      "encoded": 1350544,
+      "decoded": 1350544
+    },
+    {
+      "name": "/case/thirty-home-final/assets/rift/structures/turret-red.glb.gz?v=a365cb9eb1f57fba",
+      "start": 38670.199999999255,
+      "duration": 3.600000001490116,
+      "transfer": 0,
+      "encoded": 1350544,
+      "decoded": 1350544
+    }
+  ],
+  "network": {
+    "mbps": 10,
+    "latencyMs": 80,
+    "simulation": "shared server byte budget; not real WAN shaping"
+  }
+}

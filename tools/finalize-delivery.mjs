@@ -12,11 +12,12 @@ for(const logical of Object.keys(m.files))if(/\/stream-[a-f0-9]{20}\.glb$/.test(
 const pkg=path.join(root,'pkg');for(const name of fs.readdirSync(pkg))if(/^engine-[a-f0-9]{20}\.wasm\.gz$/.test(name)&&'pkg/'+name!==m.engine.file){const target=path.resolve(pkg,name);if(!target.startsWith(pkg+path.sep))throw Error('Unsafe generated engine');fs.unlinkSync(target);}
 for(const [logical,e]of Object.entries(m.files)){
  const file=path.resolve(root,e.file);if(!file.startsWith(root+path.sep))throw Error('Invalid delivery path');
- const data=fs.readFileSync(file);e.sha256=createHash('sha256').update(e.encoding==='identity'?data:gunzipSync(data)).digest('hex');
+ const data=fs.readFileSync(file);e.transferBytes=data.length;e.sha256=createHash('sha256').update(e.encoding==='identity'?data:gunzipSync(data)).digest('hex');
  if(e.encoding==='identity'&&e.type==='image/webp')rewrites.push('/'+logical+' /'+e.file+' 200');
 }
 // Backward-compatible logical terrain URLs for an already-open older client.
 fs.writeFileSync(path.join(root,'_redirects'),rewrites.join('\n')+'\n');
+const bundleSizes=new Map();for(const e of Object.values(m.bundledFiles)){if(!bundleSizes.has(e.file))bundleSizes.set(e.file,fs.statSync(path.join(root,e.file)).size);e.transferBytes=bundleSizes.get(e.file);}
 delete m.versionHash;m.versionHash=createHash('sha256').update(JSON.stringify(m)).digest('hex').slice(0,20);
 fs.writeFileSync(index,JSON.stringify(m));
 const bundleDir=path.join(root,'assets','bundles'),used=new Set(Object.values(m.bundledFiles).map(e=>path.resolve(root,e.file)));

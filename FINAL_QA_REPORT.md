@@ -157,3 +157,31 @@ The actual public game was opened, started, retried and returned to its menu wit
 The public smoke test also exposed a separate network failure: the PC's router DNS returned Cloudflare addresses `188.114.96.7/188.114.97.7` that timed out. Cloudflare DNS returned reachable `104.21.64.8/172.67.173.187`; the same asset on the immutable Pages deployment returned HTTP 200. After explicit user approval, the Wi-Fi DNS was changed to free `1.1.1.1/1.0.0.1` and its cache cleared. The previously failing terrain asset then returned HTTP 200 in **339 ms**, decoded to its exact expected 211,192 bytes, and the real website rendered its animated menu. Evidence: `dns-recovery.json`, `production-menu.jpg`. The previous network setting is backed up outside the repository; no router or other device was changed.
 
 No known failing deterministic check or crash blocks this deployment. Remaining limitations are explicit: the eight-second cold-load target, initial GPU stalls, unavailable trustworthy disk-cache timing in IAB, exhaustive settings/platform coverage and human high-tier balance. The release materially improves the baseline; it is not a claim those targets are finished.
+
+## 30-second startup and visible progress follow-up — 2026-11-04
+
+The user changed the startup target to 30 seconds and requested a bottom-left percentage. The final build uses manifest `d86fe1f70ca10e9c9c37`, engine `engine-83953c23066f999a58b9.wasm.gz` (8,891,184 bytes).
+
+- A menu-to-game camera handoff briefly requested distant scenery using the previous menu camera. Streaming now waits three bridge ticks before choosing the new view's dependencies.
+- Enemy effects load by the actual spell slot, with lossless spell-specific transport bundles. The selected player's complete kit remains available. All 997 original texture files still round-trip byte-for-byte; geometry, projectile physics and artwork are unchanged.
+- Speculative terrain requests are limited to one cell at a time, aimed toward the next objective. They cannot flood the shared queue ahead of required scenery.
+- The engine is preloaded from the HTML head. Resource timing confirms one engine transfer, not a duplicate download.
+- Bottom-left progress uses measured engine and asset transfer bytes, weighted by loading phase (30% engine, 65% scene transfer, final readiness gate). It never advances on an elapsed-time timer and never reports 100% before the current scene is ready. Later scene loads can start a new progress episode; brief readiness changes do not flash the panel. This is progress for the selected scene, not the entire world archive.
+
+Cold-cache results at the same shared **10 Mbps / 80 ms** server budget and **1280×720** browser viewport:
+
+| Check | Final result | Evidence |
+| --- | ---: | --- |
+| Normal homepage controls usable | 2.55 s | `thirty-home-final.json` |
+| Normal homepage live scene ready | **27.49 s** | `thirty-home-final.json` |
+| Early Start, controllable gameplay | **28.25 s** | `thirty-final.json` |
+| First encounter reached | **29.79 s** (previous release 40.58 s) | `thirty-final.json` |
+| First enemy cast | 32.13 s | `thirty-final.json` |
+
+The 30-second target is met for the measured homepage/initial playable scene and encounter. It is **not an unconditional maximum for every network, device, champion or tier**. The first movement still logged four short readiness waits totaling 1.30 s (largest 0.57 s), and overtime added a later 1.84 s load. The encounter's normal initial cast delay also remains. Mixed active play p50/p95 was 13.3/13.4 ms, p99 36 ms; first-use stalls remain possible.
+
+Validation: 26 Node checks pass; the actual browser completed all **18 enemy spell fixtures**, each casting with no captured JS/asset errors (`thirty-spells.json`). The 997-texture round-trip and active terrain geometry comparisons pass. Normal cold-menu progress moved from 0% through measured byte milestones to 100% at 27.54 s. `loading-progress-menu.jpg` captures the bottom-left design during the measured load.
+
+An experimental ThinLTO build was measured and discarded because its engine grew to 9.20 MB; the existing release compiler profile was restored. `thirty-a.json` and `thirty-menu-b.json` are retained as intermediate experiments, not substituted for final measurements. No profile, rank, difficulty or save-system changes were made in this follow-up.
+
+Preview delivery verified at `https://ecde83a0.rift-reflex.pages.dev`: correct manifest, matching preload and progress module. The first upload encountered a transient Cloudflare token-refresh HTTP 500; the second succeeded using the existing authorization, with no account or DNS changes.

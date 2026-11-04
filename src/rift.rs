@@ -13,6 +13,8 @@ pub struct Rift {
     root: Option<Entity>,
     streaming_started: bool,
     menu_frames: u8,
+    camera_mode: u8,
+    camera_settle: u8,
 }
 struct Cell {file:String,min:Vec3,max:Vec3,scene:Option<Handle<Scene>>,spawned:bool,required:bool}
 struct Prop {file:String,tr:Transform,min:Vec3,max:Vec3,scene:Option<Handle<Scene>>,spawned:bool,required:bool}
@@ -80,7 +82,7 @@ fn load_rift(w:&mut World){
         nav,
         cells:cells(index,"rift"),
         structures,
-        root:None,streaming_started:false,menu_frames:0,
+        root:None,streaming_started:false,menu_frames:0,camera_mode:255,camera_settle:0,
     });
 }
 pub fn select(w:&mut World,arena:usize){
@@ -92,7 +94,7 @@ fn load_aram(w:&mut World,arena:usize){
     let (folder,index,nav)=if arena==1{("howling-abyss",include_str!("../dist/assets/maps/howling-abyss/stream-index.json"),include_str!("../dist/assets/maps/howling-abyss/navigation.json"))}else{("butchers-bridge",include_str!("../source-assets/unreleased-maps/butchers-bridge/map-index.json"),include_str!("../source-assets/unreleased-maps/butchers-bridge/navigation.json"))};
     let index:Index=serde_json::from_str(index).expect("validated ARAM index");
     let nav=Arc::new(serde_json::from_str(nav).expect("validated ARAM navigation"));
-    w.insert_resource(Rift{arena,nav,cells:cells(index,&format!("maps/{folder}")),structures:vec![],root:None,streaming_started:false,menu_frames:0});
+    w.insert_resource(Rift{arena,nav,cells:cells(index,&format!("maps/{folder}")),structures:vec![],root:None,streaming_started:false,menu_frames:0,camera_mode:255,camera_settle:0});
 }
 pub fn spawn(w: &mut World) -> Entity {
     let root = w
@@ -114,6 +116,11 @@ pub fn stream(w:&mut World,g:&crate::Game){
     let Some(projection)=w.get::<Projection>(camera) else{return;};
     let clip=projection.get_clip_from_view()*tr.to_matrix().inverse();
     let mut r=w.remove_resource::<Rift>().unwrap();
+    // Start is sent with the last lobby input. Wait for the browser bridge to
+    // publish the gameplay camera before choosing its visible dependencies.
+    // Otherwise one low-angle lobby frame downloads both distant bases.
+    if r.camera_mode!=g.mode {r.camera_mode=g.mode;r.camera_settle=3;}
+    if r.camera_settle>0 {r.camera_settle-=1;w.insert_resource(r);return;}
     // A queued early Start reaches the engine on its first published state.
     // Give it a few ticks before requesting an unrelated lobby camera region.
     if !r.streaming_started&&g.mode==0&&r.menu_frames<12{r.menu_frames+=1;w.insert_resource(r);return;}
@@ -125,15 +132,23 @@ pub fn stream(w:&mut World,g:&crate::Game){
     for p in &mut r.structures{p.required=crate::streaming_rules::in_view(p.min,p.max,clip,2.)||crate::streaming_rules::near(p.min,p.max,g.pos,12.);}
     let ready=r.cells.iter().filter(|c|c.required).all(|c|c.scene.as_ref().is_some_and(|s|server.is_loaded_with_dependencies(s.id())))
         &&r.structures.iter().filter(|p|p.required).all(|p|p.scene.as_ref().is_some_and(|s|server.is_loaded_with_dependencies(s.id())));
-    let ahead=if g.mode==0{crate::dodge::center(g)}else{g.pos+g.velocity*4.};
-    for c in &mut r.cells{
-        if c.required || ready&&g.model_ready&&(crate::streaming_rules::in_view(c.min,c.max,clip,9.)||crate::streaming_rules::near(c.min,c.max,ahead,24.)){
+    let ahead=if g.mode==0{crate::dodge::center(g)}else if let Some(d)=g.drill.as_ref().filter(|d|d.phase==0){d.objective}else{g.pos+g.velocity*4.};
+    // Only one speculative cell at a time. A burst of off-screen GLBs used
+    // to fill the shared download queue ahead of the player's next footstep.
+    let prefetch=ready&&g.model_ready&&crate::training::effects_ready(w,g)&&crate::dodge::ready(w,g)
+        &&!r.cells.iter().any(|c|c.scene.as_ref().is_some_and(|s|!server.is_loaded_with_dependencies(s.id())))
+        &&!r.structures.iter().any(|c|c.scene.as_ref().is_some_and(|s|!server.is_loaded_with_dependencies(s.id())));
+    let next_cell=if prefetch{r.cells.iter().enumerate().filter(|(_,c)|c.scene.is_none()&&(crate::streaming_rules::in_view(c.min,c.max,clip,9.)||crate::streaming_rules::near(c.min,c.max,ahead,24.)))
+        .min_by(|(_,a),(_,b)|((a.min+a.max)*0.5-ahead).length_squared().total_cmp(&((b.min+b.max)*0.5-ahead).length_squared())).map(|(i,_)|i)}else{None};
+    let next_prop=if prefetch&&next_cell.is_none(){r.structures.iter().position(|p|p.scene.is_none()&&(crate::streaming_rules::in_view(p.min,p.max,clip,9.)||crate::streaming_rules::near(p.min,p.max,ahead,24.)))}else{None};
+    for (i,c) in r.cells.iter_mut().enumerate(){
+        if c.required || next_cell==Some(i){
             if c.scene.is_none(){c.scene=Some(server.load(format!("{}#Scene0",c.file)));}
         }
         if !c.spawned {if let Some(scene)=c.scene.as_ref().filter(|s|server.is_loaded_with_dependencies(s.id())){let e=w.spawn((SceneRoot(scene.clone()),Transform::default())).id();w.entity_mut(root).add_child(e);c.spawned=true;}}
     }
-    for p in &mut r.structures{
-        if p.required || ready&&g.model_ready&&(crate::streaming_rules::in_view(p.min,p.max,clip,9.)||crate::streaming_rules::near(p.min,p.max,ahead,24.)){
+    for (i,p) in r.structures.iter_mut().enumerate(){
+        if p.required || next_prop==Some(i){
             if p.scene.is_none(){p.scene=Some(server.load(format!("{}#Scene0",p.file)));}
         }
         if !p.spawned {if let Some(scene)=p.scene.as_ref().filter(|s|server.is_loaded_with_dependencies(s.id())){let e=w.spawn((SceneRoot(scene.clone()),p.tr,Structure(server.load(p.file.clone())))).id();w.entity_mut(root).add_child(e);p.spawned=true;}}
@@ -143,7 +158,7 @@ pub fn stream(w:&mut World,g:&crate::Game){
 pub fn ready(w: &World) -> bool {
     let server = w.resource::<AssetServer>();
     let r = w.resource::<Rift>();
-    r.streaming_started&&r.cells.iter().filter(|c|c.required).all(|c|c.spawned&&c.scene.as_ref().is_some_and(|s|server.is_loaded_with_dependencies(s.id())))
+    r.streaming_started&&r.camera_settle==0&&r.cells.iter().filter(|c|c.required).all(|c|c.spawned&&c.scene.as_ref().is_some_and(|s|server.is_loaded_with_dependencies(s.id())))
         &&r.structures.iter().filter(|p|p.required).all(|p|p.spawned&&p.scene.as_ref().is_some_and(|s|server.is_loaded_with_dependencies(s.id())))
 }
 pub fn animate(w: &mut World) {

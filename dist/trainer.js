@@ -404,6 +404,7 @@ window.arcaneState = (raw) => {
   try {
     const previousMode=state?.mode;
     state = JSON.parse(raw);diagnostics.state(state);
+    bootScreen.readiness(state.trainingReady&&(state.mode!=='play'||!saved.sound||originalAudio.hasClips(soundClips())));
     if(queuedStart&&state.mode==='menu'){queuedStart=false;startPending=false;send('start');}
     if(state.mode==='play'&&(!state.trainingReady||saved.sound&&!originalAudio.hasClips(soundClips()))){sessionWaitAt ||= performance.now();sessionLoading.hidden=performance.now()-sessionWaitAt<250;}
     else{sessionWaitAt=0;sessionLoading.hidden=true;}
@@ -768,10 +769,11 @@ async function boot() {
     $('#menu').hidden=false;
     bootScreen.showMenu();
     const manifest=await packs;
-    const expanded=await bootScreen.download(manifest.engine?.file||'pkg/arcane_survivors_bg.wasm.gz');
+    const expanded=await bootScreen.download(manifest.engine?.file||'pkg/arcane_survivors_bg.wasm.gz',manifest.engine?.bytes);
     bootScreen.phase('Preparing the Rift','Original champions, terrain and spell effects');
     const { default: init } = await import("./pkg/arcane_survivors.js");
     await init({ module_or_path: expanded });
+    bootScreen.engineReady();
     send("select");
   } catch (e) {
     console.error(e);

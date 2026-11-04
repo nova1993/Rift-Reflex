@@ -10,10 +10,10 @@ manifest.bundledFiles={};fs.mkdirSync(output,{recursive:true});
 let files=0,original=0,transport=0,bundles=0;
 const owners=new Map(),groups=new Map();
 const recipes=JSON.parse(fs.readFileSync('source-assets/runtime-recipes.json'));
-for(const [champ,spells] of Object.entries(recipes.champions))for(const phases of Object.values(spells))for(const list of Object.values(phases))for(const r of list){
+for(const [champ,spells] of Object.entries(recipes.champions))for(const [slot,phases] of Object.entries(spells))for(const list of Object.values(phases))for(const r of list){
  if(r.disabled)continue;
  for(const p of [r.texture,...Object.values(r.shader||{}).map(s=>s?.texture)].filter(Boolean)){
-  const key='assets/'+p;if(!owners.has(key))owners.set(key,new Set());owners.get(key).add(champ);
+  const key='assets/'+p;if(!owners.has(key))owners.set(key,new Set());owners.get(key).add(champ+'-'+slot);
  }
 }
 function pack(group,items){

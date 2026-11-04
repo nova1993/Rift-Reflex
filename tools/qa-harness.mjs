@@ -1,6 +1,9 @@
 // Isolated release QA instrumentation. It observes the real engine bridge.
 const params=new URLSearchParams(location.search),label=params.get('label')||location.pathname.split('/').filter(Boolean).pop();
 const marks={},runs=[],resources=[],errors=[],frames=[],matrix=[];let state=null,handler,last=0,startClick=0,firstState=true,auto=params.has('auto'),lastRunTime=0,travelClicked=false,matrixRunning=false,readinessWait=null;
+// Preserve actual displayed loading milestones for the performance report.
+let previousLoading=-1;
+setInterval(()=>{const node=document.querySelector('#loadingStatus');if(!node||node.hidden)return;const value=Number(node.getAttribute('aria-valuenow'));if(value!==previousLoading){(marks.loadingProgress||=[]).push({ms:performance.now(),percent:value,phase:node.querySelector('small')?.textContent});previousLoading=value;}},100);
 performance.setResourceTimingBufferSize(5000);
 new PerformanceObserver(list=>{for(const e of list.getEntries())resources.push({name:e.name.replace(location.origin,''),start:e.startTime,duration:e.duration,transfer:e.transferSize,encoded:e.encodedBodySize,decoded:e.decodedBodySize});}).observe({type:'resource',buffered:true});
 try{new PerformanceObserver(list=>{for(const e of list.getEntries())(marks.longTasks||=[]).push({start:e.startTime,duration:e.duration});}).observe({type:'longtask',buffered:true});}catch{}
@@ -12,6 +15,7 @@ Object.defineProperty(window,'arcaneState',{configurable:true,get:()=>handler,se
  fn(raw);};}});
 const ui=document.createElement('aside');ui.id='qaEvidence';ui.style.cssText='position:fixed;z-index:10000;bottom:8px;left:8px;background:#071421f5;border:1px solid #c8aa6e;color:#eee;padding:8px;font:12px monospace;max-width:360px;max-height:260px;overflow:auto;pointer-events:auto';ui.innerHTML='<b>ISOLATED RELEASE QA</b> <button id="qaSave">Save evidence</button><button id="qaAuto">Auto start</button><output id="qaState" style="display:block;white-space:pre-wrap"></output>';
 document.body.append(ui);const out=ui.querySelector('output');
+if(params.has('loading')){ui.style.left='auto';ui.style.right='8px';}
 document.addEventListener('click',e=>{if(e.target.closest('#startBtn,[data-action="retry"]'))startClick=performance.now();},true);
 ui.querySelector('#qaAuto').onclick=()=>auto=true;
 let gpu={};if(navigator.gpu)navigator.gpu.requestAdapter().then(a=>{gpu=a?.info?Object.fromEntries(['vendor','architecture','device','description'].map(k=>[k,a.info[k]])):{};});
@@ -20,7 +24,7 @@ const snapshot=()=>({label,atMs:performance.now(),marks,runs,matrix,frames:summa
 ui.querySelector('#qaSave').onclick=async()=>{const r=await fetch('/__qa/report',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(snapshot())});out.textContent=r.ok?'Evidence saved: '+label:'Save failed';};
 setInterval(()=>{const menu=document.querySelector('#menu'),boot=document.querySelector('#boot'),start=document.querySelector('#startBtn');if(menu&&!menu.hidden&&(!boot||boot.hidden)&&!marks.usableMenuMs)marks.usableMenuMs=performance.now();if(auto&&start&&!start.disabled&&(!boot||boot.hidden)){auto=false;start.click();}
  if(state?.mode==='play'&&state.trainingReady&&!travelClicked&&document.querySelector('#objectiveMove:not(:disabled)')){travelClicked=true;marks.travelClickMs=performance.now();document.querySelector('#objectiveMove').click();}
- out.textContent=JSON.stringify({label,seconds:Math.round(performance.now()/1000),marks:{...marks,longTasks:marks.longTasks?.length},mode:state?.mode,simTime:state?.time,ready:state?.trainingReady,matrix:matrix.slice(-2).map(x=>({kind:x.kind,index:x.index,mode:x.mode,time:x.time,entities:x.resources?.entities,error:x.error})),requests:resources.length,MB:+(resources.reduce((n,r)=>n+r.transfer,0)/1e6).toFixed(1),frames:summary()},null,1);},1000);
+ out.textContent=JSON.stringify({label,seconds:Math.round(performance.now()/1000),marks:{...marks,longTasks:marks.longTasks?.length,loadingProgress:marks.loadingProgress?.slice(-1)},mode:state?.mode,simTime:state?.time,ready:state?.trainingReady,matrix:matrix.slice(-2).map(x=>({kind:x.kind,index:x.index,mode:x.mode,time:x.time,entities:x.resources?.entities,error:x.error})),requests:resources.length,MB:+(resources.reduce((n,r)=>n+r.transfer,0)/1e6).toFixed(1),frames:summary()},null,1);},1000);
 function tick(t){const active=state?.mode==='play'&&state.trainingReady&&state.modelReady&&state.resume<=0&&!document.hidden;if(active&&last){frames.push(t-last);if(frames.length>6000)frames.shift();}last=active?t:0;requestAnimationFrame(tick);}requestAnimationFrame(tick);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function until(fn,timeout=60000){const start=performance.now();while(!fn()){if(performance.now()-start>timeout)throw Error('QA condition timed out');await sleep(100);}}
@@ -40,13 +44,13 @@ matrixButton.onclick=async()=>{
    if(i>=14&&i<=16)document.body.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',code:'ArrowRight',bubbles:true}));
    await until(()=>state.drill.casts>0,15000);document.body.dispatchEvent(new KeyboardEvent('keyup',{key:'ArrowRight',code:'ArrowRight',bubbles:true}));await sleep(1200);capture('spell',i);
   }
-  for(let i=params.has('cycles')?11:0;i<11;i++){
+  for(let i=params.has('cycles')||params.has('spells')?11:0;i<11;i++){
    await menu();select(panel.querySelector('[aria-label="Review difficulty tier"]'),i);panel.querySelector('[data-fixture="8"]').click();await launched();
    await sleep(6000);capture('tier',i);
   }
   // Twenty identical warm cycles make entity/material/heap trends comparable.
   select(panel.querySelector('[aria-label="Review difficulty tier"]'),0);
-  for(let i=0;i<20;i++){
+  for(let i=params.has('spells')?20:0;i<20;i++){
    if(i%2===0)await menu();
    select(panel.querySelector('[aria-label="Review enemy spell"]'),12);await launched();await until(()=>state.drill.casts>0,15000);await sleep(500);
    capture('restart',i);if(i%2===1){await menu();capture('cleanup',i);}

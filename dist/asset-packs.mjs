@@ -4,7 +4,14 @@ export async function installAssetPacks(manifestUrl='./asset-packs.json') {
  const nativeFetch=globalThis.fetch.bind(globalThis),base=new URL('.',new URL(manifestUrl,location.href));
  const response=await nativeFetch(manifestUrl,{cache:'no-cache'});
  if(!response.ok)throw Error('The asset index could not load. Please retry.');
- const manifest=await response.json(),pending=new Map(),bundles=new Map();
+ const manifest=await response.json(),pending=new Map(),bundles=new Map(),transfers=new Map();
+ const sizes=new Map([...Object.values(manifest.files||{}),...Object.values(manifest.bundledFiles||{})].map(e=>[e.file,e.transferBytes||0]));
+ let lastTransferEvent=0;
+ const transferProgress=(force=false)=>{
+  const now=performance.now();if(!force&&now-lastTransferEvent<80)return;lastTransferEvent=now;
+  let received=0,total=0;for(const t of transfers.values()){received+=t.received;total+=Math.max(t.total,t.received);}
+  window.dispatchEvent(new CustomEvent('asset-transfer',{detail:{received,total}}));
+ };
  let loaded=0,decodedBytes=0,active=0;const queue=[];
  const slot=()=>active<8?(active++,Promise.resolve()):new Promise(resolve=>queue.push(resolve));
  const release=()=>{if(queue.length)queue.shift()();else active--;};
@@ -12,15 +19,18 @@ export async function installAssetPacks(manifestUrl='./asset-packs.json') {
  const failure=file=>window.dispatchEvent(new CustomEvent('asset-error',{detail:{file}}));
  async function download(file){
   if(pending.has(file))return pending.get(file);
+  const transfer={received:0,total:sizes.get(file.split('?')[0])||0};transfers.set(file,transfer);transferProgress(true);
   const promise=(async()=>{await slot();try{
    for(let attempt=0;attempt<2;attempt++){
     const controller=new AbortController();let timer;const heartbeat=()=>{clearTimeout(timer);timer=setTimeout(()=>controller.abort(),45000);};
     try{
      heartbeat();const r=await nativeFetch(new URL(file,base),{signal:controller.signal,cache:'force-cache'});
      if(!r.ok)throw Error(`Asset download returned ${r.status}: ${file}`);
+     transfer.total=Number(r.headers.get('Content-Length'))||transfer.total;transfer.received=0;
      const reader=r.body?.getReader();if(!reader)return new Uint8Array(await r.arrayBuffer());
      const chunks=[];let size=0;
-     while(true){const {value,done}=await reader.read();if(done)break;heartbeat();chunks.push(value);size+=value.length;}
+     while(true){const {value,done}=await reader.read();if(done)break;heartbeat();chunks.push(value);size+=value.length;transfer.received=size;transferProgress();}
+     transfer.total=size;transferProgress(true);
      const bytes=new Uint8Array(size);let offset=0;for(const c of chunks){bytes.set(c,offset);offset+=c.length;}return bytes;
     }catch(error){if(attempt===1)throw error;}finally{clearTimeout(timer);}
    }
