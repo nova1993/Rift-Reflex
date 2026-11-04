@@ -1,5 +1,5 @@
-/* Original Riven model and animations, pre-rendered to a 166 KB loop. No extra game engine. */
-#boot{background:radial-gradient(ellipse at 50% 48%,#102a35 0,#07151f 42%,#030b12 80%);padding:28px 20px;overflow:auto}
+/* Original Riven model and animations, pre-rendered to a 149 KB loop. No extra game engine. */
+#boot{background:#0b1c23;padding:28px 20px;overflow:auto}
 #boot::before{content:'';position:absolute;inset:20px;border:1px solid #b5964f1c;pointer-events:none;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
 #boot .boot-brand{display:flex;align-items:center;justify-content:center;gap:20px}
 #boot .boot-brand img{display:block;width:88px;height:auto;filter:drop-shadow(0 2px 4px #0006)}
