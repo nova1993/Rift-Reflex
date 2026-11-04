@@ -21,14 +21,52 @@
   <link rel="stylesheet" href="community-links.css" />
     <link rel="stylesheet" href="menu-i18n.css" />
     <link rel="stylesheet" href="rank-dialog.css" />
+    <link rel="stylesheet" href="boot-reflex.css" />
+    <link rel="stylesheet" href="objective-polish.css" />
   </head>
   <body>
     <canvas id="game" tabindex="0" aria-label="3D game world"></canvas>
     <div id="vignette"></div>
-    <div id="boot" role="status" aria-live="polite">
-      <div class="boot-mark"><img src="assets/reflex-diff-logo.svg" alt="Reflex Diff" width="104" height="112"></div>
-      <h1>REFLEX DIFF</h1><p id="bootText">Preparing your session</p>
-      <div class="loading-track"><i id="bootProgress"></i></div>
+    <div id="boot" role="status" aria-live="polite" class="preparing">
+      <div class="boot-brand"><img src="assets/reflex-diff-logo.svg" alt="" width="128" height="76"><h1>REFLEX <span>DIFF</span></h1></div>
+      <div class="boot-duel" aria-hidden="true">
+        <svg viewBox="0 0 480 220" class="boot-arena">
+          <defs>
+            <linearGradient id="boot-floor" x2="0" y2="1"><stop stop-color="#12313e"/><stop offset="1" stop-color="#06121c"/></linearGradient>
+            <linearGradient id="boot-blade"><stop stop-color="#81b9ce"/><stop offset=".5" stop-color="#eef8f2"/><stop offset="1" stop-color="#5e8c9c"/></linearGradient>
+            <linearGradient id="boot-shot"><stop stop-color="#f4aa63" stop-opacity="0"/><stop offset=".8" stop-color="#ff976c"/><stop offset="1" stop-color="#fff4d4"/></linearGradient>
+            <g id="boot-swordsman" stroke-linejoin="round">
+              <ellipse cy="48" rx="29" ry="7" fill="#000" opacity=".4"/>
+              <path d="M-9 8-20 29-20 43-8 45-6 27 3 20 14 36 23 42 29 36 21 21 11 7Z" fill="#15283c" stroke="#5c7c8b"/>
+              <path d="m-22 40-5 9 20 1 2-8M21 35l5 14 13-1-8-8" fill="#a78663" stroke="#d0b18a"/>
+              <path d="M-15-24-23-7-12 11 12 12 20-4 11-25Z" fill="#967056" stroke="#d5b28d"/>
+              <path d="M-16-22-28-10-26 4-15 8-6-8Z" fill="#557487" stroke="#acbec4"/>
+              <path d="m-26-5 16 3m-15 1 14 3m-13 2 13 2" stroke="#d2d9d6"/>
+              <path d="M-12-28 9-28 18-18 0-9-17-14Z" fill="#4e9cc6" stroke="#98d2df"/>
+              <path d="M-13-24-32-23-47-11-37-12-53 3-26-8-4-13" fill="#317695" stroke="#79b7cd"/>
+              <path d="M-10-47 7-48 14-36 8-22-4-23-13-34Z" fill="#c59b78" stroke="#e6c3a0"/>
+              <path d="M-14-34-17-49-7-58 9-55 15-44 5-45-2-36-2-43-10-36Z" fill="#302c33" stroke="#81685a"/>
+              <path class="boot-ponytail" d="M-8-55-28-73-15-72-39-91-15-85-22-99 0-85 6-68-2-55Z" fill="#42303a" stroke="#886256"/>
+              <path d="m9-9 15 12 14-9 4 8-18 14-21-13" fill="#c59b78" stroke="#e6c3a0"/>
+              <path d="m27 8 68-36-61 45Z" fill="url(#boot-blade)" stroke="#d4f7f6"/>
+              <path d="m25 5 10 18m-14-6 10-6" stroke="#d0b675" stroke-width="4"/>
+              <path d="M-14 9 12 10 14 16-14 15Z" fill="#b89953"/><path d="m4 14 4 18 5-17" fill="#dec082"/>
+            </g>
+          </defs>
+          <path d="m45 135 195-95 195 95-195 70Z" fill="url(#boot-floor)" stroke="#537b8138"/>
+          <path d="m82 136 158-77 158 77-158 56Z" fill="none" stroke="#bf9d5738"/>
+          <path d="m145 88 192 78M92 113l181 65M202 58l184 91M139 166l183-91M195 185l184-90M82 138l181-83" fill="none" stroke="#73959c16"/>
+          <ellipse cx="240" cy="141" rx="77" ry="29" fill="none" stroke="#61d6e333" stroke-dasharray="3 7"/>
+          <g transform="translate(240 111)"><g class="boot-echo"><use href="#boot-swordsman"/></g><g class="boot-dodger"><ellipse cy="48" rx="29" ry="8" fill="none" stroke="#8ce1d5" opacity=".6"/><use href="#boot-swordsman"/></g></g>
+          <g class="boot-missile boot-missile-a"><path d="M-100 0H0" stroke="url(#boot-shot)" stroke-width="4"/><path d="m-15-7 24 7-24 7 5-7Z" fill="#fff2c0"/><path d="M-48-7h17M-69 7h22" stroke="#d38168"/></g>
+          <g class="boot-missile boot-missile-b"><path d="M-100 0H0" stroke="url(#boot-shot)" stroke-width="4"/><path d="m-15-7 24 7-24 7 5-7Z" fill="#fff2c0"/></g>
+          <g class="boot-dodge-flare" fill="none" stroke="#89e8ef"><path d="m151 105 26 13-26 13m10-22 18 9-18 9"/><circle cx="172" cy="119" r="25" opacity=".25"/></g>
+        </svg>
+        <div class="boot-duel-caption"><i></i><span>READ. REACT. DODGE.</span><i></i></div>
+      </div>
+      <p class="boot-welcome">Hang tight—it’ll be worth it ^^</p>
+      <p id="bootText">Preparing your session</p>
+      <div class="loading-track" aria-hidden="true"><i id="bootProgress"></i></div>
       <small id="bootDetail">Loading the training engine</small>
       <button id="retryBoot" hidden>RETRY LOADING</button>
     </div>

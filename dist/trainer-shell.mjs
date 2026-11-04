@@ -177,11 +177,11 @@ export function mountTrainer(api){
     const units=Math.ceil(Math.hypot(s.pos[0]-d.objective[0],s.pos[1]-d.objective[1])*100);
     $('#objectiveSymbol').setAttribute('d',objectivePaths[key]);$('#objectiveTitle').textContent=title;
     $('#objectivePhase').textContent=`${travel?'REACH THE GOLD RING':'SURVIVE'} · ${d.challengeStage+1}/3`;
-    const clock=Math.ceil(Math.max(0,view.returning?6-d.outside:d.remaining));$('#objectiveClock').textContent=!view.returning&&travel&&d.challengeStage===0&&d.tier===0?'':String(Math.floor(clock/60)).padStart(2,'0')+':'+String(clock%60).padStart(2,'0');
+    $('#objectiveClock').textContent=view.clockText;
     $('#objectiveInstruction').textContent=view.instruction;
     objective.dataset.objective=key;objective.classList.toggle('pit-timer',view.illustrated);objective.classList.toggle('overtime',!!d.enraged);objective.classList.toggle('out-of-bounds',view.returning);
     $('#objectiveMove').hidden=!travel&&!view.returning;$('#objectiveMove').disabled=s.mode!=='play';
-    objective.classList.toggle('urgent',(!travel||d.tier>0)&&d.remaining<=5||d.outside>0);
+    objective.classList.toggle('urgent',view.urgent);
    }
    if(s.mode==='play'&&s.time<lastSample){replay=[];lastSample=-1;runId=Date.now().toString(36);}
    if(s.mode==='play'&&s.time-lastSample>=0.095){lastSample=s.time;replay.push({time:s.time,pos:s.pos,target:s.moveTarget,events:s.events,threats:d.threats||[]});if(replay.length>300)replay.shift();}

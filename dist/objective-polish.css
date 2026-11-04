@@ -1,0 +1,10 @@
+/* Both pits use the supplied matched badge artwork, during travel and combat. */
+.pit-timer[data-objective=baron] .objective-art,.pit-timer[data-objective=dragon] .objective-art{background-image:url('assets/objective-badges-original.png')}
+.objective-alert.pit-timer #objectiveClock{font:700 40px/1.08 Beaufort,LocalSerif,serif;font-variant-numeric:tabular-nums;letter-spacing:1px;color:#fff0cf;margin:0;min-width:140px;text-shadow:0 2px 2px #000,0 0 8px #061019;transition:color .18s ease}
+.objective-alert.pit-timer #objectiveInstruction{font:400 13px/1.4 Spiegel,sans-serif;color:#e1e8eb;margin-top:3px}
+.objective-alert.pit-timer.urgent #objectiveClock{color:#ff7b73;text-shadow:0 2px 2px #000,0 0 10px #cf263b88;animation:objective-count-pulse 1s ease-out infinite}
+.objective-alert.pit-timer.urgent .objective-art{filter:drop-shadow(0 0 5px #b52c3b66)}
+.objective-alert.pit-timer.urgent #objectiveInstruction:before{content:none}
+.objective-alert.pit-timer.overtime #objectiveClock{color:#ff525f}
+@keyframes objective-count-pulse{0%{transform:scale(1.06)}35%,100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.objective-alert.pit-timer.urgent #objectiveClock{animation:none}}

@@ -3,6 +3,29 @@ export const LANGUAGES = [
  ['en_US','English (US)','en'],['ar_AE','Arabic','ar'],['zh_CN','Chinese (Simplified)','zh'],['zh_TW','Chinese (Traditional)','zh-TW'],['zh_MY','Chinese (Malaysia)','zh'],['cs_CZ','Czech','cs'],['en_AU','English (Australia)','en'],['en_GB','English (UK)','en'],['en_PH','English (Philippines)','en'],['en_SG','English (Singapore)','en'],['fr_FR','French','fr'],['de_DE','German','de'],['el_GR','Greek','el'],['hu_HU','Hungarian','hu'],['id_ID','Indonesian','id'],['it_IT','Italian','it'],['ja_JP','Japanese','ja'],['ko_KR','Korean','ko'],['pl_PL','Polish','pl'],['pt_BR','Portuguese (Brazil)','pt'],['ro_RO','Romanian','ro'],['ru_RU','Russian','ru'],['es_AR','Spanish (Argentina)','es'],['es_MX','Spanish (Mexico)','es'],['es_ES','Spanish (Spain)','es'],['th_TH','Thai','th'],['tr_TR','Turkish','tr'],['vi_VN','Vietnamese','vi']
 ].map(([id,name,pack])=>({id,name,pack,lang:id.replace('_','-'),dir:pack==='ar'?'rtl':'ltr'}));
 export const MESSAGES = Object.fromEntries([...new Set(LANGUAGES.map(l=>l.pack))].map(k=>[k,{}]));
+
+group('Hang tight—it’ll be worth it ^^|READ. REACT. DODGE.|Champions, terrain and spell effects|Preparing your session',{
+ fr:'Un peu de patience, ça vaut le coup ^^|OBSERVE. RÉAGIS. ESQUIVE.|Champions, terrain et effets des sorts|Préparation de votre session',
+ ar:'انتظر قليلًا، الأمر يستحق ^^|راقب. تفاعل. تفادَ.|الأبطال والتضاريس وتأثيرات المهارات|جارٍ تجهيز جلستك',
+ de:'Einen Moment noch — es lohnt sich ^^|ERKENNEN. REAGIEREN. AUSWEICHEN.|Champions, Gelände und Zaubereffekte|Deine Sitzung wird vorbereitet',
+ es:'Espera un poquito, valdrá la pena ^^|OBSERVA. REACCIONA. ESQUIVA.|Campeones, terreno y efectos de habilidades|Preparando tu sesión',
+ pt:'Só mais um pouco, vai valer a pena ^^|OBSERVE. REAJA. DESVIE.|Campeões, terreno e efeitos de habilidades|Preparando sua sessão',
+ it:'Ancora un attimo, ne varrà la pena ^^|OSSERVA. REAGISCI. SCHIVA.|Campioni, terreno ed effetti delle abilità|Preparazione della sessione',
+ ru:'Ещё немного — оно того стоит ^^|СМОТРИ. РЕАГИРУЙ. УКЛОНЯЙСЯ.|Чемпионы, ландшафт и эффекты умений|Подготовка сессии',
+ tr:'Biraz sabret, değecek ^^|OKU. TEPKİ VER. SIYRIL.|Şampiyonlar, arazi ve yetenek efektleri|Oturumun hazırlanıyor',
+ pl:'Jeszcze chwila, warto poczekać ^^|OBSERWUJ. REAGUJ. UNIKAJ.|Bohaterowie, teren i efekty umiejętności|Przygotowywanie sesji',
+ cs:'Ještě chvilku, bude to stát za to ^^|SLEDUJ. REAGUJ. UHÝBEJ.|Šampioni, terén a efekty schopností|Příprava tvé hry',
+ el:'Λίγη υπομονή, αξίζει τον κόπο ^^|ΠΑΡΑΤΗΡΗΣΕ. ΑΝΤΙΔΡΑΣΕ. ΑΠΟΦΥΓΕ.|Ήρωες, έδαφος και εφέ ικανοτήτων|Προετοιμασία συνεδρίας',
+ hu:'Még egy kicsit, megéri várni ^^|FIGYELJ. REAGÁLJ. TÉRJ KI.|Hősök, terep és képességeffektusok|A játék előkészítése',
+ ro:'Mai așteaptă puțin, merită ^^|OBSERVĂ. REACȚIONEAZĂ. ESCHIVEAZĂ.|Campioni, teren și efecte de abilități|Pregătim sesiunea ta',
+ id:'Tunggu sebentar, pasti sepadan ^^|AMATI. BEREAKSI. HINDARI.|Champion, medan, dan efek skill|Menyiapkan sesi kamu',
+ vi:'Chờ chút nhé, sẽ đáng công đấy ^^|QUAN SÁT. PHẢN XẠ. NÉ.|Tướng, địa hình và hiệu ứng kỹ năng|Đang chuẩn bị phiên chơi',
+ th:'รออีกนิด คุ้มค่าแน่นอน ^^|สังเกต ตอบสนอง หลบ|แชมเปี้ยน ภูมิประเทศ และเอฟเฟกต์สกิล|กำลังเตรียมเกมของคุณ',
+ ja:'もう少しだけ、きっと待つ価値あり ^^|見極めて、反応して、かわす。|チャンピオン、地形、スキルエフェクト|セッションを準備中',
+ ko:'조금만 기다려 주세요, 기다릴 가치가 있어요 ^^|읽고. 반응하고. 피하세요.|챔피언, 지형 및 스킬 효과|게임 준비 중',
+ zh:'再等一下，值得期待 ^^|观察。反应。躲避。|英雄、地形与技能特效|正在准备游戏',
+ 'zh-TW':'再等一下，值得期待 ^^|觀察。反應。閃避。|英雄、地形與技能特效|正在準備遊戲'
+});
 group('Right-click issues a move immediately. Hold it to steer. S stops movement. F flashes toward your cursor (300-second cooldown). Use Y or the minimap camera button to toggle lock. Space temporarily follows. Scroll to zoom.|Space follows and highlights your champion while held; release restores the chosen lock mode. Music is silent until an original track is supported.|Your chosen username is public. Renaming keeps your rank and records. Results are community submissions, not Riot rankings.',{
  fr:'Clic droit pour avancer, maintenez pour diriger. S arrête le mouvement. F lance Flash vers le curseur (300 s de recharge). Y ou le bouton de la minicarte verrouille la caméra. Espace suit temporairement le champion. Molette pour zoomer.|Maintenez Espace pour suivre et surligner votre champion. Relâchez pour retrouver le mode choisi. La musique reste muette tant qu’aucune piste originale n’est disponible.|Votre pseudonyme est public. Le changer conserve votre rang et vos records. Les résultats sont soumis par la communauté ; ce ne sont pas les classements Riot.',
  ar:'انقر يمينًا للتحرك، واستمر بالضغط للتوجيه. يوقف S الحركة. يستخدم F مهارة Flash باتجاه المؤشر (تبريد 300 ثانية). استخدم Y أو زر الخريطة المصغرة لقفل الكاميرا. يتبع Space البطل مؤقتًا. استخدم العجلة للتقريب.|اضغط باستمرار على Space لتتبع البطل وإبرازه. عند الإفلات تعود الكاميرا للوضع المختار. الموسيقى صامتة حتى تتوفر مقطوعة أصلية مدعومة.|اسم المستخدم الذي تختاره علني. تغيير الاسم يحافظ على رتبتك وسجلاتك. النتائج يقدمها المجتمع وليست تصنيفات Riot.',

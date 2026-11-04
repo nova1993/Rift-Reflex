@@ -5,9 +5,10 @@ export function createBootScreen(){
  return {
   phase,
   async download(url){
-   title.textContent='Loading the engine';screen.classList.remove('preparing');
+   title.textContent='Loading the engine';screen.classList.add('preparing');
    const response=await fetch(url);if(!response.ok)throw Error('The engine could not download. Please retry.');
    const total=Number(response.headers.get('Content-Length')),reader=response.body?.getReader();
+   if(total>0)screen.classList.remove('preparing');
    if(!reader)return response.arrayBuffer();
    const chunks=[];let received=0;
    while(true){const {done,value}=await reader.read();if(done)break;chunks.push(value);received+=value.byteLength;
@@ -16,7 +17,7 @@ export function createBootScreen(){
    }
    const bytes=new Uint8Array(received);let offset=0;for(const chunk of chunks){bytes.set(chunk,offset);offset+=chunk.byteLength;}return bytes.buffer;
   },
-  assets({loaded,decodedBytes}){if(finished||failed)return;phase('Preparing the Rift',`${loaded} original assets ready · ${Math.round(decodedBytes/1048576)} MB decoded`);},
+  assets(){if(finished||failed)return;phase('Preparing the Rift','Champions, terrain and spell effects');},
   slow(){if(!finished&&!failed){detail.textContent='Still preparing the original assets. You can retry if loading has stopped.';retry.hidden=false;}},
   fail(message,file=''){failed=true;screen.hidden=false;screen.classList.remove('leaving','preparing');title.textContent=message;detail.textContent=file;retry.hidden=false;},
   async finish(){if(finished||failed)return;finished=true;retry.hidden=true;await document.fonts.ready;title.textContent='Ready to play';detail.textContent='';screen.classList.remove('preparing');bar.style.width='100%';screen.classList.add('leaving');document.body.classList.add('lobby-ready');setTimeout(()=>{screen.hidden=true;},450);}
