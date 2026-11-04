@@ -7,10 +7,12 @@ const KEY='reflex-diff-global-player-v1';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function leaderboardRun(r,board){
  if(r.champion==='Rank granted'&&r.score===0&&r.seconds===0)return '<td>Rank assigned<small>No scored run yet</small></td><td>—</td>';
- // Ranked runs require positive combat time. Zero-time scored rows are explicit
- // owner benchmarks, not played sessions; keep their origin visible publicly.
- if(r.seconds===0&&r.score>0)return `<td>${esc(r.champion)}<small>Owner-added benchmark</small></td><td><strong>${board==='challenges'?r.rate+'%':Number(r.score).toLocaleString()}</strong></td>`;
- return `<td>${esc(r.champion)}<small>${Math.floor(r.seconds/60)}:${String(r.seconds%60).padStart(2,'0')} · ${r.best} streak</small></td><td><strong>${board==='challenges'?r.rate+'%':Number(r.score).toLocaleString()}</strong></td>`;
+ // Server-validated gameplay uses plain champion names. Administrative entries
+ // retain their benchmark marker even when they include a time and streak.
+ const marked=String(r.champion).endsWith(' [benchmark]'),benchmark=marked||(r.seconds===0&&r.score>0);
+ const champion=marked?r.champion.slice(0,-12):r.champion;
+ const stats=r.seconds>0||!benchmark?`<small>${Math.floor(r.seconds/60)}:${String(r.seconds%60).padStart(2,'0')} · ${r.best} streak</small>`:'';
+ return `<td>${esc(champion)}${stats}${benchmark?'<small>Owner-added benchmark</small>':''}</td><td><strong>${board==='challenges'?r.rate+'%':Number(r.score).toLocaleString()}</strong></td>`;
 }
 export function runSettings(s,names){const d=s?.drill;if(!d||d.visualReview||!['release','release-preview','arena'].includes(d.runMode))return null;return {mode:d.runMode==='arena'?'aram':'challenges',champion:names[s.champ],tier:Math.max(0,Math.min(10,d.tier|0)),hard:d.combat?.hard===true,hp:d.combat?.maxHp||3};}
 export function runResult(s){const d=s.drill;return {seconds:d.encounterTime,dodged:d.dodged,hits:d.hits,best:d.best,score:d.score,xp:d.xp||0,passed:d.passed===true,completedLocations:d.completedLocations||0,checkpoints:(d.achievementCheckpoints||[]).slice(-8)};}
