@@ -1,0 +1,11 @@
+{
+  "at": "2026-11-04T10:04:36.060Z",
+  "host": "reflexdiff.com",
+  "networkFix": "User-approved Wi-Fi DNS changed from router resolver to 1.1.1.1 and 1.0.0.1; DNS cache cleared",
+  "asset": "assets/rift/stream-4e5846569b1a56b6a3f2.glb.gz",
+  "status": 200,
+  "elapsedMs": 339,
+  "compressedBytes": 103992,
+  "decodedBytes": 211192,
+  "expectedDecodedBytes": 211192
+}
